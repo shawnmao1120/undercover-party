@@ -26,3 +26,5 @@ V2.6.2 partial: 195 nodes; host cancel/reset/close; active departure cancels rou
 V2.6.3：原創羊皮紙棋盤（60/120/195），12款內建SVG海龜頭像。道路僅為視覺，不改變原有抽象遊戲規則。
 
 V2.6.6：遊戲封面卡片、分類大廳、記住選擇。白教堂血案仍鎖定。
+
+V2.6.8：大廳右側線上玩家、浮動六欄頭像選單；伺服器未修改。
