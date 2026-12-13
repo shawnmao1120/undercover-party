@@ -53,4 +53,5 @@ class H(SimpleHTTPRequestHandler):
     out={k:v for k,v in r.items() if k not in ('players','votes')};out.update(code=code,token=token,host=host,me=p['id'],word=p['word'],voted=p['id'] in r['votes'],voteCount=len(r['votes']),players=[{k:v for k,v in q.items() if k not in ('token','word','role')}|({'role':q['role'],'word':q['word']} if r['phase']=='end' else {}) for q in r['players']]); self.send_response(200)
   except Exception as e:out={'error':str(e)};self.send_response(400)
   self.send_header('Content-Type','application/json; charset=utf-8');self.end_headers();self.wfile.write(json.dumps(out,ensure_ascii=False).encode())
-ThreadingHTTPServer(('0.0.0.0',8000),H).serve_forever()
+import os
+ThreadingHTTPServer(('0.0.0.0', int(os.environ.get('PORT', '8000'))), H).serve_forever()
