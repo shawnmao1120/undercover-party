@@ -1,0 +1,4002 @@
+[
+ {
+  "category": "美食",
+  "difficulty": "簡單",
+  "pair": [
+   "水餃",
+   "鍋貼"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "簡單",
+  "pair": [
+   "水餃",
+   "蒸餃"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "簡單",
+  "pair": [
+   "水餃",
+   "煎餃"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "簡單",
+  "pair": [
+   "水餃",
+   "小籠包"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "簡單",
+  "pair": [
+   "鍋貼",
+   "蒸餃"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "簡單",
+  "pair": [
+   "鍋貼",
+   "煎餃"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "簡單",
+  "pair": [
+   "鍋貼",
+   "小籠包"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "簡單",
+  "pair": [
+   "蒸餃",
+   "煎餃"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "簡單",
+  "pair": [
+   "蒸餃",
+   "小籠包"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "簡單",
+  "pair": [
+   "煎餃",
+   "小籠包"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "簡單",
+  "pair": [
+   "珍珠奶茶",
+   "紅茶拿鐵"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "簡單",
+  "pair": [
+   "珍珠奶茶",
+   "奶綠"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "簡單",
+  "pair": [
+   "珍珠奶茶",
+   "奶茶"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "簡單",
+  "pair": [
+   "珍珠奶茶",
+   "鮮奶茶"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "簡單",
+  "pair": [
+   "紅茶拿鐵",
+   "奶綠"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "簡單",
+  "pair": [
+   "紅茶拿鐵",
+   "奶茶"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "簡單",
+  "pair": [
+   "紅茶拿鐵",
+   "鮮奶茶"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "簡單",
+  "pair": [
+   "奶綠",
+   "奶茶"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "簡單",
+  "pair": [
+   "奶綠",
+   "鮮奶茶"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "簡單",
+  "pair": [
+   "奶茶",
+   "鮮奶茶"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "簡單",
+  "pair": [
+   "炒飯",
+   "燴飯"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "簡單",
+  "pair": [
+   "炒飯",
+   "蓋飯"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "簡單",
+  "pair": [
+   "炒飯",
+   "咖哩飯"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "簡單",
+  "pair": [
+   "炒飯",
+   "滷肉飯"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "簡單",
+  "pair": [
+   "燴飯",
+   "蓋飯"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "簡單",
+  "pair": [
+   "燴飯",
+   "咖哩飯"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "簡單",
+  "pair": [
+   "燴飯",
+   "滷肉飯"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "簡單",
+  "pair": [
+   "蓋飯",
+   "咖哩飯"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "簡單",
+  "pair": [
+   "蓋飯",
+   "滷肉飯"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "簡單",
+  "pair": [
+   "咖哩飯",
+   "滷肉飯"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "普通",
+  "pair": [
+   "拉麵",
+   "烏龍麵"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "普通",
+  "pair": [
+   "拉麵",
+   "米粉"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "普通",
+  "pair": [
+   "拉麵",
+   "河粉"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "普通",
+  "pair": [
+   "拉麵",
+   "冬粉"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "普通",
+  "pair": [
+   "烏龍麵",
+   "米粉"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "普通",
+  "pair": [
+   "烏龍麵",
+   "河粉"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "普通",
+  "pair": [
+   "烏龍麵",
+   "冬粉"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "普通",
+  "pair": [
+   "米粉",
+   "河粉"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "普通",
+  "pair": [
+   "米粉",
+   "冬粉"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "普通",
+  "pair": [
+   "河粉",
+   "冬粉"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "普通",
+  "pair": [
+   "蛋糕",
+   "布丁"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "普通",
+  "pair": [
+   "蛋糕",
+   "奶酪"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "普通",
+  "pair": [
+   "蛋糕",
+   "慕斯"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "普通",
+  "pair": [
+   "蛋糕",
+   "提拉米蘇"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "普通",
+  "pair": [
+   "布丁",
+   "奶酪"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "普通",
+  "pair": [
+   "布丁",
+   "慕斯"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "普通",
+  "pair": [
+   "布丁",
+   "提拉米蘇"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "普通",
+  "pair": [
+   "奶酪",
+   "慕斯"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "普通",
+  "pair": [
+   "奶酪",
+   "提拉米蘇"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "普通",
+  "pair": [
+   "慕斯",
+   "提拉米蘇"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "普通",
+  "pair": [
+   "火鍋",
+   "燒烤"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "普通",
+  "pair": [
+   "火鍋",
+   "鐵板燒"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "普通",
+  "pair": [
+   "火鍋",
+   "麻辣鍋"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "普通",
+  "pair": [
+   "火鍋",
+   "涮涮鍋"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "普通",
+  "pair": [
+   "燒烤",
+   "鐵板燒"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "普通",
+  "pair": [
+   "燒烤",
+   "麻辣鍋"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "普通",
+  "pair": [
+   "燒烤",
+   "涮涮鍋"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "普通",
+  "pair": [
+   "鐵板燒",
+   "麻辣鍋"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "普通",
+  "pair": [
+   "鐵板燒",
+   "涮涮鍋"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "普通",
+  "pair": [
+   "麻辣鍋",
+   "涮涮鍋"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "困難",
+  "pair": [
+   "醬油",
+   "魚露"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "困難",
+  "pair": [
+   "醬油",
+   "蠔油"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "困難",
+  "pair": [
+   "醬油",
+   "味噌"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "困難",
+  "pair": [
+   "醬油",
+   "豆瓣醬"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "困難",
+  "pair": [
+   "魚露",
+   "蠔油"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "困難",
+  "pair": [
+   "魚露",
+   "味噌"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "困難",
+  "pair": [
+   "魚露",
+   "豆瓣醬"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "困難",
+  "pair": [
+   "蠔油",
+   "味噌"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "困難",
+  "pair": [
+   "蠔油",
+   "豆瓣醬"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "困難",
+  "pair": [
+   "味噌",
+   "豆瓣醬"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "困難",
+  "pair": [
+   "可頌",
+   "丹麥麵包"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "困難",
+  "pair": [
+   "可頌",
+   "貝果"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "困難",
+  "pair": [
+   "可頌",
+   "法棍"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "困難",
+  "pair": [
+   "可頌",
+   "佛卡夏"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "困難",
+  "pair": [
+   "丹麥麵包",
+   "貝果"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "困難",
+  "pair": [
+   "丹麥麵包",
+   "法棍"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "困難",
+  "pair": [
+   "丹麥麵包",
+   "佛卡夏"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "困難",
+  "pair": [
+   "貝果",
+   "法棍"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "困難",
+  "pair": [
+   "貝果",
+   "佛卡夏"
+  ]
+ },
+ {
+  "category": "美食",
+  "difficulty": "困難",
+  "pair": [
+   "法棍",
+   "佛卡夏"
+  ]
+ },
+ {
+  "category": "水果",
+  "difficulty": "簡單",
+  "pair": [
+   "橘子",
+   "柳丁"
+  ]
+ },
+ {
+  "category": "水果",
+  "difficulty": "簡單",
+  "pair": [
+   "橘子",
+   "葡萄柚"
+  ]
+ },
+ {
+  "category": "水果",
+  "difficulty": "簡單",
+  "pair": [
+   "橘子",
+   "柚子"
+  ]
+ },
+ {
+  "category": "水果",
+  "difficulty": "簡單",
+  "pair": [
+   "橘子",
+   "檸檬"
+  ]
+ },
+ {
+  "category": "水果",
+  "difficulty": "簡單",
+  "pair": [
+   "柳丁",
+   "葡萄柚"
+  ]
+ },
+ {
+  "category": "水果",
+  "difficulty": "簡單",
+  "pair": [
+   "柳丁",
+   "柚子"
+  ]
+ },
+ {
+  "category": "水果",
+  "difficulty": "簡單",
+  "pair": [
+   "柳丁",
+   "檸檬"
+  ]
+ },
+ {
+  "category": "水果",
+  "difficulty": "簡單",
+  "pair": [
+   "葡萄柚",
+   "柚子"
+  ]
+ },
+ {
+  "category": "水果",
+  "difficulty": "簡單",
+  "pair": [
+   "葡萄柚",
+   "檸檬"
+  ]
+ },
+ {
+  "category": "水果",
+  "difficulty": "簡單",
+  "pair": [
+   "柚子",
+   "檸檬"
+  ]
+ },
+ {
+  "category": "水果",
+  "difficulty": "簡單",
+  "pair": [
+   "西瓜",
+   "哈密瓜"
+  ]
+ },
+ {
+  "category": "水果",
+  "difficulty": "簡單",
+  "pair": [
+   "西瓜",
+   "香瓜"
+  ]
+ },
+ {
+  "category": "水果",
+  "difficulty": "簡單",
+  "pair": [
+   "西瓜",
+   "木瓜"
+  ]
+ },
+ {
+  "category": "水果",
+  "difficulty": "簡單",
+  "pair": [
+   "西瓜",
+   "芒果"
+  ]
+ },
+ {
+  "category": "水果",
+  "difficulty": "簡單",
+  "pair": [
+   "哈密瓜",
+   "香瓜"
+  ]
+ },
+ {
+  "category": "水果",
+  "difficulty": "簡單",
+  "pair": [
+   "哈密瓜",
+   "木瓜"
+  ]
+ },
+ {
+  "category": "水果",
+  "difficulty": "簡單",
+  "pair": [
+   "哈密瓜",
+   "芒果"
+  ]
+ },
+ {
+  "category": "水果",
+  "difficulty": "簡單",
+  "pair": [
+   "香瓜",
+   "木瓜"
+  ]
+ },
+ {
+  "category": "水果",
+  "difficulty": "簡單",
+  "pair": [
+   "香瓜",
+   "芒果"
+  ]
+ },
+ {
+  "category": "水果",
+  "difficulty": "簡單",
+  "pair": [
+   "木瓜",
+   "芒果"
+  ]
+ },
+ {
+  "category": "水果",
+  "difficulty": "普通",
+  "pair": [
+   "水蜜桃",
+   "油桃"
+  ]
+ },
+ {
+  "category": "水果",
+  "difficulty": "普通",
+  "pair": [
+   "水蜜桃",
+   "李子"
+  ]
+ },
+ {
+  "category": "水果",
+  "difficulty": "普通",
+  "pair": [
+   "水蜜桃",
+   "杏桃"
+  ]
+ },
+ {
+  "category": "水果",
+  "difficulty": "普通",
+  "pair": [
+   "水蜜桃",
+   "櫻桃"
+  ]
+ },
+ {
+  "category": "水果",
+  "difficulty": "普通",
+  "pair": [
+   "油桃",
+   "李子"
+  ]
+ },
+ {
+  "category": "水果",
+  "difficulty": "普通",
+  "pair": [
+   "油桃",
+   "杏桃"
+  ]
+ },
+ {
+  "category": "水果",
+  "difficulty": "普通",
+  "pair": [
+   "油桃",
+   "櫻桃"
+  ]
+ },
+ {
+  "category": "水果",
+  "difficulty": "普通",
+  "pair": [
+   "李子",
+   "杏桃"
+  ]
+ },
+ {
+  "category": "水果",
+  "difficulty": "普通",
+  "pair": [
+   "李子",
+   "櫻桃"
+  ]
+ },
+ {
+  "category": "水果",
+  "difficulty": "普通",
+  "pair": [
+   "杏桃",
+   "櫻桃"
+  ]
+ },
+ {
+  "category": "水果",
+  "difficulty": "困難",
+  "pair": [
+   "龍眼",
+   "荔枝"
+  ]
+ },
+ {
+  "category": "水果",
+  "difficulty": "困難",
+  "pair": [
+   "龍眼",
+   "紅毛丹"
+  ]
+ },
+ {
+  "category": "水果",
+  "difficulty": "困難",
+  "pair": [
+   "龍眼",
+   "山竹"
+  ]
+ },
+ {
+  "category": "水果",
+  "difficulty": "困難",
+  "pair": [
+   "龍眼",
+   "蓮霧"
+  ]
+ },
+ {
+  "category": "水果",
+  "difficulty": "困難",
+  "pair": [
+   "荔枝",
+   "紅毛丹"
+  ]
+ },
+ {
+  "category": "水果",
+  "difficulty": "困難",
+  "pair": [
+   "荔枝",
+   "山竹"
+  ]
+ },
+ {
+  "category": "水果",
+  "difficulty": "困難",
+  "pair": [
+   "荔枝",
+   "蓮霧"
+  ]
+ },
+ {
+  "category": "水果",
+  "difficulty": "困難",
+  "pair": [
+   "紅毛丹",
+   "山竹"
+  ]
+ },
+ {
+  "category": "水果",
+  "difficulty": "困難",
+  "pair": [
+   "紅毛丹",
+   "蓮霧"
+  ]
+ },
+ {
+  "category": "水果",
+  "difficulty": "困難",
+  "pair": [
+   "山竹",
+   "蓮霧"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "簡單",
+  "pair": [
+   "獅子",
+   "老虎"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "簡單",
+  "pair": [
+   "獅子",
+   "豹子"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "簡單",
+  "pair": [
+   "獅子",
+   "美洲豹"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "簡單",
+  "pair": [
+   "獅子",
+   "獵豹"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "簡單",
+  "pair": [
+   "老虎",
+   "豹子"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "簡單",
+  "pair": [
+   "老虎",
+   "美洲豹"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "簡單",
+  "pair": [
+   "老虎",
+   "獵豹"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "簡單",
+  "pair": [
+   "豹子",
+   "美洲豹"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "簡單",
+  "pair": [
+   "豹子",
+   "獵豹"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "簡單",
+  "pair": [
+   "美洲豹",
+   "獵豹"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "簡單",
+  "pair": [
+   "鴨子",
+   "鵝"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "簡單",
+  "pair": [
+   "鴨子",
+   "天鵝"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "簡單",
+  "pair": [
+   "鴨子",
+   "鴛鴦"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "簡單",
+  "pair": [
+   "鴨子",
+   "野鴨"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "簡單",
+  "pair": [
+   "鵝",
+   "天鵝"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "簡單",
+  "pair": [
+   "鵝",
+   "鴛鴦"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "簡單",
+  "pair": [
+   "鵝",
+   "野鴨"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "簡單",
+  "pair": [
+   "天鵝",
+   "鴛鴦"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "簡單",
+  "pair": [
+   "天鵝",
+   "野鴨"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "簡單",
+  "pair": [
+   "鴛鴦",
+   "野鴨"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "普通",
+  "pair": [
+   "海豚",
+   "鯨魚"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "普通",
+  "pair": [
+   "海豚",
+   "虎鯨"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "普通",
+  "pair": [
+   "海豚",
+   "白鯨"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "普通",
+  "pair": [
+   "海豚",
+   "江豚"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "普通",
+  "pair": [
+   "鯨魚",
+   "虎鯨"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "普通",
+  "pair": [
+   "鯨魚",
+   "白鯨"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "普通",
+  "pair": [
+   "鯨魚",
+   "江豚"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "普通",
+  "pair": [
+   "虎鯨",
+   "白鯨"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "普通",
+  "pair": [
+   "虎鯨",
+   "江豚"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "普通",
+  "pair": [
+   "白鯨",
+   "江豚"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "普通",
+  "pair": [
+   "兔子",
+   "天竺鼠"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "普通",
+  "pair": [
+   "兔子",
+   "倉鼠"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "普通",
+  "pair": [
+   "兔子",
+   "松鼠"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "普通",
+  "pair": [
+   "兔子",
+   "龍貓"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "普通",
+  "pair": [
+   "天竺鼠",
+   "倉鼠"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "普通",
+  "pair": [
+   "天竺鼠",
+   "松鼠"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "普通",
+  "pair": [
+   "天竺鼠",
+   "龍貓"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "普通",
+  "pair": [
+   "倉鼠",
+   "松鼠"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "普通",
+  "pair": [
+   "倉鼠",
+   "龍貓"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "普通",
+  "pair": [
+   "松鼠",
+   "龍貓"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "困難",
+  "pair": [
+   "鱷魚",
+   "蜥蜴"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "困難",
+  "pair": [
+   "鱷魚",
+   "變色龍"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "困難",
+  "pair": [
+   "鱷魚",
+   "鬣蜥"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "困難",
+  "pair": [
+   "鱷魚",
+   "壁虎"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "困難",
+  "pair": [
+   "蜥蜴",
+   "變色龍"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "困難",
+  "pair": [
+   "蜥蜴",
+   "鬣蜥"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "困難",
+  "pair": [
+   "蜥蜴",
+   "壁虎"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "困難",
+  "pair": [
+   "變色龍",
+   "鬣蜥"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "困難",
+  "pair": [
+   "變色龍",
+   "壁虎"
+  ]
+ },
+ {
+  "category": "動物",
+  "difficulty": "困難",
+  "pair": [
+   "鬣蜥",
+   "壁虎"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "簡單",
+  "pair": [
+   "牙刷",
+   "牙膏"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "簡單",
+  "pair": [
+   "牙刷",
+   "漱口水"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "簡單",
+  "pair": [
+   "牙刷",
+   "牙線"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "簡單",
+  "pair": [
+   "牙刷",
+   "沖牙機"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "簡單",
+  "pair": [
+   "牙膏",
+   "漱口水"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "簡單",
+  "pair": [
+   "牙膏",
+   "牙線"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "簡單",
+  "pair": [
+   "牙膏",
+   "沖牙機"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "簡單",
+  "pair": [
+   "漱口水",
+   "牙線"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "簡單",
+  "pair": [
+   "漱口水",
+   "沖牙機"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "簡單",
+  "pair": [
+   "牙線",
+   "沖牙機"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "簡單",
+  "pair": [
+   "洗髮精",
+   "沐浴乳"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "簡單",
+  "pair": [
+   "洗髮精",
+   "肥皂"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "簡單",
+  "pair": [
+   "洗髮精",
+   "洗面乳"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "簡單",
+  "pair": [
+   "洗髮精",
+   "護髮乳"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "簡單",
+  "pair": [
+   "沐浴乳",
+   "肥皂"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "簡單",
+  "pair": [
+   "沐浴乳",
+   "洗面乳"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "簡單",
+  "pair": [
+   "沐浴乳",
+   "護髮乳"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "簡單",
+  "pair": [
+   "肥皂",
+   "洗面乳"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "簡單",
+  "pair": [
+   "肥皂",
+   "護髮乳"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "簡單",
+  "pair": [
+   "洗面乳",
+   "護髮乳"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "簡單",
+  "pair": [
+   "枕頭",
+   "棉被"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "簡單",
+  "pair": [
+   "枕頭",
+   "床墊"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "簡單",
+  "pair": [
+   "枕頭",
+   "床單"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "簡單",
+  "pair": [
+   "枕頭",
+   "毛毯"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "簡單",
+  "pair": [
+   "棉被",
+   "床墊"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "簡單",
+  "pair": [
+   "棉被",
+   "床單"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "簡單",
+  "pair": [
+   "棉被",
+   "毛毯"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "簡單",
+  "pair": [
+   "床墊",
+   "床單"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "簡單",
+  "pair": [
+   "床墊",
+   "毛毯"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "簡單",
+  "pair": [
+   "床單",
+   "毛毯"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "普通",
+  "pair": [
+   "電風扇",
+   "冷氣"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "普通",
+  "pair": [
+   "電風扇",
+   "除濕機"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "普通",
+  "pair": [
+   "電風扇",
+   "空氣清淨機"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "普通",
+  "pair": [
+   "電風扇",
+   "循環扇"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "普通",
+  "pair": [
+   "冷氣",
+   "除濕機"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "普通",
+  "pair": [
+   "冷氣",
+   "空氣清淨機"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "普通",
+  "pair": [
+   "冷氣",
+   "循環扇"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "普通",
+  "pair": [
+   "除濕機",
+   "空氣清淨機"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "普通",
+  "pair": [
+   "除濕機",
+   "循環扇"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "普通",
+  "pair": [
+   "空氣清淨機",
+   "循環扇"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "普通",
+  "pair": [
+   "雨衣",
+   "雨傘"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "普通",
+  "pair": [
+   "雨衣",
+   "遮陽傘"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "普通",
+  "pair": [
+   "雨衣",
+   "帽子"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "普通",
+  "pair": [
+   "雨衣",
+   "防水外套"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "普通",
+  "pair": [
+   "雨傘",
+   "遮陽傘"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "普通",
+  "pair": [
+   "雨傘",
+   "帽子"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "普通",
+  "pair": [
+   "雨傘",
+   "防水外套"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "普通",
+  "pair": [
+   "遮陽傘",
+   "帽子"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "普通",
+  "pair": [
+   "遮陽傘",
+   "防水外套"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "普通",
+  "pair": [
+   "帽子",
+   "防水外套"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "困難",
+  "pair": [
+   "發票",
+   "收據"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "困難",
+  "pair": [
+   "發票",
+   "帳單"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "困難",
+  "pair": [
+   "發票",
+   "訂單"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "困難",
+  "pair": [
+   "發票",
+   "報價單"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "困難",
+  "pair": [
+   "收據",
+   "帳單"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "困難",
+  "pair": [
+   "收據",
+   "訂單"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "困難",
+  "pair": [
+   "收據",
+   "報價單"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "困難",
+  "pair": [
+   "帳單",
+   "訂單"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "困難",
+  "pair": [
+   "帳單",
+   "報價單"
+  ]
+ },
+ {
+  "category": "生活",
+  "difficulty": "困難",
+  "pair": [
+   "訂單",
+   "報價單"
+  ]
+ },
+ {
+  "category": "職業",
+  "difficulty": "簡單",
+  "pair": [
+   "軍人",
+   "警察"
+  ]
+ },
+ {
+  "category": "職業",
+  "difficulty": "簡單",
+  "pair": [
+   "軍人",
+   "消防員"
+  ]
+ },
+ {
+  "category": "職業",
+  "difficulty": "簡單",
+  "pair": [
+   "軍人",
+   "保全"
+  ]
+ },
+ {
+  "category": "職業",
+  "difficulty": "簡單",
+  "pair": [
+   "軍人",
+   "救護員"
+  ]
+ },
+ {
+  "category": "職業",
+  "difficulty": "簡單",
+  "pair": [
+   "警察",
+   "消防員"
+  ]
+ },
+ {
+  "category": "職業",
+  "difficulty": "簡單",
+  "pair": [
+   "警察",
+   "保全"
+  ]
+ },
+ {
+  "category": "職業",
+  "difficulty": "簡單",
+  "pair": [
+   "警察",
+   "救護員"
+  ]
+ },
+ {
+  "category": "職業",
+  "difficulty": "簡單",
+  "pair": [
+   "消防員",
+   "保全"
+  ]
+ },
+ {
+  "category": "職業",
+  "difficulty": "簡單",
+  "pair": [
+   "消防員",
+   "救護員"
+  ]
+ },
+ {
+  "category": "職業",
+  "difficulty": "簡單",
+  "pair": [
+   "保全",
+   "救護員"
+  ]
+ },
+ {
+  "category": "職業",
+  "difficulty": "普通",
+  "pair": [
+   "醫師",
+   "護理師"
+  ]
+ },
+ {
+  "category": "職業",
+  "difficulty": "普通",
+  "pair": [
+   "醫師",
+   "藥師"
+  ]
+ },
+ {
+  "category": "職業",
+  "difficulty": "普通",
+  "pair": [
+   "醫師",
+   "物理治療師"
+  ]
+ },
+ {
+  "category": "職業",
+  "difficulty": "普通",
+  "pair": [
+   "醫師",
+   "職能治療師"
+  ]
+ },
+ {
+  "category": "職業",
+  "difficulty": "普通",
+  "pair": [
+   "護理師",
+   "藥師"
+  ]
+ },
+ {
+  "category": "職業",
+  "difficulty": "普通",
+  "pair": [
+   "護理師",
+   "物理治療師"
+  ]
+ },
+ {
+  "category": "職業",
+  "difficulty": "普通",
+  "pair": [
+   "護理師",
+   "職能治療師"
+  ]
+ },
+ {
+  "category": "職業",
+  "difficulty": "普通",
+  "pair": [
+   "藥師",
+   "物理治療師"
+  ]
+ },
+ {
+  "category": "職業",
+  "difficulty": "普通",
+  "pair": [
+   "藥師",
+   "職能治療師"
+  ]
+ },
+ {
+  "category": "職業",
+  "difficulty": "普通",
+  "pair": [
+   "物理治療師",
+   "職能治療師"
+  ]
+ },
+ {
+  "category": "職業",
+  "difficulty": "普通",
+  "pair": [
+   "老師",
+   "教練"
+  ]
+ },
+ {
+  "category": "職業",
+  "difficulty": "普通",
+  "pair": [
+   "老師",
+   "家教"
+  ]
+ },
+ {
+  "category": "職業",
+  "difficulty": "普通",
+  "pair": [
+   "老師",
+   "講師"
+  ]
+ },
+ {
+  "category": "職業",
+  "difficulty": "普通",
+  "pair": [
+   "老師",
+   "教授"
+  ]
+ },
+ {
+  "category": "職業",
+  "difficulty": "普通",
+  "pair": [
+   "教練",
+   "家教"
+  ]
+ },
+ {
+  "category": "職業",
+  "difficulty": "普通",
+  "pair": [
+   "教練",
+   "講師"
+  ]
+ },
+ {
+  "category": "職業",
+  "difficulty": "普通",
+  "pair": [
+   "教練",
+   "教授"
+  ]
+ },
+ {
+  "category": "職業",
+  "difficulty": "普通",
+  "pair": [
+   "家教",
+   "講師"
+  ]
+ },
+ {
+  "category": "職業",
+  "difficulty": "普通",
+  "pair": [
+   "家教",
+   "教授"
+  ]
+ },
+ {
+  "category": "職業",
+  "difficulty": "普通",
+  "pair": [
+   "講師",
+   "教授"
+  ]
+ },
+ {
+  "category": "職業",
+  "difficulty": "困難",
+  "pair": [
+   "編劇",
+   "導演"
+  ]
+ },
+ {
+  "category": "職業",
+  "difficulty": "困難",
+  "pair": [
+   "編劇",
+   "製片"
+  ]
+ },
+ {
+  "category": "職業",
+  "difficulty": "困難",
+  "pair": [
+   "編劇",
+   "剪輯師"
+  ]
+ },
+ {
+  "category": "職業",
+  "difficulty": "困難",
+  "pair": [
+   "編劇",
+   "攝影師"
+  ]
+ },
+ {
+  "category": "職業",
+  "difficulty": "困難",
+  "pair": [
+   "導演",
+   "製片"
+  ]
+ },
+ {
+  "category": "職業",
+  "difficulty": "困難",
+  "pair": [
+   "導演",
+   "剪輯師"
+  ]
+ },
+ {
+  "category": "職業",
+  "difficulty": "困難",
+  "pair": [
+   "導演",
+   "攝影師"
+  ]
+ },
+ {
+  "category": "職業",
+  "difficulty": "困難",
+  "pair": [
+   "製片",
+   "剪輯師"
+  ]
+ },
+ {
+  "category": "職業",
+  "difficulty": "困難",
+  "pair": [
+   "製片",
+   "攝影師"
+  ]
+ },
+ {
+  "category": "職業",
+  "difficulty": "困難",
+  "pair": [
+   "剪輯師",
+   "攝影師"
+  ]
+ },
+ {
+  "category": "娛樂",
+  "difficulty": "簡單",
+  "pair": [
+   "電影",
+   "電視劇"
+  ]
+ },
+ {
+  "category": "娛樂",
+  "difficulty": "簡單",
+  "pair": [
+   "電影",
+   "動畫"
+  ]
+ },
+ {
+  "category": "娛樂",
+  "difficulty": "簡單",
+  "pair": [
+   "電影",
+   "短劇"
+  ]
+ },
+ {
+  "category": "娛樂",
+  "difficulty": "簡單",
+  "pair": [
+   "電影",
+   "綜藝節目"
+  ]
+ },
+ {
+  "category": "娛樂",
+  "difficulty": "簡單",
+  "pair": [
+   "電視劇",
+   "動畫"
+  ]
+ },
+ {
+  "category": "娛樂",
+  "difficulty": "簡單",
+  "pair": [
+   "電視劇",
+   "短劇"
+  ]
+ },
+ {
+  "category": "娛樂",
+  "difficulty": "簡單",
+  "pair": [
+   "電視劇",
+   "綜藝節目"
+  ]
+ },
+ {
+  "category": "娛樂",
+  "difficulty": "簡單",
+  "pair": [
+   "動畫",
+   "短劇"
+  ]
+ },
+ {
+  "category": "娛樂",
+  "difficulty": "簡單",
+  "pair": [
+   "動畫",
+   "綜藝節目"
+  ]
+ },
+ {
+  "category": "娛樂",
+  "difficulty": "簡單",
+  "pair": [
+   "短劇",
+   "綜藝節目"
+  ]
+ },
+ {
+  "category": "娛樂",
+  "difficulty": "普通",
+  "pair": [
+   "KTV",
+   "演唱會"
+  ]
+ },
+ {
+  "category": "娛樂",
+  "difficulty": "普通",
+  "pair": [
+   "KTV",
+   "音樂祭"
+  ]
+ },
+ {
+  "category": "娛樂",
+  "difficulty": "普通",
+  "pair": [
+   "KTV",
+   "音樂劇"
+  ]
+ },
+ {
+  "category": "娛樂",
+  "difficulty": "普通",
+  "pair": [
+   "KTV",
+   "歌劇"
+  ]
+ },
+ {
+  "category": "娛樂",
+  "difficulty": "普通",
+  "pair": [
+   "演唱會",
+   "音樂祭"
+  ]
+ },
+ {
+  "category": "娛樂",
+  "difficulty": "普通",
+  "pair": [
+   "演唱會",
+   "音樂劇"
+  ]
+ },
+ {
+  "category": "娛樂",
+  "difficulty": "普通",
+  "pair": [
+   "演唱會",
+   "歌劇"
+  ]
+ },
+ {
+  "category": "娛樂",
+  "difficulty": "普通",
+  "pair": [
+   "音樂祭",
+   "音樂劇"
+  ]
+ },
+ {
+  "category": "娛樂",
+  "difficulty": "普通",
+  "pair": [
+   "音樂祭",
+   "歌劇"
+  ]
+ },
+ {
+  "category": "娛樂",
+  "difficulty": "普通",
+  "pair": [
+   "音樂劇",
+   "歌劇"
+  ]
+ },
+ {
+  "category": "娛樂",
+  "difficulty": "普通",
+  "pair": [
+   "桌遊",
+   "撲克牌"
+  ]
+ },
+ {
+  "category": "娛樂",
+  "difficulty": "普通",
+  "pair": [
+   "桌遊",
+   "麻將"
+  ]
+ },
+ {
+  "category": "娛樂",
+  "difficulty": "普通",
+  "pair": [
+   "桌遊",
+   "象棋"
+  ]
+ },
+ {
+  "category": "娛樂",
+  "difficulty": "普通",
+  "pair": [
+   "桌遊",
+   "圍棋"
+  ]
+ },
+ {
+  "category": "娛樂",
+  "difficulty": "普通",
+  "pair": [
+   "撲克牌",
+   "麻將"
+  ]
+ },
+ {
+  "category": "娛樂",
+  "difficulty": "普通",
+  "pair": [
+   "撲克牌",
+   "象棋"
+  ]
+ },
+ {
+  "category": "娛樂",
+  "difficulty": "普通",
+  "pair": [
+   "撲克牌",
+   "圍棋"
+  ]
+ },
+ {
+  "category": "娛樂",
+  "difficulty": "普通",
+  "pair": [
+   "麻將",
+   "象棋"
+  ]
+ },
+ {
+  "category": "娛樂",
+  "difficulty": "普通",
+  "pair": [
+   "麻將",
+   "圍棋"
+  ]
+ },
+ {
+  "category": "娛樂",
+  "difficulty": "普通",
+  "pair": [
+   "象棋",
+   "圍棋"
+  ]
+ },
+ {
+  "category": "娛樂",
+  "difficulty": "困難",
+  "pair": [
+   "吉他",
+   "烏克麗麗"
+  ]
+ },
+ {
+  "category": "娛樂",
+  "difficulty": "困難",
+  "pair": [
+   "吉他",
+   "貝斯"
+  ]
+ },
+ {
+  "category": "娛樂",
+  "difficulty": "困難",
+  "pair": [
+   "吉他",
+   "曼陀林"
+  ]
+ },
+ {
+  "category": "娛樂",
+  "difficulty": "困難",
+  "pair": [
+   "吉他",
+   "班卓琴"
+  ]
+ },
+ {
+  "category": "娛樂",
+  "difficulty": "困難",
+  "pair": [
+   "烏克麗麗",
+   "貝斯"
+  ]
+ },
+ {
+  "category": "娛樂",
+  "difficulty": "困難",
+  "pair": [
+   "烏克麗麗",
+   "曼陀林"
+  ]
+ },
+ {
+  "category": "娛樂",
+  "difficulty": "困難",
+  "pair": [
+   "烏克麗麗",
+   "班卓琴"
+  ]
+ },
+ {
+  "category": "娛樂",
+  "difficulty": "困難",
+  "pair": [
+   "貝斯",
+   "曼陀林"
+  ]
+ },
+ {
+  "category": "娛樂",
+  "difficulty": "困難",
+  "pair": [
+   "貝斯",
+   "班卓琴"
+  ]
+ },
+ {
+  "category": "娛樂",
+  "difficulty": "困難",
+  "pair": [
+   "曼陀林",
+   "班卓琴"
+  ]
+ },
+ {
+  "category": "交通",
+  "difficulty": "簡單",
+  "pair": [
+   "捷運",
+   "火車"
+  ]
+ },
+ {
+  "category": "交通",
+  "difficulty": "簡單",
+  "pair": [
+   "捷運",
+   "高鐵"
+  ]
+ },
+ {
+  "category": "交通",
+  "difficulty": "簡單",
+  "pair": [
+   "捷運",
+   "輕軌"
+  ]
+ },
+ {
+  "category": "交通",
+  "difficulty": "簡單",
+  "pair": [
+   "捷運",
+   "電車"
+  ]
+ },
+ {
+  "category": "交通",
+  "difficulty": "簡單",
+  "pair": [
+   "火車",
+   "高鐵"
+  ]
+ },
+ {
+  "category": "交通",
+  "difficulty": "簡單",
+  "pair": [
+   "火車",
+   "輕軌"
+  ]
+ },
+ {
+  "category": "交通",
+  "difficulty": "簡單",
+  "pair": [
+   "火車",
+   "電車"
+  ]
+ },
+ {
+  "category": "交通",
+  "difficulty": "簡單",
+  "pair": [
+   "高鐵",
+   "輕軌"
+  ]
+ },
+ {
+  "category": "交通",
+  "difficulty": "簡單",
+  "pair": [
+   "高鐵",
+   "電車"
+  ]
+ },
+ {
+  "category": "交通",
+  "difficulty": "簡單",
+  "pair": [
+   "輕軌",
+   "電車"
+  ]
+ },
+ {
+  "category": "交通",
+  "difficulty": "簡單",
+  "pair": [
+   "腳踏車",
+   "機車"
+  ]
+ },
+ {
+  "category": "交通",
+  "difficulty": "簡單",
+  "pair": [
+   "腳踏車",
+   "電動自行車"
+  ]
+ },
+ {
+  "category": "交通",
+  "difficulty": "簡單",
+  "pair": [
+   "腳踏車",
+   "滑板車"
+  ]
+ },
+ {
+  "category": "交通",
+  "difficulty": "簡單",
+  "pair": [
+   "腳踏車",
+   "電動滑板車"
+  ]
+ },
+ {
+  "category": "交通",
+  "difficulty": "簡單",
+  "pair": [
+   "機車",
+   "電動自行車"
+  ]
+ },
+ {
+  "category": "交通",
+  "difficulty": "簡單",
+  "pair": [
+   "機車",
+   "滑板車"
+  ]
+ },
+ {
+  "category": "交通",
+  "difficulty": "簡單",
+  "pair": [
+   "機車",
+   "電動滑板車"
+  ]
+ },
+ {
+  "category": "交通",
+  "difficulty": "簡單",
+  "pair": [
+   "電動自行車",
+   "滑板車"
+  ]
+ },
+ {
+  "category": "交通",
+  "difficulty": "簡單",
+  "pair": [
+   "電動自行車",
+   "電動滑板車"
+  ]
+ },
+ {
+  "category": "交通",
+  "difficulty": "簡單",
+  "pair": [
+   "滑板車",
+   "電動滑板車"
+  ]
+ },
+ {
+  "category": "交通",
+  "difficulty": "普通",
+  "pair": [
+   "公車",
+   "客運"
+  ]
+ },
+ {
+  "category": "交通",
+  "difficulty": "普通",
+  "pair": [
+   "公車",
+   "計程車"
+  ]
+ },
+ {
+  "category": "交通",
+  "difficulty": "普通",
+  "pair": [
+   "公車",
+   "遊覽車"
+  ]
+ },
+ {
+  "category": "交通",
+  "difficulty": "普通",
+  "pair": [
+   "公車",
+   "接駁車"
+  ]
+ },
+ {
+  "category": "交通",
+  "difficulty": "普通",
+  "pair": [
+   "客運",
+   "計程車"
+  ]
+ },
+ {
+  "category": "交通",
+  "difficulty": "普通",
+  "pair": [
+   "客運",
+   "遊覽車"
+  ]
+ },
+ {
+  "category": "交通",
+  "difficulty": "普通",
+  "pair": [
+   "客運",
+   "接駁車"
+  ]
+ },
+ {
+  "category": "交通",
+  "difficulty": "普通",
+  "pair": [
+   "計程車",
+   "遊覽車"
+  ]
+ },
+ {
+  "category": "交通",
+  "difficulty": "普通",
+  "pair": [
+   "計程車",
+   "接駁車"
+  ]
+ },
+ {
+  "category": "交通",
+  "difficulty": "普通",
+  "pair": [
+   "遊覽車",
+   "接駁車"
+  ]
+ },
+ {
+  "category": "交通",
+  "difficulty": "困難",
+  "pair": [
+   "郵輪",
+   "渡輪"
+  ]
+ },
+ {
+  "category": "交通",
+  "difficulty": "困難",
+  "pair": [
+   "郵輪",
+   "遊艇"
+  ]
+ },
+ {
+  "category": "交通",
+  "difficulty": "困難",
+  "pair": [
+   "郵輪",
+   "帆船"
+  ]
+ },
+ {
+  "category": "交通",
+  "difficulty": "困難",
+  "pair": [
+   "郵輪",
+   "快艇"
+  ]
+ },
+ {
+  "category": "交通",
+  "difficulty": "困難",
+  "pair": [
+   "渡輪",
+   "遊艇"
+  ]
+ },
+ {
+  "category": "交通",
+  "difficulty": "困難",
+  "pair": [
+   "渡輪",
+   "帆船"
+  ]
+ },
+ {
+  "category": "交通",
+  "difficulty": "困難",
+  "pair": [
+   "渡輪",
+   "快艇"
+  ]
+ },
+ {
+  "category": "交通",
+  "difficulty": "困難",
+  "pair": [
+   "遊艇",
+   "帆船"
+  ]
+ },
+ {
+  "category": "交通",
+  "difficulty": "困難",
+  "pair": [
+   "遊艇",
+   "快艇"
+  ]
+ },
+ {
+  "category": "交通",
+  "difficulty": "困難",
+  "pair": [
+   "帆船",
+   "快艇"
+  ]
+ },
+ {
+  "category": "科技",
+  "difficulty": "簡單",
+  "pair": [
+   "手機",
+   "平板"
+  ]
+ },
+ {
+  "category": "科技",
+  "difficulty": "簡單",
+  "pair": [
+   "手機",
+   "筆電"
+  ]
+ },
+ {
+  "category": "科技",
+  "difficulty": "簡單",
+  "pair": [
+   "手機",
+   "桌機"
+  ]
+ },
+ {
+  "category": "科技",
+  "difficulty": "簡單",
+  "pair": [
+   "手機",
+   "電子書閱讀器"
+  ]
+ },
+ {
+  "category": "科技",
+  "difficulty": "簡單",
+  "pair": [
+   "平板",
+   "筆電"
+  ]
+ },
+ {
+  "category": "科技",
+  "difficulty": "簡單",
+  "pair": [
+   "平板",
+   "桌機"
+  ]
+ },
+ {
+  "category": "科技",
+  "difficulty": "簡單",
+  "pair": [
+   "平板",
+   "電子書閱讀器"
+  ]
+ },
+ {
+  "category": "科技",
+  "difficulty": "簡單",
+  "pair": [
+   "筆電",
+   "桌機"
+  ]
+ },
+ {
+  "category": "科技",
+  "difficulty": "簡單",
+  "pair": [
+   "筆電",
+   "電子書閱讀器"
+  ]
+ },
+ {
+  "category": "科技",
+  "difficulty": "簡單",
+  "pair": [
+   "桌機",
+   "電子書閱讀器"
+  ]
+ },
+ {
+  "category": "科技",
+  "difficulty": "普通",
+  "pair": [
+   "耳機",
+   "喇叭"
+  ]
+ },
+ {
+  "category": "科技",
+  "difficulty": "普通",
+  "pair": [
+   "耳機",
+   "麥克風"
+  ]
+ },
+ {
+  "category": "科技",
+  "difficulty": "普通",
+  "pair": [
+   "耳機",
+   "音響"
+  ]
+ },
+ {
+  "category": "科技",
+  "difficulty": "普通",
+  "pair": [
+   "耳機",
+   "擴大機"
+  ]
+ },
+ {
+  "category": "科技",
+  "difficulty": "普通",
+  "pair": [
+   "喇叭",
+   "麥克風"
+  ]
+ },
+ {
+  "category": "科技",
+  "difficulty": "普通",
+  "pair": [
+   "喇叭",
+   "音響"
+  ]
+ },
+ {
+  "category": "科技",
+  "difficulty": "普通",
+  "pair": [
+   "喇叭",
+   "擴大機"
+  ]
+ },
+ {
+  "category": "科技",
+  "difficulty": "普通",
+  "pair": [
+   "麥克風",
+   "音響"
+  ]
+ },
+ {
+  "category": "科技",
+  "difficulty": "普通",
+  "pair": [
+   "麥克風",
+   "擴大機"
+  ]
+ },
+ {
+  "category": "科技",
+  "difficulty": "普通",
+  "pair": [
+   "音響",
+   "擴大機"
+  ]
+ },
+ {
+  "category": "科技",
+  "difficulty": "普通",
+  "pair": [
+   "鍵盤",
+   "滑鼠"
+  ]
+ },
+ {
+  "category": "科技",
+  "difficulty": "普通",
+  "pair": [
+   "鍵盤",
+   "觸控板"
+  ]
+ },
+ {
+  "category": "科技",
+  "difficulty": "普通",
+  "pair": [
+   "鍵盤",
+   "繪圖板"
+  ]
+ },
+ {
+  "category": "科技",
+  "difficulty": "普通",
+  "pair": [
+   "鍵盤",
+   "手把"
+  ]
+ },
+ {
+  "category": "科技",
+  "difficulty": "普通",
+  "pair": [
+   "滑鼠",
+   "觸控板"
+  ]
+ },
+ {
+  "category": "科技",
+  "difficulty": "普通",
+  "pair": [
+   "滑鼠",
+   "繪圖板"
+  ]
+ },
+ {
+  "category": "科技",
+  "difficulty": "普通",
+  "pair": [
+   "滑鼠",
+   "手把"
+  ]
+ },
+ {
+  "category": "科技",
+  "difficulty": "普通",
+  "pair": [
+   "觸控板",
+   "繪圖板"
+  ]
+ },
+ {
+  "category": "科技",
+  "difficulty": "普通",
+  "pair": [
+   "觸控板",
+   "手把"
+  ]
+ },
+ {
+  "category": "科技",
+  "difficulty": "普通",
+  "pair": [
+   "繪圖板",
+   "手把"
+  ]
+ },
+ {
+  "category": "科技",
+  "difficulty": "困難",
+  "pair": [
+   "路由器",
+   "數據機"
+  ]
+ },
+ {
+  "category": "科技",
+  "difficulty": "困難",
+  "pair": [
+   "路由器",
+   "交換器"
+  ]
+ },
+ {
+  "category": "科技",
+  "difficulty": "困難",
+  "pair": [
+   "路由器",
+   "無線基地台"
+  ]
+ },
+ {
+  "category": "科技",
+  "difficulty": "困難",
+  "pair": [
+   "路由器",
+   "訊號延伸器"
+  ]
+ },
+ {
+  "category": "科技",
+  "difficulty": "困難",
+  "pair": [
+   "數據機",
+   "交換器"
+  ]
+ },
+ {
+  "category": "科技",
+  "difficulty": "困難",
+  "pair": [
+   "數據機",
+   "無線基地台"
+  ]
+ },
+ {
+  "category": "科技",
+  "difficulty": "困難",
+  "pair": [
+   "數據機",
+   "訊號延伸器"
+  ]
+ },
+ {
+  "category": "科技",
+  "difficulty": "困難",
+  "pair": [
+   "交換器",
+   "無線基地台"
+  ]
+ },
+ {
+  "category": "科技",
+  "difficulty": "困難",
+  "pair": [
+   "交換器",
+   "訊號延伸器"
+  ]
+ },
+ {
+  "category": "科技",
+  "difficulty": "困難",
+  "pair": [
+   "無線基地台",
+   "訊號延伸器"
+  ]
+ },
+ {
+  "category": "運動",
+  "difficulty": "簡單",
+  "pair": [
+   "籃球",
+   "排球"
+  ]
+ },
+ {
+  "category": "運動",
+  "difficulty": "簡單",
+  "pair": [
+   "籃球",
+   "足球"
+  ]
+ },
+ {
+  "category": "運動",
+  "difficulty": "簡單",
+  "pair": [
+   "籃球",
+   "手球"
+  ]
+ },
+ {
+  "category": "運動",
+  "difficulty": "簡單",
+  "pair": [
+   "籃球",
+   "躲避球"
+  ]
+ },
+ {
+  "category": "運動",
+  "difficulty": "簡單",
+  "pair": [
+   "排球",
+   "足球"
+  ]
+ },
+ {
+  "category": "運動",
+  "difficulty": "簡單",
+  "pair": [
+   "排球",
+   "手球"
+  ]
+ },
+ {
+  "category": "運動",
+  "difficulty": "簡單",
+  "pair": [
+   "排球",
+   "躲避球"
+  ]
+ },
+ {
+  "category": "運動",
+  "difficulty": "簡單",
+  "pair": [
+   "足球",
+   "手球"
+  ]
+ },
+ {
+  "category": "運動",
+  "difficulty": "簡單",
+  "pair": [
+   "足球",
+   "躲避球"
+  ]
+ },
+ {
+  "category": "運動",
+  "difficulty": "簡單",
+  "pair": [
+   "手球",
+   "躲避球"
+  ]
+ },
+ {
+  "category": "運動",
+  "difficulty": "普通",
+  "pair": [
+   "羽球",
+   "網球"
+  ]
+ },
+ {
+  "category": "運動",
+  "difficulty": "普通",
+  "pair": [
+   "羽球",
+   "桌球"
+  ]
+ },
+ {
+  "category": "運動",
+  "difficulty": "普通",
+  "pair": [
+   "羽球",
+   "壁球"
+  ]
+ },
+ {
+  "category": "運動",
+  "difficulty": "普通",
+  "pair": [
+   "羽球",
+   "匹克球"
+  ]
+ },
+ {
+  "category": "運動",
+  "difficulty": "普通",
+  "pair": [
+   "網球",
+   "桌球"
+  ]
+ },
+ {
+  "category": "運動",
+  "difficulty": "普通",
+  "pair": [
+   "網球",
+   "壁球"
+  ]
+ },
+ {
+  "category": "運動",
+  "difficulty": "普通",
+  "pair": [
+   "網球",
+   "匹克球"
+  ]
+ },
+ {
+  "category": "運動",
+  "difficulty": "普通",
+  "pair": [
+   "桌球",
+   "壁球"
+  ]
+ },
+ {
+  "category": "運動",
+  "difficulty": "普通",
+  "pair": [
+   "桌球",
+   "匹克球"
+  ]
+ },
+ {
+  "category": "運動",
+  "difficulty": "普通",
+  "pair": [
+   "壁球",
+   "匹克球"
+  ]
+ },
+ {
+  "category": "運動",
+  "difficulty": "困難",
+  "pair": [
+   "柔道",
+   "跆拳道"
+  ]
+ },
+ {
+  "category": "運動",
+  "difficulty": "困難",
+  "pair": [
+   "柔道",
+   "空手道"
+  ]
+ },
+ {
+  "category": "運動",
+  "difficulty": "困難",
+  "pair": [
+   "柔道",
+   "合氣道"
+  ]
+ },
+ {
+  "category": "運動",
+  "difficulty": "困難",
+  "pair": [
+   "柔道",
+   "巴西柔術"
+  ]
+ },
+ {
+  "category": "運動",
+  "difficulty": "困難",
+  "pair": [
+   "跆拳道",
+   "空手道"
+  ]
+ },
+ {
+  "category": "運動",
+  "difficulty": "困難",
+  "pair": [
+   "跆拳道",
+   "合氣道"
+  ]
+ },
+ {
+  "category": "運動",
+  "difficulty": "困難",
+  "pair": [
+   "跆拳道",
+   "巴西柔術"
+  ]
+ },
+ {
+  "category": "運動",
+  "difficulty": "困難",
+  "pair": [
+   "空手道",
+   "合氣道"
+  ]
+ },
+ {
+  "category": "運動",
+  "difficulty": "困難",
+  "pair": [
+   "空手道",
+   "巴西柔術"
+  ]
+ },
+ {
+  "category": "運動",
+  "difficulty": "困難",
+  "pair": [
+   "合氣道",
+   "巴西柔術"
+  ]
+ },
+ {
+  "category": "台灣特色",
+  "difficulty": "簡單",
+  "pair": [
+   "鹽酥雞",
+   "雞排"
+  ]
+ },
+ {
+  "category": "台灣特色",
+  "difficulty": "簡單",
+  "pair": [
+   "鹽酥雞",
+   "炸雞"
+  ]
+ },
+ {
+  "category": "台灣特色",
+  "difficulty": "簡單",
+  "pair": [
+   "鹽酥雞",
+   "雞塊"
+  ]
+ },
+ {
+  "category": "台灣特色",
+  "difficulty": "簡單",
+  "pair": [
+   "鹽酥雞",
+   "雞柳"
+  ]
+ },
+ {
+  "category": "台灣特色",
+  "difficulty": "簡單",
+  "pair": [
+   "雞排",
+   "炸雞"
+  ]
+ },
+ {
+  "category": "台灣特色",
+  "difficulty": "簡單",
+  "pair": [
+   "雞排",
+   "雞塊"
+  ]
+ },
+ {
+  "category": "台灣特色",
+  "difficulty": "簡單",
+  "pair": [
+   "雞排",
+   "雞柳"
+  ]
+ },
+ {
+  "category": "台灣特色",
+  "difficulty": "簡單",
+  "pair": [
+   "炸雞",
+   "雞塊"
+  ]
+ },
+ {
+  "category": "台灣特色",
+  "difficulty": "簡單",
+  "pair": [
+   "炸雞",
+   "雞柳"
+  ]
+ },
+ {
+  "category": "台灣特色",
+  "difficulty": "簡單",
+  "pair": [
+   "雞塊",
+   "雞柳"
+  ]
+ },
+ {
+  "category": "台灣特色",
+  "difficulty": "普通",
+  "pair": [
+   "蚵仔煎",
+   "蝦仁煎"
+  ]
+ },
+ {
+  "category": "台灣特色",
+  "difficulty": "普通",
+  "pair": [
+   "蚵仔煎",
+   "蔥油餅"
+  ]
+ },
+ {
+  "category": "台灣特色",
+  "difficulty": "普通",
+  "pair": [
+   "蚵仔煎",
+   "蛋餅"
+  ]
+ },
+ {
+  "category": "台灣特色",
+  "difficulty": "普通",
+  "pair": [
+   "蚵仔煎",
+   "韭菜盒"
+  ]
+ },
+ {
+  "category": "台灣特色",
+  "difficulty": "普通",
+  "pair": [
+   "蝦仁煎",
+   "蔥油餅"
+  ]
+ },
+ {
+  "category": "台灣特色",
+  "difficulty": "普通",
+  "pair": [
+   "蝦仁煎",
+   "蛋餅"
+  ]
+ },
+ {
+  "category": "台灣特色",
+  "difficulty": "普通",
+  "pair": [
+   "蝦仁煎",
+   "韭菜盒"
+  ]
+ },
+ {
+  "category": "台灣特色",
+  "difficulty": "普通",
+  "pair": [
+   "蔥油餅",
+   "蛋餅"
+  ]
+ },
+ {
+  "category": "台灣特色",
+  "difficulty": "普通",
+  "pair": [
+   "蔥油餅",
+   "韭菜盒"
+  ]
+ },
+ {
+  "category": "台灣特色",
+  "difficulty": "普通",
+  "pair": [
+   "蛋餅",
+   "韭菜盒"
+  ]
+ },
+ {
+  "category": "台灣特色",
+  "difficulty": "困難",
+  "pair": [
+   "肉圓",
+   "碗粿"
+  ]
+ },
+ {
+  "category": "台灣特色",
+  "difficulty": "困難",
+  "pair": [
+   "肉圓",
+   "米糕"
+  ]
+ },
+ {
+  "category": "台灣特色",
+  "difficulty": "困難",
+  "pair": [
+   "肉圓",
+   "筒仔米糕"
+  ]
+ },
+ {
+  "category": "台灣特色",
+  "difficulty": "困難",
+  "pair": [
+   "肉圓",
+   "油飯"
+  ]
+ },
+ {
+  "category": "台灣特色",
+  "difficulty": "困難",
+  "pair": [
+   "碗粿",
+   "米糕"
+  ]
+ },
+ {
+  "category": "台灣特色",
+  "difficulty": "困難",
+  "pair": [
+   "碗粿",
+   "筒仔米糕"
+  ]
+ },
+ {
+  "category": "台灣特色",
+  "difficulty": "困難",
+  "pair": [
+   "碗粿",
+   "油飯"
+  ]
+ },
+ {
+  "category": "台灣特色",
+  "difficulty": "困難",
+  "pair": [
+   "米糕",
+   "筒仔米糕"
+  ]
+ },
+ {
+  "category": "台灣特色",
+  "difficulty": "困難",
+  "pair": [
+   "米糕",
+   "油飯"
+  ]
+ },
+ {
+  "category": "台灣特色",
+  "difficulty": "困難",
+  "pair": [
+   "筒仔米糕",
+   "油飯"
+  ]
+ },
+ {
+  "category": "自然",
+  "difficulty": "簡單",
+  "pair": [
+   "海洋",
+   "湖泊"
+  ]
+ },
+ {
+  "category": "自然",
+  "difficulty": "簡單",
+  "pair": [
+   "海洋",
+   "河流"
+  ]
+ },
+ {
+  "category": "自然",
+  "difficulty": "簡單",
+  "pair": [
+   "海洋",
+   "溪流"
+  ]
+ },
+ {
+  "category": "自然",
+  "difficulty": "簡單",
+  "pair": [
+   "海洋",
+   "池塘"
+  ]
+ },
+ {
+  "category": "自然",
+  "difficulty": "簡單",
+  "pair": [
+   "湖泊",
+   "河流"
+  ]
+ },
+ {
+  "category": "自然",
+  "difficulty": "簡單",
+  "pair": [
+   "湖泊",
+   "溪流"
+  ]
+ },
+ {
+  "category": "自然",
+  "difficulty": "簡單",
+  "pair": [
+   "湖泊",
+   "池塘"
+  ]
+ },
+ {
+  "category": "自然",
+  "difficulty": "簡單",
+  "pair": [
+   "河流",
+   "溪流"
+  ]
+ },
+ {
+  "category": "自然",
+  "difficulty": "簡單",
+  "pair": [
+   "河流",
+   "池塘"
+  ]
+ },
+ {
+  "category": "自然",
+  "difficulty": "簡單",
+  "pair": [
+   "溪流",
+   "池塘"
+  ]
+ },
+ {
+  "category": "自然",
+  "difficulty": "普通",
+  "pair": [
+   "颱風",
+   "龍捲風"
+  ]
+ },
+ {
+  "category": "自然",
+  "difficulty": "普通",
+  "pair": [
+   "颱風",
+   "暴風雨"
+  ]
+ },
+ {
+  "category": "自然",
+  "difficulty": "普通",
+  "pair": [
+   "颱風",
+   "雷雨"
+  ]
+ },
+ {
+  "category": "自然",
+  "difficulty": "普通",
+  "pair": [
+   "颱風",
+   "季風"
+  ]
+ },
+ {
+  "category": "自然",
+  "difficulty": "普通",
+  "pair": [
+   "龍捲風",
+   "暴風雨"
+  ]
+ },
+ {
+  "category": "自然",
+  "difficulty": "普通",
+  "pair": [
+   "龍捲風",
+   "雷雨"
+  ]
+ },
+ {
+  "category": "自然",
+  "difficulty": "普通",
+  "pair": [
+   "龍捲風",
+   "季風"
+  ]
+ },
+ {
+  "category": "自然",
+  "difficulty": "普通",
+  "pair": [
+   "暴風雨",
+   "雷雨"
+  ]
+ },
+ {
+  "category": "自然",
+  "difficulty": "普通",
+  "pair": [
+   "暴風雨",
+   "季風"
+  ]
+ },
+ {
+  "category": "自然",
+  "difficulty": "普通",
+  "pair": [
+   "雷雨",
+   "季風"
+  ]
+ },
+ {
+  "category": "自然",
+  "difficulty": "困難",
+  "pair": [
+   "日食",
+   "月食"
+  ]
+ },
+ {
+  "category": "自然",
+  "difficulty": "困難",
+  "pair": [
+   "日食",
+   "新月"
+  ]
+ },
+ {
+  "category": "自然",
+  "difficulty": "困難",
+  "pair": [
+   "日食",
+   "滿月"
+  ]
+ },
+ {
+  "category": "自然",
+  "difficulty": "困難",
+  "pair": [
+   "日食",
+   "弦月"
+  ]
+ },
+ {
+  "category": "自然",
+  "difficulty": "困難",
+  "pair": [
+   "月食",
+   "新月"
+  ]
+ },
+ {
+  "category": "自然",
+  "difficulty": "困難",
+  "pair": [
+   "月食",
+   "滿月"
+  ]
+ },
+ {
+  "category": "自然",
+  "difficulty": "困難",
+  "pair": [
+   "月食",
+   "弦月"
+  ]
+ },
+ {
+  "category": "自然",
+  "difficulty": "困難",
+  "pair": [
+   "新月",
+   "滿月"
+  ]
+ },
+ {
+  "category": "自然",
+  "difficulty": "困難",
+  "pair": [
+   "新月",
+   "弦月"
+  ]
+ },
+ {
+  "category": "自然",
+  "difficulty": "困難",
+  "pair": [
+   "滿月",
+   "弦月"
+  ]
+ },
+ {
+  "category": "校園",
+  "difficulty": "簡單",
+  "pair": [
+   "鉛筆",
+   "原子筆"
+  ]
+ },
+ {
+  "category": "校園",
+  "difficulty": "簡單",
+  "pair": [
+   "鉛筆",
+   "自動鉛筆"
+  ]
+ },
+ {
+  "category": "校園",
+  "difficulty": "簡單",
+  "pair": [
+   "鉛筆",
+   "鋼筆"
+  ]
+ },
+ {
+  "category": "校園",
+  "difficulty": "簡單",
+  "pair": [
+   "鉛筆",
+   "色鉛筆"
+  ]
+ },
+ {
+  "category": "校園",
+  "difficulty": "簡單",
+  "pair": [
+   "原子筆",
+   "自動鉛筆"
+  ]
+ },
+ {
+  "category": "校園",
+  "difficulty": "簡單",
+  "pair": [
+   "原子筆",
+   "鋼筆"
+  ]
+ },
+ {
+  "category": "校園",
+  "difficulty": "簡單",
+  "pair": [
+   "原子筆",
+   "色鉛筆"
+  ]
+ },
+ {
+  "category": "校園",
+  "difficulty": "簡單",
+  "pair": [
+   "自動鉛筆",
+   "鋼筆"
+  ]
+ },
+ {
+  "category": "校園",
+  "difficulty": "簡單",
+  "pair": [
+   "自動鉛筆",
+   "色鉛筆"
+  ]
+ },
+ {
+  "category": "校園",
+  "difficulty": "簡單",
+  "pair": [
+   "鋼筆",
+   "色鉛筆"
+  ]
+ },
+ {
+  "category": "校園",
+  "difficulty": "普通",
+  "pair": [
+   "期中考",
+   "期末考"
+  ]
+ },
+ {
+  "category": "校園",
+  "difficulty": "普通",
+  "pair": [
+   "期中考",
+   "小考"
+  ]
+ },
+ {
+  "category": "校園",
+  "difficulty": "普通",
+  "pair": [
+   "期中考",
+   "模擬考"
+  ]
+ },
+ {
+  "category": "校園",
+  "difficulty": "普通",
+  "pair": [
+   "期中考",
+   "隨堂測驗"
+  ]
+ },
+ {
+  "category": "校園",
+  "difficulty": "普通",
+  "pair": [
+   "期末考",
+   "小考"
+  ]
+ },
+ {
+  "category": "校園",
+  "difficulty": "普通",
+  "pair": [
+   "期末考",
+   "模擬考"
+  ]
+ },
+ {
+  "category": "校園",
+  "difficulty": "普通",
+  "pair": [
+   "期末考",
+   "隨堂測驗"
+  ]
+ },
+ {
+  "category": "校園",
+  "difficulty": "普通",
+  "pair": [
+   "小考",
+   "模擬考"
+  ]
+ },
+ {
+  "category": "校園",
+  "difficulty": "普通",
+  "pair": [
+   "小考",
+   "隨堂測驗"
+  ]
+ },
+ {
+  "category": "校園",
+  "difficulty": "普通",
+  "pair": [
+   "模擬考",
+   "隨堂測驗"
+  ]
+ }
+]
