@@ -3,7 +3,7 @@ import avalon, chat, whitechapel
 import json,random,secrets,threading,time,os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 rooms={}; visitors={}; lock=threading.Lock()
-bank=json.load(open('questions.json',encoding='utf-8')); avatars=['😀','😎','🐱','🐶','🦊','🐼','🐸','🐵','🐯','🐰','👻','🤖']; words=[['奶茶','咖啡'],['火鍋','燒烤'],['貓咪','狗狗'],['手機','平板'],['海洋','湖泊'],['軍人','警察'],['蛋糕','麵包'],['電影','電視劇'],['捷運','火車'],['西瓜','哈密瓜']]
+bank=json.load(open('questions.json',encoding='utf-8')); avatars=['😀','😎','🐱','🐶','🦊','🐼','🐸','🐵','🐯','🐰','👻','🤖']+[f'turtle{i}' for i in range(1,13)]; words=[['奶茶','咖啡'],['火鍋','燒烤'],['貓咪','狗狗'],['手機','平板'],['海洋','湖泊'],['軍人','警察'],['蛋糕','麵包'],['電影','電視劇'],['捷運','火車'],['西瓜','哈密瓜']]
 def speakers(r):
  return [next(p for p in r['players'] if p['id']==i) for i in r['order']]
 def new_round(r):
@@ -61,6 +61,11 @@ def update(r,now):
  if r['phase']=='speak' and now>=r['deadline']:advance(r,reason='超時')
  elif r['phase']=='vote' and now>=r['deadline']:settle(r)
  elif r['phase']=='rest' and (now>=r['deadline'] or all(p['ready'] for p in r['players'])):begin(r)
+def reset_room(r,message):
+ for k in list(r):
+  if k not in ('players','name','password','last','game','used','seconds'):r.pop(k)
+ r.update(phase='lobby',message=message,votes={},turn=0,deadline=0,targets=[])
+ for q in r['players']:q.update(role='',word='',alive=True,ready=False)
 class H(SimpleHTTPRequestHandler):
  def do_GET(self):
   if self.path.split('?')[0] not in ('/','/index.html'):self.send_error(404);return
@@ -119,10 +124,18 @@ class H(SimpleHTTPRequestHandler):
     p=next((p for p in r['players'] if p['token']==token),None)
     if not p:raise ValueError('請重新加入')
     p['visitor']=visitor;host=p is r['players'][0];p['seen']=time.time();r['last']=now
+    if a in ('close_room','end_game','restart_game'):
+     if not host:raise ValueError('只有房主可以管理房間')
+     if a=='close_room':
+      del rooms[code];self.send_response(200);self.send_header('Content-Type','application/json');self.end_headers();self.wfile.write(b'{"left":true}');return
+     reset_room(r,'房主提前結束遊戲' if a=='end_game' else '房主重置遊戲，請重新開始')
     if a=='leave':
-     if r['phase'] not in ('lobby','end') and not p.get('spectator'):raise ValueError('遊戲進行中，請等待結算再離開')
+     if r['phase'] not in ('lobby','end') and not p.get('spectator'):reset_room(r,p['name']+' 離開，本局取消，不計勝負')
      r['players'].remove(p)
      if not r['players']:del rooms[code]
+     elif r['players'][0].get('spectator'):
+      q=next((q for q in r['players'] if not q.get('spectator')),None)
+      if q:r['players'].remove(q);r['players'].insert(0,q)
      self.send_response(200);self.send_header('Content-Type','application/json');self.end_headers();self.wfile.write(b'{"left":true}');return
     if a=='kick':
      if not host or r['phase'] not in ('lobby','end'):raise ValueError('只能在大廳或結算踢除玩家')

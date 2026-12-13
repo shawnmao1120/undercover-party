@@ -28,7 +28,7 @@ def act(r,p,a,d,host):
   if not host or r['phase'] not in ('lobby','end'):raise ValueError('無法開始')
   ps=[q for q in r['players'] if not q.get('spectator')]
   if not 2<=len(ps)<=6:raise ValueError('需要2至6人')
-  size=int(d.get('size',200));size=size if size in (60,120,200) else 200
+  size=int(d.get('size',195));size=size if size in (60,120,195) else 195
   difficulty=d.get('difficulty','classic');limit={'easy':12,'classic':15,'expert':15}.get(difficulty,15)
   r['wc']=dict(size=size,nights=max(1,min(4,int(d.get('nights',4)))),seconds=max(30,min(120,int(d.get('seconds',60)))),limit=limit,night=1,round=1,mystery=random.choice(ps)['id'],secret=random.randrange(1,size+1),clues=[],done=[],marks={},private={},history=[],chat=[],winner='',difficulty=difficulty,pieces=[1,2,3,4,5],awards={})
   r['phase']='investigate';r['deadline']=now+r['wc']['seconds'];r['message']='虛構棋盤線索調查'

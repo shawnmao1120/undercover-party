@@ -17,3 +17,7 @@ V2.6 原創簡化推理測試版：非完整桌遊。尚未實作觀戰、音樂
 V2.6 擴充測試版：加入抽象警探棋子標記移動、難度線索、觀戰加入後端、地圖定位拖曳小地圖、結算回顧、簡易成就及合成背景音。非原版桌遊完整規則；棋子不受道路鄰接限制。未完成瀏覽器多人驗收、完整提示音及手機獨立版面。建議先測試環境部署。資料仍為記憶體暫存。
 
 V2.6.1: 新增內嵌 SVG 城市裝飾底圖及小地圖底圖；不改變棋盤規則或座標。
+
+V2.6.2 partial: 195 nodes; host cancel/reset/close; active departure cancels round. Reset returns to lobby, not automatic restart. Original map and full rules not implemented.
+
+V2.6.3：原創羊皮紙棋盤（60/120/195），12款內建SVG海龜頭像。道路僅為視覺，不改變原有抽象遊戲規則。
