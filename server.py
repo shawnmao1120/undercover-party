@@ -1,4 +1,5 @@
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+import avalon
 import json,random,secrets,threading,time,os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 rooms={}; visitors={}; lock=threading.Lock()
@@ -39,14 +40,14 @@ class H(SimpleHTTPRequestHandler):
     for k in list(rooms):
      if now-rooms[k].get("last",now)>1800:del rooms[k]
     if a=="list":
-     out={"online":len(visitors),"rooms":[{"code":k,"name":v["name"],"private":bool(v["password"]),"host":v["players"][0]["name"],"count":len(v["players"]),"phase":v["phase"]} for k,v in rooms.items() if v["players"]]}
+     out={"online":len(visitors),"rooms":[{"code":k,"name":v["name"],"private":bool(v["password"]),"host":v["players"][0]["name"],"count":len(v["players"]),"phase":v["phase"],"game":v.get("game","undercover")} for k,v in rooms.items() if v["players"]]}
      roster=[]
      for vid,profile in visitors.items():
       item={'id':profile.setdefault('public_id',secrets.token_hex(12)),'self':vid==visitor,'name':profile['name'] or '匿名訪客','avatar':profile['avatar'],'status':'大廳中','room':None,'join':None}
       for rc,rr in rooms.items():
        pp=next((q for q in rr['players'] if q.get('visitor')==vid and now-q['seen']<30),None)
        if pp:
-        item.update(name=pp['name'],avatar=pp['avatar'],status={'lobby':'等待中','end':'結算中'}.get(rr['phase'],'遊戲中'),room='私人房' if rr['password'] else rr['name'],join=rc if not rr['password'] and rr['phase']=='lobby' and len(rr['players'])<12 else None)
+        item.update(name=pp['name'],avatar=pp['avatar'],status={'lobby':'等待中','end':'結算中'}.get(rr['phase'],'遊戲中'),room='私人房' if rr['password'] else rr['name'],join=rc if not rr['password'] and rr['phase']=='lobby' and len(rr['players'])<(10 if rr.get('game')=='avalon' else 12) else None)
         break
       roster.append(item)
      out['roster']=roster
@@ -57,12 +58,12 @@ class H(SimpleHTTPRequestHandler):
      if d.get('private') and not password:raise ValueError('請設定私人房密碼')
      code=str(random.randint(100000,999999))
      while code in rooms:code=str(random.randint(100000,999999))
-     rooms[code]={'players':[],'phase':'lobby','message':'等待玩家加入','votes':{},'turn':0,'deadline':0,'seconds':30,'targets':[],'used':[],'name':str(d.get('roomName','')).strip()[:40] or '歡樂派對房','password':password,'last':now}
+     rooms[code]={'players':[],'phase':'lobby','message':'等待玩家加入','votes':{},'turn':0,'deadline':0,'seconds':30,'targets':[],'used':[],'name':str(d.get('roomName','')).strip()[:40] or '歡樂派對房','password':password,'last':now,'game':'avalon' if d.get('game')=='avalon' else 'undercover'}
     r=rooms.get(code)
     if not r:raise ValueError('找不到房間')
     if a=='join' and not secrets.compare_digest(str(d.get('password','')).encode(),r['password'].encode()):raise ValueError('房間密碼錯誤')
     if a in ('create','join'):
-     if r['phase']!='lobby' or len(r['players'])>=12:raise ValueError('房間已滿或遊戲已開始')
+     if r['phase']!='lobby' or len(r['players'])>=(10 if r.get('game')=='avalon' else 12):raise ValueError('房間已滿或遊戲已開始')
      name=str(d.get('name','')).strip()[:20]
      if not name:raise ValueError('請輸入暱稱')
      token=secrets.token_urlsafe(24);r['players'].append({'id':secrets.token_hex(5),'token':token,'name':name,'alive':True,'role':'','word':'','avatar':d.get('avatar') if d.get('avatar') in avatars else avatars[0],'wins':0,'games':0,'seen':time.time(),'visitor':visitor})
@@ -77,6 +78,8 @@ class H(SimpleHTTPRequestHandler):
     if a=='kick':
      if not host or r['phase'] not in ('lobby','end'):raise ValueError('只能在大廳或結算踢除玩家')
      r['players']=[q for q in r['players'] if q is p or q['id']!=d.get('target')]
+    if r.get('game')=='avalon':
+     d['code']=code;out=avalon.act(r,p,a,d,host);self.send_response(200);self.send_header('Content-Type','application/json; charset=utf-8');self.end_headers();self.wfile.write(json.dumps(out,ensure_ascii=False).encode());return
     if r['phase']=='speak' and time.time()>=r['deadline']:advance(r)
     if a=='start':
      if not host or r['phase'] not in ('lobby','end'):raise ValueError('無法開始')

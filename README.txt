@@ -3,3 +3,5 @@ V2.1：上傳 server.py、index.html、questions.json 至原 GitHub 專案。房
 V2.2: 即時玩家名單、搜尋、公開房快速加入、站內上線通知。每5秒更新，30秒離線。無永久帳號。
 
 V2.3: 五種主題、電競三欄版面、手機響應式版面、localStorage 主題記憶。後端及題庫沿用 V2.2。
+
+V2.4: 阿瓦隆及遊戲規則。新增 avalon.py，需一併上傳。
