@@ -4,20 +4,59 @@ import json,random,secrets,threading,time,os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 rooms={}; visitors={}; lock=threading.Lock()
 bank=json.load(open('questions.json',encoding='utf-8')); avatars=['😀','😎','🐱','🐶','🦊','🐼','🐸','🐵','🐯','🐰','👻','🤖']; words=[['奶茶','咖啡'],['火鍋','燒烤'],['貓咪','狗狗'],['手機','平板'],['海洋','湖泊'],['軍人','警察'],['蛋糕','麵包'],['電影','電視劇'],['捷運','火車'],['西瓜','哈密瓜']]
+def speakers(r):
+ return [next(p for p in r['players'] if p['id']==i) for i in r['order']]
+def new_round(r):
+ ids=[p['id'] for p in r['players'] if p['alive']]; mode=r['config']['mode']
+ if mode=='opening': ids=[i for i in r['opening'] if i in ids]
+ elif mode in ('random','fair'):
+  random.shuffle(ids)
+  if mode=='fair' and len(ids)>1 and ids[0]==r.get('last_first'):ids[0],ids[1]=ids[1],ids[0]
+ r.update(order=ids,last_first=ids[0],phase='speak',turn=0,votes={},deadline=time.time()+r['seconds'],retry=0)
+def begin(r):
+ c=r['config']; pair=list(random.choice(r['pool']));r['pool'].remove(pair) if pair in r['pool'] else None
+ random.shuffle(pair); n=len(r['players']);u=c['u'];w=c['w'];roles=['臥底']*u+['白板']*w+['平民']*(n-u-w);random.shuffle(roles)
+ for q,role in zip(r['players'],roles):q.update(role=role,word='' if role=='白板' else pair[role=='臥底'].strip(),alive=True,correct_game=0,ready=False)
+ r['used'].append(sorted(pair));opening=[q['id'] for q in r['players']];random.shuffle(opening)
+ r.update(match=r.get('match',0)+1,round=1,history=[],ballots=[],opening=opening,message='第一輪發言');new_round(r)
 def finish(r):
- a=[p for p in r['players'] if p['alive']]; bad=sum(p['role']!='平民' for p in a)
- if not bad:r['phase']='end';r['message']='平民獲勝！'
- elif bad>=len(a)-bad:r['phase']='end';r['message']='臥底陣營獲勝！'
- else:r['round']=r.get('round',1)+1;r['phase']='speak';r['turn']=0;r['votes']={};r['deadline']=time.time()+r['seconds']
+ a=[p for p in r['players'] if p['alive']];bad=sum(p['role']!='平民' for p in a)
+ if bad and bad<len(a)-bad:
+  r['round']+=1;new_round(r);return
+ r['message']='平民獲勝！' if not bad else '臥底陣營獲勝！'
+ for p in r['players']:
+  win=(p['role']=='平民')==(not bad);p['games']+=1;p['wins']+=int(win)
+  pts=( {'平民':3,'臥底':5,'白板':7}[p['role']] if win else 0)+p['correct_game']+int(win and p['role']=='平民' and p['alive'])
+  p['score']+=pts;p['last_score']=pts;p['correct']+=p['correct_game'];p['role_wins'][p['role']]+=int(win);p['survived']+=int(p['alive']);p['wronged']+=int(p['role']=='平民' and not p['alive']);p['ready']=False
+ r['phase']='end' if r['match']>=r['config']['matches'] else 'rest';r['deadline']=time.time()+r['config']['rest']
  if r['phase']=='end':
+  r['awards']={label:[p['name'] for p in r['players'] if key(p)==max(map(key,r['players']))] for label,key in [('推理之王',lambda p:p['score']),('最強臥底',lambda p:p['role_wins']['臥底']),('神級白板',lambda p:p['role_wins']['白板']),('神準投票王',lambda p:p['correct']),('生存大師',lambda p:p['survived']),('冤枉大師',lambda p:p['wronged'])]}
+def vote_start(r):
+ r.update(phase='vote',votes={},targets=[p['id'] for p in r['players'] if p['alive']],deadline=time.time()+r['config']['vote_seconds'],vote_id=r.get('vote_id',0)+1)
+def settle(r):
+ for i in r['targets']:r['votes'].setdefault(i,None)
+ r['ballots'].append(dict(round=r['round'],votes=dict(r['votes'])))
+ counts={t:list(r['votes'].values()).count(t) for t in r['targets']};m=max(counts.values());top=[t for t in counts if counts[t]==m]
+ if m and len(top)>1 and not r['retry']:
+  r['retry']=1;r['message']='平票！限時重新投票';vote_start(r);return
+ if m and len(top)==1:
+  q=next(q for q in r['players'] if q['id']==top[0]);q['alive']=False;r['message']=q['name']+' 出局，身分：'+q['role']
   for p in r['players']:
-   p['games']+=1; p['wins']+=int((p['role']=='平民')==(not bad))
-def advance(r, text='', reason='完成'):
- speaker=[p for p in r['players'] if p['alive']][r['turn']]
- r.setdefault('history',[]).append(dict(round=r.get('round',1),name=speaker['name'],text=text,reason=reason))
- r['turn']+=1
- if r['turn']>=sum(p['alive'] for p in r['players']):r['phase']='vote';r['votes']={};r['targets']=[p['id'] for p in r['players'] if p['alive']]
+   target=r['votes'].get(p['id']);p['correct_game']+=int(p['role']=='平民' and any(x['id']==target and x['role']!='平民' for x in r['players']))
+  finish(r)
+ else:r['message']='本輪無人淘汰';r['round']+=1;new_round(r)
+def advance(r,text='',reason='完成'):
+ speaker=speakers(r)[r['turn']];r['history'].append(dict(round=r['round'],name=speaker['name'],text=text,reason=reason));r['turn']+=1
+ if r['turn']>=len(r['order']):vote_start(r)
  else:r['deadline']=time.time()+r['seconds']
+def update(r,now):
+ if r.get('game')=='avalon':return
+ if r['players'] and now-r['players'][0]['seen']>=60:
+  q=next((q for q in r['players'] if now-q['seen']<30),None)
+  if q:r['players'].remove(q);r['players'].insert(0,q)
+ if r['phase']=='speak' and now>=r['deadline']:advance(r,reason='超時')
+ elif r['phase']=='vote' and now>=r['deadline']:settle(r)
+ elif r['phase']=='rest' and (now>=r['deadline'] or all(p['ready'] for p in r['players'])):begin(r)
 class H(SimpleHTTPRequestHandler):
  def do_GET(self):
   if self.path.split('?')[0] not in ('/','/index.html'):self.send_error(404);return
@@ -85,30 +124,34 @@ class H(SimpleHTTPRequestHandler):
      r['players']=[q for q in r['players'] if q is p or q['id']!=d.get('target')]
     if r.get('game')=='avalon':
      d['code']=code;out=avalon.act(r,p,a,d,host);self.send_response(200);self.send_header('Content-Type','application/json; charset=utf-8');self.end_headers();self.wfile.write(json.dumps(out,ensure_ascii=False).encode());return
-    if r['phase']=='speak' and time.time()>=r['deadline']:advance(r,reason='超時')
+    update(r,now)
     if a=='start':
      if not host or r['phase'] not in ('lobby','end'):raise ValueError('無法開始')
      n=len(r['players']); u=int(d.get('undercover',1)); w=int(bool(d.get('white')))
      if n<3 or u<1 or u+w>=n-u-w:raise ValueError('平民必須多於特殊角色，至少三人')
      pairs=[x.split('/') for x in d.get('custom','').splitlines() if x.count('/')==1 and all(y.strip() for y in x.split('/'))]; pool=pairs or [x['pair'] for x in bank if d.get('category','全部') in ('全部',x['category']) and d.get('difficulty','全部') in ('全部',x['difficulty'])]; available=[x for x in pool if sorted(x) not in r['used']];
      if not available:raise ValueError('此題庫已用完，請切換分類或難度，或建立新房間')
-     pair=random.choice(available);r['used'].append(sorted(pair));random.shuffle(pair);roles=['臥底']*u+['白板']*w+['平民']*(n-u-w);random.shuffle(roles)
-     for q,role in zip(r['players'],roles):q.update(role=role,word='' if role=='白板' else pair[role=='臥底'].strip(),alive=True)
-     r.update(phase='speak',turn=0,round=1,history=[],seconds=max(10,min(120,int(d.get('seconds',30)))),message='第一輪發言',votes={});r['deadline']=time.time()+r['seconds']
+     matches=max(1,min(20,int(d.get('matches',10))))
+     unique={tuple(sorted(x)):x for x in available};available=list(unique.values())
+     if len(available)<matches:raise ValueError('不重複題目不足，請增加題庫或減少局數')
+     mode=d.get('mode','fair');mode=mode if mode in ('fixed','opening','random','fair') else 'fair'
+     r.update(config=dict(u=u,w=w,matches=matches,rest=max(10,min(60,int(d.get('rest',30)))),vote_seconds=max(15,min(90,int(d.get('vote_seconds',30)))),mode=mode),pool=available,match=0,seconds=max(10,min(120,int(d.get('seconds',30)))),awards={})
+     for q in r['players']:q.update(score=0,wins=0,games=0,correct=0,role_wins={'平民':0,'臥底':0,'白板':0},survived=0,wronged=0)
+     begin(r)
+    if a=='ready' and r['phase']=='rest':p['ready']=True;update(r,now)
     if a=='next':
-     if r['phase']!='speak' or p is not [q for q in r['players'] if q['alive']][r['turn']]:raise ValueError('只有當前發言者可以結束發言')
-     if d.get('round')!=r.get('round') or d.get('turn')!=r['turn']:raise ValueError('發言已切換')
+     if r['phase']!='speak' or p is not speakers(r)[r['turn']]:raise ValueError('只有當前發言者可以結束發言')
+     if d.get('match')!=r.get('match') or d.get('round')!=r.get('round') or d.get('turn')!=r['turn']:raise ValueError('發言已切換')
      advance(r,str(d.get('text','')).strip()[:500])
     if a=='vote' and r['phase']=='vote' and p['alive'] and p['id'] not in r['votes']:
+     if d.get('vote_id')!=r.get('vote_id'):raise ValueError('投票已切換')
      target=d.get('target')
      if target not in r['targets'] or target==p['id']:raise ValueError('不能投給自己或無效玩家')
      r['votes'][p['id']]=target
-     if len(r['votes'])==sum(q['alive'] for q in r['players']):
-      counts={t:list(r['votes'].values()).count(t) for t in r['targets']}; top=[t for t in counts if counts[t]==max(counts.values())]
-      if len(top)>1:r['message']='平票！重新投票';r['votes']={};r['targets']=[q['id'] for q in r['players'] if q['alive']]
-      else:
-       q=next(q for q in r['players'] if q['id']==top[0]);q['alive']=False;r['message']=q['name']+' 出局，身分：'+q['role'];finish(r)
-    out={k:v for k,v in r.items() if k not in ('players','votes','used','password','last')};out.update(code=code,token=token,host=host,me=p['id'],word=p['word'],voted=p['id'] in r['votes'],voteCount=len(r['votes']),players=[{k:v for k,v in q.items() if k not in ('token','word','role','seen','visitor')}|{'online':time.time()-q['seen']<12}|({'role':q['role'],'word':q['word']} if r['phase']=='end' else {}) for q in r['players']]); self.send_response(200)
+     if len(r['votes'])==len(r['targets']):settle(r)
+    out={k:v for k,v in r.items() if k not in ('players','votes','used','password','last','pool','ballots')};out.update(code=code,token=token,host=host,me=p['id'],word=p['word'],voted=p['id'] in r['votes'],voteCount=len(r['votes']),players=[{k:v for k,v in q.items() if k not in ('token','word','role','seen','visitor')}|{'online':time.time()-q['seen']<12}|({'role':q['role'],'word':q['word']} if r['phase'] in ('end','rest') else {}) for q in r['players']]); 
+    if r['phase'] in ('end','rest'):out['ballots']=r.get('ballots',[])
+    self.send_response(200)
   except Exception as e:out={'error':str(e)};self.send_response(400)
   self.send_header('Content-Type','application/json; charset=utf-8');self.end_headers();self.wfile.write(json.dumps(out,ensure_ascii=False).encode())
 def tick():
@@ -116,7 +159,7 @@ def tick():
   time.sleep(.25)
   with lock:
    for r in rooms.values():
-    if r.get('game')!='avalon' and r['phase']=='speak' and time.time()>=r['deadline']:advance(r,reason='超時')
+    update(r,time.time())
 if __name__=='__main__':
  threading.Thread(target=tick,daemon=True).start()
  ThreadingHTTPServer(('0.0.0.0',int(os.environ.get('PORT','8000'))),H).serve_forever()
