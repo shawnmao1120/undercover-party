@@ -1,1 +1,1 @@
-V2.0：將 server.py、index.html、questions.json 一起上傳至原 GitHub 專案根目錄並 Commit changes。Render 使用 python server.py，自動讀取 PORT。重連限同一瀏覽器且伺服器未重啟；排行榜限同房間。踢除限大廳及結算。題庫由50組相關詞彙各配對10組，難度為人工分類，未逐題遊玩驗證。
+V2.1：上傳 server.py、index.html、questions.json 至原 GitHub 專案。房間閒置30分鐘清除；私人房需密碼；遊戲中不可離房，等待結算。

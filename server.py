@@ -1,7 +1,7 @@
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 import json,random,secrets,threading,time,os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-rooms={}; lock=threading.Lock()
+rooms={}; visitors={}; lock=threading.Lock()
 bank=json.load(open('questions.json',encoding='utf-8')); avatars=['😀','😎','🐱','🐶','🦊','🐼','🐸','🐵','🐯','🐰','👻','🤖']; words=[['奶茶','咖啡'],['火鍋','燒烤'],['貓咪','狗狗'],['手機','平板'],['海洋','湖泊'],['軍人','警察'],['蛋糕','麵包'],['電影','電視劇'],['捷運','火車'],['西瓜','哈密瓜']]
 def finish(r):
  a=[p for p in r['players'] if p['alive']]; bad=sum(p['role']!='平民' for p in a)
@@ -26,12 +26,26 @@ class H(SimpleHTTPRequestHandler):
   try:
    d=json.loads(self.rfile.read(int(self.headers['Content-Length']))); a=d['action']; token=d.get('token'); code=d.get('code')
    with lock:
+    now=time.time()
+    for k in list(visitors):
+     if now-visitors[k]>30:del visitors[k]
+    visitor=d.get("visitor")
+    if isinstance(visitor,str) and 16<=len(visitor)<=80:visitors[visitor]=now
+    for k in list(rooms):
+     if now-rooms[k].get("last",now)>1800:del rooms[k]
+    if a=="list":
+     out={"online":len(visitors),"rooms":[{"code":k,"name":v["name"],"private":bool(v["password"]),"host":v["players"][0]["name"],"count":len(v["players"]),"phase":v["phase"]} for k,v in rooms.items() if v["players"]]}
+     self.send_response(200);self.send_header("Content-Type","application/json; charset=utf-8");self.end_headers();self.wfile.write(json.dumps(out,ensure_ascii=False).encode());return
     if a=='create':
+     if not str(d.get('name','')).strip():raise ValueError('請輸入暱稱')
+     password=str(d.get('password',''))[:64] if d.get('private') else ''
+     if d.get('private') and not password:raise ValueError('請設定私人房密碼')
      code=str(random.randint(100000,999999))
      while code in rooms:code=str(random.randint(100000,999999))
-     rooms[code]={'players':[],'phase':'lobby','message':'等待玩家加入','votes':{},'turn':0,'deadline':0,'seconds':30,'targets':[],'used':[]}
+     rooms[code]={'players':[],'phase':'lobby','message':'等待玩家加入','votes':{},'turn':0,'deadline':0,'seconds':30,'targets':[],'used':[],'name':str(d.get('roomName','')).strip()[:40] or '歡樂派對房','password':password,'last':now}
     r=rooms.get(code)
     if not r:raise ValueError('找不到房間')
+    if a=='join' and not secrets.compare_digest(str(d.get('password','')).encode(),r['password'].encode()):raise ValueError('房間密碼錯誤')
     if a in ('create','join'):
      if r['phase']!='lobby' or len(r['players'])>=12:raise ValueError('房間已滿或遊戲已開始')
      name=str(d.get('name','')).strip()[:20]
@@ -39,7 +53,12 @@ class H(SimpleHTTPRequestHandler):
      token=secrets.token_urlsafe(24);r['players'].append({'id':secrets.token_hex(5),'token':token,'name':name,'alive':True,'role':'','word':'','avatar':d.get('avatar') if d.get('avatar') in avatars else avatars[0],'wins':0,'games':0,'seen':time.time()})
     p=next((p for p in r['players'] if p['token']==token),None)
     if not p:raise ValueError('請重新加入')
-    host=p is r['players'][0];p['seen']=time.time()
+    host=p is r['players'][0];p['seen']=time.time();r['last']=now
+    if a=='leave':
+     if r['phase'] not in ('lobby','end'):raise ValueError('遊戲進行中，請等待結算再離開')
+     r['players'].remove(p)
+     if not r['players']:del rooms[code]
+     self.send_response(200);self.send_header('Content-Type','application/json');self.end_headers();self.wfile.write(b'{"left":true}');return
     if a=='kick':
      if not host or r['phase'] not in ('lobby','end'):raise ValueError('只能在大廳或結算踢除玩家')
      r['players']=[q for q in r['players'] if q is p or q['id']!=d.get('target')]
@@ -64,7 +83,7 @@ class H(SimpleHTTPRequestHandler):
       if len(top)>1:r['message']='平票！重新投票';r['votes']={};r['targets']=[q['id'] for q in r['players'] if q['alive']]
       else:
        q=next(q for q in r['players'] if q['id']==top[0]);q['alive']=False;r['message']=q['name']+' 出局，身分：'+q['role'];finish(r)
-    out={k:v for k,v in r.items() if k not in ('players','votes','used')};out.update(code=code,token=token,host=host,me=p['id'],word=p['word'],voted=p['id'] in r['votes'],voteCount=len(r['votes']),players=[{k:v for k,v in q.items() if k not in ('token','word','role','seen')}|{'online':time.time()-q['seen']<12}|({'role':q['role'],'word':q['word']} if r['phase']=='end' else {}) for q in r['players']]); self.send_response(200)
+    out={k:v for k,v in r.items() if k not in ('players','votes','used','password','last')};out.update(code=code,token=token,host=host,me=p['id'],word=p['word'],voted=p['id'] in r['votes'],voteCount=len(r['votes']),players=[{k:v for k,v in q.items() if k not in ('token','word','role','seen')}|{'online':time.time()-q['seen']<12}|({'role':q['role'],'word':q['word']} if r['phase']=='end' else {}) for q in r['players']]); self.send_response(200)
   except Exception as e:out={'error':str(e)};self.send_response(400)
   self.send_header('Content-Type','application/json; charset=utf-8');self.end_headers();self.wfile.write(json.dumps(out,ensure_ascii=False).encode())
 ThreadingHTTPServer(('0.0.0.0',int(os.environ.get('PORT','8000'))),H).serve_forever()
