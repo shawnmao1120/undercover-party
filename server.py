@@ -18,7 +18,7 @@ def begin(r):
  random.shuffle(pair); n=len(r['players']);u=c['u'];w=c['w'];roles=['臥底']*u+['白板']*w+['平民']*(n-u-w);random.shuffle(roles)
  for q,role in zip(r['players'],roles):q.update(role=role,word='' if role=='白板' else pair[role=='臥底'].strip(),alive=True,correct_game=0,ready=False)
  r['used'].append(sorted(pair));opening=[q['id'] for q in r['players']];random.shuffle(opening)
- r.update(match=r.get('match',0)+1,round=1,history=[],ballots=[],opening=opening,message='第一輪發言');new_round(r)
+ r.update(match=r.get('match',0)+1,round=1,history=[],ballots=[],vote_results=[],opening=opening,message='第一輪發言');new_round(r)
 def finish(r):
  a=[p for p in r['players'] if p['alive']];bad=sum(p['role']!='平民' for p in a)
  if bad and bad<len(a)-bad:
@@ -37,6 +37,9 @@ def settle(r):
  for i in r['targets']:r['votes'].setdefault(i,None)
  r['ballots'].append(dict(round=r['round'],votes=dict(r['votes'])))
  counts={t:list(r['votes'].values()).count(t) for t in r['targets']};m=max(counts.values());top=[t for t in counts if counts[t]==m]
+ names={p['id']:p['name'] for p in r['players']}
+ reason=('全員未投票，本輪無人淘汰' if not m else ('、'.join(names[t] for t in top)+' 各獲 '+str(m)+' 票，並列最高票'+('；再次平票，本輪無人淘汰' if r['retry'] else '；進入重新投票') if len(top)>1 else names[top[0]]+' 獲 '+str(m)+' 票，最高票出局'))
+ r.setdefault('vote_results',[]).append(dict(round=r['round'],retry=r['retry'],counts=[dict(name=names[t],count=c) for t,c in counts.items()],abstained=[names[i] for i,v in r['votes'].items() if v is None],reason=reason))
  if m and len(top)>1 and not r['retry']:
   r['retry']=1;r['message']='平票！限時重新投票';vote_start(r);return
  if m and len(top)==1:
@@ -150,7 +153,7 @@ class H(SimpleHTTPRequestHandler):
      r['votes'][p['id']]=target
      if len(r['votes'])==len(r['targets']):settle(r)
     out={k:v for k,v in r.items() if k not in ('players','votes','used','password','last','pool','ballots')};out.update(code=code,token=token,host=host,me=p['id'],word=p['word'],voted=p['id'] in r['votes'],voteCount=len(r['votes']),players=[{k:v for k,v in q.items() if k not in ('token','word','role','seen','visitor')}|{'online':time.time()-q['seen']<12}|({'role':q['role'],'word':q['word']} if r['phase'] in ('end','rest') else {}) for q in r['players']]); 
-    if r['phase'] in ('end','rest'):out['ballots']=r.get('ballots',[])
+    out['vote_status']=[dict(id=q['id'],name=q['name'],voted=q['id'] in r['votes'],online=time.time()-q['seen']<12) for q in r['players'] if q['alive']] if r['phase']=='vote' else []
     self.send_response(200)
   except Exception as e:out={'error':str(e)};self.send_response(400)
   self.send_header('Content-Type','application/json; charset=utf-8');self.end_headers();self.wfile.write(json.dumps(out,ensure_ascii=False).encode())
