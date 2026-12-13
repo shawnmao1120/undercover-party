@@ -106,6 +106,7 @@ class H(SimpleHTTPRequestHandler):
      out['roster']=roster
      self.send_response(200);self.send_header("Content-Type","application/json; charset=utf-8");self.end_headers();self.wfile.write(json.dumps(out,ensure_ascii=False).encode());return
     if a=='create':
+     if d.get('game')=='whitechapel':raise ValueError('白教堂血案測試中，暫停開放')
      if not str(d.get('name','')).strip():raise ValueError('請輸入暱稱')
      password=str(d.get('password',''))[:64] if d.get('private') else ''
      if d.get('private') and not password:raise ValueError('請設定私人房密碼')
@@ -114,6 +115,7 @@ class H(SimpleHTTPRequestHandler):
      rooms[code]={'players':[],'phase':'lobby','message':'等待玩家加入','votes':{},'turn':0,'deadline':0,'seconds':30,'targets':[],'used':[],'name':str(d.get('roomName','')).strip()[:40] or '歡樂派對房','password':password,'last':now,'game':d.get('game') if d.get('game') in ('avalon','whitechapel') else 'undercover'}
     r=rooms.get(code)
     if not r:raise ValueError('找不到房間')
+    if r.get('game')=='whitechapel' and a not in ('leave','close_room'):raise ValueError('白教堂血案測試中，暫停開放')
     if a=='join' and not secrets.compare_digest(str(d.get('password','')).encode(),r['password'].encode()):raise ValueError('房間密碼錯誤')
     if a in ('create','join'):
      spectator=r.get('game')=='whitechapel' and a=='join' and (r['phase']!='lobby' or bool(d.get('spectator')))
