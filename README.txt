@@ -1,3 +1,4 @@
+V2.6.7：頭像選單內顯示24款圖案，移除左側獨立預覽；後端不變。
 V2.6.5：統一24款頭像容器及排行榜圖片顯示；保留 V2.6.4 遊戲限制與排版。
 V2.6.4：修復遊戲網格；房主管理移入中央設定區；白教堂血案暫停開放（前後端），保留程式。
 V2.1：上傳 server.py、index.html、questions.json 至原 GitHub 專案。房間閒置30分鐘清除；私人房需密碼；遊戲中不可離房，等待結算。
@@ -23,3 +24,5 @@ V2.6.1: 新增內嵌 SVG 城市裝飾底圖及小地圖底圖；不改變棋盤�
 V2.6.2 partial: 195 nodes; host cancel/reset/close; active departure cancels round. Reset returns to lobby, not automatic restart. Original map and full rules not implemented.
 
 V2.6.3：原創羊皮紙棋盤（60/120/195），12款內建SVG海龜頭像。道路僅為視覺，不改變原有抽象遊戲規則。
+
+V2.6.6：遊戲封面卡片、分類大廳、記住選擇。白教堂血案仍鎖定。
