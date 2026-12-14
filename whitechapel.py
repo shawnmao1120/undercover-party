@@ -109,3 +109,42 @@ def act(d):
     if g['phase']=='end':g['result']='警方勝利：超時'
   ph=g['phase'];allowed=((role==0)==(ph in ('setup','crime','jack','nightEnd'))) and ph!='end'; view={k:v for k,v in g.items() if role==0 or k not in ('hide','jack','trail','targets','used','mid','coaches','alleys')};return dict(players=list(m.values()),role=role,g=view,p=r['p'],legal=sorted(legal(r,i,mode)) if allowed and (ph not in ('move','action') or i in owned) and ph!='nightEnd' else [],owned=owned,room=dict(host=t==r['host'],chat=r['chat']))
  return dict(players=list(m.values()),role=role,g=None,p=[],legal=[],room=dict(name=r['name'],capacity=r['capacity'],mode=r['mode'],assignment=r['assignment'],host=t==r['host'],me=list(m).index(t),members=[dict(name=m[k],ready=r['ready'][k],host=k==r['host'],choice=r['choice'].get(k,False)) for k in m],chat=r['chat']))
+
+
+def party_act(r,p,a,d,host,code,now):
+ t=p['token']; players=r['players']; key='PW'+code
+ engine=R.get(key)
+ if a=='leave' or a=='close_room':
+  if a=='close_room' and not host:raise ValueError('僅房主可關閉')
+  if a=='close_room':players.clear()
+  else:players.remove(p)
+  R.pop(key,None);r['phase']='lobby'
+  for q in players:q['ready']=False
+  return {'left':True}
+ if a in ('end_game','restart_game'):
+  if not host:raise ValueError('僅房主可重置')
+  R.pop(key,None);engine=None;r['phase']='lobby'
+  for q in players:q['ready']=False
+ if engine and not engine['g']:
+  R.pop(key,None);engine=None;r['phase']='lobby'
+  for q in players:q['ready']=False
+ if a in ('ready','kick','transfer','choose','start'):
+  if r['phase']!='lobby':raise ValueError('遊戲已開始')
+  if a=='ready':p['ready']=bool(d.get('ready'))
+  if a in ('kick','transfer'):
+   if not host:raise ValueError('僅房主可管理')
+   q=next((q for q in players if q['id']==d.get('target') and q is not p),None)
+   if not q:raise ValueError('無效玩家')
+   if a=='kick':players.remove(q)
+   else:players.remove(q);players.insert(0,q)
+  if a=='choose':
+   assignment=r.get('assignment')
+   if assignment=='random' or (assignment=='host' and not host):raise ValueError('無權選角')
+   q=next((q for q in players if q['id']==d.get('target')),p) if assignment=='host' else p
+   q['wc_choice']=bool(d.get('choice'))
+  if a=='start':
+   if not host or len(players)<2 or not all(q['ready'] or q is p for q in players):raise ValueError('至少兩人且全員準備')
+   engine=R[key]={'members':{q['token']:q['name'] for q in players},'g':None,'p':[],'last':now,'host':t,'name':r['name'],'capacity':r['capacity'],'privacy':'private','password':'','mode':r['wc_mode'],'assignment':r['assignment'],'ready':{q['token']:True for q in players},'choice':{q['token']:q.get('wc_choice',False) for q in players},'chat':[],'order':None}
+   act({'action':'wc_start','code':key,'token':t});r['phase']='playing'
+ if engine and engine['g'] and engine['g']['phase']=='end':r['phase']='end'
+ return dict(code=code,token=t,game='whitechapel',phase=r['phase'],name=r['name'],capacity=r['capacity'],mode=r['wc_mode'],assignment=r['assignment'],host=players[0] is p,me=p['id'],players=[dict(id=q['id'],name=q['name'],avatar=q['avatar'],ready=q['ready'] or q is players[0],choice=q.get('wc_choice',False),online=now-q['seen']<30) for q in players],wcCode=key if engine else None)

@@ -54,6 +54,7 @@ def advance(r,text='',reason='完成'):
  if r['turn']>=len(r['order']):vote_start(r)
  else:r['deadline']=time.time()+r['seconds']
 def update(r,now):
+ if r.get('game')=='whitechapel':return
  if r.get('game') in chessnet.GAMES:chessnet.tick(r,now);return
  for q in r['players']:
   if q.get('bot'):q['seen']=now
@@ -105,7 +106,7 @@ class H(SimpleHTTPRequestHandler):
      out=chat.act(a,d,rooms,visitors,now)
      self.send_response(200);self.send_header('Content-Type','application/json; charset=utf-8');self.end_headers();self.wfile.write(json.dumps(out,ensure_ascii=False).encode());return
     if a=="list":
-     out={"online":len(visitors),"rooms":[{"code":k,"name":v["name"],"private":bool(v["password"]),"host":v["players"][0]["name"],"count":len(v["players"]),"phase":v["phase"],"game":v.get("game","undercover")} for k,v in rooms.items() if v["players"] and not v.get('ranked')]}
+     out={"online":len(visitors),"rooms":[{"code":k,"name":v["name"],"private":bool(v["password"]),"host":v["players"][0]["name"],"count":len(v["players"]),"capacity":v.get("capacity",10 if v.get("game")=="avalon" else 12),"phase":v["phase"],"game":v.get("game","undercover")} for k,v in rooms.items() if v["players"] and not v.get('ranked')]}
      roster=[]
      for vid,profile in visitors.items():
       item={'id':profile.setdefault('public_id',secrets.token_hex(12)),'self':vid==visitor,'name':profile['name'] or '匿名訪客','avatar':profile['avatar'],'status':'大廳中','room':None,'join':None}
@@ -118,14 +119,15 @@ class H(SimpleHTTPRequestHandler):
      out['roster']=roster
      self.send_response(200);self.send_header("Content-Type","application/json; charset=utf-8");self.end_headers();self.wfile.write(json.dumps(out,ensure_ascii=False).encode());return
     if a=='create':
-     if d.get('game','undercover') not in ('undercover','avalon','soup')+chessnet.GAMES:raise ValueError('遊戲不存在')
+     if d.get('game','undercover') not in ('undercover','avalon','soup','whitechapel')+chessnet.GAMES:raise ValueError('遊戲不存在')
      if not str(d.get('name','')).strip():raise ValueError('請輸入暱稱')
      password=str(d.get('password',''))[:64] if d.get('private') else ''
      if d.get('private') and not password:raise ValueError('請設定私人房密碼')
      code=str(random.randint(100000,999999))
      while code in rooms:code=str(random.randint(100000,999999))
-     rooms[code]={'players':[],'phase':'lobby','message':'等待玩家加入','votes':{},'turn':0,'deadline':0,'seconds':30,'targets':[],'used':[],'name':str(d.get('roomName','')).strip()[:40] or '歡樂派對房','password':password,'last':now,'game':d.get('game') if d.get('game') in ('avalon','soup')+chessnet.GAMES else 'undercover'}
+     rooms[code]={'players':[],'phase':'lobby','message':'等待玩家加入','votes':{},'turn':0,'deadline':0,'seconds':30,'targets':[],'used':[],'name':str(d.get('roomName','')).strip()[:40] or '歡樂派對房','password':password,'last':now,'game':d.get('game') if d.get('game') in ('avalon','soup','whitechapel')+chessnet.GAMES else 'undercover'}
     r=rooms.get(code)
+    if a=='create' and r and r['game']=='whitechapel':r.update(capacity=max(2,min(6,int(d.get('capacity',6)))),wc_mode='one' if d.get('gameMode')=='one' else 'four',assignment=d.get('assignment','random'))
     if not r:raise ValueError('找不到房間')
     if a=='join' and not secrets.compare_digest(str(d.get('password','')).encode(),r['password'].encode()):raise ValueError('房間密碼錯誤')
     if a in ('create','join'):
@@ -133,7 +135,7 @@ class H(SimpleHTTPRequestHandler):
      if r.get('game') in chessnet.GAMES:
       spectator=len(r['players'])>=2
       if len(r['players'])>=12:raise ValueError('房間已滿')
-     elif r['phase']!='lobby' or len(r['players'])>=(10 if r.get('game')=='avalon' else 12):raise ValueError('房間已滿或遊戲已開始')
+     elif r['phase']!='lobby' or len(r['players'])>=(r.get('capacity',6) if r.get('game')=='whitechapel' else 10 if r.get('game')=='avalon' else 12):raise ValueError('房間已滿或遊戲已開始')
      name=str(d.get('name','')).strip()[:20]
      if not name:raise ValueError('請輸入暱稱')
      token=secrets.token_urlsafe(24);r['players'].append({'id':secrets.token_hex(5),'token':token,'name':name,'alive':True,'role':'','word':'','avatar':d.get('avatar') if d.get('avatar') in avatars else avatars[0],'wins':0,'games':0,'seen':time.time(),'visitor':visitor,'spectator':spectator,'ready':False})
@@ -145,6 +147,10 @@ class H(SimpleHTTPRequestHandler):
     if r.get('ranked') and a=='leave' and r['phase']=='playing':
      r['escape']=p['uid'];chessnet.finish(r,-1 if r['players'][0] is p else 1)
      p['seen']=0;self.send_response(200);self.send_header('Content-Type','application/json');self.end_headers();self.wfile.write(b'{"left":true}');return
+    if r.get('game')=='whitechapel':
+     out=whitechapel.party_act(r,p,a,d,host,code,now);
+     if not r['players']:rooms.pop(code,None)
+     self.send_response(200);self.send_header('Content-Type','application/json; charset=utf-8');self.end_headers();self.wfile.write(json.dumps(out,ensure_ascii=False).encode());return
     if a in ('close_room','end_game','restart_game'):
      if not host:raise ValueError('只有房主可以管理房間')
      if a=='close_room':
