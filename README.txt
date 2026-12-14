@@ -71,3 +71,5 @@ V3.0.3 Alpha 4（部分規則更新，非正式版）
 Alpha 4.1 partial: chess insufficient material on local/server; Reversi skip/end regression tests. Other requested rules pending.
 
 Alpha 4.2: 西洋棋自選升變、75回合自動和棋初步實作。其餘特殊規則未完成；未驗證瀏覽器及75回合案例。
+
+Alpha 4.3: room list stable across unchanged polling; join feedback, nickname focus, chess script cache bust, no-store headers. Mobile device testing pending.
