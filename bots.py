@@ -14,7 +14,7 @@ def manage(r,a,d,host,now):
   r['players'].append(dict(id=secrets.token_hex(5),token=secrets.token_urlsafe(24),name=f'電腦玩家 {i}',avatar=f'turtle{(i-1)%12+1}',bot=True,level=level,role='',word='',alive=True,wins=0,games=0,seen=now))
 def decide(v,level):
  # Only the same view returned to a human player is used.
- me=v['me']; ids=[p['id'] for p in v['players']]; known={p['id'] for p in v['players'] if p['name'] in v['known']}; good=v['good']; role=v['role']; phase=v['phase']; skill=LEVELS.index(level)
+ me=v['me']; ids=[p['id'] for p in v['players']]; known=set(v['knownIds']); good=v['good']; role=v['role']; phase=v['phase']; skill=LEVELS.index(level)
  allies=known if not good else set(); enemies=known if role=='梅林' else set()
  if phase=='team' and v['leader']==me:
   others=[i for i in ids if i!=me];random.shuffle(others)

@@ -39,8 +39,11 @@ def act(r,p,a,d,host):
  elif a=='assassin':
   if r['phase']!='assassin' or p['role']!='刺客' or d.get('target') not in ids or d['target']==me:raise ValueError('無效刺殺')
   hit=next(q for q in ps if q['id']==d['target'])['role']=='梅林';end(not hit,'刺殺成功，邪惡獲勝' if hit else '刺殺失敗，正義獲勝')
- role=p['role']; known=[]
- if role=='梅林':known=[q['name'] for q in ps if q['role'] not in GOOD|{'莫德雷德'}]
- elif role=='派西維爾':known=[q['name'] for q in ps if q['role'] in {'梅林','莫甘娜'}]
- elif role and role not in GOOD|{'奧伯倫'}:known=[q['name'] for q in ps if q is not p and q['role'] not in GOOD|{'奧伯倫'}]
- return dict(code=d.get('code'),token=p['token'],game='avalon',name=r['name'],phase=r['phase'],message=r['message'],host=host,me=me,role=role,known=known,good=role in GOOD,leader=ids[r.get('leader',0)%n],results=r.get('results',[]),rejects=r.get('rejects',0),team=r.get('team',[]),needed=SIZES[n][min(4,len(r.get('results',[])))] if n in SIZES else 0,voted=me in r.get('ballots',{}),missionVoted=me in r.get('mission',{}),voteCount=len(r.get('ballots',{})),missionCount=len(r.get('mission',{})),lastBallots=r.get('lastBallots',{}),players=[dict(id=q['id'],name=q['name'],avatar=q['avatar'],wins=q['wins'],games=q['games'],bot=q.get('bot',False),level=q.get('level',''),role=q['role'] if r['phase']=='end' else '') for q in ps])
+ role=p['role']; visible=[]
+ if r['phase'] in ('team','approve','mission','assassin'):
+  if role=='梅林':visible=[q for q in ps if q['role'] not in GOOD|{'莫德雷德'}]
+  elif role=='派西維爾':visible=[q for q in ps if q['role'] in {'梅林','莫甘娜'}]
+  elif role and role not in GOOD|{'奧伯倫'}:visible=[q for q in ps if q is not p and q['role'] not in GOOD|{'奧伯倫'}]
+ known=[q['name'] for q in visible]
+ known_ids=[q['id'] for q in visible]
+ return dict(code=d.get('code'),token=p['token'],game='avalon',name=r['name'],phase=r['phase'],message=r['message'],host=host,me=me,role=role,known=known,knownIds=known_ids,good=role in GOOD,leader=ids[r.get('leader',0)%n],results=r.get('results',[]),rejects=r.get('rejects',0),team=r.get('team',[]),needed=SIZES[n][min(4,len(r.get('results',[])))] if n in SIZES else 0,voted=me in r.get('ballots',{}),missionVoted=me in r.get('mission',{}),voteCount=len(r.get('ballots',{})),missionCount=len(r.get('mission',{})),lastBallots=r.get('lastBallots',{}),players=[dict(id=q['id'],name=q['name'],avatar=q['avatar'],wins=q['wins'],games=q['games'],bot=q.get('bot',False),level=q.get('level',''),role=q['role'] if r['phase']=='end' else '') for q in ps])
