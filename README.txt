@@ -85,3 +85,5 @@ Alpha 4.7: 對戰雙側玩家卡、獨立計時、回合高亮、低時間提醒
 Alpha 4.8: compact viewport board, fullscreen, online result overlay, skip/review/rematch. Browser tests use simulated room data.
 
 Alpha 4.8.1：修正棋類專屬大廳左側首頁按鈕，返回八款遊戲封面；若有房間連線先確認離房。
+
+Alpha 4.8.2：大廳封面縮小，個人中心置頂，編輯視窗。棋類戰績僅本頁工作階段已取得的房間資料，非永久帳號戰績。
