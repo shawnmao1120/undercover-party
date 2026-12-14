@@ -61,7 +61,7 @@ def act(d):
    if target==t:return {'left':True}
  if a=='restart':
   if t!=r['host'] or not r['g'] or r['g']['phase']!='end':raise ValueError('僅房主可在結束後重開')
-  r.update(g=None,p=[],order=None,ready={k:k==r['host'] for k in m},choice={})
+  r.update(g=None,p=[],order=None,events=[],ready={k:k==r['host'] for k in m},choice={})
  order=r['order'] or list(m)
  role=order.index(t);g=r['g'];i=int(d.get('i',0));mode=d.get('mode','walk');
  if a=='start':
@@ -104,10 +104,22 @@ def act(d):
       elif not legal(r,i,mode):g['done'].append(i)
      else:raise ValueError('選擇搜查或逮捕')
    else:raise ValueError('不合法操作')
+   logs=r.setdefault('events',[])
+   if ph=='setup': message='完成一項秘密設定'
+   elif ph=='jack': message='完成秘密移動' if g['phase']!='jack' else '正在進行秘密移動'
+   elif ph=='deploy': message='部署警探至 '+x
+   elif ph=='crime': message='案發地點 '+x
+   elif a=='next': message='開始下一夜'
+   elif a=='pass': message='警探 '+str(i+1)+' 略過行動'
+   elif ph=='move': message='警探 '+str(i+1)+' 移動至 '+x
+   else: message='警探 '+str(i+1)+'：'+(g['result'] if g['phase']=='end' else g['note'])
+   logs.append(dict(name=m[t],message=message,time=now))
    if len(g['done'])==5 and g['phase'] in ('move','action'):
     g['phase']='action' if g['phase']=='move' else ('end' if g['turn']>=15 else 'jack');g['done']=[];g['checked']={}
     if g['phase']=='end':g['result']='警方勝利：超時'
-  ph=g['phase'];allowed=((role==0)==(ph in ('setup','crime','jack','nightEnd'))) and ph!='end'; view={k:v for k,v in g.items() if role==0 or k not in ('hide','jack','trail','targets','used','mid','coaches','alleys')};return dict(turnInfo=dict(active=allowed, actors=[m[r['order'][0]]] if ph in ('setup','crime','jack','nightEnd') else ([m[k] for k in r['order'][1:]] if ph!='end' else []), detectives=[dict(name=m[r['order'][1+x%(len(m)-1)]],done=x in g['done']) for x in range(5)]),players=list(m.values()),role=role,g=view,p=r['p'],legal=sorted(legal(r,i,mode)) if allowed and (ph not in ('move','action') or i in owned) and ph!='nightEnd' else [],owned=owned,room=dict(host=t==r['host'],chat=r['chat']))
+   if g['phase']!=ph:logs.append(dict(name='系統',message='進入 '+{'setup':'秘密設定','deploy':'警方部署','crime':'案發階段','jack':'傑克移動','move':'警方移動','action':'警方調查','nightEnd':'本夜結束','end':'遊戲結束'}[g['phase']],time=now))
+   r['events']=logs[-150:]
+  ph=g['phase'];allowed=((role==0)==(ph in ('setup','crime','jack','nightEnd'))) and ph!='end'; view={k:v for k,v in g.items() if role==0 or k not in ('hide','jack','trail','targets','used','mid','coaches','alleys')};return dict(events=r.get('events',[]), roster=[dict(slot=list(m).index(k),role='傑克' if k==r['order'][0] else '警探',active=(k==r['order'][0] if ph in ('setup','crime','jack','nightEnd') else k!=r['order'][0] and (ph=='deploy' or any(r['order'][1+x%(len(m)-1)]==k and x not in g['done'] for x in range(5))) if ph in ('deploy','move','action') else False)) for k in m],turnInfo=dict(active=allowed, actors=[m[r['order'][0]]] if ph in ('setup','crime','jack','nightEnd') else ([m[k] for k in r['order'][1:]] if ph!='end' else []), detectives=[dict(name=m[r['order'][1+x%(len(m)-1)]],done=x in g['done']) for x in range(5)]),players=list(m.values()),role=role,g=view,p=r['p'],legal=sorted(legal(r,i,mode)) if allowed and (ph not in ('move','action') or i in owned) and ph!='nightEnd' else [],owned=owned,room=dict(host=t==r['host'],chat=r['chat']))
  return dict(players=list(m.values()),role=role,g=None,p=[],legal=[],room=dict(name=r['name'],capacity=r['capacity'],mode=r['mode'],assignment=r['assignment'],host=t==r['host'],me=list(m).index(t),members=[dict(name=m[k],ready=r['ready'][k],host=k==r['host'],choice=r['choice'].get(k,False)) for k in m],chat=r['chat']))
 
 
