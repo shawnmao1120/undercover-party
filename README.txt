@@ -42,3 +42,5 @@ V2.8.2：阿瓦隆依伺服器授權的玩家 ID 顯示秘密辨識標記，包�
 V2.8.3：全寬房間、任務隊伍高亮與本人提醒、任務成員歷史、角色圖鑑及依人數配置預覽。基本模式仍包含派西維爾。更新全部檔案。
 
 V2.8.4：阿瓦隆單畫面、派遣表決歷史及否決盾牌。
+
+V2.8.5: adaptive larger Avalon cards, full-card selection and compact viewport layout.
