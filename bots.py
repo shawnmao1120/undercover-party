@@ -2,16 +2,17 @@ import random,secrets
 import avalon
 LEVELS=('簡單','普通','困難','專家')
 def manage(r,a,d,host,now):
- if not host or r['game']!='avalon' or r['phase'] not in ('lobby','end'):raise ValueError('僅阿瓦隆房主可在等待或結算時設定電腦')
+ if not host or r['phase'] not in ('lobby','end'):raise ValueError('僅房主可在等待或結算時設定電腦')
  level=d.get('level','普通')
  if level not in LEVELS:raise ValueError('無效難度')
  count=int(d.get('count',1))
- if not 0<=count<=10:raise ValueError('無效數量')
- if a=='bot_fill':count=max(0,5-len(r['players']))
- if len(r['players'])+count>10:raise ValueError('最多10人')
+ if not 0<=count<=12:raise ValueError('無效數量')
+ limit=10 if r['game']=='avalon' else 12
+ if a=='bot_fill':count=max(0,(2 if r['game']=='soup' else 5)-len(r['players']))
+ if len(r['players'])+count>limit:raise ValueError('房間已滿')
  for _ in range(count):
   names={p['name'] for p in r['players']};i=next(i for i in range(1,30) if f'電腦玩家 {i}' not in names)
-  r['players'].append(dict(id=secrets.token_hex(5),token=secrets.token_urlsafe(24),name=f'電腦玩家 {i}',avatar=f'turtle{(i-1)%12+1}',bot=True,level=level,role='',word='',alive=True,wins=0,games=0,seen=now))
+  r['players'].append(dict(id=secrets.token_hex(5),token=secrets.token_urlsafe(24),name=f'電腦玩家 {i}',avatar=f'a{random.randrange(60)}f{random.randrange(8)}',bot=True,level=level,role='',word='',alive=True,wins=0,games=0,seen=now))
 def decide(v,level):
  # Only the same view returned to a human player is used.
  me=v['me']; ids=[p['id'] for p in v['players']]; known=set(v['knownIds']); good=v['good']; role=v['role']; phase=v['phase']; skill=LEVELS.index(level)

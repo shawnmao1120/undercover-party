@@ -50,6 +50,6 @@ def act(r,p,a,d,host):
     if not t or len(s['log'])>=200:raise ValueError('提示空白或紀錄已滿')
     s['log'].append(dict(name='主持人提示',text=t,reply='提示'))
    elif a=='soup_finish':finish(r,'推理成功！' if d.get('solved') else '主持人公開答案')
- out=dict(game='soup',phase=r['phase'],name=r['name'],message=r['message'],deadline=r['deadline'],host=host,me=pid,players=[dict(id=q['id'],name=q['name'],avatar=q['avatar'],online=time.time()-q['seen']<12,wins=q['wins'],games=q['games']) for q in r['players']])
- if s:out['soup']={k:v for k,v in s.items() if k!='answer' or pid==s['master'] or r['phase']=='end'}
+ out=dict(game='soup',phase=r['phase'],name=r['name'],message=r['message'],deadline=r['deadline'],host=host,me=pid,players=[dict(id=q['id'],name=q['name'],avatar=q['avatar'],online=time.time()-q['seen']<12,bot=q.get('bot',False),wins=q['wins'],games=q['games']) for q in r['players']])
+ if s:out['soup']={k:v for k,v in s.items() if not k.startswith('_') and (k!='answer' or pid==s['master'] or r['phase']=='end')}
  return out

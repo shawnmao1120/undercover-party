@@ -1,5 +1,5 @@
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
-import avalon, chat, soup, bots
+import avalon, chat, soup, bots, localbots
 import json,random,secrets,threading,time,os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 rooms={}; visitors={}; lock=threading.Lock()
@@ -53,10 +53,13 @@ def advance(r,text='',reason='完成'):
  if r['turn']>=len(r['order']):vote_start(r)
  else:r['deadline']=time.time()+r['seconds']
 def update(r,now):
- if r.get('game')=='soup':soup.update(r,now);return
+ for q in r['players']:
+  if q.get('bot'):q['seen']=now
+ if r.get('game')=='soup':soup.update(r,now);localbots.soup_tick(r,now);return
  if r.get('game')=='avalon':bots.tick(r,now);return
+ localbots.undercover_tick(r,now,advance,settle)
  if r['players'] and now-r['players'][0]['seen']>=60:
-  q=next((q for q in r['players'] if now-q['seen']<30),None)
+  q=next((q for q in r['players'] if not q.get('bot') and now-q['seen']<30),None)
   if q:r['players'].remove(q);r['players'].insert(0,q)
  if r['phase']=='speak' and now>=r['deadline']:advance(r,reason='超時')
  elif r['phase']=='vote' and now>=r['deadline']:settle(r)
@@ -171,7 +174,7 @@ class H(SimpleHTTPRequestHandler):
      if target not in r['targets'] or target==p['id']:raise ValueError('不能投給自己或無效玩家')
      r['votes'][p['id']]=target
      if len(r['votes'])==len(r['targets']):settle(r)
-    out={k:v for k,v in r.items() if k not in ('players','votes','used','password','last','pool','ballots')};out.update(code=code,token=token,host=host,me=p['id'],word=p['word'],voted=p['id'] in r['votes'],voteCount=len(r['votes']),players=[{k:v for k,v in q.items() if k not in ('token','word','role','seen','visitor')}|{'online':time.time()-q['seen']<12}|({'role':q['role'],'word':q['word']} if r['phase'] in ('end','rest') else {}) for q in r['players']]); 
+    out={k:v for k,v in r.items() if k not in ('players','votes','used','password','last','pool','ballots','_bot_next')};out.update(code=code,token=token,host=host,me=p['id'],word=p['word'],voted=p['id'] in r['votes'],voteCount=len(r['votes']),players=[{k:v for k,v in q.items() if k not in ('token','word','role','seen','visitor')}|{'online':time.time()-q['seen']<12}|({'role':q['role'],'word':q['word']} if r['phase'] in ('end','rest') else {}) for q in r['players']]); 
     out['vote_status']=[dict(id=q['id'],name=q['name'],voted=q['id'] in r['votes'],online=time.time()-q['seen']<12) for q in r['players'] if q['alive']] if r['phase']=='vote' else []
     self.send_response(200)
   except Exception as e:out={'error':str(e)};self.send_response(400)
