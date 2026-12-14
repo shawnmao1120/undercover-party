@@ -140,6 +140,23 @@ def party_act(r,p,a,d,host,code,now):
  if engine and not engine['g']:
   R.pop(key,None);engine=None;r['phase']='lobby'
   for q in players:q['ready']=False
+ if a=='room_settings':
+  if not host or r['phase']!='lobby':raise ValueError('僅房主可在等待大廳修改設定')
+  cap=int(d.get('capacity',r['capacity']))
+  if not 2<=cap<=6 or cap<len(players):raise ValueError('人數上限須為2至6且不得低於現有人數')
+  mode=d.get('gameMode',r['wc_mode']); assignment=d.get('assignment',r['assignment'])
+  if mode not in ('one','four') or assignment not in ('random','host','free'):raise ValueError('無效設定')
+  name=str(d.get('roomName',r['name'])).strip()[:40]
+  if not name:raise ValueError('請輸入房名')
+  password=r['password']
+  if d.get('privacy')=='public':password=''
+  elif d.get('privacy')=='private':
+   password=str(d.get('password',''))[:64] or password
+   if not password:raise ValueError('請設定密碼')
+  changed=(cap,mode,assignment)!=(r['capacity'],r['wc_mode'],r['assignment'])
+  r.update(capacity=cap,wc_mode=mode,assignment=assignment,name=name,password=password)
+  if changed:
+   for q in players:q['ready']=False;q.pop('wc_choice',None)
  if a in ('ready','kick','transfer','choose','start'):
   if r['phase']!='lobby':raise ValueError('遊戲已開始')
   if a=='ready':p['ready']=bool(d.get('ready'))
@@ -159,4 +176,4 @@ def party_act(r,p,a,d,host,code,now):
    engine=R[key]={'members':{q['token']:q['name'] for q in players},'g':None,'p':[],'last':now,'host':t,'name':r['name'],'capacity':r['capacity'],'privacy':'private','password':'','mode':r['wc_mode'],'assignment':r['assignment'],'ready':{q['token']:True for q in players},'choice':{q['token']:q.get('wc_choice',False) for q in players},'chat':[],'order':None}
    act({'action':'wc_start','code':key,'token':t});r['phase']='playing'
  if engine and engine['g'] and engine['g']['phase']=='end':r['phase']='end'
- return dict(code=code,token=t,game='whitechapel',phase=r['phase'],name=r['name'],capacity=r['capacity'],mode=r['wc_mode'],assignment=r['assignment'],host=players[0] is p,me=p['id'],players=[dict(id=q['id'],name=q['name'],avatar=q['avatar'],ready=q['ready'] or q is players[0],choice=q.get('wc_choice',False),online=now-q['seen']<30) for q in players],wcCode=key if engine else None)
+ return dict(code=code,token=t,game='whitechapel',phase=r['phase'],name=r['name'],private=bool(r['password']),capacity=r['capacity'],mode=r['wc_mode'],assignment=r['assignment'],host=players[0] is p,me=p['id'],players=[dict(id=q['id'],name=q['name'],avatar=q['avatar'],ready=q['ready'] or q is players[0],choice=q.get('wc_choice',False),online=now-q['seen']<30) for q in players],wcCode=key if engine else None)
