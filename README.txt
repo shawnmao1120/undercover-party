@@ -77,3 +77,5 @@ Alpha 4.3: room list stable across unchanged polling; join feedback, nickname fo
 Alpha 4.4: chess lobby hides gallery, scrolls to room controls, explicit return button.
 
 Alpha 4.5: 五款棋類共用雙方準備卡、準備進度及開局按鈕狀態。
+
+Alpha 4.6: five chess room readiness cards, waiting board hidden, version/cache update. Browser rendering tested with simulated room states, not live multiplayer.
