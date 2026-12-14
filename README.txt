@@ -54,3 +54,7 @@ V2.9.0: 新大廳、三款向量封面、60款向量頭像與8款外框。需同
 V2.9.1：三款內嵌 WebP 封面，新增 localbots.py（必須一併部署）。臥底描述庫目前僅六個詞語有專屬提示，其餘使用通用描述。海龜湯主持採關鍵字判斷，可能誤判；推理電腦使用通用問題，非完整推理 AI。四難度尚未完整差異化。海龜湯自訂題仍由真人主持。保留原有遊戲引擎。
 
 V3.0.0 preview: 5 new local board games (human on same device or basic bot), original WebP covers, lobby layout and leave cleanup, 1928 unique word pairs and 349 additional clue entries. Not a full release: no online chess rooms/spectators, no full chess special rules (castling/en passant/underpromotion), no full Xiangqi repetition or Gomoku forbidden moves, Go area scoring without dead-stone agreement, no replay/theme/audio. Difficulty levels 1–3 use similar heuristics. Browser DOM smoke test with mocked network passed board initialization and Gomoku win; live browser HTTP blocked by environment. Deploy all files together, including chess.js and clues.json. Existing server start command unchanged.
+
+V3.0.1：修正棋盤寬度與列高，手機自適應，圍棋以外隱藏尺寸選單。仍為預覽版，其他功能限制不變。
+
+V3.0.2: 棋盤 CSS 材質、SVG 西洋棋、五種主題、落子及翻棋動畫、合成音效、最後一手。原有規則限制不變。
