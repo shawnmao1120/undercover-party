@@ -1,5 +1,5 @@
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
-import avalon, chat, whitechapel
+import avalon, chat, soup
 import json,random,secrets,threading,time,os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 rooms={}; visitors={}; lock=threading.Lock()
@@ -53,7 +53,7 @@ def advance(r,text='',reason='完成'):
  if r['turn']>=len(r['order']):vote_start(r)
  else:r['deadline']=time.time()+r['seconds']
 def update(r,now):
- if r.get('game')=='whitechapel':whitechapel.update(r,now);return
+ if r.get('game')=='soup':soup.update(r,now);return
  if r.get('game')=='avalon':return
  if r['players'] and now-r['players'][0]['seen']>=60:
   q=next((q for q in r['players'] if now-q['seen']<30),None)
@@ -106,20 +106,19 @@ class H(SimpleHTTPRequestHandler):
      out['roster']=roster
      self.send_response(200);self.send_header("Content-Type","application/json; charset=utf-8");self.end_headers();self.wfile.write(json.dumps(out,ensure_ascii=False).encode());return
     if a=='create':
-     if d.get('game')=='whitechapel':raise ValueError('白教堂血案測試中，暫停開放')
+     if d.get('game','undercover') not in ('undercover','avalon','soup'):raise ValueError('遊戲不存在')
      if not str(d.get('name','')).strip():raise ValueError('請輸入暱稱')
      password=str(d.get('password',''))[:64] if d.get('private') else ''
      if d.get('private') and not password:raise ValueError('請設定私人房密碼')
      code=str(random.randint(100000,999999))
      while code in rooms:code=str(random.randint(100000,999999))
-     rooms[code]={'players':[],'phase':'lobby','message':'等待玩家加入','votes':{},'turn':0,'deadline':0,'seconds':30,'targets':[],'used':[],'name':str(d.get('roomName','')).strip()[:40] or '歡樂派對房','password':password,'last':now,'game':d.get('game') if d.get('game') in ('avalon','whitechapel') else 'undercover'}
+     rooms[code]={'players':[],'phase':'lobby','message':'等待玩家加入','votes':{},'turn':0,'deadline':0,'seconds':30,'targets':[],'used':[],'name':str(d.get('roomName','')).strip()[:40] or '歡樂派對房','password':password,'last':now,'game':d.get('game') if d.get('game') in ('avalon','soup') else 'undercover'}
     r=rooms.get(code)
     if not r:raise ValueError('找不到房間')
-    if r.get('game')=='whitechapel' and a not in ('leave','close_room'):raise ValueError('白教堂血案測試中，暫停開放')
     if a=='join' and not secrets.compare_digest(str(d.get('password','')).encode(),r['password'].encode()):raise ValueError('房間密碼錯誤')
     if a in ('create','join'):
-     spectator=r.get('game')=='whitechapel' and a=='join' and (r['phase']!='lobby' or bool(d.get('spectator')))
-     if (not spectator and (r['phase']!='lobby' or len([q for q in r['players'] if not q.get('spectator')])>=(6 if r.get('game')=='whitechapel' else 10 if r.get('game')=='avalon' else 12))) or (spectator and len(r['players'])>=16):raise ValueError('房間已滿或遊戲已開始')
+     spectator=False
+     if r['phase']!='lobby' or len(r['players'])>=(10 if r.get('game')=='avalon' else 12):raise ValueError('房間已滿或遊戲已開始')
      name=str(d.get('name','')).strip()[:20]
      if not name:raise ValueError('請輸入暱稱')
      token=secrets.token_urlsafe(24);r['players'].append({'id':secrets.token_hex(5),'token':token,'name':name,'alive':True,'role':'','word':'','avatar':d.get('avatar') if d.get('avatar') in avatars else avatars[0],'wins':0,'games':0,'seen':time.time(),'visitor':visitor,'spectator':spectator})
@@ -142,12 +141,8 @@ class H(SimpleHTTPRequestHandler):
     if a=='kick':
      if not host or r['phase'] not in ('lobby','end'):raise ValueError('只能在大廳或結算踢除玩家')
      r['players']=[q for q in r['players'] if q is p or q['id']!=d.get('target')]
-    if r.get('game')=='whitechapel':
-     if now-r['players'][0]['seen']>60:
-      replacement=next((q for q in r['players'] if not q.get('spectator') and now-q['seen']<30),None)
-      if replacement:r['players'].remove(replacement);r['players'].insert(0,replacement)
-     host=p is r['players'][0]
-     out=whitechapel.act(r,p,a,d,host);out.update(code=code,token=token);self.send_response(200);self.send_header('Content-Type','application/json; charset=utf-8');self.end_headers();self.wfile.write(json.dumps(out,ensure_ascii=False).encode());return
+    if r.get('game')=='soup':
+     out=soup.act(r,p,a,d,host);out.update(code=code,token=token);self.send_response(200);self.send_header('Content-Type','application/json; charset=utf-8');self.end_headers();self.wfile.write(json.dumps(out,ensure_ascii=False).encode());return
     if r.get('game')=='avalon':
      d['code']=code;out=avalon.act(r,p,a,d,host);self.send_response(200);self.send_header('Content-Type','application/json; charset=utf-8');self.end_headers();self.wfile.write(json.dumps(out,ensure_ascii=False).encode());return
     update(r,now)
