@@ -1,5 +1,5 @@
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
-import avalon, chat, soup, bots, localbots
+import chessnet, avalon, chat, soup, bots, localbots
 import json,random,secrets,threading,time,os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 rooms={}; visitors={}; lock=threading.Lock()
@@ -53,6 +53,7 @@ def advance(r,text='',reason='完成'):
  if r['turn']>=len(r['order']):vote_start(r)
  else:r['deadline']=time.time()+r['seconds']
 def update(r,now):
+ if r.get('game') in chessnet.GAMES:return
  for q in r['players']:
   if q.get('bot'):q['seen']=now
  if r.get('game')=='soup':soup.update(r,now);localbots.soup_tick(r,now);return
@@ -109,19 +110,22 @@ class H(SimpleHTTPRequestHandler):
      out['roster']=roster
      self.send_response(200);self.send_header("Content-Type","application/json; charset=utf-8");self.end_headers();self.wfile.write(json.dumps(out,ensure_ascii=False).encode());return
     if a=='create':
-     if d.get('game','undercover') not in ('undercover','avalon','soup'):raise ValueError('遊戲不存在')
+     if d.get('game','undercover') not in ('undercover','avalon','soup')+chessnet.GAMES:raise ValueError('遊戲不存在')
      if not str(d.get('name','')).strip():raise ValueError('請輸入暱稱')
      password=str(d.get('password',''))[:64] if d.get('private') else ''
      if d.get('private') and not password:raise ValueError('請設定私人房密碼')
      code=str(random.randint(100000,999999))
      while code in rooms:code=str(random.randint(100000,999999))
-     rooms[code]={'players':[],'phase':'lobby','message':'等待玩家加入','votes':{},'turn':0,'deadline':0,'seconds':30,'targets':[],'used':[],'name':str(d.get('roomName','')).strip()[:40] or '歡樂派對房','password':password,'last':now,'game':d.get('game') if d.get('game') in ('avalon','soup') else 'undercover'}
+     rooms[code]={'players':[],'phase':'lobby','message':'等待玩家加入','votes':{},'turn':0,'deadline':0,'seconds':30,'targets':[],'used':[],'name':str(d.get('roomName','')).strip()[:40] or '歡樂派對房','password':password,'last':now,'game':d.get('game') if d.get('game') in ('avalon','soup')+chessnet.GAMES else 'undercover'}
     r=rooms.get(code)
     if not r:raise ValueError('找不到房間')
     if a=='join' and not secrets.compare_digest(str(d.get('password','')).encode(),r['password'].encode()):raise ValueError('房間密碼錯誤')
     if a in ('create','join'):
      spectator=False
-     if r['phase']!='lobby' or len(r['players'])>=(10 if r.get('game')=='avalon' else 12):raise ValueError('房間已滿或遊戲已開始')
+     if r.get('game') in chessnet.GAMES:
+      spectator=len(r['players'])>=2
+      if len(r['players'])>=12:raise ValueError('房間已滿')
+     elif r['phase']!='lobby' or len(r['players'])>=(10 if r.get('game')=='avalon' else 12):raise ValueError('房間已滿或遊戲已開始')
      name=str(d.get('name','')).strip()[:20]
      if not name:raise ValueError('請輸入暱稱')
      token=secrets.token_urlsafe(24);r['players'].append({'id':secrets.token_hex(5),'token':token,'name':name,'alive':True,'role':'','word':'','avatar':d.get('avatar') if d.get('avatar') in avatars else avatars[0],'wins':0,'games':0,'seen':time.time(),'visitor':visitor,'spectator':spectator})
@@ -141,6 +145,8 @@ class H(SimpleHTTPRequestHandler):
       q=next((q for q in r['players'] if not q.get('spectator') and not q.get('bot')),None)
       if q:r['players'].remove(q);r['players'].insert(0,q)
      self.send_response(200);self.send_header('Content-Type','application/json');self.end_headers();self.wfile.write(b'{"left":true}');return
+    if r.get('game') in chessnet.GAMES:
+     out=chessnet.act(r,p,a,d,host);out.update(code=code,token=token);self.send_response(200);self.send_header('Content-Type','application/json; charset=utf-8');self.end_headers();self.wfile.write(json.dumps(out,ensure_ascii=False).encode());return
     if a in ('bot_add','bot_fill'):bots.manage(r,a,d,host,now)
     if a=='kick':
      if not host or r['phase'] not in ('lobby','end'):raise ValueError('只能在大廳或結算踢除玩家')
