@@ -74,6 +74,10 @@ def insufficient(b):
  pieces=[(i,abs(p)) for i,p in enumerate(b) if p and abs(p)!=6]
  return not pieces or len(pieces)==1 and pieces[0][1] in (2,3) or all(k==3 for i,k in pieces) and len({(i%8+i//8)%2 for i,k in pieces})==1
 def finish(r,c):
+ if r['phase']=='end':return
+ if r.get('ranked'):
+  import ranked
+  ranked.settle(r,c,r.get('escape'))
  r.update(phase='end',result='和棋' if not c else ('先手' if c==1 else '後手')+'獲勝')
  for i,p in enumerate(r['players'][:2]):p['games']+=1;p['wins']+=int(c==(1 if i==0 else -1))
 def move(r,m,promotion=5):
@@ -137,11 +141,14 @@ def tick(r,now):
   r['clock'][i]=max(0,r['clock'][i]-(stamp-r['stamp']));r['stamp']=stamp
   if not r['clock'][i]:finish(r,-r['turn']);r['rev']+=1;return
  gone=[i for i,p in enumerate(r['players'][:2]) if now-p['seen']>=60]
- if gone:finish(r,0 if len(gone)==2 else (-1 if gone[0]==0 else 1));r['rev']+=1
+ if gone:
+  if r.get('ranked') and len(gone)==1:r['escape']=r['players'][gone[0]]['uid']
+  finish(r,0 if len(gone)==2 else (-1 if gone[0]==0 else 1));r['rev']+=1
 
 def act(r,p,a,d,host):
  tick(r,time.time())
  seat=r['players'].index(p);c=1 if seat==0 else -1
+ if r.get('ranked') and a=='ch_request' and d.get('type')=='undo':raise ValueError('排位禁止悔棋')
  if a=='ch_ready':
   if seat>=2 or r['phase']=='playing':raise ValueError('不能準備')
   p['ready']=not p.get('ready',False)
@@ -175,4 +182,4 @@ def act(r,p,a,d,host):
      z=r['history'].pop();r.update(board=z['b'],turn=z['t'],passes=z['passes'],lastmove=z['last'])
    r['request']=None
   r['rev']+=1
- return {k:r[k] for k in ('game','name','phase','board','w','h','turn','history','passes','result','lastmove','request','rev','clock','minutes') if k in r}|{'me':p['id'],'host':host,'swap':r.get('swap',False),'players':[{'id':q['id'],'name':q['name'],'ready':q.get('ready',False),'wins':q['wins'],'games':q['games'],'online':time.time()-q['seen']<12,'reconnect':max(0,60-int(time.time()-q['seen']))} for q in r['players']]}
+ return {k:r[k] for k in ('game','name','phase','board','w','h','turn','history','passes','result','lastmove','request','rev','clock','minutes','ranked','rankResult') if k in r}|{'me':p['id'],'host':host,'swap':r.get('swap',False),'players':[{'id':q['id'],'name':q['name'],'ready':q.get('ready',False),'wins':q['wins'],'games':q['games'],'online':time.time()-q['seen']<12,'reconnect':max(0,60-int(time.time()-q['seen']))} for q in r['players']]}

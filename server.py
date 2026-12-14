@@ -1,5 +1,5 @@
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
-import chessnet, avalon, chat, soup, bots, localbots
+import ranked, chessnet, avalon, chat, soup, bots, localbots
 import json,random,secrets,threading,time,os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 rooms={}; visitors={}; lock=threading.Lock()
@@ -96,11 +96,13 @@ class H(SimpleHTTPRequestHandler):
       profile['avatar']=d.get('avatar') if d.get('avatar') in avatars else avatars[0]
     for k in list(rooms):
      if now-rooms[k].get("last",now)>1800:del rooms[k]
+    if a.startswith('rank_'):
+     out=ranked.action(a,d,rooms,now);self.send_response(200);self.send_header('Content-Type','application/json');self.end_headers();self.wfile.write(json.dumps(out,ensure_ascii=False).encode());return
     if a.startswith('chat_'):
      out=chat.act(a,d,rooms,visitors,now)
      self.send_response(200);self.send_header('Content-Type','application/json; charset=utf-8');self.end_headers();self.wfile.write(json.dumps(out,ensure_ascii=False).encode());return
     if a=="list":
-     out={"online":len(visitors),"rooms":[{"code":k,"name":v["name"],"private":bool(v["password"]),"host":v["players"][0]["name"],"count":len(v["players"]),"phase":v["phase"],"game":v.get("game","undercover")} for k,v in rooms.items() if v["players"]]}
+     out={"online":len(visitors),"rooms":[{"code":k,"name":v["name"],"private":bool(v["password"]),"host":v["players"][0]["name"],"count":len(v["players"]),"phase":v["phase"],"game":v.get("game","undercover")} for k,v in rooms.items() if v["players"] and not v.get('ranked')]}
      roster=[]
      for vid,profile in visitors.items():
       item={'id':profile.setdefault('public_id',secrets.token_hex(12)),'self':vid==visitor,'name':profile['name'] or '匿名訪客','avatar':profile['avatar'],'status':'大廳中','room':None,'join':None}
@@ -136,11 +138,17 @@ class H(SimpleHTTPRequestHandler):
     if not p or p.get('bot'):raise ValueError('請重新加入')
     if r.get('game') in chessnet.GAMES:chessnet.tick(r,now)
     p['visitor']=visitor;host=p['id']==r.get('ch_host',r['players'][0]['id']);p['seen']=time.time();r['last']=now
+    if r.get('ranked') and a in ('close_room','end_game','restart_game','start','ch_swap','ch_ready'):raise ValueError('排位不允許此操作')
+    if r.get('ranked') and a=='leave' and r['phase']=='playing':
+     r['escape']=p['uid'];chessnet.finish(r,-1 if r['players'][0] is p else 1)
+     p['seen']=0;self.send_response(200);self.send_header('Content-Type','application/json');self.end_headers();self.wfile.write(b'{"left":true}');return
     if a in ('close_room','end_game','restart_game'):
      if not host:raise ValueError('只有房主可以管理房間')
      if a=='close_room':
       del rooms[code];self.send_response(200);self.send_header('Content-Type','application/json');self.end_headers();self.wfile.write(b'{"left":true}');return
      reset_room(r,'房主提前結束遊戲' if a=='end_game' else '房主重置遊戲，請重新開始')
+    if a=='leave' and r.get('ranked'):
+     self.send_response(200);self.send_header('Content-Type','application/json');self.end_headers();self.wfile.write(b'{"left":true}');return
     if a=='leave':
      if r.get('game') in chessnet.GAMES and not p.get('spectator'):
       r['phase']='lobby';r['board']=[];r['rev']=r.get('rev',0)+1
