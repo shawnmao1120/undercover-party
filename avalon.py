@@ -1,4 +1,4 @@
-import random
+import random, uuid
 GOOD={'梅林','派西維爾','忠臣'}
 SIZES={5:[2,3,2,3,3],6:[2,3,4,3,4],7:[2,3,3,4,4],8:[3,4,4,5,5],9:[3,4,4,5,5],10:[3,4,4,5,5]}
 def role_config(n,basic=False):
@@ -16,7 +16,7 @@ def act(r,p,a,d,host):
   if not host or r['phase'] not in ('lobby','end') or n not in SIZES:raise ValueError('需房主及5～10人')
   roles=role_config(n,d.get('basic',False));random.shuffle(roles)
   for q,role in zip(ps,roles):q.update(role=role,word='',alive=True)
-  r.update(phase='team',leader=random.randrange(n),results=[],rejects=0,team=[],ballots={},mission={},lastBallots={},message='隊長選擇任務成員')
+  r.update(phase='team',leader=random.randrange(n),results=[],rejects=0,team=[],ballots={},mission={},lastBallots={},approvalHistory=[],roundId=uuid.uuid4().hex,message='隊長選擇任務成員')
  elif a=='team':
   if r['phase']!='team' or me!=ids[r['leader']]:raise ValueError('只有隊長可組隊')
   team=d.get('team',[])
@@ -27,6 +27,7 @@ def act(r,p,a,d,host):
   r['ballots'][me]=d['yes']
   if len(r['ballots'])==n:
    r['lastBallots']=r['ballots'].copy()
+   r.setdefault('approvalHistory',[]).append(dict(round=len(r['results'])+1,team=list(r['team']),votes=r['lastBallots'].copy(),passed=sum(r['ballots'].values())>n/2,rejects=0 if sum(r['ballots'].values())>n/2 else r['rejects']+1))
    if sum(r['ballots'].values())>n/2:r.update(phase='mission',mission={},rejects=0,message='任務成員秘密投票')
    else:
     r['rejects']+=1;r['leader']=(r['leader']+1)%n
@@ -50,4 +51,4 @@ def act(r,p,a,d,host):
   elif role and role not in GOOD|{'奧伯倫'}:visible=[q for q in ps if q is not p and q['role'] not in GOOD|{'奧伯倫'}]
  known=[q['name'] for q in visible]
  known_ids=[q['id'] for q in visible]
- return dict(code=d.get('code'),token=p['token'],game='avalon',name=r['name'],phase=r['phase'],message=r['message'],host=host,me=me,role=role,known=known,knownIds=known_ids,rolePreview={mode:role_config(n,mode=='basic') for mode in ('basic','full')} if n in SIZES else {},good=role in GOOD,leader=ids[r.get('leader',0)%n],results=r.get('results',[]),rejects=r.get('rejects',0),team=r.get('team',[]),needed=SIZES[n][min(4,len(r.get('results',[])))] if n in SIZES else 0,voted=me in r.get('ballots',{}),missionVoted=me in r.get('mission',{}),voteCount=len(r.get('ballots',{})),missionCount=len(r.get('mission',{})),lastBallots=r.get('lastBallots',{}),players=[dict(id=q['id'],name=q['name'],avatar=q['avatar'],wins=q['wins'],games=q['games'],bot=q.get('bot',False),level=q.get('level',''),role=q['role'] if r['phase']=='end' else '') for q in ps])
+ return dict(code=d.get('code'),token=p['token'],game='avalon',name=r['name'],phase=r['phase'],message=r['message'],host=host,me=me,role=role,known=known,knownIds=known_ids,rolePreview={mode:role_config(n,mode=='basic') for mode in ('basic','full')} if n in SIZES else {},good=role in GOOD,leader=ids[r.get('leader',0)%n],results=r.get('results',[]),rejects=r.get('rejects',0),team=r.get('team',[]),needed=SIZES[n][min(4,len(r.get('results',[])))] if n in SIZES else 0,voted=me in r.get('ballots',{}),missionVoted=me in r.get('mission',{}),voteCount=len(r.get('ballots',{})),missionCount=len(r.get('mission',{})),lastBallots=r.get('lastBallots',{}),approvalHistory=r.get('approvalHistory',[]),roundId=r.get('roundId',''),votedIds=list(r.get('ballots',{})) if r['phase']=='approve' else [],players=[dict(id=q['id'],name=q['name'],avatar=q['avatar'],wins=q['wins'],games=q['games'],bot=q.get('bot',False),level=q.get('level',''),role=q['role'] if r['phase']=='end' else '') for q in ps])
