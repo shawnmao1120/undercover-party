@@ -60,3 +60,14 @@ V3.0.1：修正棋盤寬度與列高，手機自適應，圍棋以外隱藏尺�
 V3.0.2: 棋盤 CSS 材質、SVG 西洋棋、五種主題、落子及翻棋動畫、合成音效、最後一手。原有規則限制不變。
 
 V3.0.3-alpha1: 真人連線開發預覽。基本伺服器棋規、房號加入、觀戰、悔棋和棋申請。尚未完成計時、重連寬限、完整特殊規則、瀏覽器連線驗證及動畫。請勿取代正式站。
+
+V3.0.3 Alpha 2: server clocks, 60-second disconnect adjudication, online status and move animation. HTTP and rule smoke tests only.
+
+Alpha 3: chess lobby lists, ready, public invitations, room chat, swap and rematch. Browser localhost blocked; HTTP test unavailable; module tests only. Private invitations require manual password.
+
+V3.0.3 Alpha 4（部分規則更新，非正式版）
+新增本機與伺服器西洋棋王車易位、吃過路兵；象棋三次重複局面暫判和棋（非正式長將長捉規則）。拒絕無歷史悔棋及非布林同意；線上非當前玩家不能送出落子。尚未完成禁手、死子確認、升變選擇、完整和棋規則、連線整合複測。執行 python test_alpha4.py 可重現基本伺服器規則測試。
+
+Alpha 4.1 partial: chess insufficient material on local/server; Reversi skip/end regression tests. Other requested rules pending.
+
+Alpha 4.2: 西洋棋自選升變、75回合自動和棋初步實作。其餘特殊規則未完成；未驗證瀏覽器及75回合案例。

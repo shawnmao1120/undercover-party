@@ -53,7 +53,7 @@ def advance(r,text='',reason='完成'):
  if r['turn']>=len(r['order']):vote_start(r)
  else:r['deadline']=time.time()+r['seconds']
 def update(r,now):
- if r.get('game') in chessnet.GAMES:return
+ if r.get('game') in chessnet.GAMES:chessnet.tick(r,now);return
  for q in r['players']:
   if q.get('bot'):q['seen']=now
  if r.get('game')=='soup':soup.update(r,now);localbots.soup_tick(r,now);return
@@ -128,22 +128,29 @@ class H(SimpleHTTPRequestHandler):
      elif r['phase']!='lobby' or len(r['players'])>=(10 if r.get('game')=='avalon' else 12):raise ValueError('房間已滿或遊戲已開始')
      name=str(d.get('name','')).strip()[:20]
      if not name:raise ValueError('請輸入暱稱')
-     token=secrets.token_urlsafe(24);r['players'].append({'id':secrets.token_hex(5),'token':token,'name':name,'alive':True,'role':'','word':'','avatar':d.get('avatar') if d.get('avatar') in avatars else avatars[0],'wins':0,'games':0,'seen':time.time(),'visitor':visitor,'spectator':spectator})
+     token=secrets.token_urlsafe(24);r['players'].append({'id':secrets.token_hex(5),'token':token,'name':name,'alive':True,'role':'','word':'','avatar':d.get('avatar') if d.get('avatar') in avatars else avatars[0],'wins':0,'games':0,'seen':time.time(),'visitor':visitor,'spectator':spectator,'ready':False})
     p=next((p for p in r['players'] if p['token']==token),None)
     if not p or p.get('bot'):raise ValueError('請重新加入')
-    p['visitor']=visitor;host=p is r['players'][0];p['seen']=time.time();r['last']=now
+    if r.get('game') in chessnet.GAMES:chessnet.tick(r,now)
+    p['visitor']=visitor;host=p['id']==r.get('ch_host',r['players'][0]['id']);p['seen']=time.time();r['last']=now
     if a in ('close_room','end_game','restart_game'):
      if not host:raise ValueError('只有房主可以管理房間')
      if a=='close_room':
       del rooms[code];self.send_response(200);self.send_header('Content-Type','application/json');self.end_headers();self.wfile.write(b'{"left":true}');return
      reset_room(r,'房主提前結束遊戲' if a=='end_game' else '房主重置遊戲，請重新開始')
     if a=='leave':
-     if r['phase'] not in ('lobby','end') and not p.get('spectator'):reset_room(r,p['name']+' 離開，本局取消，不計勝負')
+     if r.get('game') in chessnet.GAMES and not p.get('spectator'):
+      r['phase']='lobby';r['board']=[];r['rev']=r.get('rev',0)+1
+      for q in r['players']:q['ready']=False
+     elif r['phase'] not in ('lobby','end') and not p.get('spectator'):reset_room(r,p['name']+' 離開，本局取消，不計勝負')
      r['players'].remove(p)
      if not any(not q.get('bot') for q in r['players']):del rooms[code]
      elif r['players'][0].get('spectator') or r['players'][0].get('bot'):
       q=next((q for q in r['players'] if not q.get('spectator') and not q.get('bot')),None)
       if q:r['players'].remove(q);r['players'].insert(0,q)
+     if r.get('game') in chessnet.GAMES:
+      if r['players'] and r.get('ch_host')==p['id']:r['ch_host']=r['players'][0]['id']
+      for i,q in enumerate(r['players']):q['spectator']=i>=2
      self.send_response(200);self.send_header('Content-Type','application/json');self.end_headers();self.wfile.write(b'{"left":true}');return
     if r.get('game') in chessnet.GAMES:
      out=chessnet.act(r,p,a,d,host);out.update(code=code,token=token);self.send_response(200);self.send_header('Content-Type','application/json; charset=utf-8');self.end_headers();self.wfile.write(json.dumps(out,ensure_ascii=False).encode());return

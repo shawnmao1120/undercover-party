@@ -7,10 +7,10 @@ def act(a,d,rooms,visitors,now):
  v=d.get('visitor'); profile=visitors.get(v)
  if not profile:raise ValueError('請先連線')
  uid=profile.setdefault('public_id',secrets.token_hex(12)); room=rooms.get(d.get('code')); p=next((q for q in room['players'] if q['token']==d.get('token') and q.get('visitor')==v),None) if room else None
- active=bool(p and room['phase'] not in ('lobby','end')); dead=bool(active and room.get('game')!='avalon' and not p['alive'])
+ active=bool(p and room.get('game') not in ('gomoku','go','xiangqi','chess','reversi') and room['phase'] not in ('lobby','end')); dead=bool(active and room.get('game')!='avalon' and not p['alive'])
  # Also enforce restrictions when a client omits room credentials.
  for rr in rooms.values():
-  if rr['phase'] not in ('lobby','end') and any(q.get('visitor')==v for q in rr['players']):active=True
+  if rr.get('game') not in ('gomoku','go','xiangqi','chess','reversi') and rr['phase'] not in ('lobby','end') and any(q.get('visitor')==v for q in rr['players']):active=True
  scope=d.get('scope','global'); target=d.get('target'); code=d.get('code'); blocked=blocks.setdefault(uid,set()); admin=bool(os.environ.get('CHAT_ADMIN_KEY')) and secrets.compare_digest(str(d.get('key','')),os.environ['CHAT_ADMIN_KEY'])
  if a=='chat_block':
   if target in blocked:blocked.remove(target)
