@@ -1,64 +1,83 @@
-import random,time,json
-MAPS=json.load(open('whitechapel_maps.json',encoding='utf8'))
-def update(r,now):
- if r['phase']!='investigate':return
- w=r['wc']; mystery=next((p for p in r['players'] if p['id']==w['mystery']),None)
- if not mystery or now-mystery['seen']>=120:finish(r,'警探');return
- if now-mystery['seen']>=30:
-  if not w.get('paused'):w['paused']=now
-  return
- if w.get('paused'):r['deadline']+=now-w.pop('paused')
- if now>=r['deadline']:advance(r,now)
-def advance(r,now):
- w=r['wc'];w['history'].append({'night':w['night'],'round':w['round'],'clues':list(w['clues']),'pieces':list(w['pieces'])});w['done']=[]
- if w['round']>=w['limit']:
-  if w['night']>=w['nights']: finish(r,'神秘人');return
-  w['night']+=1;w['round']=1;w['secret']=random.randrange(1,w['size']+1);w['clues']=[]
- else:w['round']+=1
- r['deadline']=now+w['seconds']
-def finish(r,winner):
- w=r['wc'];w['winner']=winner;r['phase']='end';r['message']=winner+'獲勝'
- for p in r['players']:
-  if p.get('spectator'):continue
-  p['games']+=1;p['wins']+=int((p['id']==w['mystery'])==(winner=='神秘人'))
- w['awards']={q['name']:('暗夜之王' if q['id']==w['mystery'] else '神探') for q in r['players'] if not q.get('spectator') and ((q['id']==w['mystery'])==(winner=='神秘人'))}
-def act(r,p,a,d,host):
- now=time.time();update(r,now)
- if a=='start':
-  if not host or r['phase'] not in ('lobby','end'):raise ValueError('無法開始')
-  ps=[q for q in r['players'] if not q.get('spectator')]
-  if not 2<=len(ps)<=6:raise ValueError('需要2至6人')
-  size=int(d.get('size',195));size=size if size in (60,120,195) else 195
-  difficulty=d.get('difficulty','classic');limit={'easy':12,'classic':15,'expert':15}.get(difficulty,15)
-  r['wc']=dict(size=size,nights=max(1,min(4,int(d.get('nights',4)))),seconds=max(30,min(120,int(d.get('seconds',60)))),limit=limit,night=1,round=1,mystery=random.choice(ps)['id'],secret=random.randrange(1,size+1),clues=[],done=[],marks={},private={},history=[],chat=[],winner='',difficulty=difficulty,pieces=[1,2,3,4,5],awards={})
-  r['phase']='investigate';r['deadline']=now+r['wc']['seconds'];r['message']='虛構棋盤線索調查'
- w=r.get('wc'); detective=bool(w and p['id']!=w['mystery'] and not p.get('spectator'))
- if a.startswith('wc_') and r['phase']=='investigate':
-  if not detective:raise ValueError('僅警探可操作')
-  node=int(d.get('node',1));
-  if not 1<=node<=w['size']:raise ValueError('無效節點')
-  if a=='wc_move':
-   if p['id'] in w['done']:raise ValueError('本輪已操作')
-   piece=int(d.get('piece',0))
-   if not 0<=piece<5:raise ValueError('無效棋子')
-   detectives=[q for q in r['players'] if q['id']!=w['mystery'] and not q.get('spectator') and now-q['seen']<30]
-   if detectives and detectives[piece%len(detectives)]['id']!=p['id']:raise ValueError('非你的棋子')
-   w['pieces'][piece]=node
-   w['done'].append(p['id'])
-   if all(q['id'] in w['done'] for q in detectives):advance(r,now)
-  elif a=='wc_mark':
-   marks=w['private'].setdefault(p['id'],{}) if d.get('private') else w['marks'];key=str(node);marks.pop(key) if key in marks else marks.update({key:p['name']})
-  elif a=='wc_chat':
-   msg=str(d.get('text','')).strip()[:300]
-   if msg:w['chat'].append({'name':p['name'],'text':msg});w['chat']=w['chat'][-100:]
-  elif a in ('wc_clue','wc_guess','wc_pass'):
-   if p['id'] in w['done']:raise ValueError('本輪已操作')
-   if a=='wc_guess' and node==w['secret']:finish(r,'警探')
-   elif a=='wc_clue':w['clues'].append({'node':node,'result':('相同區段' if (node-1)//10==(w['secret']-1)//10 else '不同區段') if w['difficulty']=='easy' else ('相同奇偶' if node%2==w['secret']%2 else '不同奇偶') if w['difficulty']=='classic' else ('相同尾數' if node%10==w['secret']%10 else '不同尾數')})
-   w['done'].append(p['id'])
-   if r['phase']=='investigate' and all(q['id'] in w['done'] for q in r['players'] if q['id']!=w['mystery'] and not q.get('spectator')):advance(r,now)
- out=dict(game='whitechapel',phase=r['phase'],name=r['name'],message=r['message'],deadline=r['deadline'],host=host,me=p['id'],players=[{k:q[k] for k in ('id','name','avatar','wins','games')}|{'online':now-q['seen']<30,'spectator':q.get('spectator',False)} for q in r['players']])
- if w:
-  out['wc']={k:v for k,v in w.items() if k not in ('secret','mystery','private','chat','marks','clues','history')};out['wc'].update(role='警探' if detective else '觀戰' if p.get('spectator') else '神秘人',map=MAPS[str(w['size'])],clues=w['clues'] if detective or r['phase']=='end' else [],marks=w['marks'] if detective else {},private=w['private'].get(p['id'],{}),chat=w['chat'] if detective else [],history=w['history'] if r['phase']=='end' else [])
-  if p['id']==w['mystery'] or r['phase']=='end':out['wc']['secret']=w['secret']
+import json,secrets,time
+from pathlib import Path
+P=Path(__file__).parent
+N=json.loads((P/'nodes.json').read_text()); E=json.loads((P/'edges.json').read_text()); A=json.loads((P/'alleys.json').read_text()); IDS={n['id'] for n in N}; R={}; Y=['29E','34S','40S','101S','118E','130S','139W']; RED=['3','21','27','65','84','147','149','158']; G={i:set() for i in IDS}
+for a,b in E:G[a].add(b);G[b].add(a)
+def reach(at,street,block=()):
+ seen={at}; q=[at]; out=set()
+ for u in q:
+  for v in G[u]-seen-set(block):
+   seen.add(v)
+   if v.isdigit()==street:out.add(v)
+   else:q.append(v)
  return out
+def legal(r,i,mode):
+ g=r['g']; p=r['p']; ph=g['phase']; j=g.get('jack'); h=g.get('hide')
+ if ph=='setup':return set(RED)-set(g['targets'])-set(g['used'])-{h} if h else {x for x in IDS if x.isdigit()}
+ if ph=='deploy':return set(Y)-set(p)
+ if ph=='crime':return set(g['targets'][:1])
+ if ph=='jack':
+  if g.get('mid') and mode!='coach':return set()
+  if mode=='alley':return set(A[j]) if g['alleys'] else set()
+  if mode=='coach':return reach(g.get('mid') or j,True)-{j} if g['coaches'] and g['turn']<=13 else set()
+  return reach(j,True,p) if not g.get('mid') else set()
+ if i in g['done'] or not 0<=i<5:return set()
+ if ph=='move':
+  b=p[:i]+p[i+1:]; one=reach(p[i],False,b);return (one|set().union(*(reach(x,False,b) for x in one)))-{p[i]}
+ if ph=='action' and mode in ('search','arrest'):return reach(p[i],True)-set(g['checked'].get(str(i),[]))
+ return set()
+def act(d):
+ a=d['action'][3:]; now=time.time()
+ for c in list(R):
+  if now-R[c]['last']>7200:del R[c]
+ if a=='create':
+  c=secrets.token_hex(3).upper(); t=secrets.token_urlsafe(24);R[c]={'members':{t:str(d.get('name','傑克'))[:20]},'g':None,'p':[],'last':now};return {'code':c,'token':t}
+ c=str(d.get('code','')).upper();r=R[c];r['last']=now; m=r['members'];t=d.get('token')
+ if a=='join':
+  if r['g'] or len(m)>=6:raise ValueError('房間已開始或已滿')
+  t=secrets.token_urlsafe(24);m[t]=str(d.get('name','警探'))[:20];return {'code':c,'token':t}
+ if t not in m:raise ValueError('無效玩家憑證')
+ role=list(m).index(t);g=r['g'];i=int(d.get('i',0));mode=d.get('mode','walk');
+ if a=='start':
+  if role or g or len(m)<2:raise ValueError('需房主及至少兩人')
+  r['g']=g=dict(phase='setup',night=1,turn=0,hide=None,jack=None,targets=[],used=[],trail=[],done=[],checked={},coaches=3,alleys=2,mid=None,crime=None,clues=[],note='',result='')
+ if g:
+  ph=g['phase']; jack=ph in ('setup','crime','jack','nightEnd'); allowed=(role==0)==jack and ph!='end'; owned=list(range(5)) if len(m)==2 else [x for x in range(5) if x%(len(m)-1)==role-1];
+  if a in ('click','pass','next'):
+   if not allowed or (ph in ('move','action') and i not in owned):raise ValueError('非你的回合或警探')
+   x=str(d.get('id','')); L=legal(r,i,mode)
+   if a=='next' and ph=='nightEnd':g.update(phase='setup',night=g['night']+1,turn=0,jack=None,targets=[],trail=[],done=[],checked={},coaches=2,alleys=1,mid=None,crime=None,clues=[],note='',result='');r['p']=[]
+   elif a=='pass' and ph in ('move','action') and i not in g['done']:g['done'].append(i)
+   elif a=='click' and x in L:
+    if ph=='setup':
+     if not g['hide']:g['hide']=x
+     else:
+      g['targets'].append(x)
+      if len(g['targets'])==2:g['phase']='deploy';r['p']=[]
+    elif ph=='deploy':
+     r['p'].append(x)
+     if len(r['p'])==5:g['phase']='crime'
+    elif ph=='crime':g.update(jack=x,crime=x,trail=[x],phase='jack');g['used'].append(x)
+    elif ph=='jack':
+     if mode=='coach' and not g['mid']:g['mid']=x
+     else:
+      if mode=='coach':g['trail'].append(g['mid']);g['coaches']-=1
+      if mode=='alley':g['alleys']-=1
+      g.update(jack=x,mid=None,turn=g['turn']+(2 if mode=='coach' else 1),phase='move',done=[]);g['trail'].append(x)
+      if x==g['hide'] and mode=='walk':g.update(phase='nightEnd' if g['night']<4 else 'end',result='傑克勝利')
+    elif ph=='move':r['p'][i]=x;g['done'].append(i)
+    elif ph=='action':
+     if mode=='arrest':
+      if x==g['jack']:g.update(phase='end',result='警方勝利：逮捕成功')
+      else:g['note']='逮捕失敗 '+x;g['done'].append(i)
+     elif mode=='search':
+      g['checked'].setdefault(str(i),[]).append(x);g['note']=('找到線索 ' if x in g['trail'] else '沒有線索 ')+x
+      if x in g['trail']:g['clues'].append(x);g['done'].append(i)
+      elif not legal(r,i,mode):g['done'].append(i)
+     else:raise ValueError('選擇搜查或逮捕')
+   else:raise ValueError('不合法操作')
+   if len(g['done'])==5 and g['phase'] in ('move','action'):
+    g['phase']='action' if g['phase']=='move' else ('end' if g['turn']>=15 else 'jack');g['done']=[];g['checked']={}
+    if g['phase']=='end':g['result']='警方勝利：超時'
+  ph=g['phase'];allowed=((role==0)==(ph in ('setup','crime','jack','nightEnd'))) and ph!='end'; view={k:v for k,v in g.items() if role==0 or k not in ('hide','jack','trail','targets','used','mid','coaches','alleys')};return dict(players=list(m.values()),role=role,g=view,p=r['p'],legal=sorted(legal(r,i,mode)) if allowed and (ph not in ('move','action') or i in owned) and ph!='nightEnd' else [],owned=owned)
+ return dict(players=list(m.values()),role=role,g=None,p=[],legal=[])

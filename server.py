@@ -1,4 +1,5 @@
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+import whitechapel
 import ranked, chessnet, avalon, chat, soup, bots, localbots
 import json,random,secrets,threading,time,os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
@@ -75,15 +76,17 @@ class H(SimpleHTTPRequestHandler):
   self.send_header("Cache-Control","no-store")
   super().end_headers()
  def do_GET(self):
-  if self.path.split('?')[0] not in ('/','/index.html','/chess.js'):self.send_error(404);return
-  self.path='/chess.js' if self.path.split('?')[0]=='/chess.js' else '/index.html';super().do_GET()
+  if self.path.split('?')[0] not in ('/','/index.html','/chess.js','/whitechapel.html','/whitechapel.js'):self.send_error(404);return
+  self.path=self.path.split('?')[0] if self.path.split('?')[0]!='/' else '/index.html';super().do_GET()
  def do_HEAD(self):
-  if self.path.split('?')[0] not in ('/','/index.html','/chess.js'):self.send_error(404);return
-  self.path='/chess.js' if self.path.split('?')[0]=='/chess.js' else '/index.html';super().do_HEAD()
+  if self.path.split('?')[0] not in ('/','/index.html','/chess.js','/whitechapel.html','/whitechapel.js'):self.send_error(404);return
+  self.path=self.path.split('?')[0] if self.path.split('?')[0]!='/' else '/index.html';super().do_HEAD()
  def do_POST(self):
   try:
    d=json.loads(self.rfile.read(int(self.headers['Content-Length']))); a=d['action']; token=d.get('token'); code=d.get('code')
    with lock:
+    if a.startswith("wc_"):
+     out=whitechapel.act(d);self.send_response(200);self.send_header("Content-Type","application/json");self.end_headers();self.wfile.write(json.dumps(out,ensure_ascii=False).encode());return
     now=time.time()
     for k in list(visitors):
      if now-visitors[k]["seen"]>30:del visitors[k]
