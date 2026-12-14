@@ -83,3 +83,5 @@ Alpha 4.6: five chess room readiness cards, waiting board hidden, version/cache 
 Alpha 4.7: 對戰雙側玩家卡、獨立計時、回合高亮、低時間提醒、走棋紀錄及申請確認。瀏覽器測試採模擬房間。
 
 Alpha 4.8: compact viewport board, fullscreen, online result overlay, skip/review/rematch. Browser tests use simulated room data.
+
+Alpha 4.8.1：修正棋類專屬大廳左側首頁按鈕，返回八款遊戲封面；若有房間連線先確認離房。
