@@ -44,3 +44,5 @@ V2.8.3：全寬房間、任務隊伍高亮與本人提醒、任務成員歷史�
 V2.8.4：阿瓦隆單畫面、派遣表決歷史及否決盾牌。
 
 V2.8.5: adaptive larger Avalon cards, full-card selection and compact viewport layout.
+
+V2.8.6：八張原創油畫風角色圖內嵌 WebP，點擊放大；派遣及任務盾牌美化。
