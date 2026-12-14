@@ -71,9 +71,6 @@ def reset_room(r,message):
  r.update(phase='lobby',message=message,votes={},turn=0,deadline=0,targets=[])
  for q in r['players']:q.update(role='',word='',alive=True,ready=False)
 class H(SimpleHTTPRequestHandler):
- def end_headers(self):
-  self.send_header("Cache-Control","no-store")
-  super().end_headers()
  def do_GET(self):
   if self.path.split('?')[0] not in ('/','/index.html','/chess.js'):self.send_error(404);return
   self.path='/chess.js' if self.path.split('?')[0]=='/chess.js' else '/index.html';super().do_GET()
