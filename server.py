@@ -1,5 +1,5 @@
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
-import avalon, chat, soup
+import avalon, chat, soup, bots
 import json,random,secrets,threading,time,os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 rooms={}; visitors={}; lock=threading.Lock()
@@ -54,7 +54,7 @@ def advance(r,text='',reason='完成'):
  else:r['deadline']=time.time()+r['seconds']
 def update(r,now):
  if r.get('game')=='soup':soup.update(r,now);return
- if r.get('game')=='avalon':return
+ if r.get('game')=='avalon':bots.tick(r,now);return
  if r['players'] and now-r['players'][0]['seen']>=60:
   q=next((q for q in r['players'] if now-q['seen']<30),None)
   if q:r['players'].remove(q);r['players'].insert(0,q)
@@ -123,7 +123,7 @@ class H(SimpleHTTPRequestHandler):
      if not name:raise ValueError('請輸入暱稱')
      token=secrets.token_urlsafe(24);r['players'].append({'id':secrets.token_hex(5),'token':token,'name':name,'alive':True,'role':'','word':'','avatar':d.get('avatar') if d.get('avatar') in avatars else avatars[0],'wins':0,'games':0,'seen':time.time(),'visitor':visitor,'spectator':spectator})
     p=next((p for p in r['players'] if p['token']==token),None)
-    if not p:raise ValueError('請重新加入')
+    if not p or p.get('bot'):raise ValueError('請重新加入')
     p['visitor']=visitor;host=p is r['players'][0];p['seen']=time.time();r['last']=now
     if a in ('close_room','end_game','restart_game'):
      if not host:raise ValueError('只有房主可以管理房間')
@@ -133,11 +133,12 @@ class H(SimpleHTTPRequestHandler):
     if a=='leave':
      if r['phase'] not in ('lobby','end') and not p.get('spectator'):reset_room(r,p['name']+' 離開，本局取消，不計勝負')
      r['players'].remove(p)
-     if not r['players']:del rooms[code]
-     elif r['players'][0].get('spectator'):
-      q=next((q for q in r['players'] if not q.get('spectator')),None)
+     if not any(not q.get('bot') for q in r['players']):del rooms[code]
+     elif r['players'][0].get('spectator') or r['players'][0].get('bot'):
+      q=next((q for q in r['players'] if not q.get('spectator') and not q.get('bot')),None)
       if q:r['players'].remove(q);r['players'].insert(0,q)
      self.send_response(200);self.send_header('Content-Type','application/json');self.end_headers();self.wfile.write(b'{"left":true}');return
+    if a in ('bot_add','bot_fill'):bots.manage(r,a,d,host,now)
     if a=='kick':
      if not host or r['phase'] not in ('lobby','end'):raise ValueError('只能在大廳或結算踢除玩家')
      r['players']=[q for q in r['players'] if q is p or q['id']!=d.get('target')]
@@ -180,7 +181,8 @@ def tick():
   time.sleep(.25)
   with lock:
    for r in rooms.values():
-    update(r,time.time())
+    try:update(r,time.time())
+    except Exception as e:print("tick error",e,flush=True)
 if __name__=='__main__':
  threading.Thread(target=tick,daemon=True).start()
  ThreadingHTTPServer(('0.0.0.0',int(os.environ.get('PORT','8000'))),H).serve_forever()
