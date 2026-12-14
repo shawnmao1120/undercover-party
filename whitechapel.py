@@ -1,4 +1,4 @@
-import json,secrets,time
+import json,secrets,time,random,hashlib
 from pathlib import Path
 P=Path(__file__).parent
 N=json.loads((P/'nodes.json').read_text()); E=json.loads((P/'edges.json').read_text()); A=json.loads((P/'alleys.json').read_text()); IDS={n['id'] for n in N}; R={}; Y=['29E','34S','40S','101S','118E','130S','139W']; RED=['3','21','27','65','84','147','149','158']; G={i:set() for i in IDS}
@@ -30,16 +30,44 @@ def act(d):
  a=d['action'][3:]; now=time.time()
  for c in list(R):
   if now-R[c]['last']>7200:del R[c]
+ if a=='list':
+  return {'rooms':[dict(code=c,name=r['name'],count=len(r['members']),capacity=r['capacity'],mode=r['mode'],locked=r['privacy']=='password') for c,r in R.items() if not r['g'] and r['privacy']!='private']}
  if a=='create':
-  c=secrets.token_hex(3).upper(); t=secrets.token_urlsafe(24);R[c]={'members':{t:str(d.get('name','傑克'))[:20]},'g':None,'p':[],'last':now};return {'code':c,'token':t}
+  c=secrets.token_hex(3).upper(); t=secrets.token_urlsafe(24);R[c]={'members':{t:str(d.get('name','傑克'))[:20]},'g':None,'p':[],'last':now,'host':t,'name':str(d.get('roomName') or '白教堂血案同樂房')[:40],'capacity':max(2,min(6,int(d.get('capacity',6)))),'privacy':d.get('privacy') if d.get('privacy') in ('public','private','password') else 'public','password':hashlib.sha256(str(d.get('password','')).encode()).hexdigest(),'mode':'one' if d.get('gameMode')=='one' else 'four','assignment':d.get('assignment') if d.get('assignment') in ('random','host','free') else 'random','ready':{t:True},'choice':{},'chat':[],'order':None};return {'code':c,'token':t}
  c=str(d.get('code','')).upper();r=R[c];r['last']=now; m=r['members'];t=d.get('token')
  if a=='join':
-  if r['g'] or len(m)>=6:raise ValueError('房間已開始或已滿')
-  t=secrets.token_urlsafe(24);m[t]=str(d.get('name','警探'))[:20];return {'code':c,'token':t}
+  if r['g'] or len(m)>=r['capacity']:raise ValueError('房間已開始或已滿')
+  if r['privacy']=='password' and not secrets.compare_digest(r['password'],hashlib.sha256(str(d.get('password','')).encode()).hexdigest()):raise ValueError('密碼錯誤')
+  t=secrets.token_urlsafe(24);r['ready'][t]=False;m[t]=str(d.get('name','警探'))[:20];return {'code':c,'token':t}
  if t not in m:raise ValueError('無效玩家憑證')
- role=list(m).index(t);g=r['g'];i=int(d.get('i',0));mode=d.get('mode','walk');
+ if a=='chat':
+  msg=str(d.get('message','')).strip()[:300]
+  if msg:r['chat'].append({'name':m[t],'message':msg});r['chat']=r['chat'][-60:]
+ if a in ('ready','choose','kick','transfer','leave'):
+  if r['g']:raise ValueError('遊戲已開始')
+  target=list(m)[int(d.get('target',0))] if a in ('kick','transfer') else t
+  if a in ('kick','transfer') and t!=r['host']:raise ValueError('僅房主可管理')
+  if a=='ready':r['ready'][t]=bool(d.get('ready'))
+  if a=='choose':
+   if r['assignment']=='random' or (r['assignment']=='host' and t!=r['host']):raise ValueError('無權選角')
+   target=list(m)[int(d.get('target',list(m).index(t)))] if r['assignment']=='host' else t
+   r['choice'][target]=d.get('choice')=='jack'
+  if a=='transfer':r['host']=target
+  if a in ('kick','leave'):
+   if a=='kick' and target==r['host']:raise ValueError('不能踢除房主')
+   del m[target];r['ready'].pop(target,None);r['choice'].pop(target,None)
+   if not m:del R[c]
+   elif target==r['host']:r['host']=next(iter(m))
+   if target==t:return {'left':True}
+ if a=='restart':
+  if t!=r['host'] or not r['g'] or r['g']['phase']!='end':raise ValueError('僅房主可在結束後重開')
+  r.update(g=None,p=[],order=None,ready={k:k==r['host'] for k in m},choice={})
+ order=r['order'] or list(m)
+ role=order.index(t);g=r['g'];i=int(d.get('i',0));mode=d.get('mode','walk');
  if a=='start':
-  if role or g or len(m)<2:raise ValueError('需房主及至少兩人')
+  if t!=r['host'] or g or len(m)<2 or not all(r['ready'].values()):raise ValueError('需房主及至少兩人')
+  candidates=[k for k in m if r['choice'].get(k)]
+  jack=random.choice(candidates or list(m));r['order']=[jack]+[k for k in m if k!=jack];role=r['order'].index(t)
   r['g']=g=dict(phase='setup',night=1,turn=0,hide=None,jack=None,targets=[],used=[],trail=[],done=[],checked={},coaches=3,alleys=2,mid=None,crime=None,clues=[],note='',result='')
  if g:
   ph=g['phase']; jack=ph in ('setup','crime','jack','nightEnd'); allowed=(role==0)==jack and ph!='end'; owned=list(range(5)) if len(m)==2 else [x for x in range(5) if x%(len(m)-1)==role-1];
@@ -64,7 +92,7 @@ def act(d):
       if mode=='coach':g['trail'].append(g['mid']);g['coaches']-=1
       if mode=='alley':g['alleys']-=1
       g.update(jack=x,mid=None,turn=g['turn']+(2 if mode=='coach' else 1),phase='move',done=[]);g['trail'].append(x)
-      if x==g['hide'] and mode=='walk':g.update(phase='nightEnd' if g['night']<4 else 'end',result='傑克勝利')
+      if x==g['hide'] and mode=='walk':g.update(phase='nightEnd' if g['night']<4 and r['mode']=='four' else 'end',result='傑克勝利')
     elif ph=='move':r['p'][i]=x;g['done'].append(i)
     elif ph=='action':
      if mode=='arrest':
@@ -79,5 +107,5 @@ def act(d):
    if len(g['done'])==5 and g['phase'] in ('move','action'):
     g['phase']='action' if g['phase']=='move' else ('end' if g['turn']>=15 else 'jack');g['done']=[];g['checked']={}
     if g['phase']=='end':g['result']='警方勝利：超時'
-  ph=g['phase'];allowed=((role==0)==(ph in ('setup','crime','jack','nightEnd'))) and ph!='end'; view={k:v for k,v in g.items() if role==0 or k not in ('hide','jack','trail','targets','used','mid','coaches','alleys')};return dict(players=list(m.values()),role=role,g=view,p=r['p'],legal=sorted(legal(r,i,mode)) if allowed and (ph not in ('move','action') or i in owned) and ph!='nightEnd' else [],owned=owned)
- return dict(players=list(m.values()),role=role,g=None,p=[],legal=[])
+  ph=g['phase'];allowed=((role==0)==(ph in ('setup','crime','jack','nightEnd'))) and ph!='end'; view={k:v for k,v in g.items() if role==0 or k not in ('hide','jack','trail','targets','used','mid','coaches','alleys')};return dict(players=list(m.values()),role=role,g=view,p=r['p'],legal=sorted(legal(r,i,mode)) if allowed and (ph not in ('move','action') or i in owned) and ph!='nightEnd' else [],owned=owned,room=dict(host=t==r['host'],chat=r['chat']))
+ return dict(players=list(m.values()),role=role,g=None,p=[],legal=[],room=dict(name=r['name'],capacity=r['capacity'],mode=r['mode'],assignment=r['assignment'],host=t==r['host'],me=list(m).index(t),members=[dict(name=m[k],ready=r['ready'][k],host=k==r['host'],choice=r['choice'].get(k,False)) for k in m],chat=r['chat']))
