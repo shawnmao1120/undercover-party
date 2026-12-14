@@ -75,3 +75,5 @@ Alpha 4.2: 西洋棋自選升變、75回合自動和棋初步實作。其餘特�
 Alpha 4.3: room list stable across unchanged polling; join feedback, nickname focus, chess script cache bust, no-store headers. Mobile device testing pending.
 
 Alpha 4.4: chess lobby hides gallery, scrolls to room controls, explicit return button.
+
+Alpha 4.5: 五款棋類共用雙方準備卡、準備進度及開局按鈕狀態。
