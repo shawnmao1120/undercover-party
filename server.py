@@ -14,7 +14,7 @@ def new_round(r):
   if mode=='fair' and len(ids)>1 and ids[0]==r.get('last_first'):ids[0],ids[1]=ids[1],ids[0]
  r.update(order=ids,last_first=ids[0],phase='speak',turn=0,votes={},deadline=time.time()+r['seconds'],retry=0)
 def begin(r):
- c=r['config']; pair=list(random.choice(r['pool']));r['pool'].remove(pair) if pair in r['pool'] else None
+ c=r['config']; recent={w for pair in r['used'][-3:] for w in pair}; choices=[x for x in r['pool'] if not recent.intersection(x)] or r['pool']; pair=list(random.choice(choices));r['pool'].remove(pair)
  random.shuffle(pair); n=len(r['players']);u=c['u'];w=c['w'];roles=['臥底']*u+['白板']*w+['平民']*(n-u-w);random.shuffle(roles)
  for q,role in zip(r['players'],roles):q.update(role=role,word='' if role=='白板' else pair[role=='臥底'].strip(),alive=True,correct_game=0,ready=False)
  r['used'].append(sorted(pair));opening=[q['id'] for q in r['players']];random.shuffle(opening)
@@ -71,11 +71,11 @@ def reset_room(r,message):
  for q in r['players']:q.update(role='',word='',alive=True,ready=False)
 class H(SimpleHTTPRequestHandler):
  def do_GET(self):
-  if self.path.split('?')[0] not in ('/','/index.html'):self.send_error(404);return
-  self.path='/index.html';super().do_GET()
+  if self.path.split('?')[0] not in ('/','/index.html','/chess.js'):self.send_error(404);return
+  self.path='/chess.js' if self.path.split('?')[0]=='/chess.js' else '/index.html';super().do_GET()
  def do_HEAD(self):
-  if self.path.split('?')[0] not in ('/','/index.html'):self.send_error(404);return
-  self.path='/index.html';super().do_HEAD()
+  if self.path.split('?')[0] not in ('/','/index.html','/chess.js'):self.send_error(404);return
+  self.path='/chess.js' if self.path.split('?')[0]=='/chess.js' else '/index.html';super().do_HEAD()
  def do_POST(self):
   try:
    d=json.loads(self.rfile.read(int(self.headers['Content-Length']))); a=d['action']; token=d.get('token'); code=d.get('code')

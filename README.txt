@@ -52,3 +52,5 @@ V2.8.7：藍斯洛特與湖中女神獨立開關。自訂命運牌三張（一�
 V2.9.0: 新大廳、三款向量封面、60款向量頭像與8款外框。需同時更新 index.html 與 server.py。
 
 V2.9.1：三款內嵌 WebP 封面，新增 localbots.py（必須一併部署）。臥底描述庫目前僅六個詞語有專屬提示，其餘使用通用描述。海龜湯主持採關鍵字判斷，可能誤判；推理電腦使用通用問題，非完整推理 AI。四難度尚未完整差異化。海龜湯自訂題仍由真人主持。保留原有遊戲引擎。
+
+V3.0.0 preview: 5 new local board games (human on same device or basic bot), original WebP covers, lobby layout and leave cleanup, 1928 unique word pairs and 349 additional clue entries. Not a full release: no online chess rooms/spectators, no full chess special rules (castling/en passant/underpromotion), no full Xiangqi repetition or Gomoku forbidden moves, Go area scoring without dead-stone agreement, no replay/theme/audio. Difficulty levels 1–3 use similar heuristics. Browser DOM smoke test with mocked network passed board initialization and Gomoku win; live browser HTTP blocked by environment. Deploy all files together, including chess.js and clues.json. Existing server start command unchanged.

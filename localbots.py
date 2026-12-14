@@ -1,8 +1,9 @@
-import random
+import random,json,os
 from bots import LEVELS
 import soup
 # Descriptions use only the player's own word and public speech.
 CLUES={'西瓜':['夏天很常見','水分很多','通常切開分享'],'哈密瓜':['有香氣','通常切開分享','夏天很常見'],'奶茶':['可以冰飲','飲料店常見','口感很重要'],'咖啡':['可以冰飲','飲料店常見','香氣很重要'],'貓咪':['常見的寵物','有自己的個性','需要照顧'],'狗狗':['常見的寵物','需要照顧','很有活力']}
+CLUES.update(json.load(open(os.path.join(os.path.dirname(__file__),"clues.json"),encoding="utf-8")))
 GEN=['這個在日常生活中並不陌生。','不同人對它的印象可能不同。','它有一些容易辨認的特徵。','我覺得要看使用或接觸的情境。']
 def undercover_tick(r,now,advance,settle):
  if now<r.get('_bot_next',0):return
