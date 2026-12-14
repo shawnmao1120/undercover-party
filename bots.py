@@ -16,6 +16,8 @@ def decide(v,level):
  # Only the same view returned to a human player is used.
  me=v['me']; ids=[p['id'] for p in v['players']]; known=set(v['knownIds']); good=v['good']; role=v['role']; phase=v['phase']; skill=LEVELS.index(level)
  allies=known if not good else set(); enemies=known if role=='梅林' else set()
+ if phase=='lake' and v['lakeHolder']==me:
+  return 'lake_check',{'target':random.choice([i for i in ids if i not in v['lakeUsed']])}
  if phase=='team' and v['leader']==me:
   others=[i for i in ids if i!=me];random.shuffle(others)
   if skill:others.sort(key=lambda i: (i in enemies, i not in allies))
@@ -33,7 +35,7 @@ def decide(v,level):
   candidates=[i for i in ids if i!=me and (not skill or i not in allies)]
   return 'assassin',{'target':random.choice(candidates)}
 def tick(r,now):
- if r['phase'] not in ('team','approve','mission','assassin'):return
+ if r['phase'] not in ('team','approve','mission','assassin','lake'):return
  if now<r.get('_bot_next',0):return
  for p in r['players']:
   if not p.get('bot'):continue
