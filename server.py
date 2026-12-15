@@ -81,10 +81,10 @@ class H(SimpleHTTPRequestHandler):
   self.send_header("Cache-Control","no-store")
   super().end_headers()
  def do_GET(self):
-  if not (self.path.split('?')[0].startswith('/cardart/') and self.path.split('?')[0].split('/')[-1] in {x+'.jpg' for x in ('bomb','defuse','attack','skip','peek','shuffle','cat','favor','break','repair','rock','map')}) and self.path.split('?')[0] not in ('/','/index.html','/chess.js','/whitechapel.html','/whitechapel.js','/cardgames.html','/ra.html'):self.send_error(404);return
+  if not (self.path.split('?')[0].startswith('/cardart/') and self.path.split('?')[0].split('/')[-1] in {x+'.jpg' for x in ('bomb','defuse','attack','skip','peek','shuffle','cat','favor','break','repair','rock','map')}) and self.path.split('?')[0] not in ('/','/index.html','/chess.js','/whitechapel.html','/whitechapel.js','/cardgames.html','/ra.html','/timebomb_practice.html'):self.send_error(404);return
   self.path=self.path.split('?')[0] if self.path.split('?')[0]!='/' else '/index.html';super().do_GET()
  def do_HEAD(self):
-  if not (self.path.split('?')[0].startswith('/cardart/') and self.path.split('?')[0].split('/')[-1] in {x+'.jpg' for x in ('bomb','defuse','attack','skip','peek','shuffle','cat','favor','break','repair','rock','map')}) and self.path.split('?')[0] not in ('/','/index.html','/chess.js','/whitechapel.html','/whitechapel.js','/cardgames.html','/ra.html'):self.send_error(404);return
+  if not (self.path.split('?')[0].startswith('/cardart/') and self.path.split('?')[0].split('/')[-1] in {x+'.jpg' for x in ('bomb','defuse','attack','skip','peek','shuffle','cat','favor','break','repair','rock','map')}) and self.path.split('?')[0] not in ('/','/index.html','/chess.js','/whitechapel.html','/whitechapel.js','/cardgames.html','/ra.html','/timebomb_practice.html'):self.send_error(404);return
   self.path=self.path.split('?')[0] if self.path.split('?')[0]!='/' else '/index.html';super().do_HEAD()
  def do_POST(self):
   if self.path.split('?')[0]=='/ra-api':
