@@ -4,6 +4,7 @@ def connect():
  os.makedirs(os.path.dirname(os.path.abspath(DB)),exist_ok=True)
  c=sqlite3.connect(DB,timeout=10)
  c.execute('CREATE TABLE IF NOT EXISTS results (match TEXT, visitor TEXT, game TEXT, outcome TEXT, ts INTEGER, PRIMARY KEY(match,visitor))')
+ c.execute('CREATE TABLE IF NOT EXISTS sgs_roles (match TEXT, visitor TEXT, role TEXT, outcome TEXT, PRIMARY KEY(match,visitor))')
  return c
 def valid(v):return isinstance(v,str) and bool(re.fullmatch(r'[a-fA-F0-9-]{36}',v))
 def record(game,players,outcomes):
@@ -15,4 +16,15 @@ def read(v):
  with connect() as c:
   rows=c.execute('SELECT game,count(*),sum(outcome=\'win\'),sum(outcome=\'draw\') FROM results WHERE visitor=? GROUP BY game',(v,)).fetchall()
   history=c.execute('SELECT game,outcome,ts FROM results WHERE visitor=? ORDER BY ts DESC,rowid DESC LIMIT 30',(v,)).fetchall()
- return {'games':{g:dict(games=n,wins=w,draws=d,losses=n-w-d) for g,n,w,d in rows},'history':[dict(game=g,outcome=o,ts=t) for g,o,t in history]}
+  roles=c.execute("SELECT role,count(*),sum(outcome='win') FROM sgs_roles WHERE visitor=? GROUP BY role",(v,)).fetchall()
+ return {'sgsRoles':{r:dict(games=n,wins=w,losses=n-w) for r,n,w in roles},'games':{g:dict(games=n,wins=w,draws=d,losses=n-w-d) for g,n,w,d in rows},'history':[dict(game=g,outcome=o,ts=t) for g,o,t in history]}
+
+def record_sgs(event):
+ match=event['match']; players=event['players']; seen=set()
+ with connect() as c:
+  for p in players:
+   v=p.get('visitor'); role=p.get('role'); outcome=p.get('outcome')
+   if not valid(v) or v in seen or role not in ('主公','忠臣','反賊','內奸') or outcome not in ('win','loss'):continue
+   seen.add(v)
+   c.execute('INSERT OR IGNORE INTO results VALUES (?,?,?,?,?)',(match,v,'sgs',outcome,int(time.time())))
+   c.execute('INSERT OR IGNORE INTO sgs_roles VALUES (?,?,?,?)',(match,v,role,outcome))

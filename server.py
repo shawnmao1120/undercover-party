@@ -1,3 +1,4 @@
+import sgs_bridge
 import career
 import timebomb_room
 import ra_bridge, ra_room
@@ -81,12 +82,29 @@ class H(SimpleHTTPRequestHandler):
   self.send_header("Cache-Control","no-store")
   super().end_headers()
  def do_GET(self):
-  if not (self.path.split('?')[0].startswith('/cardart/') and self.path.split('?')[0].split('/')[-1] in {x+'.jpg' for x in ('bomb','defuse','attack','skip','peek','shuffle','cat','favor','break','repair','rock','map')}) and self.path.split('?')[0] not in ('/','/index.html','/chess.js','/whitechapel.html','/whitechapel.js','/cardgames.html','/ra.html','/timebomb_practice.html'):self.send_error(404);return
+  route=self.path.split('?')[0]
+  if route in ('/sgs/','/sgs/index.html','/sgs/practice.html','/sgs/art.js'):
+   self.path='/sgs/index.html' if route=='/sgs/' else route;super().do_GET();return
+  if not (route in {'/cardart/'+x+'.jpg' for x in ('bomb','defuse','attack','skip','peek','shuffle','cat','favor','break','repair','rock','map')}) and self.path.split('?')[0] not in ('/','/index.html','/chess.js','/whitechapel.html','/whitechapel.js','/cardgames.html','/ra.html','/timebomb_practice.html'):self.send_error(404);return
   self.path=self.path.split('?')[0] if self.path.split('?')[0]!='/' else '/index.html';super().do_GET()
  def do_HEAD(self):
-  if not (self.path.split('?')[0].startswith('/cardart/') and self.path.split('?')[0].split('/')[-1] in {x+'.jpg' for x in ('bomb','defuse','attack','skip','peek','shuffle','cat','favor','break','repair','rock','map')}) and self.path.split('?')[0] not in ('/','/index.html','/chess.js','/whitechapel.html','/whitechapel.js','/cardgames.html','/ra.html','/timebomb_practice.html'):self.send_error(404);return
+  route=self.path.split('?')[0]
+  if route in ('/sgs/','/sgs/index.html','/sgs/practice.html','/sgs/art.js'):
+   self.path='/sgs/index.html' if route=='/sgs/' else route;super().do_HEAD();return
+  if not (route in {'/cardart/'+x+'.jpg' for x in ('bomb','defuse','attack','skip','peek','shuffle','cat','favor','break','repair','rock','map')}) and self.path.split('?')[0] not in ('/','/index.html','/chess.js','/whitechapel.html','/whitechapel.js','/cardgames.html','/ra.html','/timebomb_practice.html'):self.send_error(404);return
   self.path=self.path.split('?')[0] if self.path.split('?')[0]!='/' else '/index.html';super().do_HEAD()
  def do_POST(self):
+  if self.path.split('?')[0]=='/sgs/api':
+   try:
+    n=int(self.headers['Content-Length'])
+    if not 0<n<=8192: raise ValueError('Invalid request size')
+    d=json.loads(self.rfile.read(n))
+    if not isinstance(d,dict): raise ValueError('Invalid request')
+    out=sgs_bridge.act(d);self.send_response(400 if 'error' in out else 200)
+   except Exception: out={'error':'三國殺請求失敗'};self.send_response(400)
+   self.send_header('Content-Type','application/json; charset=utf-8');self.end_headers();self.wfile.write(json.dumps(out,ensure_ascii=False).encode());return
+  if self.path.split('?')[0].startswith('/sgs/'):
+   self.send_error(404);return
   if self.path.split('?')[0]=='/ra-api':
    try:
     n=int(self.headers['Content-Length'])
