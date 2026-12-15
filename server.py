@@ -119,6 +119,8 @@ class H(SimpleHTTPRequestHandler):
      self.send_response(200);self.send_header('Content-Type','application/json; charset=utf-8');self.end_headers();self.wfile.write(json.dumps(out,ensure_ascii=False).encode());return
     if a=="list":
      out={"online":len(visitors),"rooms":[{"code":k,"name":v["name"],"private":bool(v["password"]),"host":v["players"][0]["name"],"count":len(v["players"]),"capacity":v.get("capacity",10 if v.get("game")=="avalon" else 12),"phase":v["phase"],"game":v.get("game","undercover")} for k,v in rooms.items() if v["players"] and not v.get('ranked')]}
+     try: out["rooms"].extend(ra_bridge.act({"op":"list"}).get("rooms",[]))
+     except Exception: pass
      roster=[]
      for vid,profile in visitors.items():
       item={'id':profile.setdefault('public_id',secrets.token_hex(12)),'self':vid==visitor,'name':profile['name'] or '匿名訪客','avatar':profile['avatar'],'status':'大廳中','room':None,'join':None}

@@ -1,1 +1,8 @@
-Alpha 0.7 integration preview. Back up existing repository. Copy files to root of PARTY WORLD V3.4.1s. Python server requires Node.js 18+ on PATH. Existing Python start command unchanged. Ra uses separate room codes and does not appear in shared room list or career. Official art for local preview only; verify rights before public deployment. No bot. Rooms lost on restart. If Node unavailable, Ra fails independently.
+RA V1.0 RC1 上線候選版（非已部署）
+以 Alpha 0.9 更新包為基礎。覆蓋同名檔案，保留原本其他遊戲檔案。
+Python + Node.js 18 以上；Render 啟動指令 python server.py，PORT 由 Render 提供。
+PARTY_CAREER_DB 指向持久磁碟上的 SQLite 檔案。房間在記憶體，重啟會遺失。
+修正結算後一位玩家離開導致其他玩家無法查看結算；修正 Node 獨立入口；限制 API 操作名稱。
+測試：Python/JS 語法及 40 場 2–5 人 API 模擬，結算後其他玩家仍可查看結果。
+未驗證：瀏覽器、Render、既有11款遊戲回歸、完整規則、資料庫端對端。
+官方美術公開使用授權尚未確認；取得授權後才公開部署。建議先在測試分支驗證。
