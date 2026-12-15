@@ -1,0 +1,10 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict');
+const s=fs.readFileSync('practice.html','utf8');
+function extract(name){const start=s.indexOf('function '+name+'(');assert(start>=0);let i=s.indexOf('{',start),depth=1;for(let j=i+1;j<s.length;j++){if(s[j]==='{')depth++;if(s[j]==='}')depth--;if(!depth)return s.slice(start,j+1)}throw Error(name)}
+const ctx=vm.createContext({});vm.runInContext(`let aiDifficulty='hard',P=[{role:'主公',alive:true,hp:4,hand:[],eq:{}},{role:'反賊',alive:true,hp:1,hand:[],eq:{}},{role:'忠臣',alive:true,hp:3,hand:[1,2],eq:{}}],publicEvidence=[{a:1,b:0,weight:-2},{a:2,b:0,weight:2}];`,ctx);
+for(const n of ['publicLord','alignment','ally','aiEnemy','aiTarget','aiCounterDecision','aiRemovalChoice'])vm.runInContext(extract(n),ctx);
+const run=x=>vm.runInContext(x,ctx);
+assert(run('aiTarget(0,1)>aiTarget(0,2)'));assert(run('aiEnemy(0,1)'));assert(!run('aiEnemy(0,2)'));assert(run('aiCounterDecision(0,2,false,false)'));assert(run('aiCounterDecision(0,1,false,true)'));assert(!run('aiCounterDecision(0,1,true,true)'));assert(run('aiCounterDecision(0,2,true,true)'));assert.equal(run(`aiRemovalChoice(0,2,[{z:'hand'},{z:'judges',card:{name:'樂不思蜀'}}])`),1);assert.equal(run(`aiRemovalChoice(0,1,[{z:'hand'},{z:'eq',k:'armor'}])`),1);assert.equal(run(`aiDifficulty='easy';aiTarget(0,1)`),0);console.log('098 AI targeting, counter parity, removal priorities and difficulty passed');
+for(const n of ['aiEquipScore','aiEquipChoice','aiValue'])vm.runInContext(extract(n),ctx);
+run(`function matches(p,c,n){return c.name===n} aiDifficulty='hard'; P[0].eq={weapon:{name:'短兵',slot:'weapon',range:1}}; P[0].hand=[{name:'長兵',slot:'weapon',range:3},{name:'短兵',slot:'weapon',range:1}];`);
+assert.equal(run('aiEquipChoice(P[0])'),0);assert(run('aiValue(P[0].hand[0],P[0])>aiValue(P[0].hand[1],P[0])'));assert.equal(run("aiDifficulty='easy';aiEquipChoice(P[0])"),-1);assert.equal(run("P[0].eq={};aiEquipChoice(P[0])"),0);assert(run("P[0].hp=1;aiValue({name:'閃'},P[0])>aiValue({name:'殺'},P[0])"));console.log('098b equipment upgrade and discard priorities passed');

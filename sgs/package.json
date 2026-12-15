@@ -1,0 +1,16 @@
+{
+  "name": "sanguosha-beta11",
+  "version": "1.0.0-beta.3",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test.js && node ai-test.js",
+    "test:http": "node http-test.js",
+    "test:match": "node match-test.js",
+    "test:stability": "node stability-test.js",
+    "test:integration": "node integration-test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
