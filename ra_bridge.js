@@ -1,0 +1,1 @@
+const {api}=require("./ra_server"); const rl=require("readline").createInterface({input:process.stdin}); rl.on("line",line=>{try{console.log(JSON.stringify(api(JSON.parse(line))))}catch(e){console.log(JSON.stringify({error:e.message}))}});

@@ -1,4 +1,5 @@
 import career
+import ra_bridge
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 import whitechapel, cardgames
 import ranked, chessnet, avalon, chat, soup, bots, localbots
@@ -79,12 +80,19 @@ class H(SimpleHTTPRequestHandler):
   self.send_header("Cache-Control","no-store")
   super().end_headers()
  def do_GET(self):
-  if not (self.path.split('?')[0].startswith('/cardart/') and self.path.split('?')[0].split('/')[-1] in {x+'.jpg' for x in ('bomb','defuse','attack','skip','peek','shuffle','cat','favor','break','repair','rock','map')}) and self.path.split('?')[0] not in ('/','/index.html','/chess.js','/whitechapel.html','/whitechapel.js','/cardgames.html'):self.send_error(404);return
+  if not (self.path.split('?')[0].startswith('/cardart/') and self.path.split('?')[0].split('/')[-1] in {x+'.jpg' for x in ('bomb','defuse','attack','skip','peek','shuffle','cat','favor','break','repair','rock','map')}) and self.path.split('?')[0] not in ('/','/index.html','/chess.js','/whitechapel.html','/whitechapel.js','/cardgames.html','/ra.html'):self.send_error(404);return
   self.path=self.path.split('?')[0] if self.path.split('?')[0]!='/' else '/index.html';super().do_GET()
  def do_HEAD(self):
-  if not (self.path.split('?')[0].startswith('/cardart/') and self.path.split('?')[0].split('/')[-1] in {x+'.jpg' for x in ('bomb','defuse','attack','skip','peek','shuffle','cat','favor','break','repair','rock','map')}) and self.path.split('?')[0] not in ('/','/index.html','/chess.js','/whitechapel.html','/whitechapel.js','/cardgames.html'):self.send_error(404);return
+  if not (self.path.split('?')[0].startswith('/cardart/') and self.path.split('?')[0].split('/')[-1] in {x+'.jpg' for x in ('bomb','defuse','attack','skip','peek','shuffle','cat','favor','break','repair','rock','map')}) and self.path.split('?')[0] not in ('/','/index.html','/chess.js','/whitechapel.html','/whitechapel.js','/cardgames.html','/ra.html'):self.send_error(404);return
   self.path=self.path.split('?')[0] if self.path.split('?')[0]!='/' else '/index.html';super().do_HEAD()
  def do_POST(self):
+  if self.path.split('?')[0]=='/ra-api':
+   try:
+    n=int(self.headers['Content-Length'])
+    if not 0<n<=8192: raise ValueError('Invalid request size')
+    out=ra_bridge.act(json.loads(self.rfile.read(n))); self.send_response(400 if 'error' in out else 200)
+   except Exception as e: out={'error':str(e)};self.send_response(400)
+   self.send_header('Content-Type','application/json; charset=utf-8');self.end_headers();self.wfile.write(json.dumps(out,ensure_ascii=False).encode());return
   try:
    d=json.loads(self.rfile.read(int(self.headers['Content-Length']))); a=d['action']; token=d.get('token'); code=d.get('code')
    with lock:
