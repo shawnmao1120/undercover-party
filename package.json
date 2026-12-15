@@ -1,1 +1,0 @@
-{"name":"sanguosha-alpha091","version":"0.9.1","private":true,"scripts":{"start":"node server.js","test":"node test.js"},"engines":{"node":">=18"}}
