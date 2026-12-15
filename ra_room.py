@@ -17,6 +17,14 @@ def act(r,p,a,d,host,code,now):
  if a in ('end_game','restart_game'):
   if not host:raise ValueError('只有房主可以管理房間')
   reset()
+ if a=='ra_capacity':
+  if not host or r['phase']!='lobby':raise ValueError('只有等待室房主可以修改人數')
+  n=d.get('capacity')
+  if type(n) is not int or not 2<=n<=5:raise ValueError('人數必須為2至5人')
+  if n<len(r['players']):raise ValueError('不能低於目前房間人數')
+  if n!=r['capacity']:
+   r['capacity']=n
+   for q in r['players']:q['ready']=False
  if a=='ra_ready':
   if r['phase']!='lobby':raise ValueError('遊戲已開始')
   p['ready']=not p['ready']
