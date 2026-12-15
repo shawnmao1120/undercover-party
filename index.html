@@ -402,7 +402,7 @@ main:has(#cgCenter[data-card-game=cats][data-phase=playing]:not([hidden])) #rank
 @media(prefers-reduced-motion:reduce){.ucRoundResult *{animation:none!important}.ucRoundResult i{display:none}}
 </style>
 <style>#cgCenter .catBodyR.catPendingS{overflow:auto!important}</style><style>body:has(#raRoom:not([hidden]) #raFrame:not([hidden])){overflow:hidden!important}#raRoom:not([hidden]):has(#raFrame:not([hidden])){position:fixed!important;inset:0!important;z-index:1000;width:100%!important;max-width:none!important;height:100dvh!important;margin:0!important;padding:6px!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);gap:5px;overflow:hidden!important;border-radius:0!important}#raRoom:has(#raFrame:not([hidden])) #raTitle{margin:0;align-self:center;font-size:15px}#raRoom:has(#raFrame:not([hidden])) #raSeats{display:none}#raRoom:has(#raFrame:not([hidden])) #raTools{display:flex;flex-wrap:wrap;gap:4px;align-items:center}#raRoom:has(#raFrame:not([hidden])) #raTools button{margin:0;padding:5px 9px;font-size:12px}#raRoom:has(#raFrame:not([hidden])) #raFrame{grid-column:1/-1;width:100%!important;height:100%!important;min-height:0;border:0;display:block}body:has(#raRoom:not([hidden]) #raFrame:not([hidden])) dialog{z-index:2000}</style>
-<script>const PW_PLATFORM_VERSION = 'V3.6.1';
+<script>const PW_PLATFORM_VERSION = 'V3.6.2';
 function pwApplyPlatformVersion(){document.title='PARTY WORLD '+PW_PLATFORM_VERSION;document.querySelectorAll('[data-pw-version]').forEach(el=>el.textContent=PW_PLATFORM_VERSION);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pwApplyPlatformVersion,{once:true});else pwApplyPlatformVersion();</script>
 
@@ -440,3 +440,14 @@ body.ucRoomLayout #game:has(#players .ucSecretCard) #rankSide{position:static;ma
 }
 </style>
 <script id="pw361Layout">(()=>{const p=document.getElementById('players');if(!p)return;function fit(){const n=p.querySelectorAll('.ucSecretCard').length;const cols=n>6?Math.ceil(n/2):Math.max(1,n);p.style.setProperty('--uc-cols',cols);p.style.setProperty('--uc-rows',n>6?2:1)}new MutationObserver(fit).observe(p,{childList:true,subtree:true});fit()})();</script>
+<style id="pw362Fix">
+@media(min-width:760px) and (min-height:480px){
+body.ucRoomLayout:has(#game:not([hidden]) #players .ucSecretCard) .shell{flex:1 1 0!important;grid-template-rows:minmax(0,1fr)!important;align-items:stretch!important;height:0!important}
+body.ucRoomLayout:has(#game:not([hidden]) #players .ucSecretCard) .content{height:100%!important;display:flex!important;flex-direction:column;min-height:0!important}
+body.ucRoomLayout #game:not([hidden]):has(#players .ucSecretCard){flex:1 1 0!important;height:100%!important;min-height:0!important;grid-template-rows:minmax(0,1fr)!important}
+body.ucRoomLayout #game:has(#players .ucSecretCard) #gameMain{height:100%!important;min-height:0!important}
+body.ucRoomLayout #game:has(#players .ucSecretCard) #gameMain section:has(> #players){flex:1 1 0!important;min-height:0!important}
+body.ucRoomLayout #players:has(.ucSecretCard){flex:1 1 0!important;min-height:0!important;height:100%!important}
+body.ucRoomLayout #players .ucSeat:has(.ucSecretCard){height:100%!important;box-sizing:border-box;container-type:size}
+}
+</style>
