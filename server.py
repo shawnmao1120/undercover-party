@@ -132,7 +132,7 @@ class H(SimpleHTTPRequestHandler):
     for k in list(rooms):
      if now-rooms[k].get("last",now)>1800:del rooms[k]
     if a.startswith('rank_'):
-     out=ranked.action(a,d,rooms,now);self.send_response(200);self.send_header('Content-Type','application/json');self.end_headers();self.wfile.write(json.dumps(out,ensure_ascii=False).encode());return
+     raise ValueError('排位競技已停止開放')
     if a.startswith('chat_'):
      out=chat.act(a,d,rooms,visitors,now)
      self.send_response(200);self.send_header('Content-Type','application/json; charset=utf-8');self.end_headers();self.wfile.write(json.dumps(out,ensure_ascii=False).encode());return
