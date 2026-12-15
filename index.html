@@ -402,8 +402,41 @@ main:has(#cgCenter[data-card-game=cats][data-phase=playing]:not([hidden])) #rank
 @media(prefers-reduced-motion:reduce){.ucRoundResult *{animation:none!important}.ucRoundResult i{display:none}}
 </style>
 <style>#cgCenter .catBodyR.catPendingS{overflow:auto!important}</style><style>body:has(#raRoom:not([hidden]) #raFrame:not([hidden])){overflow:hidden!important}#raRoom:not([hidden]):has(#raFrame:not([hidden])){position:fixed!important;inset:0!important;z-index:1000;width:100%!important;max-width:none!important;height:100dvh!important;margin:0!important;padding:6px!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr);gap:5px;overflow:hidden!important;border-radius:0!important}#raRoom:has(#raFrame:not([hidden])) #raTitle{margin:0;align-self:center;font-size:15px}#raRoom:has(#raFrame:not([hidden])) #raSeats{display:none}#raRoom:has(#raFrame:not([hidden])) #raTools{display:flex;flex-wrap:wrap;gap:4px;align-items:center}#raRoom:has(#raFrame:not([hidden])) #raTools button{margin:0;padding:5px 9px;font-size:12px}#raRoom:has(#raFrame:not([hidden])) #raFrame{grid-column:1/-1;width:100%!important;height:100%!important;min-height:0;border:0;display:block}body:has(#raRoom:not([hidden]) #raFrame:not([hidden])) dialog{z-index:2000}</style>
-<script>const PW_PLATFORM_VERSION = 'V3.6.0';
+<script>const PW_PLATFORM_VERSION = 'V3.6.1';
 function pwApplyPlatformVersion(){document.title='PARTY WORLD '+PW_PLATFORM_VERSION;document.querySelectorAll('[data-pw-version]').forEach(el=>el.textContent=PW_PLATFORM_VERSION);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',pwApplyPlatformVersion,{once:true});else pwApplyPlatformVersion();</script>
 
 <style>#avatarOptions{width:min(580px,85vw);max-height:60vh;grid-template-columns:repeat(5,minmax(0,1fr))}#avatarOptions .partyAvatar{--avatar-size:56px}#avatarOptions .pwTabs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px} .pwAvatar img{object-fit:cover;width:100%;height:100%}</style>
+<style id="pw361Undercover">
+@media(min-width:760px) and (min-height:480px){
+body.ucRoomLayout:has(#game:not([hidden]) #players .ucSecretCard){overflow:hidden}
+body.ucRoomLayout:has(#game:not([hidden]) #players .ucSecretCard) main{height:100dvh!important;box-sizing:border-box;display:flex!important;flex-direction:column;padding:8px!important;overflow:hidden}
+body.ucRoomLayout:has(#game:not([hidden]) #players .ucSecretCard) header{flex:none;margin:0 0 6px!important;padding:5px 12px!important}
+body.ucRoomLayout:has(#game:not([hidden]) #players .ucSecretCard) header h1{font-size:26px!important;margin:0!important}
+body.ucRoomLayout:has(#game:not([hidden]) #players .ucSecretCard) header p{display:none}
+body.ucRoomLayout:has(#game:not([hidden]) #players .ucSecretCard) :is(.shell,.content,#game,#gameMain){flex:1;min-height:0!important;overflow:hidden!important}
+body.ucRoomLayout:has(#game:not([hidden]) #players .ucSecretCard) .shell{grid-template-columns: minmax(75px,7%) minmax(0,1fr)!important}
+body.ucRoomLayout #game:has(#players .ucSecretCard){height:100%;grid-template-columns:minmax(0,1fr) minmax(150px,14%);gap:8px;align-items:stretch}
+body.ucRoomLayout #game:has(#players .ucSecretCard) #gameMain{display:flex!important;flex-direction:column;gap:5px;height:100%;box-sizing:border-box}
+body.ucRoomLayout #game:has(#players .ucSecretCard) #gameMain> :not(section:has(> #players)){flex:none;margin:0!important}
+body.ucRoomLayout #game:has(#players .ucSecretCard) #ucHeader{position:static!important;max-height:24dvh;overflow:auto;grid-template-columns:minmax(0,1.2fr) minmax(90px,.7fr) minmax(0,1.5fr)!important;padding:5px!important}
+body.ucRoomLayout #game:has(#players .ucSecretCard) #ucHeaderRight{max-height:18dvh}
+body.ucRoomLayout #game:has(#players .ucSecretCard) #speech{height:clamp(34px,6vh,70px);resize:none}
+body.ucRoomLayout #game:has(#players .ucSecretCard) #gameMain section:has(> #players){flex:1;min-height:0;display:flex;flex-direction:column;padding:8px!important;margin:0!important}
+body.ucRoomLayout #game:has(#players .ucSecretCard) #room,body.ucRoomLayout #game:has(#players .ucSecretCard) #status{margin:2px 0!important}
+body.ucRoomLayout #players:has(.ucSecretCard){flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--uc-cols,5),minmax(0,1fr));grid-template-rows:repeat(var(--uc-rows,1),minmax(0,1fr));gap:6px;align-items:stretch}
+body.ucRoomLayout #players .ucSeat:has(.ucSecretCard){min-height:0;min-width:0;padding:5px!important;gap:3px;justify-content:center;container-type:size;overflow:hidden}
+body.ucRoomLayout #players .ucSeat .ucSecretCard{width:min(90cqw,calc(55cqh * .6667),260px)!important;aspect-ratio:2/3;flex:none}
+body.ucRoomLayout #players .ucSeat .partyAvatar{--avatar-size:clamp(24px,24cqh,110px)!important}
+body.ucRoomLayout #players .ucFace{padding:4px;gap:3px}
+body.ucRoomLayout #players .ucFace small{font-size:clamp(8px,4cqh,15px)}
+body.ucRoomLayout #players .ucBack b{font-size:clamp(20px,15cqh,70px)}
+body.ucRoomLayout #players .ucBack strong{font-size:clamp(10px,5cqh,20px)}
+body.ucRoomLayout #players .ucFront strong{font-size:clamp(13px,8cqh,36px)}
+body.ucRoomLayout #game:has(#players .ucSecretCard) :is(#hostManage,#ucRoomActions){padding:5px 8px!important;margin:0!important}
+body.ucRoomLayout #game:has(#players .ucSecretCard) :is(#hostManage,#ucRoomActions) h2{display:inline;font-size:14px;margin-right:8px}
+body.ucRoomLayout #game:has(#players .ucSecretCard) :is(#hostManage,#ucRoomActions) button{margin:2px;padding:7px 10px}
+body.ucRoomLayout #game:has(#players .ucSecretCard) #rankSide{position:static;max-height:100%!important;overflow:auto;padding:8px}
+}
+</style>
+<script id="pw361Layout">(()=>{const p=document.getElementById('players');if(!p)return;function fit(){const n=p.querySelectorAll('.ucSecretCard').length;const cols=n>6?Math.ceil(n/2):Math.max(1,n);p.style.setProperty('--uc-cols',cols);p.style.setProperty('--uc-rows',n>6?2:1)}new MutationObserver(fit).observe(p,{childList:true,subtree:true});fit()})();</script>
