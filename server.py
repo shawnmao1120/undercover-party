@@ -1,3 +1,4 @@
+import career
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
 import whitechapel, cardgames
 import ranked, chessnet, avalon, chat, soup, bots, localbots
@@ -25,6 +26,7 @@ def finish(r):
  if bad and bad<len(a)-bad:
   r['round']+=1;new_round(r);return
  r['message']='平民獲勝！' if not bad else '臥底陣營獲勝！'
+ career.record("undercover",r["players"],["win" if (q["role"]=="平民")== (not bad) else "loss" for q in r["players"]])
  for p in r['players']:
   win=(p['role']=='平民')==(not bad);p['games']+=1;p['wins']+=int(win)
   pts=( {'平民':3,'臥底':5,'白板':7}[p['role']] if win else 0)+p['correct_game']+int(win and p['role']=='平民' and p['alive'])
@@ -88,6 +90,8 @@ class H(SimpleHTTPRequestHandler):
    with lock:
     if a.startswith("wc_"):
      out=whitechapel.act(d);self.send_response(200);self.send_header("Content-Type","application/json");self.end_headers();self.wfile.write(json.dumps(out,ensure_ascii=False).encode());return
+    if a=='career':
+     out=career.read(d.get('visitor'));self.send_response(200);self.send_header('Content-Type','application/json');self.end_headers();self.wfile.write(json.dumps(out).encode());return
     now=time.time()
     for k in list(visitors):
      if now-visitors[k]["seen"]>30:del visitors[k]
@@ -144,7 +148,7 @@ class H(SimpleHTTPRequestHandler):
     p=next((p for p in r['players'] if p['token']==token),None)
     if not p or p.get('bot'):raise ValueError('請重新加入')
     if r.get('game') in chessnet.GAMES:chessnet.tick(r,now)
-    p['visitor']=visitor;host=p['id']==r.get('ch_host',r['players'][0]['id']);p['seen']=time.time();r['last']=now
+    host=p['id']==r.get('ch_host',r['players'][0]['id']);p['seen']=time.time();r['last']=now
     if r.get('ranked') and a in ('close_room','end_game','restart_game','start','ch_swap','ch_ready'):raise ValueError('排位不允許此操作')
     if r.get('ranked') and a=='leave' and r['phase']=='playing':
      r['escape']=p['uid'];chessnet.finish(r,-1 if r['players'][0] is p else 1)

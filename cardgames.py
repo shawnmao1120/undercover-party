@@ -1,3 +1,4 @@
+import career
 import random
 GAMES=('mine','cats')
 LIMIT={'mine':(3,10),'cats':(2,5)}
@@ -7,6 +8,7 @@ def act(r,p,a,d,host,code,now):
  def log(s):g['log'].append(s);g['log']=g['log'][-80:]
  def end(w):
   r['phase']='end';g['winner']=w
+  career.record(game,ps,['win' if q['id'] in w else 'loss' for q in ps])
   for q in ps:q['games']+=1;q['wins']+=int(q['id'] in w)
  def nextturn():
   live=[i for i in ids if i not in g['dead']]; cur=g['turn'];g['turn']=next(ids[(ids.index(cur)+j)%len(ids)] for j in range(1,len(ids)+1) if ids[(ids.index(cur)+j)%len(ids)] in live)

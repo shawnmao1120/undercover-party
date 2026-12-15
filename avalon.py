@@ -1,3 +1,4 @@
+import career
 import random, uuid
 GOOD={'梅林','派西維爾','忠臣'}
 SIZES={5:[2,3,2,3,3],6:[2,3,4,3,4],7:[2,3,3,4,4],8:[3,4,4,5,5],9:[3,4,4,5,5],10:[3,4,4,5,5]}
@@ -17,6 +18,7 @@ def act(r,p,a,d,host):
  ps=r['players']; ids=[q['id'] for q in ps]; me=p['id']; n=len(ps)
  def end(g,msg):
   r.update(phase='end',message=msg)
+  career.record('avalon',ps,['win' if is_good(q)==g else 'loss' for q in ps])
   for q in ps:q['games']+=1;q['wins']+=int(is_good(q)==g)
  if a=='start':
   if not host or r['phase'] not in ('lobby','end') or n not in SIZES:raise ValueError('需房主及5～10人')

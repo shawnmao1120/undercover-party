@@ -1,3 +1,4 @@
+import career
 import time
 # Server-authoritative basic rules, matching V3.0.2.
 GAMES=('gomoku','go','xiangqi','chess','reversi')
@@ -75,6 +76,7 @@ def insufficient(b):
  return not pieces or len(pieces)==1 and pieces[0][1] in (2,3) or all(k==3 for i,k in pieces) and len({(i%8+i//8)%2 for i,k in pieces})==1
 def finish(r,c):
  if r['phase']=='end':return
+ career.record(r['game'],r['players'][:2],['draw' if not c else 'win' if c==(1 if i==0 else -1) else 'loss' for i,q in enumerate(r['players'][:2])])
  if r.get('ranked'):
   import ranked
   ranked.settle(r,c,r.get('escape'))
