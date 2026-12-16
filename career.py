@@ -9,8 +9,8 @@ def connect():
  c.execute('CREATE TABLE IF NOT EXISTS sgs_modes (match TEXT, visitor TEXT, mode TEXT, PRIMARY KEY(match,visitor))')
  return c
 def valid(v):return isinstance(v,str) and bool(re.fullmatch(r'[a-fA-F0-9-]{36}',v))
-def record(game,players,outcomes):
- match=uuid.uuid4().hex
+def record(game,players,outcomes,match=None):
+ match=match or uuid.uuid4().hex
  with closing(connect()) as c, c:
   c.executemany('INSERT OR IGNORE INTO results VALUES (?,?,?,?,?)',[(match,p['visitor'],game,o,int(time.time())) for p,o in zip(players,outcomes) if not p.get('bot') and not p.get('spectator') and valid(p.get('visitor'))])
 def read(v):
