@@ -1,0 +1,4 @@
+const assert=require('node:assert/strict');const {botAction}=require('./server');
+const p={id:'p',name:'p',hero:'張飛',role:'忠臣',alive:true,hp:4,maxHp:4,hand:[{id:1,name:'殺'}],equip:{weapon:{range:5}},judge:[],skills:{}};
+const q=(id,hp,hand,equip={})=>({id,name:id,alive:true,hp,maxHp:4,hand,equip,judge:[],skills:{}});
+const l=q('l',4,[]),a=q('a',2,[{id:2,name:'閃'}]),b=q('b',3,[]);const r={players:[p,l,a,b],lord:'l',turn:'p',phase:'play',botDifficulty:'hard',logs:[]};assert.equal(botAction(r,p).target,'b');r.phase='trickpick';r.pending={target:'a'};a.equip={armor:{name:'八卦陣'},weapon:{name:'諸葛連弩'}};assert.equal(botAction(r,p).slot,'weapon');delete a.equip.weapon;assert.equal(botAction(r,p).slot,'armor');r.botDifficulty='normal';assert.equal(botAction(r,p).slot,'hand');console.log('4 beta AI checks passed');
