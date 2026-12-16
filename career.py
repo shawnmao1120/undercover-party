@@ -5,6 +5,7 @@ def connect():
  c=sqlite3.connect(DB,timeout=10)
  c.execute('CREATE TABLE IF NOT EXISTS results (match TEXT, visitor TEXT, game TEXT, outcome TEXT, ts INTEGER, PRIMARY KEY(match,visitor))')
  c.execute('CREATE TABLE IF NOT EXISTS sgs_roles (match TEXT, visitor TEXT, role TEXT, outcome TEXT, PRIMARY KEY(match,visitor))')
+ c.execute('CREATE TABLE IF NOT EXISTS sgs_modes (match TEXT, visitor TEXT, mode TEXT, PRIMARY KEY(match,visitor))')
  return c
 def valid(v):return isinstance(v,str) and bool(re.fullmatch(r'[a-fA-F0-9-]{36}',v))
 def record(game,players,outcomes):
@@ -17,7 +18,8 @@ def read(v):
   rows=c.execute('SELECT game,count(*),sum(outcome=\'win\'),sum(outcome=\'draw\') FROM results WHERE visitor=? GROUP BY game',(v,)).fetchall()
   history=c.execute('SELECT game,outcome,ts FROM results WHERE visitor=? ORDER BY ts DESC,rowid DESC LIMIT 30',(v,)).fetchall()
   roles=c.execute("SELECT role,count(*),sum(outcome='win') FROM sgs_roles WHERE visitor=? GROUP BY role",(v,)).fetchall()
- return {'sgsRoles':{r:dict(games=n,wins=w,losses=n-w) for r,n,w in roles},'games':{g:dict(games=n,wins=w,draws=d,losses=n-w-d) for g,n,w,d in rows},'history':[dict(game=g,outcome=o,ts=t) for g,o,t in history]}
+  modes=c.execute("SELECT COALESCE(m.mode,'legacy'),count(*),sum(r.outcome='win') FROM results r LEFT JOIN sgs_modes m ON r.match=m.match AND r.visitor=m.visitor WHERE r.visitor=? AND r.game='sgs' GROUP BY COALESCE(m.mode,'legacy')",(v,)).fetchall()
+ return {'sgsModes':{mode:dict(games=n,wins=w,losses=n-w) for mode,n,w in modes},'sgsRoles':{r:dict(games=n,wins=w,losses=n-w) for r,n,w in roles},'games':{g:dict(games=n,wins=w,draws=d,losses=n-w-d) for g,n,w,d in rows},'history':[dict(game=g,outcome=o,ts=t) for g,o,t in history]}
 
 def record_sgs(event):
  match=event['match']; players=event['players']; seen=set()
@@ -28,3 +30,5 @@ def record_sgs(event):
    seen.add(v)
    c.execute('INSERT OR IGNORE INTO results VALUES (?,?,?,?,?)',(match,v,'sgs',outcome,int(time.time())))
    c.execute('INSERT OR IGNORE INTO sgs_roles VALUES (?,?,?,?)',(match,v,role,outcome))
+   if event.get('mode') in ('human','mixed'):
+    c.execute('INSERT OR IGNORE INTO sgs_modes VALUES (?,?,?)',(match,v,event['mode']))
