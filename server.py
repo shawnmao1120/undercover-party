@@ -165,6 +165,10 @@ class H(SimpleHTTPRequestHandler):
     if a=='create' and r and r['game']=='timebomb':r['capacity']=max(4,min(8,int(d.get('capacity',8))))
     if not r:raise ValueError('找不到房間')
     if a=='join' and not secrets.compare_digest(str(d.get('password','')).encode(),r['password'].encode()):raise ValueError('房間密碼錯誤')
+    if a=='join' and r.get('game')=='mine':
+     old=next((q for q in r['players'] if q['token']==token),None)
+     if old:a='state'
+     elif career.valid(visitor) and any(q.get('visitor')==visitor for q in r['players']):raise ValueError('已有座位，請使用原瀏覽器重新連線')
     if a=='join' and r.get('game')=='timebomb' and career.valid(visitor):
      old=next((q for q in r['players'] if q.get('visitor')==visitor and (q.get('tb_away') or now-q['seen']>=30)),None)
      if old:token=old['token'];a='state'
@@ -196,7 +200,9 @@ class H(SimpleHTTPRequestHandler):
     if r.get('game') in cardgames.GAMES:
      out=cardgames.act(r,p,a,d,host,code,now)
      if not r['players']:rooms.pop(code,None)
-     self.send_response(200);self.send_header('Content-Type','application/json');self.end_headers();self.wfile.write(json.dumps(out,ensure_ascii=False).encode());return
+     self.send_response(200)
+     if r.get('game')=='mine':self.send_header('Cache-Control','no-store')
+     self.send_header('Content-Type','application/json');self.end_headers();self.wfile.write(json.dumps(out,ensure_ascii=False).encode());return
     if r.get('game')=='whitechapel':
      out=whitechapel.party_act(r,p,a,d,host,code,now);
      if not r['players']:rooms.pop(code,None)

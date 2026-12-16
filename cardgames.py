@@ -1,14 +1,61 @@
 import career
+import cardgames_legacy
 import random
+import secrets
+import copy
 GAMES=('mine','cats')
 LIMIT={'mine':(3,10),'cats':(2,5)}
+TOOLS={'pickaxe':'十字鎬','cart':'礦車','lamp':'礦燈'}
 PATH=['NS','EW','NE','ES','SW','NW','NES','ESW','NSW','NEW','NESW']
+DEAD_PATH=['N!','E!','NE!','ES!','SW!','NW!','NS!','EW!','NESW!']
+DUAL=['repair_pickaxe_cart','repair_pickaxe_lamp','repair_cart_lamp']
+def mine_deck():
+ # 40 playable tunnel cards and 27 action cards.
+ return ['NS']*4+['EW']*3+['NE']*4+['ES']*4+['NES']*5+['ESW']*5+['NESW']*6+DEAD_PATH+['break_'+t for t in TOOLS]*3+['repair_'+t for t in TOOLS]*2+DUAL+['rock']*3+['map']*6
+
+def gold_awards(g, ids, winners, finder):
+ # Base-game gold cards: 16 cards, total 27 nuggets.
+ awards=dict.fromkeys(ids,0)
+ if g['gold'] in g['revealed']:
+  pile=g['gold_cards']; drawn=[pile.pop() for _ in range(min(len(ids),len(pile)))]; drawn.sort(reverse=True)
+  start=ids.index(finder); order=[ids[(start-j)%len(ids)] for j in range(len(ids)) if ids[(start-j)%len(ids)] in winners]
+  for j,card in enumerate(drawn):awards[order[j%len(order)]]+=card
+ else:
+  points={1:4,2:3}.get(len(winners),2)
+  for i in winners:awards[i]=points
+ return awards
+
 def act(r,p,a,d,host,code,now):
+ if r['game']!='mine':return cardgames_legacy.act(r,p,a,d,host,code,now)
+ if a not in ('create','join','state','settings','ready','transfer_host','leave','restart_game','end_game','start','play','next_round'):raise ValueError('無效操作')
+ if a=='play' and r['phase']!='playing':raise ValueError('尚未開局')
+ if a=='play' and r['phase']=='playing':
+  g=r['cg']
+  if d.get('round')!=g['round'] or type(d.get('revision')) is not int or d['revision']!=g['revision']:raise ValueError('操作已過期，請重新選牌')
+  if type(d.get('index')) is not int or ('rotate' in d and type(d['rotate']) is not bool):raise ValueError('無效手牌或旋轉')
+ before=copy.deepcopy(r.get('cg')) if a=='play' else None
+ try:return _act(r,p,a,d,host,code,now)
+ except Exception:
+  if before is not None:r['cg'].clear();r['cg'].update(before);r['phase']='playing'
+  raise
+
+def _act(r,p,a,d,host,code,now):
  ps=r['players']; ids=[q['id'] for q in ps]; me=p['id']; game=r['game']; lo,hi=LIMIT[game]; g=r.get('cg'); phase=r['phase']
  def log(s):g['log'].append(s);g['log']=g['log'][-80:]
  def end(w):
-  r['phase']='end';g['winner']=w
+  if game=='mine':
+   r['phase']='end';g['winner']=w
+   awards=gold_awards(g,ids,w,me)
+   for i in ids:g['scores'][i]+=awards[i]
+   g['history'].append(dict(number=g['number'],winner=list(w),awards=awards))
+   g['match_over']=g['number']==3
+   if g['match_over']:
+    g['champions']=[i for i in ids if g['scores'][i]==max(g['scores'].values())]
+    career.record(game,ps,['win' if q['id'] in g['champions'] else 'loss' for q in ps])
+    for q in ps:q['games']+=1;q['wins']+=int(q['id'] in g['champions'])
+   return
   career.record(game,ps,['win' if q['id'] in w else 'loss' for q in ps])
+  r['phase']='end';g['winner']=w
   for q in ps:q['games']+=1;q['wins']+=int(q['id'] in w)
  def nextturn():
   live=[i for i in ids if i not in g['dead']]; cur=g['turn'];g['turn']=next(ids[(ids.index(cur)+j)%len(ids)] for j in range(1,len(ids)+1) if ids[(ids.index(cur)+j)%len(ids)] in live)
@@ -19,6 +66,7 @@ def act(r,p,a,d,host,code,now):
   while todo:
    k=todo.pop();x,y=map(int,k.split(','))
    for c in board[k]:
+    if c=='!' or board[k].endswith('!'):continue
     dx,dy,opp=dirs[c];n=f'{x+dx},{y+dy}'
     if n in board and opp in board[n] and n not in seen:seen.add(n);todo.append(n)
   return seen
@@ -28,16 +76,34 @@ def act(r,p,a,d,host,code,now):
   if not max(lo,len(ps))<=cap<=hi:raise ValueError('人數上限不合法')
   r['capacity']=cap;r['name']=str(d.get('roomName',r['name']))[:40]
   for q in ps:q['ready']=False
- elif a=='ready' and phase=='lobby':p['ready']=not p['ready']
+ elif a=='ready' and phase=='lobby':
+  if game=='mine':
+   if not isinstance(d.get('ready'),bool):raise ValueError('準備狀態不合法')
+   p['ready']=d['ready']
+  else:p['ready']=not p['ready']
+ elif game=='mine' and a=='transfer_host':
+  if not host or phase=='playing':raise ValueError('僅房主可在等待或結算時轉移')
+  target=next((q for q in ps if q['id']==d.get('target') and q is not p),None)
+  if not target or now-target.get('seen',now)>30:raise ValueError('請選擇在線玩家')
+  ps.remove(target);ps.insert(0,target);host=False
+ elif game=='mine' and a=='ready':raise ValueError('僅等待時可準備')
  elif a=='leave':
-  if phase=='playing':raise ValueError('遊戲中請先由房主結束')
-  ps.remove(p);return {'left':True}
+  if phase=='playing' or (game=='mine' and phase=='end' and g and not g['match_over']):raise ValueError('遊戲中請先由房主結束')
+  ps.remove(p)
+  if game=='mine':
+   r.pop('cg',None);r['phase']='lobby'
+   for q in ps:q['ready']=False
+  return {'left':True}
  elif a in ('restart_game','end_game'):
   if not host:raise ValueError('僅房主')
   r['phase']='lobby';r.pop('cg',None);g=None
   for q in ps:q['ready']=False
- elif a=='start':
-  if not host or phase!='lobby' or not lo<=len(ps)<=r['capacity'] or not all(q['ready'] or q is p for q in ps):raise ValueError('人數不足或玩家未準備')
+ elif a in ('start','next_round'):
+  if a=='next_round':
+   if game!='mine' or not host or phase!='end' or not g or g['match_over'] or d.get('round')!=g['round'] or type(d.get('revision')) is not int or d.get('revision')!=g['revision']:raise ValueError('無法開始下一輪')
+   previous=g
+  else:previous=None
+  if a=='start' and (not host or phase!='lobby' or not lo<=len(ps)<=r['capacity'] or not all(q['ready'] or q is p for q in ps)):raise ValueError('人數不足或玩家未準備')
   g={'hands':{i:[] for i in ids},'turn':ids[0],'dead':[],'log':[],'discard':[],'pending':None,'extra':1,'peek':{},'winner':[]};r['cg']=g;r['phase']='playing'
   if game=='cats':
    deck=['attack']*4+['skip']*4+['peek']*5+['shuffle']*4+['favor']*4+['cat']*20;random.shuffle(deck);g['deck']=deck
@@ -45,7 +111,11 @@ def act(r,p,a,d,host,code,now):
     g['hands'][i]=['defuse'];[draw(i) for _ in range(7)]
    deck.extend(['bomb']*(len(ids)-1)+['defuse']*(6-len(ids)));random.shuffle(deck)
   else:
-   roles=['bad']*max(1,(len(ids)-1)//3)+['good']*(len(ids)-max(1,(len(ids)-1)//3));random.shuffle(roles);g.update(roles=dict(zip(ids,roles)),board={'0,0':'NESW'},gold=random.choice([-2,0,2]),revealed=[],broken=[],deck=PATH*4+['break','repair','rock','map']*5);random.shuffle(g['deck'])
+   g.update(round=secrets.token_hex(16),revision=0,events=[],number=previous['number']+1 if previous else 1,scores=copy.deepcopy(previous['scores']) if previous else dict.fromkeys(ids,0),history=copy.deepcopy(previous['history']) if previous else [],match_over=False,champions=[])
+   g['gold_cards']=[1]*8+[2]*5+[3]*3
+   random.shuffle(g['gold_cards'])
+   g['turn']=ids[(g['number']-1)%len(ids)]
+   bad={3:1,4:1,5:2,6:2,7:3,8:3,9:3,10:4}[len(ids)];roles=['bad']*bad+['good']*(len(ids)-bad);random.shuffle(roles);g.update(roles=dict(zip(ids,roles)),board={'0,0':'NESW'},gold=random.choice([-2,0,2]),revealed=[],broken=[],tools={i:[] for i in ids},goalpaths={y:random.choice(['NE','ES','SW','NW']) for y in (-2,0,2)},deck=mine_deck());random.shuffle(g['deck'])
    for i in ids:
     for _ in range(6 if len(ids)<=5 else 5 if len(ids)<=7 else 4):draw(i)
  elif a in ('play','draw','insert','give'):
@@ -87,40 +157,80 @@ def act(r,p,a,d,host,code,now):
     if g['extra']==0 and not g['pending'] and r['phase']=='playing':nextturn();g['extra']=1
    else:
     if a!='play':raise ValueError('請出牌或棄牌')
-    j=int(d['index']);c=h[j];mode=d.get('mode');k=str(d.get('cell',''));b=g['board']
+    j=int(d['index'])
+    if not 0<=j<len(h):raise ValueError('無效手牌')
+    c=h[j];original=c;events=[];mode=d.get('mode');k=str(d.get('cell',''));b=g['board'];tools=g['tools']
+    if mode not in (None,'discard',''):raise ValueError('無效操作')
     if mode!='discard':
-     if c in PATH:
-      if me in g['broken']:raise ValueError('工具已損壞')
-      x,y=map(int,k.split(','));
+     if c in PATH or c in DEAD_PATH:
+      if tools[me]:raise ValueError('工具已損壞')
+      x,y=map(int,k.split(','));k=f'{x},{y}'
       if not -5<=x<=9 or not -5<=y<=5 or k in b or (x==8 and y in (-2,0,2)):raise ValueError('無效位置')
-      if d.get('rotate'):c=c.translate(str.maketrans('NESW','SWNE'))
+      if d.get('rotate') is True:c=c.translate(str.maketrans('NESW','SWNE'))
       linked=False;reach=reachable()
       for side,dx,dy,opp in [('N',0,-1,'S'),('E',1,0,'W'),('S',0,1,'N'),('W',-1,0,'E')]:
        n=f'{x+dx},{y+dy}'
        if n in b:
         if (side in c)!=(opp in b[n]):raise ValueError('道路不吻合')
-        if side in c and n in reach:linked=True
+        if side in c and n in reach and not b[n].endswith('!'):linked=True
       if not linked:raise ValueError('必須連接起點')
-      b[k]=c
-      for yy in (-2,0,2):
-       if yy not in g['revealed'] and f'7,{yy}' in reachable() and 'E' in b[f'7,{yy}']:
-        g['revealed'].append(yy);b[f'8,{yy}']='NESW'
-        if yy==g['gold']:end([i for i in ids if g['roles'][i]=='good'])
+      b[k]=c;events.append(dict(kind='road',cell=k))
+      changed=True
+      while changed and r['phase']=='playing':
+       changed=False;reach=reachable()
+       for yy in (-2,0,2):
+        if yy in g['revealed']:continue
+        entries=[]
+        for side,dx,dy,opp in [('N',0,-1,'S'),('E',1,0,'W'),('S',0,1,'N'),('W',-1,0,'E')]:
+         n=f'{8+dx},{yy+dy}'
+         if n in reach and not b[n].endswith('!') and opp in b[n]:entries.append(side)
+        if not entries:continue
+        g['revealed'].append(yy);changed=True
+        base=g['goalpaths'][yy];flipped=base.translate(str.maketrans('NESW','SWNE'))
+        b[f'8,{yy}']=base if entries[0] in base else flipped
+        events.append(dict(kind='gold' if yy==g['gold'] else 'reveal',cell=f'8,{yy}'))
+        log('發現'+('黃金礦藏' if yy==g['gold'] else '岩石礦藏'))
+        if yy==g['gold']:end([i for i in ids if g['roles'][i]=='good']);break
      elif c=='rock':
       if k not in b or k=='0,0' or k in [f'8,{y}' for y in (-2,0,2)]:raise ValueError('不能移除')
-      del b[k]
-     elif c in ('break','repair'):
+      del b[k];events.append(dict(kind='rock',cell=k))
+     elif c.startswith(('break_','repair_')):
       if target not in ids:raise ValueError('請選玩家')
-      if c=='break' and target not in g['broken']:g['broken'].append(target)
-      elif c=='repair' and target in g['broken']:g['broken'].remove(target)
+      action,tool=c.split('_',1)
+      if c in DUAL:
+       choices=tool.split('_');tool=d.get('tool')
+       if tool not in choices:raise ValueError('請選擇卡牌上的其中一種工具')
+      if tool not in TOOLS:raise ValueError('無效工具')
+      if action=='break' and tool not in tools[target]:tools[target].append(tool)
+      elif action=='repair' and tool in tools[target]:tools[target].remove(tool)
       else:raise ValueError('工具狀態不符')
-     elif c=='map':g['peek'][me]=['金礦位於 '+str(g['gold'])]
-    h.pop(j);g['discard'].append(c);draw(me);log(p['name']+' '+('棄牌' if mode=='discard' else '使用 '+c))
+      g['broken']=[i for i in ids if tools[i]]
+      events.append(dict(kind=action,id=target,tool=tool))
+      log(p['name']+' '+('破壞' if action=='break' else '修復')+' '+next(q['name'] for q in ps if q['id']==target)+' 的'+TOOLS[tool])
+     elif c=='map':
+      if k not in [f'8,{y}' for y in (-2,0,2)]:raise ValueError('請選擇一個礦藏')
+      yy=int(k.split(',')[1]);g['peek'][me]=[v for v in g['peek'].get(me,[]) if not v.startswith(('上' if yy==-2 else '中' if yy==0 else '下')+'礦藏：')]+[('上' if yy==-2 else '中' if yy==0 else '下')+'礦藏：'+('黃金' if yy==g['gold'] else '岩石')]
+     else:raise ValueError('未知卡牌')
+    h.pop(j);g['discard'].append(original);draw(me);log(p['name']+' '+('棄牌' if mode=='discard' else '使用地圖卡' if c=='map' else '使用 '+c))
     if r['phase']=='playing':
      if not any(g['hands'].values()):end([i for i in ids if g['roles'][i]=='bad'])
      else:
       nextturn()
       while not g['hands'][g['turn']]:nextturn()
+    if r['phase']=='end':
+     g['end_reason']='gold' if g['gold'] in g['revealed'] else 'exhausted'
+     events.append(dict(kind='result'))
+    g['revision']+=1
+    g['events'].extend(dict(e,seq=g['revision'],order=i) for i,e in enumerate(events))
  out=dict(code=code,token=p['token'],me=me,host=host,game=game,phase=r['phase'],name=r['name'],capacity=r['capacity'],players=[dict(id=q['id'],name=q['name'],avatar=q.get('avatar','🐱'),ready=q['ready'],wins=q['wins'],games=q['games'],count=len(g['hands'][q['id']]) if g else 0,dead=q['id'] in g['dead'] if g else False,broken=q['id'] in g.get('broken',[]) if g else False) for q in ps])
+ if game=='mine':
+  for q in out['players']:
+   src=next(v for v in ps if v['id']==q['id']);q.update(online=now-src.get('seen',now)<=30,host=src is ps[0])
+ if game=='mine' and g:
+  out.update(round=g['round'],revision=g['revision'],events=copy.deepcopy(g['events']),number=g['number'],scores=g['scores'],history=g['history'],match_over=g['match_over'],champions=g['champions'])
+  for q in out['players']:q['tools']=list(g['tools'][q['id']])
  if g:out.update({k:g[k] for k in ('turn','log','discard','pending','extra','winner')},hand=g['hands'][me],remaining=len(g['deck']),peek=g['peek'].get(me,[]),board=g.get('board',{}),revealed=g.get('revealed',[]),role=g.get('roles',{}).get(me),gold=g.get('gold') if r['phase']=='end' else None)
- return out
+ if game=='mine' and g:
+  if r['phase']=='end':out.update(roles=dict(g['roles']),end_reason=g.get('end_reason'))
+  out['board']={k:v for k,v in g['board'].items() if k not in {f'8,{y}' for y in (-2,0,2) if y not in g['revealed']}}
+ return copy.deepcopy(out) if game=='mine' else out
