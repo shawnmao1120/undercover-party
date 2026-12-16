@@ -15,21 +15,35 @@ def mine_deck():
  # 40 playable tunnel cards and 27 action cards.
  return ['NS']*4+['EW']*3+['NE']*4+['ES']*4+['NES']*5+['ESW']*5+['NESW']*6+DEAD_PATH+['break_'+t for t in TOOLS]*3+['repair_'+t for t in TOOLS]*2+DUAL+['rock']*3+['map']*6
 
-def gold_awards(g, ids, winners, finder):
- # Base-game gold cards: 16 cards, total 27 nuggets.
- awards=dict.fromkeys(ids,0)
- if g['gold'] in g['revealed']:
-  pile=g['gold_cards']; drawn=[pile.pop() for _ in range(min(len(ids),len(pile)))]; drawn.sort(reverse=True)
-  start=ids.index(finder); order=[ids[(start-j)%len(ids)] for j in range(len(ids)) if ids[(start-j)%len(ids)] in winners]
-  for j,card in enumerate(drawn):awards[order[j%len(order)]]+=card
- else:
-  points={1:4,2:3}.get(len(winners),2)
-  for i in winners:awards[i]=points
- return awards
+def finish_rewards(r,now):
+ g=r['cg']; ps=r['players']; ids=[q['id'] for q in ps]
+ g['history'].append(dict(number=g['number'],winner=list(g['winner']),awards=dict(g['awards'])))
+ g['match_over']=g['number']==3
+ g['reward']=None;g['next_at']=None if g['match_over'] else now+5
+ if g['match_over']:
+  g['champions']=[i for i in ids if g['scores'][i]==max(g['scores'].values())]
+  career.record('mine_ai' if any(q.get('bot') for q in ps) else 'mine',ps,['win' if q['id'] in g['champions'] else 'loss' for q in ps],match=g['match_id'])
+  for q in ps:q['games']+=1;q['wins']+=int(q['id'] in g['champions'])
+
+def pick_gold(r,me,index,now,automatic=False):
+ g=r['cg']; reward=g.get('reward')
+ if not reward or (not automatic and now>=reward['deadline']) or reward['order'][0]!=me or type(index) is not int or not 0<=index<len(reward['cards']):raise ValueError('無效黃金選擇')
+ value=reward['cards'].pop(index);g['scores'][me]+=value;g['awards'][me]+=value;reward['order'].pop(0);g['revision']+=1
+ if not reward['cards']:finish_rewards(r,now)
+ else:reward['deadline']=now+20
+
+def reward_tick(r,code,now):
+ if r['phase']!='end':return
+ g=r['cg']; reward=g.get('reward')
+ if reward:
+  me=reward['order'][0];p=next(q for q in r['players'] if q['id']==me)
+  if p.get('bot') or now>=reward['deadline']:pick_gold(r,me,reward['cards'].index(max(reward['cards'])),now,automatic=True)
+ elif g.get('next_at') is not None and now>=g['next_at']:
+  _act(r,r['players'][0],'next_round',{'round':g['round'],'revision':g['revision'],'internal':True},True,code,now)
 
 def act(r,p,a,d,host,code,now):
  if r['game']!='mine':return cardgames_legacy.act(r,p,a,d,host,code,now)
- if a not in ('create','join','state','settings','ready','transfer_host','leave','restart_game','end_game','start','play','next_round','bot_add','bot_fill','bot_remove'):raise ValueError('無效操作')
+ if a not in ('create','join','state','settings','ready','transfer_host','leave','restart_game','end_game','start','play','next_round','bot_add','bot_fill','bot_remove','gold_pick'):raise ValueError('無效操作')
  if a=='play' and r['phase']!='playing':raise ValueError('尚未開局')
  if a=='play' and r['phase']=='playing':
   g=r['cg']
@@ -37,7 +51,8 @@ def act(r,p,a,d,host,code,now):
   if type(d.get('index')) is not int or ('rotate' in d and type(d['rotate']) is not bool):raise ValueError('無效手牌或旋轉')
  before=copy.deepcopy(r.get('cg')) if a=='play' else None
  try:
-  if a=='state':bot_tick(r,code,now)
+  if a=='next_round':raise ValueError('下一輪自動開始')
+  if a=='state':reward_tick(r,code,now);bot_tick(r,code,now)
   return _act(r,p,a,d,host,code,now)
  except Exception:
   if before is not None:r['cg'].clear();r['cg'].update(before);r['phase']='playing'
@@ -49,14 +64,16 @@ def _act(r,p,a,d,host,code,now):
  def end(w):
   if game=='mine':
    r['phase']='end';g['winner']=w
-   awards=gold_awards(g,ids,w,me)
-   for i in ids:g['scores'][i]+=awards[i]
-   g['history'].append(dict(number=g['number'],winner=list(w),awards=awards))
-   g['match_over']=g['number']==3
-   if g['match_over']:
-    g['champions']=[i for i in ids if g['scores'][i]==max(g['scores'].values())]
-    career.record('mine_ai' if any(q.get('bot') for q in ps) else game,ps,['win' if q['id'] in g['champions'] else 'loss' for q in ps],match=g['match_id'])
-    for q in ps:q['games']+=1;q['wins']+=int(q['id'] in g['champions'])
+   g['awards']=dict.fromkeys(ids,0);g['next_at']=None
+   if g['gold'] in g['revealed']:
+    pile=g['gold_cards']; cards=[pile.pop() for _ in range(min(len(w),len(pile)))];start=ids.index(me)
+    order=[ids[(start-j)%len(ids)] for j in range(len(ids)) if ids[(start-j)%len(ids)] in w]
+    g['reward']=dict(cards=cards,order=order[:len(cards)],deadline=now+20)
+    if not cards:finish_rewards(r,now)
+   else:
+    points={1:4,2:3,3:3,4:2}[len(w)]
+    for i in w:g['scores'][i]+=points;g['awards'][i]=points
+    finish_rewards(r,now)
    return
   career.record(game,ps,['win' if q['id'] in w else 'loss' for q in ps])
   r['phase']='end';g['winner']=w
@@ -114,8 +131,12 @@ def _act(r,p,a,d,host,code,now):
   elif ps[0].get('bot'):
    new=next(q for q in ps if not q.get('bot'));ps.remove(new);ps.insert(0,new)
   return {'left':True}
+ elif a=='gold_pick':
+  if phase!='end' or d.get('round')!=g['round'] or type(d.get('revision')) is not int or d.get('revision')!=g['revision']:raise ValueError('選牌已過期')
+  pick_gold(r,me,d.get('index'),now)
  elif a in ('restart_game','end_game'):
   if not host:raise ValueError('僅房主')
+  if a=='restart_game' and phase!='lobby' and not g.get('match_over'):raise ValueError('尚未完成三輪')
   r['phase']='lobby';r.pop('cg',None);g=None
   for q in ps:q['ready']=bool(q.get('bot'))
  elif a in ('start','next_round'):
@@ -132,8 +153,8 @@ def _act(r,p,a,d,host,code,now):
    deck.extend(['bomb']*(len(ids)-1)+['defuse']*(6-len(ids)));random.shuffle(deck)
   else:
    g.update(match_id=previous['match_id'] if previous else secrets.token_hex(16),round=secrets.token_hex(16),revision=0,events=[],number=previous['number']+1 if previous else 1,scores=copy.deepcopy(previous['scores']) if previous else dict.fromkeys(ids,0),history=copy.deepcopy(previous['history']) if previous else [],match_over=False,champions=[])
-   g['gold_cards']=[1]*8+[2]*5+[3]*3
-   random.shuffle(g['gold_cards'])
+   g['gold_cards']=list(previous['gold_cards']) if previous else [1]*16+[2]*8+[3]*4
+   if not previous:random.shuffle(g['gold_cards'])
    g['turn']=ids[(g['number']-1)%len(ids)]
    bad={3:1,4:1,5:2,6:2,7:3,8:3,9:3,10:4}[len(ids)];roles=['bad']*bad+['good']*(len(ids)-bad);random.shuffle(roles);g.update(roles=dict(zip(ids,roles)),board={'0,0':'NESW'},gold=random.choice([-2,0,2]),revealed=[],broken=[],tools={i:[] for i in ids},goalpaths={y:random.choice(['NE','ES','SW','NW']) for y in (-2,0,2)},deck=mine_deck());random.shuffle(g['deck'])
    for i in ids:
@@ -249,11 +270,13 @@ def _act(r,p,a,d,host,code,now):
   for q in out['players']:
    src=next(v for v in ps if v['id']==q['id']);q.update(online=bool(src.get('bot')) or now-src.get('seen',now)<=30,host=src is ps[0],bot=bool(src.get('bot')))
  if game=='mine' and g:
-  out.update(round=g['round'],revision=g['revision'],events=copy.deepcopy(g['events']),number=g['number'],scores=g['scores'],history=g['history'],match_over=g['match_over'],champions=g['champions'])
+  out.update(round=g['round'],revision=g['revision'],events=copy.deepcopy(g['events']),number=g['number'],scores=g['scores'] if g['match_over'] else {me:g['scores'][me]},history=g['history'] if g['match_over'] else [dict(number=h['number'],winner=h['winner'],awards={me:h['awards'][me]}) for h in g['history']],match_over=g['match_over'],champions=g['champions'])
   for q in out['players']:q['tools']=list(g['tools'][q['id']])
  if g:out.update({k:g[k] for k in ('turn','log','discard','pending','extra','winner')},hand=g['hands'][me],remaining=len(g['deck']),peek=g['peek'].get(me,[]),board=g.get('board',{}),revealed=g.get('revealed',[]),role=g.get('roles',{}).get(me),gold=g.get('gold') if r['phase']=='end' else None)
  if game=='mine' and g:
-  if r['phase']=='end':out.update(roles=dict(g['roles']),end_reason=g.get('end_reason'))
+  if r['phase']=='end':
+   reward=g.get('reward');out.update(roles=dict(g['roles']),end_reason=g.get('end_reason'),reward=dict(turn=reward['order'][0],cards=reward['cards'] if reward['order'][0]==me else [],count=len(reward['cards']),seconds=max(0,int(reward['deadline']-now+0.999))) if reward else None,next_seconds=max(0,int(g['next_at']-now+0.999)) if g.get('next_at') is not None else None,my_award=g.get('awards',{}).get(me,0))
+  out['discard']=[None]*len(g['discard'])
   out['board']={k:v for k,v in g['board'].items() if k not in {f'8,{y}' for y in (-2,0,2) if y not in g['revealed']}}
  return copy.deepcopy(out) if game=='mine' else out
 
