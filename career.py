@@ -18,8 +18,8 @@ def read(v):
   rows=c.execute('SELECT game,count(*),sum(outcome=\'win\'),sum(outcome=\'draw\') FROM results WHERE visitor=? GROUP BY game',(v,)).fetchall()
   history=c.execute('SELECT game,outcome,ts FROM results WHERE visitor=? ORDER BY ts DESC,rowid DESC LIMIT 30',(v,)).fetchall()
   roles=c.execute("SELECT role,count(*),sum(outcome='win') FROM sgs_roles WHERE visitor=? GROUP BY role",(v,)).fetchall()
-  modes=c.execute("SELECT COALESCE(m.mode,'legacy'),count(*),sum(r.outcome='win') FROM results r LEFT JOIN sgs_modes m ON r.match=m.match AND r.visitor=m.visitor WHERE r.visitor=? AND r.game='sgs' GROUP BY COALESCE(m.mode,'legacy')",(v,)).fetchall()
- return {'sgsModes':{mode:dict(games=n,wins=w,losses=n-w) for mode,n,w in modes},'sgsRoles':{r:dict(games=n,wins=w,losses=n-w) for r,n,w in roles},'games':{g:dict(games=n,wins=w,draws=d,losses=n-w-d) for g,n,w,d in rows},'history':[dict(game=g,outcome=o,ts=t) for g,o,t in history]}
+  modes=c.execute("SELECT COALESCE(m.mode,'legacy'),count(*),sum(r.outcome='win'),sum(r.outcome='draw') FROM results r LEFT JOIN sgs_modes m ON r.match=m.match AND r.visitor=m.visitor WHERE r.visitor=? AND r.game='sgs' GROUP BY COALESCE(m.mode,'legacy')",(v,)).fetchall()
+ return {'sgsModes':{m:dict(games=n,wins=w,draws=d,losses=n-w-d) for m,n,w,d in modes},'sgsRoles':{r:dict(games=n,wins=w,losses=n-w) for r,n,w in roles},'games':{g:dict(games=n,wins=w,draws=d,losses=n-w-d) for g,n,w,d in rows},'history':[dict(game=g,outcome=o,ts=t) for g,o,t in history]}
 
 def record_sgs(event):
  match=event['match']; players=event['players']; seen=set()
@@ -28,7 +28,7 @@ def record_sgs(event):
    v=p.get('visitor'); role=p.get('role'); outcome=p.get('outcome')
    if not valid(v) or v in seen or role not in ('主公','忠臣','反賊','內奸') or outcome not in ('win','loss'):continue
    seen.add(v)
-   c.execute('INSERT OR IGNORE INTO results VALUES (?,?,?,?,?)',(match,v,'sgs',outcome,int(time.time())))
-   c.execute('INSERT OR IGNORE INTO sgs_roles VALUES (?,?,?,?)',(match,v,role,outcome))
-   if event.get('mode') in ('human','mixed'):
+   cur=c.execute('INSERT OR IGNORE INTO results VALUES (?,?,?,?,?)',(match,v,'sgs',outcome,int(time.time())))
+   if cur.rowcount and event.get('mode') in ('human','mixed'):
     c.execute('INSERT OR IGNORE INTO sgs_modes VALUES (?,?,?)',(match,v,event['mode']))
+   c.execute('INSERT OR IGNORE INTO sgs_roles VALUES (?,?,?,?)',(match,v,role,outcome))
