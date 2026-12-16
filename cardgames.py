@@ -37,13 +37,27 @@ def reward_tick(r,code,now):
  g=r['cg']; reward=g.get('reward')
  if reward:
   me=reward['order'][0];p=next(q for q in r['players'] if q['id']==me)
-  if p.get('bot') or now>=reward['deadline']:pick_gold(r,me,reward['cards'].index(max(reward['cards'])),now,automatic=True)
+  if p.get('bot') or now>=reward['deadline']:pick_gold(r,me,random.randrange(len(reward['cards'])),now,automatic=True)
  elif g.get('next_at') is not None and now>=g['next_at']:
   _act(r,r['players'][0],'next_round',{'round':g['round'],'revision':g['revision'],'internal':True},True,code,now)
+
+TURN_OPTIONS=(30,45,60,90,120,180,0)
+def turn_clock(r,now):
+ g=r['cg']; duration=r.get('turn_seconds',60);g['turn_deadline']=now+duration if duration else None
+
+def turn_tick(r,code,now):
+ if r['phase']!='playing':return False
+ g=r['cg']; deadline=g.get('turn_deadline')
+ if deadline is None or now<deadline:return False
+ p=next(q for q in r['players'] if q['id']==g['turn'])
+ if not g['hands'][p['id']]:return False
+ _act(r,p,'play',dict(index=random.randrange(len(g['hands'][p['id']])),mode='discard'),p is r['players'][0],code,now)
+ return True
 
 def act(r,p,a,d,host,code,now):
  if r['game']!='mine':return cardgames_legacy.act(r,p,a,d,host,code,now)
  if a not in ('create','join','state','settings','ready','transfer_host','leave','restart_game','end_game','start','play','next_round','bot_add','bot_fill','bot_remove','gold_pick'):raise ValueError('無效操作')
+ if a in ('play','state') and turn_tick(r,code,now) and a=='play':raise ValueError('回合已逾時')
  if a=='play' and r['phase']!='playing':raise ValueError('尚未開局')
  if a=='play' and r['phase']=='playing':
   g=r['cg']
@@ -106,9 +120,10 @@ def _act(r,p,a,d,host,code,now):
   for q in ps:q['ready']=bool(q.get('bot'))
  elif a=='settings':
   if not host or phase!='lobby':raise ValueError('僅房主可在等待時修改')
-  cap=int(d['capacity']);
+  cap=d.get('capacity',r['capacity']); duration=d.get('turn_seconds',r.get('turn_seconds',60))
+  if type(cap) is not int or type(duration) is not int or duration not in TURN_OPTIONS:raise ValueError('設定不合法')
   if not max(lo,len(ps))<=cap<=hi:raise ValueError('人數上限不合法')
-  r['capacity']=cap;r['name']=str(d.get('roomName',r['name']))[:40]
+  r['turn_seconds']=duration;r['capacity']=cap;r['name']=str(d.get('roomName',r['name']))[:40]
   for q in ps:q['ready']=bool(q.get('bot'))
  elif a=='ready' and phase=='lobby':
   if game=='mine':
@@ -159,6 +174,7 @@ def _act(r,p,a,d,host,code,now):
    bad={3:1,4:1,5:2,6:2,7:3,8:3,9:3,10:4}[len(ids)];roles=['bad']*bad+['good']*(len(ids)-bad);random.shuffle(roles);g.update(roles=dict(zip(ids,roles)),board={'0,0':'NESW'},gold=random.choice([-2,0,2]),revealed=[],broken=[],tools={i:[] for i in ids},goalpaths={y:random.choice(['NE','ES','SW','NW']) for y in (-2,0,2)},deck=mine_deck());random.shuffle(g['deck'])
    for i in ids:
     for _ in range(6 if len(ids)<=5 else 5 if len(ids)<=7 else 4):draw(i)
+   turn_clock(r,now)
  elif a in ('play','draw','insert','give'):
   if phase!='playing':raise ValueError('尚未開局')
   h=g['hands'][me]; pending=g['pending']; target=d.get('target')
@@ -260,6 +276,7 @@ def _act(r,p,a,d,host,code,now):
      else:
       nextturn()
       while not g['hands'][g['turn']]:nextturn()
+      turn_clock(r,now)
     if r['phase']=='end':
      g['end_reason']='gold' if g['gold'] in g['revealed'] else 'exhausted'
      events.append(dict(kind='result'))
@@ -267,6 +284,9 @@ def _act(r,p,a,d,host,code,now):
     g['events'].extend(dict(e,seq=g['revision'],order=i,actor=me) for i,e in enumerate(events))
  out=dict(code=code,token=p['token'],me=me,host=host,game=game,phase=r['phase'],name=r['name'],capacity=r['capacity'],players=[dict(id=q['id'],name=q['name'],avatar=q.get('avatar','🐱'),ready=q['ready'],wins=q['wins'],games=q['games'],count=len(g['hands'][q['id']]) if g else 0,dead=q['id'] in g['dead'] if g else False,broken=q['id'] in g.get('broken',[]) if g else False) for q in ps])
  if game=='mine':
+  out['turn_seconds']=r.get('turn_seconds',60)
+  if r['phase']=='playing':
+   deadline=g.get('turn_deadline');out['turn_left']=max(0,int(deadline-now+0.999)) if deadline is not None else None
   for q in out['players']:
    src=next(v for v in ps if v['id']==q['id']);q.update(online=bool(src.get('bot')) or now-src.get('seen',now)<=30,host=src is ps[0],bot=bool(src.get('bot')))
  if game=='mine' and g:
@@ -275,7 +295,7 @@ def _act(r,p,a,d,host,code,now):
  if g:out.update({k:g[k] for k in ('turn','log','discard','pending','extra','winner')},hand=g['hands'][me],remaining=len(g['deck']),peek=g['peek'].get(me,[]),board=g.get('board',{}),revealed=g.get('revealed',[]),role=g.get('roles',{}).get(me),gold=g.get('gold') if r['phase']=='end' else None)
  if game=='mine' and g:
   if r['phase']=='end':
-   reward=g.get('reward');out.update(roles=dict(g['roles']),end_reason=g.get('end_reason'),reward=dict(turn=reward['order'][0],cards=reward['cards'] if reward['order'][0]==me else [],count=len(reward['cards']),seconds=max(0,int(reward['deadline']-now+0.999))) if reward else None,next_seconds=max(0,int(g['next_at']-now+0.999)) if g.get('next_at') is not None else None,my_award=g.get('awards',{}).get(me,0))
+   reward=g.get('reward');out.update(roles=dict(g['roles']),end_reason=g.get('end_reason'),reward=dict(turn=reward['order'][0],cards=[None]*len(reward['cards']) if reward['order'][0]==me else [],count=len(reward['cards']),seconds=max(0,int(reward['deadline']-now+0.999))) if reward else None,next_seconds=max(0,int(g['next_at']-now+0.999)) if g.get('next_at') is not None else None,my_award=g.get('awards',{}).get(me,0))
   out['discard']=[None]*len(g['discard'])
   out['board']={k:v for k,v in g['board'].items() if k not in {f'8,{y}' for y in (-2,0,2) if y not in g['revealed']}}
  return copy.deepcopy(out) if game=='mine' else out
