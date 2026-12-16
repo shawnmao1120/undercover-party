@@ -32,12 +32,17 @@ def pick_gold(r,me,index,now,automatic=False):
  if not reward['cards']:finish_rewards(r,now)
  else:reward['deadline']=now+20
 
+OFFLINE_AFTER=30
+
+def ai_controls(p,now):
+ return bool(p.get("bot") or p.get("manual_takeover")) or now-p.get("seen",now)>=OFFLINE_AFTER
+
 def reward_tick(r,code,now):
  if r['phase']!='end':return
  g=r['cg']; reward=g.get('reward')
  if reward:
   me=reward['order'][0];p=next(q for q in r['players'] if q['id']==me)
-  if p.get('bot') or now>=reward['deadline']:pick_gold(r,me,random.randrange(len(reward['cards'])),now,automatic=True)
+  if ai_controls(p,now) or now>=reward['deadline']:pick_gold(r,me,random.randrange(len(reward['cards'])),now,automatic=True)
  elif g.get('next_at') is not None and now>=g['next_at']:
   _act(r,r['players'][0],'next_round',{'round':g['round'],'revision':g['revision'],'internal':True},True,code,now)
 
@@ -57,7 +62,8 @@ def turn_tick(r,code,now):
 
 def act(r,p,a,d,host,code,now):
  if r['game']!='mine':return cardgames_legacy.act(r,p,a,d,host,code,now)
- if a not in ('create','join','state','settings','ready','transfer_host','leave','restart_game','end_game','start','play','next_round','bot_add','bot_fill','bot_remove','gold_pick'):raise ValueError('無效操作')
+ if a not in ('create','join','state','settings','ready','transfer_host','leave','restart_game','end_game','start','play','next_round','bot_add','bot_fill','bot_remove','gold_pick','takeover'):raise ValueError('無效操作')
+ if a in ('play','gold_pick') and p.get('manual_takeover'):raise ValueError('請先取消託管')
  if a in ('play','state') and turn_tick(r,code,now) and a=='play':raise ValueError('回合已逾時')
  if a=='play' and r['phase']!='playing':raise ValueError('尚未開局')
  if a=='play' and r['phase']=='playing':
@@ -106,7 +112,13 @@ def _act(r,p,a,d,host,code,now):
     dx,dy,opp=dirs[c];n=f'{x+dx},{y+dy}'
     if n in board and opp in board[n] and n not in seen:seen.add(n);todo.append(n)
   return seen
- if a in ('bot_add','bot_fill','bot_remove'):
+ if a=='takeover':
+  if p.get('bot') or phase not in ('playing','end') or not g or g.get('match_over'):raise ValueError('目前無法託管')
+  if type(d.get('enabled')) is not bool:raise ValueError('託管設定不合法')
+  if bool(p.get('manual_takeover'))!=d['enabled']:
+   p['manual_takeover']=d['enabled']
+   if g.get('turn')==me:r.pop('_mine_bot_clock',None)
+ elif a in ('bot_add','bot_fill','bot_remove'):
   if not host or phase!='lobby':raise ValueError('僅房主可在等待時管理電腦')
   if a=='bot_remove':
    target=next((q for q in ps if q.get('bot') and q['id']==d.get('target')),None)
@@ -156,13 +168,15 @@ def _act(r,p,a,d,host,code,now):
   if not host:raise ValueError('僅房主')
   if a=='restart_game' and phase!='lobby' and not g.get('match_over'):raise ValueError('尚未完成三輪')
   r['phase']='lobby';r.pop('cg',None);g=None
-  for q in ps:q['ready']=bool(q.get('bot'))
+  for q in ps:q['ready']=bool(q.get('bot'));q.pop('manual_takeover',None)
  elif a in ('start','next_round'):
   if a=='next_round':
    if game!='mine' or not host or phase!='end' or not g or g['match_over'] or d.get('round')!=g['round'] or type(d.get('revision')) is not int or d.get('revision')!=g['revision']:raise ValueError('無法開始下一輪')
    previous=g
   else:previous=None
   if a=='start' and (not host or phase!='lobby' or not lo<=len(ps)<=r['capacity'] or not all(q['ready'] or q is p for q in ps)):raise ValueError('人數不足或玩家未準備')
+  if a=='start':
+   for q in ps:q.pop('manual_takeover',None)
   g={'hands':{i:[] for i in ids},'turn':ids[0],'dead':[],'log':[],'discard':[],'pending':None,'extra':1,'peek':{},'winner':[]};r['cg']=g;r['phase']='playing'
   if game=='cats':
    deck=['attack']*4+['skip']*4+['peek']*5+['shuffle']*4+['favor']*4+['cat']*20;random.shuffle(deck);g['deck']=deck
@@ -292,7 +306,7 @@ def _act(r,p,a,d,host,code,now):
   if r['phase']=='playing':
    deadline=g.get('turn_deadline');out['turn_left']=max(0,int(deadline-now+0.999)) if deadline is not None else None
   for q in out['players']:
-   src=next(v for v in ps if v['id']==q['id']);q.update(online=bool(src.get('bot')) or now-src.get('seen',now)<=30,host=src is ps[0],bot=bool(src.get('bot')))
+   src=next(v for v in ps if v['id']==q['id']);q.update(online=bool(src.get('bot')) or now-src.get('seen',now)<OFFLINE_AFTER,host=src is ps[0],bot=bool(src.get('bot')),manual_takeover=bool(src.get('manual_takeover')) and r['phase'] in ('playing','end') and not g.get('match_over'),ai_takeover=r['phase'] in ('playing','end') and not g.get('match_over') and not src.get('bot') and ai_controls(src,now))
  if game=='mine' and g:
   out.update(round=g['round'],revision=g['revision'],events=copy.deepcopy(g['events']),number=g['number'],scores=g['scores'] if g['match_over'] else {me:g['scores'][me]},history=g['history'] if g['match_over'] else [dict(number=h['number'],winner=h['winner'],awards={me:h['awards'][me]}) for h in g['history']],match_over=g['match_over'],champions=g['champions'])
   for q in out['players']:q['tools']=list(g['tools'][q['id']])
@@ -307,7 +321,7 @@ def _act(r,p,a,d,host,code,now):
 
 def bot_tick(r,code,now):
  if r.get('phase')!='playing':r.pop('_mine_bot_clock',None);return
- g=r['cg']; p=next((q for q in r['players'] if q['id']==g['turn'] and q.get('bot')),None)
+ g=r['cg']; p=next((q for q in r['players'] if q['id']==g['turn'] and ai_controls(q,now)),None)
  if not p:r.pop('_mine_bot_clock',None);return
  key=(g['round'],g['revision']); clock=r.get('_mine_bot_clock')
  if not clock or clock[0]!=key:r['_mine_bot_clock']=(key,now+1.0);return
@@ -319,7 +333,9 @@ def bot_tick(r,code,now):
  except Exception:
   logging.exception('Mine AI decision failed; using legal discard')
   d=dict(index=0,mode='discard',round=g['round'],revision=g['revision'])
- try:act(r,p,'play',d,False,code,now)
+ before=copy.deepcopy(g)
+ try:_act(r,p,'play',d,False,code,now)
  except (ValueError,TypeError,KeyError):
-  act(r,p,'play',dict(index=0,mode='discard',round=g['round'],revision=g['revision']),False,code,now)
+  g.clear();g.update(before);r['phase']='playing'
+  _act(r,p,'play',dict(index=0,mode='discard',round=g['round'],revision=g['revision']),False,code,now)
  r.pop('_mine_bot_clock',None)
