@@ -42,6 +42,7 @@ def reward_tick(r,code,now):
   _act(r,r['players'][0],'next_round',{'round':g['round'],'revision':g['revision'],'internal':True},True,code,now)
 
 TURN_OPTIONS=(30,45,60,90,120,180,0)
+AI_OPTIONS=("easy","normal","hard")
 def turn_clock(r,now):
  g=r['cg']; duration=r.get('turn_seconds',60);g['turn_deadline']=now+duration if duration else None
 
@@ -121,9 +122,11 @@ def _act(r,p,a,d,host,code,now):
  elif a=='settings':
   if not host or phase!='lobby':raise ValueError('僅房主可在等待時修改')
   cap=d.get('capacity',r['capacity']); duration=d.get('turn_seconds',r.get('turn_seconds',60))
+  difficulty=d.get('ai_difficulty',r.get('ai_difficulty','normal'))
+  if difficulty not in AI_OPTIONS:raise ValueError('電腦難度不合法')
   if type(cap) is not int or type(duration) is not int or duration not in TURN_OPTIONS:raise ValueError('設定不合法')
   if not max(lo,len(ps))<=cap<=hi:raise ValueError('人數上限不合法')
-  r['turn_seconds']=duration;r['capacity']=cap;r['name']=str(d.get('roomName',r['name']))[:40]
+  r['ai_difficulty']=difficulty;r['turn_seconds']=duration;r['capacity']=cap;r['name']=str(d.get('roomName',r['name']))[:40]
   for q in ps:q['ready']=bool(q.get('bot'))
  elif a=='ready' and phase=='lobby':
   if game=='mine':
@@ -284,6 +287,7 @@ def _act(r,p,a,d,host,code,now):
     g['events'].extend(dict(e,seq=g['revision'],order=i,actor=me) for i,e in enumerate(events))
  out=dict(code=code,token=p['token'],me=me,host=host,game=game,phase=r['phase'],name=r['name'],capacity=r['capacity'],players=[dict(id=q['id'],name=q['name'],avatar=q.get('avatar','🐱'),ready=q['ready'],wins=q['wins'],games=q['games'],count=len(g['hands'][q['id']]) if g else 0,dead=q['id'] in g['dead'] if g else False,broken=q['id'] in g.get('broken',[]) if g else False) for q in ps])
  if game=='mine':
+  out['ai_difficulty']=r.get('ai_difficulty','normal')
   out['turn_seconds']=r.get('turn_seconds',60)
   if r['phase']=='playing':
    deadline=g.get('turn_deadline');out['turn_left']=max(0,int(deadline-now+0.999)) if deadline is not None else None
@@ -310,7 +314,7 @@ def bot_tick(r,code,now):
  if now<clock[1]:return
  v=_act(r,p,'state',{},False,code,now)
  try:
-  d=mine_ai.choose(v)
+  d=mine_ai.choose(v,r.get("ai_difficulty","normal"))
   if not isinstance(d,dict):raise ValueError('invalid AI decision')
  except Exception:
   logging.exception('Mine AI decision failed; using legal discard')
