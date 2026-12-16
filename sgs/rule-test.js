@@ -1,0 +1,5 @@
+const assert=require('node:assert/strict');const core=require('./core')({fail:s=>{throw Error(s)},shuffle:x=>x,makeDeck:()=>[]});
+function fixture(hero){let p={id:'a',name:'A',hero,role:'主公',alive:true,hp:1,maxHp:4,hand:[{id:1,name:'殺',suit:'♠'},{id:2,name:'殺',suit:'♥'},{id:3,name:'閃'}],equip:{},judge:[],skills:{}},q={id:'b',name:'B',hero:'張飛',role:'反賊',alive:true,hp:4,hand:[],equip:{},judge:[],skills:{}};let r={players:[p,q],turn:'a',phase:'duel',pending:{actor:'a',source:'b',target:'a',card:{name:'決鬥'}},deck:[],discard:[],logs:[],used:false};return {r,p,q}}
+for(const hero of ['呂蒙','關羽']){let {r,p,q}=fixture(hero);core.action(r,p,{action:'respond',cardId:1});assert.equal(r.used,false);assert.equal(r.slashDuringPlay,true);r.phase='play';r.pending=null;core.action(r,p,{action:'play',cardId:2,target:q.id});assert.equal(r.used,true);assert.equal(r.phase,'dodge');}
+{let {r,p}=fixture('呂蒙');core.action(r,p,{action:'respond',cardId:1});r.phase='play';r.pending=null;core.action(r,p,{action:'end'});assert.equal(r.phase,'discard');}
+console.log('3 targeted rule checks passed');

@@ -7,7 +7,7 @@ function fail(s){throw Error(s)}
 const heroes={曹操:[4,"魏","奸雄"],劉備:[4,"蜀","仁德"],孫權:[4,"吳","制衡"],關羽:[4,"蜀","武聖"],張飛:[4,"蜀","咆哮"],趙雲:[4,"蜀","龍膽"],諸葛亮:[3,"蜀","空城"],司馬懿:[3,"魏","反饋、鬼才"],許褚:[4,"魏","裸衣"],周瑜:[3,"吳","英姿"],黃月英:[3,"蜀","集智、奇才"],呂蒙:[4,"吳","克己"],夏侯惇:[4,"魏","剛烈"],張遼:[4,"魏","突襲"],郭嘉:[3,"魏","天妒、遺計"],甄姬:[3,"魏","傾國、洛神"],馬超:[4,"蜀","馬術、鐵騎"],甘寧:[4,"吳","奇襲"],黃蓋:[4,"吳","苦肉"],大喬:[3,"吳","國色、流離"],陸遜:[3,"吳","謙遜、連營"],孫尚香:[3,"吳","結姻、梟姬"],華佗:[3,"群","急救、青囊"],呂布:[4,"群","無雙"],貂蟬:[3,"群","離間、閉月"]};
 const roles={4:['主公','忠臣','反賊','內奸'],5:['主公','忠臣','反賊','反賊','內奸'],6:['主公','忠臣','反賊','反賊','反賊','內奸'],7:['主公','忠臣','忠臣','反賊','反賊','反賊','內奸'],8:['主公','忠臣','忠臣','反賊','反賊','反賊','反賊','內奸']};
 const basicSpec={殺:{'♠':[7,8,8,9,9,10,10],'♣':[2,3,4,5,6,7,8,8,9,9,10,10,11,11],'♥':[10,10,11],'♦':[6,7,8,9,10,13]},閃:{'♥':[2,2,13],'♦':[2,2,3,4,5,6,7,8,9,10,11,11]},桃:{'♥':[3,4,6,7,8,9,12],'♦':[12]}};
-const equipment={諸葛連弩:['weapon',1,'♣',1],青釭劍:['weapon',2,'♠',6],青龍偃月刀:['weapon',3,'♠',5],丈八蛇矛:['weapon',3,'♠',12],方天畫戟:['weapon',4,'♦',12],麒麟弓:['weapon',5,'♥',5],八卦陣:['armor',0,'♠',2],仁王盾:['armor',0,'♣',2],赤兔:['minus',0,'♥',5],大宛:['minus',0,'♠',13],紫騂:['minus',0,'♦',13],的盧:['plus',0,'♣',5],絕影:['plus',0,'♠',5],爪黃飛電:['plus',0,'♥',13]};
+const equipment={雌雄雙股劍:['weapon',2,'♠',2],貫石斧:['weapon',3,'♦',5],諸葛連弩:['weapon',1,'♣',1],青釭劍:['weapon',2,'♠',6],青龍偃月刀:['weapon',3,'♠',5],丈八蛇矛:['weapon',3,'♠',12],方天畫戟:['weapon',4,'♦',12],麒麟弓:['weapon',5,'♥',5],八卦陣:['armor',0,'♠',2],仁王盾:['armor',0,'♣',2],赤兔:['minus',0,'♥',5],大宛:['minus',0,'♠',13],紫騂:['minus',0,'♦',13],的盧:['plus',0,'♣',5],絕影:['plus',0,'♠',5],爪黃飛電:['plus',0,'♥',13]};
 const tricks={過河拆橋:6,順手牽羊:5,決鬥:3,無中生有:4,南蠻入侵:3,萬箭齊發:1,桃園結義:1,樂不思蜀:3,閃電:2,五穀豐登:2,借刀殺人:2,無懈可擊:3};
 const makeDeck=()=>Object.entries(basicSpec).flatMap(([name,suits])=>Object.entries(suits).flatMap(([suit,ranks])=>ranks.map(rank=>({name,suit,rank})))).concat(Object.entries(equipment).map(([name,[slot,range,suit,rank]])=>({name,slot,range,suit,rank}))).concat(Object.entries(tricks).flatMap(([name,n])=>Array.from({length:n},(_,i)=>({name,suit:["♠","♥","♣","♦"][i%4],rank:i+1,trick:true}))));
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=crypto.randomInt(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -72,7 +72,7 @@ function botAction(r,p){const difficulty=r.botDifficulty||'normal', hand=p.hand,
  if(r.phase==='play'){let c=card('桃');if(c&&p.hp<p.maxHp)return play(c);c=hand.find(c=>c.slot&&!p.equip[c.slot]);if(c)return play(c);c=card('無中生有');if(c)return play(c);
  const injured=live.find(q=>ally(q)&&q.hp<q.maxHp);
  if(difficulty==='hard'&&p.hero==='孫尚香'&&!p.skills['結姻']&&hand.length>=2){let q=live.find(q=>q!==p&&ally(q)&&male(q)&&q.hp<q.maxHp);if(q)return skill('結姻',cheap().slice(0,2),q);}
- if(difficulty==='hard'&&p.hero==='貂蟬'&&!p.skills['離間']&&hand.length){let q=foes.filter(male);if(q.length>=2)return {...skill('離間',cheap().slice(0,1),q[0]),victim:q[1].id};}
+ if(difficulty==='hard'&&p.hero==='貂蟬'&&!p.skills['離間']&&hand.length){let q=foes.filter(male);let victim=q.find(t=>!(t.hero==='諸葛亮'&&!t.hand.length));let source=q.find(t=>t!==victim);if(victim&&source)return {...skill('離間',cheap().slice(0,1),source),victim:victim.id};}
  if(p.hero==='華佗'&&!p.skills['青囊']&&injured&&hand.length)return skill('青囊',cheap().slice(0,1),injured);
  if(p.hero==='孫權'&&!p.skills['制衡']&&cheap().some(c=>value(c)<=2))return skill('制衡',cheap().filter(c=>value(c)<=2));
  if(p.hero==='黃蓋'&&p.hp>2&&hand.length<3)return skill('苦肉');
@@ -93,6 +93,9 @@ function botAction(r,p){const difficulty=r.botDifficulty||'normal', hand=p.hand,
  if(r.phase==='rescue'){let t=live.find(q=>q.id===x.target);if(!t||!ally(t))return reply(null);let c=card('桃');if(c)return reply(c);c=p.hero==='華佗'&&p.id!==r.turn&&hand.find(c=>['♥','♦'].includes(c.suit));return c?reply(c,{as:'桃'}):reply(null);}
  if(r.phase==='tuxi'){let targets=foes.filter(q=>q.hand.length).slice(0,2).map(q=>q.id);return targets.length>=1?reply(null,{cardId:-1,targets}):reply(null);}
  if(r.phase==='damageSkill'){let src=live.find(q=>q.id===x.source);if(x.skillName==='奸雄')return reply(null,{cardId:-1});if(x.skillName==='反饋'&&src){let slot=Object.keys(src.equip).find(k=>src.equip[k])||(src.hand.length?'hand':null);if(slot)return reply(null,{cardId:-1,slot});}return reply(null);}
+ if(r.phase==='swordOffer')return reply(null,{cardId:enemy(live.find(q=>q.id===x.target))?-1:null});
+ if(r.phase==='swordPay')return reply(hand.length>2?cheap()[0]:null);
+ if(r.phase==='axe'&&hand.length>=2&&enemy(live.find(q=>q.id===x.target)))return reply(null,{cardIds:cheap().slice(0,2).map(c=>c.id)});
  if(r.phase==='gangliePay'&&hand.length>=2&&p.hp<=2)return reply(null,{cardId:-1,cardIds:cheap().slice(0,2).map(c=>c.id)});
  if(r.phase==='liuli'){let opt=core.liuliOptions(r,p).find(o=>o.targets.some(id=>foes.some(q=>q.id===id)));if(opt)return reply(null,{cardId:opt.cardId??null,slot:opt.slot,target:opt.targets.find(id=>foes.some(q=>q.id===id))});}
 
