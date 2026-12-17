@@ -36,10 +36,16 @@ def act(r,p,a,d,host,code,now):
   sessions={}; ec=None
   for q in r['players']:
    out=engine('create' if ec is None else 'join',code=ec,n=r['capacity'],name=q['name'],visitor=q.get('visitor'));ec=out['code'];sessions[q['id']]={'code':ec,'token':out['token']}
-  engine('start',**sessions[p['id']]);r['ra_sessions']=sessions;r['phase']='playing'
+  engine('start',**sessions[p['id']]);r['ra_sessions']=sessions;r['phase']='playing';r.pop('ra_recovery_notice',None)
  if a=='ra_state' or a=='ra_act':
   if not r.get('ra_sessions'):raise ValueError('遊戲尚未開始')
-  out=engine('state' if a=='ra_state' else 'act',**r['ra_sessions'][p['id']],**({k:d.get(k) for k in ('fn','args','rev')} if a=='ra_act' else {}))
+  try:out=engine('state' if a=='ra_state' else 'act',**r['ra_sessions'][p['id']],**({k:d.get(k) for k in ('fn','args','rev')} if a=='ra_act' else {}))
+  except ValueError as e:
+   if str(e)=='房間不存在':
+    reset()
+    r['ra_recovery_notice']='遊戲服務已重啟，無法保留原對局；已返回等待室'
+    raise ValueError(r['ra_recovery_notice']) from None
+   raise
   if out.get('state',{}).get('phase')=='done':r['phase']='end'
   return out
- return dict(code=code,token=p['token'],game='ra',name=r['name'],phase=r['phase'],host=host,me=p['id'],capacity=r['capacity'],private=bool(r['password']),players=[{k:q[k] for k in ('id','name','avatar','ready')} for q in r['players']],message='等待玩家加入')
+ return dict(code=code,token=p['token'],game='ra',name=r['name'],phase=r['phase'],host=host,me=p['id'],capacity=r['capacity'],private=bool(r['password']),players=[{k:q[k] for k in ('id','name','avatar','ready')} for q in r['players']],message=r.get('ra_recovery_notice','等待玩家加入'),recovery_notice=r.get('ra_recovery_notice'))

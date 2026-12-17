@@ -1,0 +1,50 @@
+/* Mobile iframe, enabled by the parent only. */
+html.ra133,html.ra133 body{height:100%;overflow:hidden!important;overscroll-behavior:none}
+html.ra133.raPlatform19 main:not([hidden]){height:100dvh!important;max-height:100dvh!important;min-height:0!important;padding:4px!important;gap:3px!important;overflow:hidden!important}
+html.ra133 main article{height:100%;min-height:0!important;display:grid!important;grid-template-rows:auto minmax(0,1fr) auto!important;gap:4px!important;overflow:hidden!important}
+html.ra133 #players{padding:3px!important;overflow:hidden;min-height:0!important}
+html.ra133 #players .row{display:flex!important;overflow-x:auto!important;overflow-y:hidden!important;touch-action:pan-x;scrollbar-width:thin;gap:4px!important}
+html.ra133 #players .player{flex:0 0 126px!important;min-width:126px!important;padding:5px!important;font-size:13px!important;line-height:1.2}
+html.ra133 #players .player small{font-size:11px!important}
+html.ra133 #players .raViewHint{font-size:11px!important}
+html.ra133 #players .raCoin{width:24px!important;height:24px!important;font-size:14px!important}
+html.ra133 #board,html.ra133 #collection{min-width:0!important;min-height:0!important;max-height:none!important;overflow:auto!important;padding:5px!important;overscroll-behavior:contain;scrollbar-width:thin}
+html.ra133[data-ra133-view=game] #collection{display:none!important}
+html.ra133[data-ra133-view=role] #board{display:none!important}
+html.ra133[data-ra133-view=role] #collection{display:block!important}
+html.ra133 h2{font-size:15px!important;line-height:1.3;margin:0 0 4px!important}
+html.ra133 #board p{font-size:14px!important;margin:3px 0!important}
+html.ra133 .official-board{width:min(100%,450px)!important;height:auto!important;min-height:78px!important;max-height:none!important;aspect-ratio:631/166}
+html.ra133 .official-board .track span{width:20px!important;height:20px!important;line-height:18px!important;font-size:10px!important}
+html.ra133 .official-boat{max-height:36px!important}
+html.ra133 .center-disk{width:48px!important;height:36px!important;font-size:19px!important}
+html.ra133 .auction-slots{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:3px!important;overflow:visible!important}
+html.ra133 .auction-slots :is(.tile,.empty-slot){width:100%!important;max-width:110px!important;min-width:0!important;min-height:44px!important;font-size:12px!important;padding:2px!important}
+html.ra133 .auction-slots .tileart img{max-height:80px!important}
+html.ra133 .auction-slots .empty-slot{height:65px!important}
+html.ra133 #collection .personal-board{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;height:auto!important;overflow:visible!important}
+html.ra133 #collection .personal-board>div:not(.mat){display:block!important;overflow:visible!important}
+html.ra133 #collection .mat{grid-column:1/-1;grid-row:1;display:flex!important;position:static!important;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px!important;overflow:visible!important;font-size:13px}
+html.ra133 #collection .mat img{width:80px!important;height:auto!important;max-height:none!important}
+html.ra133 #collection .matCoins{display:flex!important;flex-wrap:wrap;justify-content:center;width:100%;gap:5px!important}
+html.ra133 #collection .matCoins .raCoin{width:34px!important;height:34px!important;font-size:19px!important}
+html.ra133 #collection .collection-group{display:block!important;overflow:visible!important;min-height:74px!important;margin:0 0 5px!important;padding:5px!important}
+html.ra133 #collection .collection-group h3{font-size:14px!important;line-height:1.3}
+html.ra133 #collection .group-cards{display:flex!important;flex-wrap:wrap!important;overflow:visible!important}
+html.ra133 #collection .group-cards .tile{width:62px!important;max-width:100%!important;min-width:0!important;font-size:11px!important;min-height:44px!important}
+html.ra133 #collection button{min-height:40px!important}
+html.ra133 #collection .group-cards .tile img{max-height:65px!important}
+html.ra133 #actions{position:static!important;display:flex!important;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px!important;max-height:100%;min-height:44px!important;overflow:auto!important;padding:4px!important;font-size:14px!important;background:#1d2c38;border:1px solid #94733e;border-radius:8px}
+html.ra133 #actions button{flex:1 1 auto;min-height:44px!important;font-size:15px!important;margin:0!important;padding:5px!important;white-space:normal}
+html.ra133 #actions button.sun{flex:0 0 52px!important;width:52px!important;height:44px!important;font-size:20px!important}
+html.ra133 #raFx .fxPanel{padding:10px!important;max-width:95vw!important}
+html.ra133 #raFx .fxIcon{font-size:clamp(28px,12dvh,60px)!important}
+html.ra133 #raFx h2{font-size:clamp(19px,6dvh,32px)!important}
+@media(max-height:280px) and (min-width:400px){
+ html.ra133 main article{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) auto!important}
+ html.ra133 #players{grid-column:2;grid-row:1;overflow:auto!important}
+ html.ra133 #players .row{flex-wrap:wrap!important;overflow:visible!important}
+ html.ra133 #board,html.ra133 #collection{grid-column:1;grid-row:1/3}
+ html.ra133 #actions{grid-column:2;grid-row:2;max-height:100px}
+ html.ra133 .official-board{width:100%!important}
+}

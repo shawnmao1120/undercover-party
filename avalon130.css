@@ -1,0 +1,108 @@
+/* Scoped mobile presentation of the user's existing Avalon game. */
+#pw129Tab_role[hidden]{display:none!important}
+body.pw129[data-pw19-game=avalon] #pw129Tabs{gap:4px}
+body.pw129[data-pw19-game=avalon] #pw129Tabs button{font-size:14px;padding:6px 2px}
+body.pw129[data-pw19-game=avalon] #gameMain{overflow:hidden!important;min-height:0!important;gap:0}
+body.pw129[data-pw19-game=avalon] #gameMain>section:has(> #players),body.pw129[data-pw19-game=avalon] #gameMain>#ucHeader{display:none!important}
+body.pw129[data-pw19-game=avalon] #avalon:not([hidden]){display:flex!important;flex:1 1 0!important;flex-direction:column!important;min-height:0!important;height:100%!important;max-height:100%!important;overflow:hidden!important;margin:0!important;padding:0!important;gap:5px;background:transparent!important;border:0!important;box-shadow:none!important}
+body.pw129 #avalon .av130Scroll{flex:1 1 0;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;display:flex;flex-direction:column;gap:7px;padding:2px 3px 5px}
+body.pw129 #avalon .av130Scroll>*{flex-shrink:0;min-width:0}
+body.pw129 #avalon .av-scene{min-height:0!important;height:auto!important;display:block!important;padding:7px 9px!important;margin:0!important;border-radius:9px}
+body.pw129 #avalon .av-scene h2{font-size:18px;line-height:1.25;margin:0;text-align:left;overflow-wrap:anywhere}
+body.pw129 #avalon .av-scene svg{display:none!important}
+body.pw129 #avalon .av-missions{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important;max-width:100%;margin:0!important}
+body.pw129 #avalon .av-mission{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;padding:5px 2px!important;border-radius:7px;font-size:12px!important;line-height:1.25;text-align:center;overflow-wrap:anywhere}
+body.pw129 #avalon .av-mission b{font-size:16px;line-height:1}
+body.pw129 #avalon .av-mission b .av-emblem{width:24px;height:25px}
+body.pw129 #avalon .av-mission.active{outline:1px solid #f0d28b}
+body.pw129 #avalon .av-shields{display:flex;gap:4px!important;justify-content:center;align-items:center;flex-wrap:wrap;font-size:12px!important;margin:0!important;padding:5px!important;background:#112a3b;border:1px solid #587284;border-radius:8px}
+body.pw129 #avalon .av-shields svg{width:21px!important;height:24px!important}
+body.pw129 #avalon .av-team-panel{margin:0!important;padding:7px 8px!important;border-radius:9px;background:#123346;border:1px solid #b69b66}
+body.pw129 #avalon .av-team-panel[hidden]{display:none!important}
+body.pw129 #avalon .av-team-panel h3{margin:0 0 4px!important;font-size:15px;line-height:1.3;color:#ffe0a2}
+body.pw129 #avalon .av-team-list{display:flex;gap:4px;flex-wrap:wrap}
+body.pw129 #avalon .av-team-list .player{flex:0 1 auto!important;min-width:0;max-width:100%;display:inline-flex;align-items:center;gap:3px;padding:4px 6px!important;font-size:12px;line-height:1.3;margin:0!important;overflow-wrap:anywhere}
+body.pw129 #avalon .av-team-list .partyAvatar{--avatar-size:21px!important;width:21px!important;height:21px!important;min-width:21px!important}
+body.pw129 #avalon .av-team-list .av-secret-tag{font-size:10px}
+body.pw129 #avalon .av-self-team{font-size:12px;line-height:1.3;padding:4px!important;margin:4px 0 0!important}
+body.pw129 #avalon .av-table{flex:0 0 auto!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:none!important;grid-auto-rows:auto!important;gap:6px!important;padding:7px!important;min-height:0!important;border-width:1px!important;border-radius:10px}
+body.pw129 #avalon .av-table .player:has(.av-own-role),body.pw129 #avalon .av-table .player{min-width:0!important;min-height:0!important;height:auto!important;display:flex!important;align-items:center;flex-direction:column;justify-content:flex-start;gap:4px!important;padding:7px 4px!important;margin:0!important;border-radius:8px;font-size:14px!important;line-height:1.25;text-align:center;overflow-wrap:anywhere;overflow:visible!important}
+body.pw129 #avalon:not([data-phase=end]) .av-table .player .av-own-role{display:none!important}
+body.pw129 #avalon .av-table .av-avatar-wrap{position:relative;margin:0!important;padding-top:0!important;flex:none}
+body.pw129 #avalon .av-table .av-avatar-wrap:has(.av-leader-crown){padding-top:16px!important}
+body.pw129 #avalon .av-table .av-leader-crown{font-size:18px!important;top:-2px}
+body.pw129 #avalon .av-table .player .partyAvatar,body.pw129 #avalon .av-table .player:has(.av-own-role) .partyAvatar{--avatar-size:36px!important;width:36px!important;height:36px!important;min-width:36px!important}
+body.pw129 #avalon .av-table [data-self130=true]{border:1px solid #d7ba7e!important}
+body.pw129 #avalon .av-table .av-dispatched{outline:1px solid #66d8a4!important;outline-offset:0}
+body.pw129 #avalon .av-table .av-secret-tag{font-size:11px!important;line-height:1.25;margin:0!important;padding:2px 4px!important;max-width:100%}
+body.pw129 #avalon .av-table .av-team-tag:not([hidden]){font-size:11px;line-height:1.25;padding:3px!important}
+body.pw129 #avalon .av-table .player small{font-size:12px;line-height:1.2}
+body.pw129 #avalon .av-table .player strong{font-size:12px}
+body.pw129 #avalon .av-table .av-pick{margin-top:auto;min-height:44px!important;font-size:14px!important;padding:6px!important;width:100%;white-space:normal}
+body.pw129 #avalon .av-actions{position:static!important;flex:0 0 auto!important;display:flex!important;flex-wrap:wrap;gap:5px!important;min-height:0!important;max-height:35dvh;overflow:auto!important;overscroll-behavior:contain;margin:0!important;padding:7px!important;border:1px solid #b59b65;border-radius:9px;background:#0e3046!important;z-index:5;color:#e6f1fa}
+body.pw129 #avalon .av-actions button{min-height:44px!important;font-size:15px!important;flex:1 1 calc(50% - 6px);margin:0!important;padding:7px 5px!important;white-space:normal;overflow-wrap:anywhere;line-height:1.3}
+body.pw129 #avalon .av-actions :is(span,p,h3,div:has(progress)){flex:1 0 100%;min-width:0;margin:0!important;font-size:14px!important;line-height:1.35}
+body.pw129 #avalon .av-actions progress{height:7px!important;margin:3px 0 0}
+body.pw129 #avalon .av-actions .av-yes,body.pw129 #avalon .av-actions .av-no{flex:1 1 0!important;min-width:0;min-height:48px!important}
+body.pw129 #avalon .av-actions button .av-emblem{width:22px;height:22px;margin:0 3px 0 0}
+body.pw129 #avalon .av-actions .av-confirm{flex:1 1 100%!important;min-height:44px!important}
+body.pw129 #avalon .av-actions[data-sending130=true] button{opacity:.55;pointer-events:none}
+body.pw129 #avalon[data-phase=end] .av-actions{max-height:38dvh}
+body.pw129 #avalon[data-phase=end] .av-table .av-own-role{display:flex!important;max-width:100%;padding:3px!important;margin:0!important}
+body.pw129 #avalon[data-phase=end] .av-table .av-own-role .av-portrait{height:80px!important;max-height:80px!important}
+body.pw129 #avalon[data-phase=end] .av-reveal{display:none!important}
+body.pw129 #avalon .av-mode-grid{grid-template-columns:1fr}
+body.pw129[data-pw19-game=avalon][data-pw129-tab=role] #gameMain,body.pw129[data-pw19-game=avalon][data-pw129-tab=log] #gameMain{display:none!important}
+body.pw129[data-pw19-game=avalon][data-pw129-tab=role] #rankSide,body.pw129[data-pw19-game=avalon][data-pw129-tab=log] #rankSide{display:block!important;overflow:auto!important;height:100%;max-height:100%!important;overscroll-behavior:contain}
+body.pw129[data-pw19-game=avalon][data-pw129-tab=role] #rankSide>:not(#avSideExtra),body.pw129[data-pw19-game=avalon][data-pw129-tab=log] #rankSide>:not(#avSideExtra){display:none!important}
+body.pw129[data-pw19-game=avalon][data-pw129-tab=info] #avSideExtra{display:none!important}
+body.pw129[data-pw19-game=avalon] #avSideExtra{margin:0!important;min-width:0}
+body.pw129[data-pw129-tab=role] #avSideExtra>[data-av-panel130]:not([data-av-panel130=role]),body.pw129[data-pw129-tab=log] #avSideExtra>[data-av-panel130]:not([data-av-panel130=log]){display:none!important}
+body.pw129[data-pw19-game=avalon] #avSideExtra>details{margin:5px 0;padding:9px;border:1px solid #50778a;border-radius:8px}
+body.pw129[data-pw19-game=avalon] #avSideExtra summary{min-height:40px;display:flex;align-items:center;font-size:15px;font-weight:700;color:#f4d59b;cursor:pointer}
+body.pw129[data-pw19-game=avalon] #avSideExtra summary::before{content:"›";margin-right:7px}
+body.pw129[data-pw19-game=avalon] #avSideExtra details[open]>summary::before{content:"⌄"}
+body.pw129[data-pw129-tab=role] #avSideExtra>.av-card{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid #cda66a;border-radius:10px;background:#152d40;margin:0 0 8px}
+body.pw129[data-pw129-tab=role] #avSideExtra>.av-card .av-art-button{width:112px!important;max-width:45%!important}
+body.pw129[data-pw129-tab=role] #avSideExtra>.av-card h3{font-size:23px;margin:0 0 4px;color:#f5d897}
+body.pw129[data-pw129-tab=role] #avSideExtra>p{font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+body.pw129 #avSideExtra .av-secret-panel{padding:9px;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+body.pw129 #avSideExtra .av-guide-grid{grid-template-columns:1fr!important;gap:6px}
+body.pw129 #avSideExtra .av-guide-grid .av-card{display:flex;align-items:center;gap:8px;margin:0;padding:6px;background:#132e43;border:1px solid #49758c;border-radius:8px}
+body.pw129 #avSideExtra .av-guide-grid .av-card p{overflow-wrap:anywhere;font-size:13px}
+body.pw129 #avSideExtra .av-vote-cards,body.pw129 .av-result .av-vote-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+body.pw129 #avSideExtra .av-vote-cards>div{font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+body.pw129 #avSideExtra .av-history-row{font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+body.pw129 #avResult{width:min(94vw,620px);max-height:min(74dvh,calc(var(--pw129-vh,100dvh) - 30px));top:50%;transform:translate(-50%,-50%);padding:12px;overflow:auto}
+body.pw129 #avResult>button,body.pw129 .av-zoom>button{min-height:44px}
+body.pw129 #avFinalCinema .avCinemaContent{max-height:100dvh;overflow:auto;padding:14px}
+body.pw129 #avFinalCinema .avCinemaContent svg{width:min(115px,24vh);height:auto;flex:none}
+body.pw129 #avFinalCinema .avCinemaContent button{min-height:44px}
+#avConfirm130{width:min(92vw,400px);max-height:88dvh;overflow:auto;padding:18px;border:1px solid #d1ae6b;border-radius:13px;background:#102e44;color:#eff7fd;box-sizing:border-box;box-shadow:0 16px 50px #0009}
+#avConfirm130::backdrop{background:#001020c9}
+#avConfirm130 h2{font-size:20px;color:#f5d590;margin:0 0 10px}
+#avConfirm130 p{overflow-wrap:anywhere;line-height:1.5}
+#avConfirm130 .av130ConfirmBtns{display:flex;gap:8px}
+#avConfirm130 button{flex:1;min-height:44px;font-size:16px}
+@media(min-width:500px) and (max-width:1000px){body.pw129 #avalon .av-table{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-height:480px){body.pw129 #avalon .av-actions{max-height:34dvh}body.pw129 #avalon .av-actions button{min-height:44px!important}body.pw129 #avalon .av-missions{gap:3px}}
+@media(prefers-reduced-motion:reduce){body.pw129 #avalon .av-animate,body.pw129 #avalon .av-shields .crack{animation:none!important}}
+
+/* V3.7.2: stay inside the mobile visual viewport, including after
+   a native browser keyboard/dialog resize. Quick actions never scroll away. */
+html.av372Mobile{overflow:hidden!important;overscroll-behavior:none}
+html.av372Mobile body.pw129[data-pw19-game=avalon] main{
+ position:fixed!important;inset:var(--av372Top,0px) 0 auto!important;margin:0!important;width:100%!important;
+ box-sizing:border-box;justify-content:flex-start!important
+}
+#av372Quick[hidden]{display:none!important}
+body.pw129[data-pw19-game=avalon] #pw129Tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+body.pw129[data-pw19-game=avalon] #av372Quick:not([hidden]){grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;min-width:0}
+body.pw129[data-pw19-game=avalon] #av372Quick button{min-height:44px;min-width:0;font-size:14px;padding:6px 4px}
+body.pw129[data-pw19-game=avalon] #av372Sound[aria-pressed=true]{background:#164c42;color:#b9f3d3;border-color:#5eaa91}
+body.pw129[data-pw19-game=avalon] #av372Sound[aria-pressed=false]{background:#302c3c;color:#f7c1c8;border-color:#9a7180}
+body.pw129[data-pw19-game=avalon] #av372Leave{background:#542e38;color:#ffdcdf;border-color:#b2787b}
+@media(orientation:landscape) and (max-height:540px) and (min-width:560px){
+ body.pw129[data-pw19-game=avalon] #pw129Tabs{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,2.5fr)}
+ body.pw129[data-pw19-game=avalon] #av372Quick:not([hidden]){grid-column:auto}
+}

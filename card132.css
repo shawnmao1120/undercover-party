@@ -1,0 +1,144 @@
+/* Mobile-only presentation; keep existing game art and desktop layout. */
+#card132Dialog{width:min(440px,94vw);max-height:90dvh;box-sizing:border-box;overflow:auto;padding:16px;color:#e9f4ff;background:linear-gradient(140deg,#164664,#072338);border:1px solid #d5b46d;border-radius:14px;box-shadow:0 18px 60px #000a}
+#card132Dialog::backdrop{background:#001020cf;backdrop-filter:blur(3px)}
+#card132Dialog h2{font-size:21px;color:#ffe1a0;margin:0 0 10px}
+#card132Message{font-size:15px;line-height:1.5;overflow-wrap:anywhere;margin:0 0 10px}
+#card132Content{display:flex;flex-direction:column;gap:8px;align-items:center}
+#card132Buttons{display:flex;gap:8px;margin-top:12px}
+#card132Dialog button{min-height:44px;border:1px solid #678b9d;background:#16445d;color:#eefaff;border-radius:8px;font-size:15px;font-weight:650;padding:7px 12px}
+#card132Buttons button{flex:1}
+#card132Yes{background:linear-gradient(#f3dba1,#c89d55)!important;color:#112838!important}
+#card132Yes:disabled{opacity:.45}
+#cat132Preview{max-width:100%;height:min(45dvh,290px);object-fit:contain}
+#tb132Preview{height:min(48dvh,310px);aspect-ratio:61/112;background-size:contain;background-position:center;background-repeat:no-repeat}
+.card132TargetList{display:grid;gap:7px;width:100%;max-height:44dvh;overflow:auto}
+.card132TargetList button{text-align:left;overflow-wrap:anywhere}
+#card132PositionSlider{width:100%;min-height:42px;accent-color:#e9c97b}
+#card132Position{width:100%;min-height:44px;font-size:18px;background:#071c2b;color:#fff;text-align:center}
+.card132RangeBounds{display:flex;justify-content:space-between;width:100%;font-size:13px;color:#bed8e5}
+#card132PositionText{color:#f4d394}
+body.pw129.card132 main .shell>.content{gap:0!important}
+body.pw129.card132 #pw129Tabs{gap:4px}
+body.pw129.card132 #pw129Tabs button{font-size:14px}
+body.pw129.card132[data-pw19-game=cats] main{height:var(--pw129-vh,100dvh)!important;padding:max(7px,env(safe-area-inset-top)) max(7px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(7px,env(safe-area-inset-left))!important}
+body.pw129.card132[data-pw19-game=cats] main .shell{display:grid!important;height:0!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}
+body.pw129.card132[data-pw19-game=cats] #game:not([hidden]){display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;height:100%!important;gap:0!important;overflow:hidden!important}
+body.pw129.card132[data-pw19-game=cats] #gameMain{display:flex!important;height:100%!important;min-height:0!important;overflow:hidden!important;padding:0!important;gap:0!important}
+body.pw129.card132[data-pw19-game=cats] #gameMain> :not(#cgCenter){display:none!important}
+body.pw129.card132[data-pw19-game=cats] #rankSide{display:none!important}
+body.pw129.card132[data-pw19-game=cats]:is([data-pw129-tab=log],[data-pw129-tab=info]) #gameMain{display:none!important}
+body.pw129.card132[data-pw19-game=cats]:is([data-pw129-tab=log],[data-pw129-tab=info]) #rankSide{display:flex!important;flex-direction:column;min-height:0!important;height:100%!important;max-height:none!important;overflow:auto!important}
+body.pw129.card132[data-pw19-game=cats][data-pw129-tab=log] #rankSide>:not(#cgSide){display:none!important}
+body.pw129.card132[data-pw19-game=cats][data-pw129-tab=log] #cgSide>.catPlayer,body.pw129.card132[data-pw19-game=cats][data-pw129-tab=log] #cgSide>h3:first-child{display:none!important}
+body.pw129.card132[data-pw19-game=cats][data-pw129-tab=info] #cgSide>#log,body.pw129.card132[data-pw19-game=cats][data-pw129-tab=info] #cgSide>h3:not(:first-child){display:none!important}
+body.pw129.card132[data-pw19-game=cats] #cgSide{min-height:0;max-height:none!important;overflow:auto!important}
+body.pw129.card132[data-pw19-game=cats] #cgSide #log{overflow:visible!important;max-height:none!important;font-size:15px;line-height:1.5}
+body.pw129.card132[data-pw19-game=cats] #game #cgCenter[data-phase=playing]{flex:1 1 0;min-width:0;height:100%;min-height:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;gap:5px!important}
+body.pw129.card132 #cgCenter .catBodyR{overflow:auto!important;scrollbar-width:thin;display:flex;flex-direction:column;gap:6px;padding:3px 1px;min-height:0}
+body.pw129.card132 #cgCenter .catBodyR>*{flex:none}
+body.pw129.card132 #cgCenter .catBodyR h3.active{margin:0;font-size:14px;color:#ffe09c;line-height:1.35;padding:5px 7px;border:1px solid #52768c;border-radius:7px;background:#0a2c42}
+body.pw129.card132 #cgCenter .catSeats{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important;margin:0!important}
+body.pw129.card132 #cgCenter .catSeats .catPlayer,body.pw129.card132 #cgSide .catPlayer{min-width:0;padding:5px!important;gap:5px!important;min-height:45px;display:flex!important;align-items:center!important;flex-direction:row!important;overflow-wrap:anywhere}
+body.pw129.card132 #cgCenter .catSeats .catFace,body.pw129.card132 #cgCenter .catSeats .catFace .partyAvatar,body.pw129.card132 #cgSide .catFace,body.pw129.card132 #cgSide .catFace .partyAvatar{--avatar-size:28px!important;width:28px!important;height:28px!important;min-width:28px!important}
+body.pw129.card132 #cgCenter .catIdentity{min-width:0;text-align:left}
+body.pw129.card132 #cgCenter .catIdentity strong{font-size:13px;line-height:1.25;display:block}
+body.pw129.card132 #cgCenter .catIdentity small,body.pw129.card132 #cgCenter .catIdentity .catStatus{font-size:11px;display:block;line-height:1.25}
+body.pw129.card132 #cgCenter .catTable{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:7px 5px!important;margin:0!important}
+body.pw129.card132 #cgCenter .catTable>div{min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px}
+body.pw129.card132 #cgCenter .catPile{width:min(100%,96px)!important;height:68px!important;min-height:0!important;font-size:22px!important;margin:0!important;padding:2px!important;box-shadow:none!important}
+body.pw129.card132 #cgCenter .catPile strong{font-size:12px!important}
+body.pw129.card132 #cgCenter .catPile small{font-size:9px!important}
+body.pw129.card132 #cgCenter .catDiscard img{height:42px!important;width:auto!important;object-fit:contain}
+body.pw129.card132 #cgCenter .catTable b{font-size:12px}
+body.pw129.card132 #cgCenter .catTable>div>small{font-size:11px}
+body.pw129.card132 #cgCenter .catDockR{display:flex;flex:none;min-height:0;padding:6px!important;gap:4px;background:#09283d;border:1px solid #5a7d8e;border-radius:10px}
+body.pw129.card132 #cgCenter .catDockR .catTargetHint{font-size:14px;line-height:1.25;height:auto;min-height:18px;margin:0!important;color:#ffe1a0;white-space:normal;overflow-wrap:anywhere}
+body.pw129.card132 #cgCenter .catDockR h3{display:none}
+body.pw129.card132 #cgCenter[data-card-game=cats] .catDockR .pwCardHand{flex:none;height:clamp(90px,21dvh,156px)!important;gap:6px;padding:3px!important;overscroll-behavior-x:contain;touch-action:pan-x}
+body.pw129.card132 #cgCenter[data-card-game=cats] .catDockR button.pwPlayingCard{flex:0 0 clamp(82px,26vw,118px);max-width:none!important;min-width:0;height:100%!important;padding:4px!important}
+body.pw129.card132 #cgCenter .catDockR .pwPlayingCard strong{font-size:13px!important}
+body.pw129.card132 #cgCenter .catDockR .pwPlayingCard small{display:none}
+body.pw129.card132 #cat132Controls,body.pw129.card132 #cgCenter .catActionsR{display:flex;gap:5px;min-width:0;align-items:stretch}
+body.pw129.card132 #cat132Controls button,body.pw129.card132 #cgCenter .catActionsR button{flex:1;min-width:0;min-height:44px!important;font-size:14px!important;margin:0!important;padding:5px!important;color:#edfaff;background:#16445d;border:1px solid #66899c;border-radius:7px;white-space:normal;line-height:1.2}
+body.pw129.card132 #cgCenter .catActionsR button:not(:disabled):first-of-type{background:linear-gradient(#f4dfa7,#c79a4e);color:#112b3d}
+body.pw129.card132 #cat132Controls button:disabled,body.pw129.card132 #cgCenter .catActionsR button:disabled{opacity:.45}
+body.pw129.card132 #cat132Controls button[hidden],body.pw129.card132 #cgCenter .catActionsR button[hidden]{display:none!important}
+body.pw129.card132 #catPeekQ{max-height:88dvh;padding:12px}
+body.pw129.card132 #catPeekQ h2{font-size:21px}
+body.pw129.card132 #catPeekQ .peekCardsQ{gap:5px}
+body.pw129.card132 #catPeekQ .peekCardsQ article{padding:4px;font-size:12px}
+body.pw129.card132 #catPeekQ button{min-height:44px}
+body.pw129.card132[data-pw19-game=timebomb] #tbRoom:not([hidden]):has(.tbGrid){display:flex!important;flex-direction:column;position:relative;flex:1 1 0!important;height:0!important;min-height:0!important;max-height:100%;overflow:hidden!important;padding:0!important;gap:5px!important;background:none!important;border:0!important}
+body.pw129.card132 #tbRoom #tb132Stage{flex:1 1 0;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:6px;padding:3px 1px;scrollbar-width:thin}
+body.pw129.card132 #tbRoom #tb132Stage>*{flex:none;min-width:0}
+body.pw129.card132 #tbRoom #tb132Stage h3{font-size:14px;line-height:1.3;margin:0!important;text-align:center;color:#f7d99b;padding:3px;background:#09283d;border-radius:6px}
+body.pw129.card132 #tbRoom .tbGrid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:auto!important;gap:6px;min-height:0}
+body.pw129.card132 #tbRoom .tbTile{container-type:normal!important;display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 7px;align-items:center;padding:6px!important;min-height:0;min-width:0;text-align:left;background:#09263c!important;border-color:#5c7b8c}
+body.pw129.card132 #tbRoom .tbTile.active{border-color:#f9ce74!important}
+body.pw129.card132 #tbRoom .tbTile .tbSeatLine{display:flex;align-items:center;gap:4px}
+body.pw129.card132 #tbRoom .tbTile .partyAvatar{--avatar-size:30px!important;width:30px!important;height:30px!important;min-width:30px!important}
+body.pw129.card132 #tbRoom .tbSeatRole{width:19px!important;height:29px!important;min-width:0!important}
+body.pw129.card132 #tbRoom .tbTile>b{font-size:14px;line-height:1.2;overflow-wrap:anywhere}
+body.pw129.card132 #tbRoom .tbOfficialCutter{position:static!important;width:34px!important;height:22px!important;grid-column:3;grid-row:1}
+body.pw129.card132 #tbRoom .tbTurnLabel{display:none}
+body.pw129.card132 #tbRoom .tbCards{grid-column:1/-1;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;min-width:0;justify-items:center}
+body.pw129.card132 #tbRoom .tbCards .tbCard{width:100%!important;max-width:76px!important;height:clamp(48px,9dvh,78px)!important;min-height:48px!important;min-width:0!important;margin:0!important;padding:0!important;aspect-ratio:auto!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important;touch-action:manipulation}
+body.pw129.card132 #tbRoom .tbCards .tb132Selected{border:3px solid #54eaff!important;box-shadow:0 0 0 2px #b9fdff!important;outline:0!important}
+body.pw129.card132 #tbRoom .tbPrivate.inspecting{display:flex!important;flex-direction:column;align-items:stretch;gap:5px;padding:8px;border:1px solid #c9ad75;border-radius:9px;background:#09283d}
+body.pw129.card132 #tbRoom .tbPrivate .tbHand{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;min-width:0}
+body.pw129.card132 #tbRoom .tbPrivate .tbFace{width:100%!important;height:auto!important;aspect-ratio:61/112!important;max-width:110px;min-height:48px;position:relative;background-size:contain!important;background-position:center!important;background-repeat:no-repeat}
+body.pw129.card132 #tbRoom .tbPrivate .tbFace span{font-size:11px;line-height:1.2;padding:2px;text-align:center;align-self:end}
+body.pw129.card132 #tbRoom #tb132Inspect{display:none!important}
+body.pw129.card132 #tbRoom[data-tb132-phase=inspect][data-tb132-seen=false] .tbGrid{display:none!important}
+body.pw129.card132 #tbRoom #tb132Dock{flex:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:5px;padding:7px;background:#09283d;border:1px solid #587a8b;border-radius:9px}
+body.pw129.card132 #tbRoom #tb132Selection{grid-column:1/-1;color:#f9dd9e;font-size:14px;font-weight:650;overflow-wrap:anywhere}
+body.pw129.card132 #tbRoom #tb132Dock button{min-height:44px;font-size:15px;font-weight:650;margin:0;padding:5px;background:#16445d;color:#eefaff;border:1px solid #66899c;border-radius:7px}
+body.pw129.card132 #tbRoom #tb132Dock button[hidden]{display:none!important}
+body.pw129.card132 #tbRoom #tb132InspectBtn{grid-column:1/-1}
+body.pw129.card132 #tbRoom #tb132Confirm,body.pw129.card132 #tbRoom #tb132InspectBtn{background:linear-gradient(#f4dfa7,#c79a4e)!important;color:#142b3b!important}
+body.pw129.card132 #tbRoom #tb132Dock button:disabled{opacity:.45}
+body.pw129.card132 #tbRoom .tbIdentityDock,body.pw129.card132 #tbRoom .tbLog,body.pw129.card132 #tbRoom #tb132Roster{display:none!important}
+body.pw129.card132:is([data-pw129-tab=role],[data-pw129-tab=log],[data-pw129-tab=info]) #tbRoom :is(#tb132Stage,#tb132Dock){display:none!important}
+body.pw129.card132[data-pw129-tab=role] #tbRoom .tbIdentityDock{display:flex!important;flex:1 1 0;min-height:0;overflow:auto;justify-content:flex-start;padding:18px;margin:0}
+body.pw129.card132[data-pw129-tab=role] #tbRoom .tbIdentityFace{width:min(150px,45vw,30dvh)}
+body.pw129.card132[data-pw129-tab=log] #tbRoom .tbLog{display:block!important;flex:1 1 0;min-height:0;max-height:none!important;overflow:auto!important;font-size:15px;line-height:1.5}
+body.pw129.card132[data-pw129-tab=log] #tbRoom .tbLog #pw18Side{display:none!important}
+body.pw129.card132[data-pw129-tab=info] #tbRoom .tbLog{display:block!important;max-height:40%;overflow:auto}
+body.pw129.card132[data-pw129-tab=info] #tbRoom .tbLog>:not(#pw18Side){display:none!important}
+body.pw129.card132[data-pw129-tab=info] #tbRoom #tb132Roster{display:flex!important;flex-direction:column;flex:1 1 0;min-height:0;overflow:auto;gap:6px}
+body.pw129.card132 #tb132Roster .tb132RosterRow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;background:#0b2d43;border:1px solid #54778c;border-radius:8px;overflow-wrap:anywhere}
+body.pw129.card132 #tb132Roster .tb132RosterRow.active{border-color:#eac66f;background:#38472c}
+body.pw129.card132 #tb132Roster .tb132RosterRow span{font-size:13px;color:#c2dfef}
+body.pw129.card132 #tbRoom .tbFx{inset:auto!important;left:50%!important;top:50%!important;width:min(145px,36vw);height:min(215px,38dvh);transform:translate(-50%,-50%);background-size:contain;background-repeat:no-repeat;background-position:center;pointer-events:none;font-size:20px;z-index:1000}
+@media(min-width:650px) and (orientation:portrait){body.pw129.card132 #tbRoom .tbGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(orientation:landscape) and (max-height:540px){
+ body.pw129.card132[data-pw19-game=cats] #game #cgCenter[data-phase=playing]{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);grid-template-rows:minmax(0,1fr)}
+ body.pw129.card132 #cgCenter .catDockR{display:grid!important;grid-template-rows:auto minmax(42px,1fr) auto auto;min-height:0;height:100%;overflow:hidden;padding:4px!important;gap:4px}
+ body.pw129.card132 #cgCenter[data-card-game=cats] .catDockR .pwCardHand{height:auto!important;min-height:0;align-self:stretch}
+ body.pw129.card132 #cgCenter[data-card-game=cats] .catDockR button.pwPlayingCard{flex-basis:86px}
+ body.pw129.card132 #cat132Controls button,body.pw129.card132 #cgCenter .catActionsR button{min-height:40px!important;font-size:13px!important}
+ body.pw129.card132 #cgCenter .catSeats{grid-template-columns:minmax(0,1fr)!important}
+ body.pw129.card132 #tbRoom .tbGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body.pw129.card132 #tbRoom .tbPrivate .tbFace{max-width:80px}
+ body.pw129.card132 #pw18Bar{padding:3px 7px!important;grid-template-columns:minmax(0,1fr) auto auto auto;grid-template-areas:"room clock conn menu"}
+ body.pw129.card132 #pw18Bar #pw18Conn{max-width:100px;font-size:11px}
+ body.pw129.card132 #pw18Bar .pw18Room span{font-size:11px;line-height:1.15;-webkit-line-clamp:1}
+ body.pw129.card132 #pw18Bar .pw18Room b{font-size:14px}
+ body.pw129.card132 #pw18Bar #pw129Menu{min-height:40px}
+ body.pw129.card132 #pw129Tabs{padding:3px}
+ body.pw129.card132 #pw129Tabs button{min-height:40px}
+}
+body.pw129.card132 #cgCenter .catBodyR>h2{display:none!important}
+@media(orientation:landscape) and (max-height:540px){
+ body.pw129.card132 #cgCenter .catDockR{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto minmax(55px,1fr) auto;align-items:stretch}
+ body.pw129.card132 #cgCenter .catDockR:has(#cat132Target:not([hidden])){grid-template-columns:repeat(5,minmax(0,1fr))}
+ body.pw129.card132 #cgCenter:is([data-cat132-pending=insert],[data-cat132-pending=give]) .catDockR{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body.pw129.card132 #cgCenter .catDockR :is(.catTargetHint,.pwCardHand){grid-column:1/-1}
+ body.pw129.card132 #cgCenter .catDockR #cat132Controls,body.pw129.card132 #cgCenter .catDockR .catActionsR{display:contents}
+ body.pw129.card132 #cgCenter .catDockR #cat132Controls button,body.pw129.card132 #cgCenter .catDockR .catActionsR button{min-height:40px!important;line-height:1.12;padding:3px!important;font-size:13px!important}
+}
+
+/* Beta 1.38: the compact landscape battle grid must not remain mounted
+   as a visible grid item when switching to the log or player page. */
+body.pw129.card132[data-pw19-game=cats]:is([data-pw129-tab=log],[data-pw129-tab=info]) #game:not([hidden])>#gameMain{display:none!important;visibility:hidden!important;pointer-events:none!important}
+body.pw129.card132[data-pw19-game=cats]:is([data-pw129-tab=log],[data-pw129-tab=info]) #game:not([hidden])>#rankSide{display:flex!important;grid-row:1!important;grid-column:1/-1!important;position:static!important;inset:auto!important;width:100%!important;height:100%!important;max-height:100%!important;min-height:0!important;min-width:0!important;overflow:auto!important;visibility:visible!important}

@@ -1,4 +1,4 @@
-import json,secrets,time,random,hashlib
+import json,secrets,time,random,hashlib,uuid,career
 from pathlib import Path
 P=Path(__file__).parent
 N=json.loads((P/'nodes.json').read_text()); E=json.loads((P/'edges.json').read_text()); A=json.loads((P/'alleys.json').read_text()); IDS={n['id'] for n in N}; R={}; Y=['29E','34S','40S','101S','118E','130S','139W']; RED=['3','21','27','65','84','147','149','158']; G={i:set() for i in IDS}
@@ -26,6 +26,14 @@ def legal(r,i,mode):
   b=p[:i]+p[i+1:]; one=reach(p[i],False,b);return (one|set().union(*(reach(x,False,b) for x in one)))-{p[i]}
  if ph=='action' and mode in ('search','arrest'):return reach(p[i],True)-set(g['checked'].get(str(i),[]))
  return set()
+def save_career(r):
+ g=r.get('g')
+ if not g or g.get('phase')!='end' or not r.get('_career') or r.get('_careerSaved'):return
+ try:
+  roster=r['_career'];jack_win=g['result']=='傑克勝利'
+  career.record('whitechapel',roster,['win' if (q['role']=='jack')==jack_win else 'loss' for q in roster],match=r['_careerMatch'],roles=[q['role'] for q in roster])
+  r['_careerSaved']=True
+ except Exception as exc:print('[WC career]',type(exc).__name__,flush=True)
 def act(d):
  a=d['action'][3:]; now=time.time()
  for c in list(R):
@@ -119,6 +127,7 @@ def act(d):
     if g['phase']=='end':g['result']='警方勝利：超時'
    if g['phase']!=ph:logs.append(dict(name='系統',message='進入 '+{'setup':'秘密設定','deploy':'警方部署','crime':'案發階段','jack':'傑克移動','move':'警方移動','action':'警方調查','nightEnd':'本夜結束','end':'遊戲結束'}[g['phase']],time=now))
    r['events']=logs[-150:]
+  save_career(r)
   ph=g['phase'];allowed=((role==0)==(ph in ('setup','crime','jack','nightEnd'))) and ph!='end'; view={k:v for k,v in g.items() if role==0 or k not in ('hide','jack','trail','targets','used','mid','coaches','alleys')};return dict(events=r.get('events',[]), roster=[dict(slot=list(m).index(k),role='傑克' if k==r['order'][0] else '警探',active=(k==r['order'][0] if ph in ('setup','crime','jack','nightEnd') else k!=r['order'][0] and (ph=='deploy' or any(r['order'][1+x%(len(m)-1)]==k and x not in g['done'] for x in range(5))) if ph in ('deploy','move','action') else False)) for k in m],turnInfo=dict(active=allowed, actors=[m[r['order'][0]]] if ph in ('setup','crime','jack','nightEnd') else ([m[k] for k in r['order'][1:]] if ph!='end' else []), detectives=[dict(name=m[r['order'][1+x%(len(m)-1)]],done=x in g['done']) for x in range(5)]),players=list(m.values()),role=role,g=view,p=r['p'],legal=sorted(legal(r,i,mode)) if allowed and (ph not in ('move','action') or i in owned) and ph!='nightEnd' else [],owned=owned,room=dict(host=t==r['host'],chat=r['chat']))
  return dict(players=list(m.values()),role=role,g=None,p=[],legal=[],room=dict(name=r['name'],capacity=r['capacity'],mode=r['mode'],assignment=r['assignment'],host=t==r['host'],me=list(m).index(t),members=[dict(name=m[k],ready=r['ready'][k],host=k==r['host'],choice=r['choice'].get(k,False)) for k in m],chat=r['chat']))
 
@@ -175,5 +184,6 @@ def party_act(r,p,a,d,host,code,now):
    if not host or len(players)<2 or not all(q['ready'] or q is p for q in players):raise ValueError('至少兩人且全員準備')
    engine=R[key]={'members':{q['token']:q['name'] for q in players},'g':None,'p':[],'last':now,'host':t,'name':r['name'],'capacity':r['capacity'],'privacy':'private','password':'','mode':r['wc_mode'],'assignment':r['assignment'],'ready':{q['token']:True for q in players},'choice':{q['token']:q.get('wc_choice',False) for q in players},'chat':[],'order':None}
    act({'action':'wc_start','code':key,'token':t});r['phase']='playing'
- if engine and engine['g'] and engine['g']['phase']=='end':r['phase']='end'
+   engine['_careerMatch']=uuid.uuid4().hex;engine['_career']=[dict(visitor=q.get('visitor'),bot=q.get('bot',False),spectator=q.get('spectator',False),role='jack' if q['token']==engine['order'][0] else 'police') for q in players]
+ if engine and engine['g'] and engine['g']['phase']=='end':save_career(engine);r['phase']='end'
  return dict(code=code,token=t,game='whitechapel',phase=r['phase'],name=r['name'],private=bool(r['password']),capacity=r['capacity'],mode=r['wc_mode'],assignment=r['assignment'],host=players[0] is p,me=p['id'],players=[dict(id=q['id'],name=q['name'],avatar=q['avatar'],ready=q['ready'] or q is players[0],choice=q.get('wc_choice',False),online=now-q['seen']<30) for q in players],wcCode=key if engine else None)

@@ -1,0 +1,173 @@
+/* Mine and RA mobile game shell; no desktop rules. */
+body.pw129.board133 main .shell{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;height:0!important}
+body.pw129.board133 main .shell>.content{gap:0!important;min-width:0}
+body.pw129.board133 #pw129Tabs{gap:4px}
+body.pw129.board133 #pw129Tabs button{font-size:14px}
+body.pw129.board133[data-pw19-game=mine] #gameMain{display:flex!important;min-height:0!important;height:100%!important;padding:0!important;overflow:hidden!important;gap:0!important}
+body.pw129.board133[data-pw19-game=mine] #gameMain>:not(#cgCenter){display:none!important}
+body.pw129.board133[data-pw19-game=mine] #rankSide{display:none!important}
+body.pw129.board133[data-pw19-game=mine] #game #cgCenter[data-card-game=mine]{width:100%!important;min-width:0!important;min-height:0!important;flex:1 1 0!important;height:100%!important;max-height:none!important;overflow:auto!important;padding:5px!important;gap:5px!important}
+body.pw129.board133[data-pw19-game=mine] #game #cgCenter[data-card-game=mine][data-phase=playing]{display:flex!important;flex-direction:column!important;overflow:hidden!important}
+body.pw129.board133[data-pw19-game=mine] #cgCenter .mineFitHeader{display:flex!important;flex:none!important;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px!important}
+body.pw129.board133 #cgCenter .mineFitHeader h2{display:none!important}
+body.pw129.board133 #cgCenter .mineFitHeader h3,body.pw129.board133 #cgCenter .mineScores{font-size:14px!important;margin:0!important;padding:0!important}
+body.pw129.board133 #cgCenter .mineFitInfo{flex:none!important;display:flex!important;flex-wrap:wrap;gap:3px!important;padding:0!important}
+body.pw129.board133 #cgCenter .mineDistances{display:flex!important;flex:1 1 100%!important;justify-content:space-between;gap:2px;padding:2px!important}
+body.pw129.board133 #cgCenter .mineDistances *{font-size:11px!important;white-space:normal!important}
+body.pw129.board133 #cgCenter .mineFitInfo>button,body.pw129.board133 #cgCenter .mineAlpha3Controls button{font-size:12px!important;min-height:40px!important;padding:3px 6px!important;margin:0!important}
+body.pw129.board133 #cgCenter .mineAlpha3Controls{display:flex!important;gap:3px;flex:1;flex-wrap:wrap;min-width:0}
+body.pw129.board133 #cgCenter .mineAlpha3Controls button{flex:1 1 auto}
+body.pw129.board133 #cgCenter .mineAlpha3Controls button:nth-child(n+5),body.pw129.board133 #cgCenter .mineFitInfo>button{display:none!important}
+body.pw129.board133 #cgCenter .mineBoardStage{display:flex!important;flex-direction:column!important;flex:1 1 0!important;min-height:0!important;gap:3px!important;overflow:hidden!important}
+body.pw129.board133 #cgCenter .minePileRail{display:none!important}
+body.pw129.board133 #cgCenter .mineBoardWrap{flex:1 1 0!important;display:block!important;overflow:auto!important;min-height:0!important;min-width:0!important;width:100%!important;padding:4px!important;touch-action:pan-x pan-y;overscroll-behavior:contain;border:1px solid #9d7a4e!important;background:#201a16!important;scrollbar-width:thin;container-type:normal!important}
+body.pw129.board133 #cgCenter #mineBoard{--mine-cell:calc(40px * var(--mine-zoom,1))!important;width:max-content!important;height:max-content!important;min-width:max-content!important;margin:0!important;transform:none!important;grid-template-columns:repeat(var(--mine-cols,15),var(--mine-cell))!important;grid-template-rows:repeat(11,var(--mine-cell))!important;gap:2px!important}
+body.pw129.board133 #cgCenter #mineBoard .mineTile{min-height:0!important;min-width:0!important;margin:0!important;padding:0!important;width:100%!important;height:100%!important}
+body.pw129.board133 #cgCenter #mineBoard .mineTile em{font-size:9px!important}
+body.pw129.board133 #cgCenter .mineFitFooter{flex:none!important;min-height:0!important;display:block!important;padding:0!important;overflow:visible!important}
+body.pw129.board133 #cgCenter .mineHandDock{display:block!important;min-height:0!important}
+body.pw129.board133 #cgCenter .mineHandDock .mineRole{display:none!important}
+body.pw129.board133 #cgCenter .mineHandArea{display:flex!important;gap:3px!important}
+body.pw129.board133 #cgCenter .mineQuickHint{font-size:12px!important;line-height:1.2;min-height:16px;text-align:center;color:#f5dca7}
+body.pw129.board133 #cgCenter .mineFitFooter .pwCardHand{display:flex!important;align-items:stretch;justify-content:flex-start!important;min-width:0!important;width:100%!important;max-width:100%!important;height:100px!important;min-height:100px!important;overflow-x:auto!important;overflow-y:hidden!important;gap:4px!important;padding:3px!important;touch-action:pan-x;scrollbar-width:thin}
+body.pw129.board133 #cgCenter .mineFitFooter button.mineCard{display:flex!important;flex:0 0 82px!important;min-width:82px!important;width:82px!important;height:92px!important;min-height:92px!important;margin:0!important;padding:3px!important;font-size:11px!important;line-height:1.12;overflow:hidden!important}
+body.pw129.board133 #cgCenter .mineFitFooter button.mineCard strong{font-size:11px!important}
+body.pw129.board133 #cgCenter .mineFitFooter button.mineCard svg{height:56px!important;flex:1 1 auto!important;min-height:0!important;max-width:100%!important}
+body.pw129.board133 #cgCenter .mineFitActions{display:flex!important;flex-wrap:wrap!important;gap:3px!important;justify-content:space-between!important}
+body.pw129.board133 #cgCenter .mineFitActions #mine133Controls{display:contents}
+body.pw129.board133 #cgCenter .mineFitActions button{font-size:13px!important;min-height:40px!important;flex:1 1 auto!important;padding:3px 6px!important;margin:0!important}
+body.pw129.board133 #cgCenter .mineFitActions button[hidden]{display:none!important}
+body.pw129.board133 #cgCenter .mineFitActions button[disabled]{opacity:.45}
+body.pw129.board133 #cgCenter .mineFitActions button[onclick*="end_game"]{display:none!important}
+body.pw129.board133 #cgCenter .mineFitActions .mineTakeoverToggle{font-size:12px!important}
+body.pw129.board133[data-pw19-game=mine][data-pw129-tab=role] #cgCenter[data-phase=playing] :is(.mineBoardStage,.mineFitInfo){display:none!important}
+body.pw129.board133[data-pw19-game=mine][data-pw129-tab=role] #cgCenter[data-phase=playing]{overflow:auto!important}
+body.pw129.board133[data-pw19-game=mine][data-pw129-tab=role] #cgCenter .mineHandDock .mineRole{display:flex!important;height:auto!important;padding:12px!important;margin:6px 0!important}
+body.pw129.board133[data-pw19-game=mine][data-pw129-tab=role] #cgCenter .mineRoleArt{height:min(210px,31dvh)!important;width:auto!important}
+body.pw129.board133[data-pw19-game=mine][data-pw129-tab=role] #mine133Entrance{display:none!important}
+body.pw129.board133[data-pw19-game=mine]:is([data-pw129-tab=info],[data-pw129-tab=log]) #gameMain{display:none!important}
+body.pw129.board133[data-pw19-game=mine]:is([data-pw129-tab=info],[data-pw129-tab=log]) #rankSide{display:flex!important;flex-direction:column;gap:6px;min-height:0!important;max-height:none!important;overflow:auto!important}
+body.pw129.board133[data-pw19-game=mine] #cgSide{max-height:none!important;overflow:visible!important;display:flex!important;flex-direction:column!important;gap:5px}
+body.pw129.board133 #cgSide .minePlayer{min-height:52px!important;padding:8px!important;font-size:15px!important}
+body.pw129.board133 #cgSide .minePlayer small{font-size:13px!important}
+body.pw129.board133 #cgSide .minePlayer[role=button]{border:2px solid #8ef4ad!important}
+body.pw129.board133[data-pw19-game=mine][data-pw129-tab=info] #mine133Log,body.pw129.board133[data-pw19-game=mine][data-pw129-tab=info] #cgSide>button{display:none!important}
+body.pw129.board133[data-pw19-game=mine][data-pw129-tab=log] #cgSide>:not(#mine133Log),body.pw129.board133[data-pw19-game=mine][data-pw129-tab=log] #rankSide>:not(#cgSide){display:none!important}
+body.pw129.board133 #mine133Log{font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+body.pw129.board133[data-pw19-game=mine] .mineRewardOverlay{max-height:100%!important;overflow:auto!important}
+body.pw129.board133[data-pw19-game=mine] .mineRewardPanel{max-height:100%!important;overflow:auto!important}
+body.pw129.board133[data-pw19-game=mine] .mineRewardPanel button{min-height:44px!important}
+/* RA still runs in its existing same-origin iframe; never rebuild or replace it on tab changes. */
+body.pw129.board133[data-pw19-game=ra] #raRoom:not([hidden]):has(#raFrame:not([hidden])){height:100%!important;min-height:0!important;max-height:100%!important;overflow:hidden!important;display:flex!important}
+body.pw129.board133[data-pw19-game=ra] #raFrame:not([hidden]){display:block!important;flex:1 1 0!important;width:100%!important;height:100%!important;min-height:0!important}
+body.pw129.board133[data-pw19-game=ra] #pw19RaSide{display:none!important}
+body.pw129.board133[data-pw19-game=ra]:is([data-pw129-tab=log],[data-pw129-tab=info]) #raRoom:not([hidden]):has(#raFrame:not([hidden])){visibility:hidden!important;pointer-events:none!important}
+body.pw129.board133[data-pw19-game=ra]:is([data-pw129-tab=log],[data-pw129-tab=info]) #pw19RaSide:not([hidden]){display:block!important;grid-column:1!important;grid-row:1!important;z-index:2;max-height:none!important;height:100%!important;overflow:auto!important;font-size:15px}
+body.pw129.board133[data-pw19-game=ra][data-pw129-tab=log] #pw19RaSide #pw18Side,body.pw129.board133[data-pw19-game=ra][data-pw129-tab=log] [data-ra133-panel=info],body.pw129.board133[data-pw19-game=ra][data-pw129-tab=info] [data-ra133-panel=log]{display:none!important}
+@media(orientation:landscape) and (max-height:540px){
+ body.pw129.board133 #pw18Bar{padding:3px 7px!important;grid-template-columns:minmax(0,1fr) auto auto auto;grid-template-areas:"room clock conn menu"}
+ body.pw129.board133 #pw18Bar #pw18Conn{font-size:11px;max-width:100px}
+ body.pw129.board133 #pw18Bar .pw18Room span{font-size:11px;-webkit-line-clamp:1}
+ body.pw129.board133 #pw129Tabs{padding:3px}
+ body.pw129.board133 #pw129Tabs button,body.pw129.board133 #pw129Menu{min-height:40px}
+ body.pw129.board133[data-pw19-game=mine][data-pw129-tab=game] #game #cgCenter[data-phase=playing]{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr)!important}
+ body.pw129.board133[data-pw19-game=mine][data-pw129-tab=game] #cgCenter .mineFitHeader{grid-column:1;grid-row:1}
+ body.pw129.board133[data-pw19-game=mine][data-pw129-tab=game] #cgCenter .mineFitInfo{grid-column:2;grid-row:1;min-width:0}
+ body.pw129.board133[data-pw19-game=mine][data-pw129-tab=game] #cgCenter .mineBoardStage{grid-column:1;grid-row:2}
+ body.pw129.board133[data-pw19-game=mine][data-pw129-tab=game] #cgCenter .mineFitFooter{grid-column:2;grid-row:2;overflow:auto!important}
+ body.pw129.board133[data-pw19-game=mine] #cgCenter .mineFitFooter .pwCardHand{height:76px!important;min-height:76px!important}
+ body.pw129.board133[data-pw19-game=mine] #cgCenter .mineFitFooter button.mineCard{height:68px!important;min-height:68px!important;flex-basis:70px!important;min-width:70px!important;width:70px!important}
+ body.pw129.board133[data-pw19-game=mine] #cgCenter .mineFitFooter button.mineCard svg{height:32px!important}
+ body.pw129.board133[data-pw19-game=mine] #cgCenter .mineDistances{display:none!important}
+ body.pw129.board133[data-pw19-game=mine] #cgCenter .mineFitActions button{font-size:12px!important;min-height:40px!important}
+}
+body.pw129.board133[data-pw19-game=mine] #game:not([hidden]) #gameMain #cgCenter[data-card-game=mine]{min-height:0!important;height:0!important;max-height:100%!important;flex:1 1 0!important;box-sizing:border-box!important}
+body.pw129.board133[data-pw19-game=mine] #game:not([hidden]) #gameMain{min-height:0!important;max-height:100%!important}
+/* Override the existing desktop mine grid (which otherwise reserves a 520px row). */
+body.pw129.board133[data-pw19-game=mine] main .shell>.content #game:not([hidden]):has(#cgCenter[data-card-game=mine]){display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;height:100%!important;min-height:0!important;max-height:100%!important;overflow:hidden!important;gap:0!important}
+body.pw129.board133[data-pw19-game=mine] main .shell>.content #game:not([hidden]):has(#cgCenter[data-card-game=mine]) #gameMain{height:100%!important;min-height:0!important;max-height:100%!important;flex:1 1 0!important;overflow:hidden!important}
+body.pw129.board133[data-pw19-game=mine] main .shell>.content #game:not([hidden]):has(#cgCenter[data-card-game=mine]) #gameMain #cgCenter{height:0!important;min-height:0!important;max-height:100%!important;flex:1 1 0!important}
+body.pw129.board133[data-pw19-game=mine] #error:empty{display:none!important}
+body.pw129.board133[data-pw19-game=mine] #cgCenter .mineAlpha3Controls{flex:1 1 100%!important;flex-wrap:nowrap!important}
+body.pw129.board133[data-pw19-game=mine] #cgCenter .mineFitInfo .mineDistances{flex-basis:100%!important}
+body.pw129.board133[data-pw19-game=mine] #cgCenter .mineFitHeader .mineScores{width:auto!important;flex:0 1 auto!important}
+body.pw129.board133[data-pw19-game=mine][data-pw129-tab=info] main .shell>.content #game:not([hidden]):has(#cgCenter[data-card-game=mine]) #gameMain,body.pw129.board133[data-pw19-game=mine][data-pw129-tab=log] main .shell>.content #game:not([hidden]):has(#cgCenter[data-card-game=mine]) #gameMain{display:none!important}
+@media(max-height:650px) and (orientation:portrait){
+ body.pw129.board133 #pw18Bar{padding:4px 7px!important}
+ body.pw129.board133 #pw18Bar .pw18Room span{-webkit-line-clamp:1;font-size:11px}
+ body.pw129.board133 #cgCenter .mineFitFooter .pwCardHand{height:85px!important;min-height:85px!important}
+ body.pw129.board133 #cgCenter .mineFitFooter button.mineCard{height:77px!important;min-height:77px!important}
+ body.pw129.board133 #cgCenter .mineFitFooter button.mineCard svg{height:43px!important}
+}
+body.pw129.board133[data-pw19-game=mine] #cgCenter .mineFitFooter .pwCardHand button.mineCard{display:grid!important;grid-template-rows:auto minmax(28px,1fr) auto!important;grid-template-columns:minmax(0,1fr)!important;align-items:center!important;justify-items:center!important;gap:1px!important}
+body.pw129.board133[data-pw19-game=mine] #cgCenter .mineFitFooter .pwCardHand button.mineCard>svg{display:block!important;width:100%!important;height:100%!important;max-height:100%!important;min-height:28px!important;align-self:stretch!important;object-fit:contain!important}
+body.pw129.board133[data-pw19-game=mine] #cgCenter .mineFitFooter .pwCardHand button.mineCard>div{display:flex!important;height:100%!important;min-height:28px!important;width:100%!important;min-width:0!important}
+body.pw129.board133[data-pw19-game=mine] #cgCenter .mineFitFooter .pwCardHand button.mineCard>div>svg{display:block!important;width:50%!important;height:100%!important;min-height:28px!important}
+body.pw129.board133[data-pw19-game=mine] #cgCenter .mineFitFooter .pwCardHand button.mineCard small{font-size:10px!important;line-height:1.1!important;max-height:22px!important;overflow:hidden!important}
+body.pw129.board133[data-pw19-game=ra] main .shell>.content:has(#raRoom:not([hidden]) #raFrame:not([hidden])){display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;grid-auto-rows:0!important;gap:0!important;overflow:hidden!important}
+body.pw129.board133[data-pw19-game=ra] #pw19RaSide:not([hidden]){grid-column:1!important;grid-row:1!important}
+body.pw129.board133[data-pw19-game=ra][data-pw129-tab=log] #pw19RaInfo{display:block!important}
+body.pw129.board133[data-pw19-game=mine][data-pw129-tab=log] #cgSide:has(#log)>#log,body.pw129.board133[data-pw19-game=mine][data-pw129-tab=log] #cgSide:has(#log)>h3:last-of-type{display:block!important}
+
+/* 1.34.1: mobile-only tool indicators and full-height information panels. */
+body.pw129.board133[data-pw19-game=mine] #cgCenter .mineFitHeader #mine1341SelfTools{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));flex:1 1 100%;width:100%;gap:3px;min-width:0;box-sizing:border-box;margin:1px 0;padding:0
+}
+body.pw129.board133[data-pw19-game=mine] #mine1341SelfTools .mine1341Tool{
+ display:block;min-width:0;box-sizing:border-box;border-radius:6px;text-align:center;padding:4px 2px;font-size:12px;font-weight:700;line-height:1.2;white-space:normal;overflow-wrap:anywhere;border:1px solid #4f866d;background:#17382d;color:#a4f4bd
+}
+body.pw129.board133[data-pw19-game=mine] #mine1341SelfTools .mine1341Tool.damaged{
+ background:#592b36;color:#ffe2e0;border:2px solid #ff8f8c;padding:3px 1px
+}
+body.pw129.board133[data-pw19-game=mine] #mine1341ZoomPct{
+ flex:0 0 auto;align-self:center;font-size:12px;font-weight:bold;line-height:1.2;color:#f4dfaf;white-space:nowrap;padding:0 2px
+}
+body.pw129.board133[data-pw19-game=mine] #cgCenter .mineAlpha3Controls button:disabled{opacity:.45;cursor:default}
+body.pw129.board133[data-pw19-game=mine] #game:not([hidden]):has(#cgCenter[data-card-game=mine]) #rankSide{
+ grid-row:1!important;grid-column:1!important;align-self:stretch!important;justify-self:stretch!important;position:static!important;box-sizing:border-box!important;inset:auto!important
+}
+body.pw129.board133[data-pw19-game=mine]:is([data-pw129-tab=info],[data-pw129-tab=log]) main .shell>.content #game:not([hidden]):has(#cgCenter[data-card-game=mine]) #rankSide{
+ display:flex!important;flex-direction:column!important;width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;min-width:0!important;overflow-x:hidden!important;overflow-y:auto!important;gap:6px!important;padding:8px!important;overscroll-behavior:contain;touch-action:pan-y
+}
+body.pw129.board133[data-pw19-game=mine]:is([data-pw129-tab=info],[data-pw129-tab=log]) #game:not([hidden]) #rankSide #cgSide{
+ flex:0 0 auto!important;min-height:0!important;height:auto!important;max-height:none!important;overflow:visible!important;container-type:normal!important;gap:6px!important;padding:5px!important;box-sizing:border-box
+}
+body.pw129.board133[data-pw19-game=mine][data-pw129-tab=info]:not(.chat18) #game #rankSide #cgSide,
+body.pw129.board133[data-pw19-game=mine][data-pw129-tab=log] #game #rankSide #cgSide{display:flex!important;flex-direction:column!important}
+body.pw129.board133[data-pw19-game=mine][data-pw129-tab=info].chat18 #game #rankSide #cgSide{display:none!important}
+body.pw129.board133[data-pw19-game=mine] #game #rankSide #cgSide>.minePlayer{
+ flex:0 0 auto!important;min-height:96px!important;height:auto!important;max-height:none!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto auto auto auto!important;gap:4px 6px!important;align-content:start!important;padding:8px!important;margin:0!important
+}
+body.pw129.board133[data-pw19-game=mine] #game #rankSide #cgSide>.minePlayer.mine1341Self{border:2px solid #e7ca80!important}
+body.pw129.board133[data-pw19-game=mine] #game #rankSide #cgSide>.minePlayer>strong{grid-column:1!important;grid-row:1!important;white-space:normal!important;overflow:visible!important;line-height:1.3!important}
+body.pw129.board133[data-pw19-game=mine] #game #rankSide #cgSide>.minePlayer>small{grid-column:1!important;grid-row:2!important;font-size:13px!important;overflow:visible!important;white-space:normal!important}
+body.pw129.board133[data-pw19-game=mine] #game #rankSide #cgSide>.minePlayer .mineSeatTimer{grid-column:2!important;grid-row:1/3!important;width:65px!important;max-width:100%!important}
+body.pw129.board133[data-pw19-game=mine] #game #rankSide #cgSide>.minePlayer .minePersonalDiscard{grid-column:1/-1!important;grid-row:3!important;font-size:12px!important}
+body.pw129.board133[data-pw19-game=mine] #game #rankSide #cgSide>.minePlayer .mineTools{grid-column:1/-1!important;grid-row:4!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important;min-width:0!important;width:100%!important}
+body.pw129.board133[data-pw19-game=mine] #game #rankSide #cgSide>.minePlayer .mineTools>[data-mine-tool]{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:center!important;gap:3px!important;min-width:0!important;padding:4px 2px!important;border:1px solid #427b61!important;border-radius:6px;background:#18352a!important;color:#bbf6cd!important}
+body.pw129.board133[data-pw19-game=mine] #game #rankSide #cgSide>.minePlayer .mineTools>[data-mine-tool].damaged{border:1px solid #ff8e8a!important;background:#5b2d35!important;color:#ffdcd8!important}
+body.pw129.board133[data-pw19-game=mine] #game #rankSide #cgSide>.minePlayer .mineTools :is(svg,img){width:22px!important;height:22px!important;flex:0 0 22px!important}
+body.pw129.board133[data-pw19-game=mine] #game #rankSide #cgSide>.minePlayer .mineTools small{font-size:11px!important;line-height:1.2!important;white-space:normal!important;color:inherit!important}
+body.pw129.board133[data-pw19-game=mine] #game #rankSide #cgSide>.minePlayer .mine1341ToolText{font-size:11px!important;font-weight:700!important;white-space:nowrap}
+body.pw129.board133[data-pw19-game=mine][data-pw129-tab=log] #game #rankSide #mine133Log{display:block!important;flex:0 0 auto!important;height:auto!important;max-height:none!important;overflow:visible!important;padding:7px!important}
+body.pw129.board133[data-pw19-game=mine][data-pw129-tab=log] #game #rankSide #mine133Log p{margin:0!important;padding:8px 0!important;border-bottom:1px solid #52657a;text-align:left;line-height:1.45}
+body.pw129.board133[data-pw19-game=mine] #rankSide #pw18Side{flex:0 0 auto!important}
+@media(orientation:landscape) and (max-height:540px){
+ body.pw129.board133[data-pw19-game=mine] #mine1341SelfTools .mine1341Tool{font-size:11px;padding:3px 1px}
+ body.pw129.board133[data-pw19-game=mine] #mine1341SelfTools .mine1341Tool.damaged{padding:2px 0}
+ body.pw129.board133[data-pw19-game=mine] #mine1341ZoomPct{font-size:11px}
+}
+
+/* 1.34.2: tool notifications stay inside the visible mobile viewport.
+   They are informational, not interactive, and never cover the whole screen. */
+#mine1342Notices{position:fixed;z-index:2147482500;display:flex;flex-direction:column;gap:5px;pointer-events:none;box-sizing:border-box;margin:0}
+#mine1342Notices .mine1342Notice{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;box-sizing:border-box;padding:10px 12px;border:2px solid #e77a70;border-radius:10px;background:#4c242a;color:#ffe4df;font-size:14px;line-height:1.35;font-weight:700;text-align:center;box-shadow:0 3px 18px #0009;animation:mine1342NoticeIn .18s ease-out both;white-space:normal;overflow-wrap:anywhere}
+#mine1342Notices .mine1342Notice>span:last-child{min-width:0;overflow-wrap:anywhere}
+#mine1342Notices .mine1342NoticeIcon{flex:0 0 auto;font-size:18px;line-height:1}
+#mine1342Notices .mine1342Notice.repair{background:#1d4735;color:#c7ffda;border-color:#8be1a7}
+#mine1342Notices .mine1342Summary{background:#102d40;color:#d6edf6;border-color:#83aebc;font-size:12px;padding:6px}
+@keyframes mine1342NoticeIn{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#mine1342Notices .mine1342Notice{animation:none!important}}
+@media(orientation:landscape) and (max-height:540px){#mine1342Notices{gap:3px}#mine1342Notices .mine1342Notice{font-size:12px;padding:5px 8px}}
+
+#mine1342Notices.noMotion .mine1342Notice{animation:none!important}

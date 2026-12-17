@@ -20,7 +20,16 @@ def act(r,p,a,d,host):
   r.update(phase='end',message=msg)
   career.record('avalon',ps,['win' if is_good(q)==g else 'loss' for q in ps])
   for q in ps:q['games']+=1;q['wins']+=int(is_good(q)==g)
+ options=r.setdefault('avOptions',dict(basic=False,lake=False,lancelot=False))
+ if r['phase']=='lobby' and n<7:options['lancelot']=False
+ if a=='av_option':
+  if not host or r['phase']!='lobby':raise ValueError('僅房主可在等待時調整角色')
+  key=d.get('option')
+  if key not in options or type(d.get('enabled')) is not bool:raise ValueError('無效的角色設定')
+  if key=='lancelot' and d['enabled'] and n<7:raise ValueError('藍斯洛特需要至少 7 人')
+  options[key]=d['enabled']
  if a=='start':
+  if d.get('useRoomOptions') is True:d={**d,**options}
   if not host or r['phase'] not in ('lobby','end') or n not in SIZES:raise ValueError('需房主及5～10人')
   lance=d.get('lancelot') is True;lake=d.get('lake') is True
   roles=role_config(n,d.get('basic',False),lance);random.shuffle(roles)
@@ -71,7 +80,8 @@ def act(r,p,a,d,host):
   elif role and not is_good(p) and role!='奧伯倫':visible=[q for q in ps if q is not p and not is_good(q) and q['role'] not in LANCES|{'奧伯倫'}]
  known=[q['name'] for q in visible]
  known_ids=[q['id'] for q in visible]
- return dict(code=d.get('code'),token=p['token'],game='avalon',name=r['name'],phase=r['phase'],message=r['message'],host=host,me=me,role=role,known=known,knownIds=known_ids,rolePreview={mode:role_config(n,mode=='basic') for mode in ('basic','full')} if n in SIZES else {},good=is_good(p),lancelot=r.get("lancelot",False),lake=r.get("lake",False),lakeHolder=r.get("lakeHolder"),lakeUsed=r.get("lakeUsed",[]),lakeHistory=r.get("lakeHistory",[]),lakePrivate=r.get("lakePrivate",{}).get(me,[]),fateHistory=r.get("fateHistory",[]),leader=ids[r.get('leader',0)%n],results=r.get('results',[]),rejects=r.get('rejects',0),team=r.get('team',[]),needed=SIZES[n][min(4,len(r.get('results',[])))] if n in SIZES else 0,voted=me in r.get('ballots',{}),missionVoted=me in r.get('mission',{}),voteCount=len(r.get('ballots',{})),missionCount=len(r.get('mission',{})),lastBallots=r.get('lastBallots',{}),approvalHistory=r.get('approvalHistory',[]),roundId=r.get('roundId',''),votedIds=list(r.get('ballots',{})) if r['phase']=='approve' else [],players=[dict(id=q['id'],name=q['name'],avatar=q['avatar'],wins=q['wins'],games=q['games'],bot=q.get('bot',False),level=q.get('level',''),role=q['role'] if r['phase']=='end' else '',finalGood=is_good(q) if r['phase']=='end' else None) for q in ps])
+ preview=role_config(n,options['basic'],options['lancelot']) if r['phase']=='lobby' and n in SIZES else []
+ return dict(avOptions=dict(options),avPreview=preview,code=d.get('code'),token=p['token'],game='avalon',name=r['name'],phase=r['phase'],message=r['message'],host=host,me=me,role=role,known=known,knownIds=known_ids,rolePreview={mode:role_config(n,mode=='basic') for mode in ('basic','full')} if n in SIZES else {},good=is_good(p),lancelot=r.get("lancelot",False),lake=r.get("lake",False),lakeHolder=r.get("lakeHolder"),lakeUsed=r.get("lakeUsed",[]),lakeHistory=r.get("lakeHistory",[]),lakePrivate=r.get("lakePrivate",{}).get(me,[]),fateHistory=r.get("fateHistory",[]),leader=ids[r.get('leader',0)%n],results=r.get('results',[]),rejects=r.get('rejects',0),team=r.get('team',[]),needed=SIZES[n][min(4,len(r.get('results',[])))] if n in SIZES else 0,voted=me in r.get('ballots',{}),missionVoted=me in r.get('mission',{}),voteCount=len(r.get('ballots',{})),missionCount=len(r.get('mission',{})),lastBallots=r.get('lastBallots',{}),approvalHistory=r.get('approvalHistory',[]),roundId=r.get('roundId',''),votedIds=list(r.get('ballots',{})) if r['phase']=='approve' else [],players=[dict(id=q['id'],name=q['name'],avatar=q['avatar'],wins=q['wins'],games=q['games'],bot=q.get('bot',False),level=q.get('level',''),role=q['role'] if r['phase']=='end' else '',finalGood=is_good(q) if r['phase']=='end' else None) for q in ps])
 
 def advance_fate(r):
  if r.get('lancelot') and len(r['results']) in (2,3,4):

@@ -1,0 +1,1541 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>PARTY WORLD 海龜桌遊王國</title><script src="/roomflow123.js?v=3.7.6"></script><style>.pw112Status{padding:9px 11px;margin:8px 0;border:1px solid #cda86a;background:#253e50;color:#ffe3a4;border-radius:8px;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:14px;line-height:1.4}.pw112Status[hidden],.pw112Status button[hidden]{display:none!important}.pw112Status[data-kind=restored]{border-color:#74bc98;color:#b6f0d2;background:#143d3c}.pw112Status button{font-size:12px;padding:5px 8px;white-space:nowrap}.pw112Status span{flex:1;min-width:100px}</style><style>
+*{box-sizing:border-box}body{margin:0;color:#fff4d3;font:16px system-ui,sans-serif;background:radial-gradient(ellipse at 50% 100%,#078dba,transparent 45%),linear-gradient(145deg,#082c53,#020f28 65%,#075d82);min-height:100vh}button,input{font:inherit}button{cursor:pointer;color:inherit;border:1px solid #4187a8;background:linear-gradient(#164b70,#082c50);border-radius:10px;padding:10px}button:hover,button.active{background:linear-gradient(#ffe7a1,#b77919);color:#132a40;border-color:#fff0b0}button:focus-visible{outline:3px solid cyan}.shell{display:grid;grid-template-columns:190px minmax(0,1fr) 290px;gap:12px;padding:14px;max-width:1920px;margin:auto;min-height:100vh}.panel{border:2px solid #d9a94c;border-radius:17px;background:linear-gradient(145deg,#123c62e8,#031c39f5);box-shadow:inset 0 0 0 3px #143e5b,0 0 14px #00b6e633;padding:12px}.left{display:flex;flex-direction:column;gap:10px}.brand{font:bold 30px Georgia;color:#ffda77;text-shadow:2px 3px #75410c;text-align:center;line-height:1.05;padding:16px 0}.brand small{font: bold 15px system-ui;display:block;margin-top:12px}.left button{text-align:left;font-weight:bold}.left footer{margin-top:auto;text-align:center;color:#8ed9ed;font-size:12px}.main{min-width:0;display:flex;flex-direction:column;gap:12px}.hero{height:clamp(140px,23vh,240px);border:2px solid #efc56b;border-radius:16px;background:center/cover url('/pwmedia376/4a21a6339fc7d551991eae5305bf29336ad26a70bfea232f695cbde91c98dc63.webp');box-shadow:0 0 20px #1dc6ff55}.toolbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.toolbar input{min-width:100px;flex:1;background:#041b35;color:white;border:1px solid #58b7d6;border-radius:10px;padding:9px}.games{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.game{position:relative;overflow:hidden;min-width:0;aspect-ratio:1.08;border:2px solid #e2b866;border-radius:13px;background:linear-gradient(135deg,#186b88,#092744);box-shadow:0 3px 8px #0008;transition:.18s}.game:hover{transform:translateY(-3px);box-shadow:0 0 15px #f5ce6b}.game img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.game .open{position:absolute;inset:0;width:100%;border:0;background:linear-gradient(transparent 25%,#021328ee 86%);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:8px 3px;gap:4px;text-shadow:0 2px 3px black;color:white}.game b{font-size:clamp(12px,1.25vw,20px);color:#ffe19a}.game small{font-size:10px}.star{position:absolute;top:5px;right:5px;padding:3px 7px;background:#05213bdc;color:#ffdf7c}.chess{font-size:64px;text-align:center;padding-top:8px;color:#e8c87e;background:repeating-conic-gradient(#19506c 0% 25%,#0e3556 0% 50%) 0/40px 40px;height:100%}.right{display:flex;flex-direction:column;gap:12px}.right h3{margin:0 0 12px;color:#ffda7d;font-size:19px}.line{display:flex;justify-content:space-between;gap:5px;padding:10px 0;border-bottom:1px solid #39728c55;font-size:14px}.muted{color:#9fc8dc;font-size:12px}.gold{width:100%;background:linear-gradient(#ffe8a2,#cf922c);color:#182c40;font-weight:bold;margin-top:12px}.profile{font-weight:bold;color:#ffe19a}.notice{font-size:13px;line-height:1.8}.empty{grid-column:1/-1;padding:30px;text-align:center}dialog{color:#fff4d3;background:#092d4c;border:2px solid #e8ba63;border-radius:16px;max-width:90vw;width:440px;padding:24px}dialog::backdrop{background:#0009}@media(max-width:1150px){.shell{grid-template-columns:150px minmax(0,1fr) 230px}.games{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:800px){.shell{grid-template-columns:1fr}.left{flex-direction:row;flex-wrap:wrap}.brand{width:100%}.left footer{display:none}.games{grid-template-columns:repeat(3,minmax(0,1fr))}.right{display:grid;grid-template-columns:1fr 1fr}.hero{height:150px}} 
+body{background:#031c36;isolation:isolate}.ocean{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#003c6c44,#00152c22),url("/pwmedia376/2dbc22ff1b298c2ada3eba9e93403547230dfea86747c20297a89e6596d4160e.webp") center bottom/cover no-repeat}.ocean:before{content:"";position:absolute;inset:-20%;background:repeating-conic-gradient(from 160deg at 50% 0%,transparent 0deg 8deg,#5bdcff19 10deg 15deg,transparent 17deg 24deg);transform-origin:50% 0;animation:rays 15s ease-in-out infinite alternate;mix-blend-mode:screen}.ocean:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 10%,#57dfff33,transparent 60%);animation:glow 9s ease-in-out infinite alternate}.shell{position:relative;z-index:1;max-width: none;grid-template-columns:clamp(150px,12vw,220px) minmax(0,1fr) clamp(230px,19vw,340px)}.panel{background:linear-gradient(145deg,#06395cda,#031a35e8);box-shadow:inset 0 0 0 2px #1c729477,0 0 14px #19baff55}.hero{background-size:100% 100%;height:auto;aspect-ratio:4.8}.bubble{position:absolute;bottom:-40px;border:1px solid #b1f5ff88;border-radius:50%;box-shadow:inset 2px 2px 4px #b8faff66;animation:rise var(--dur) linear infinite;animation-delay:var(--delay)}.fish{position:absolute;left:-150px;top:var(--y);width:var(--size);opacity:.35;animation:swim var(--dur) linear infinite;animation-delay:var(--delay);fill:#58d8e5}.fish path{transform-origin:center;animation:tail 1s ease-in-out infinite alternate}.motion-off .ocean *,.motion-off .ocean:before,.motion-off .ocean:after{animation-play-state:paused!important}@keyframes rise{to{transform:translate(65px,-115vh);opacity:.1}}@keyframes swim{to{transform:translateX(calc(100vw + 200px))}}@keyframes tail{to{transform:scaleX(.9)}}@keyframes rays{to{transform:rotate(8deg)}}@keyframes glow{to{opacity:.35}}@media(prefers-reduced-motion:reduce){.ocean *,.ocean:before,.ocean:after{animation:none!important}}@media(max-width:800px){.shell{grid-template-columns:1fr}.hero{height:auto}}
+
+/* 封面修正版：圖片、名稱、狀態彼此獨立。 */
+.games{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.game{aspect-ratio:auto;display:flex;flex-direction:column;background:linear-gradient(145deg,#114664,#08263f);padding:5px}
+.game img,.game .chess{display:block;position:static;inset:auto;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#061a2c;border-radius:8px}
+.game .open{position:static;inset:auto;flex:1;width:100%;padding:7px 3px;background:none;border-radius:0;text-align:center;justify-content:space-between;text-shadow:none}
+.game b{font-size:clamp(13px,1.1vw,17px);overflow-wrap:anywhere}
+.game small{color:#b9f1e8;font-size:11px}
+.game .star{top:9px;right:9px;z-index:1}
+.hero{aspect-ratio:1015/191;background-size:contain;background-repeat:no-repeat;background-color:#092d4c}
+@media(min-width:1600px){.games{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:800px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Alpha 3a: 16:9 滿版封面，保留原圖與中央標題，不拉伸。 */
+.game img{object-fit:cover;object-position:50% 50%;background:transparent}
+.game[data-cover-focus="left"] img{object-position:40% 50%}
+html:has(dialog[open]){overflow:hidden}
+.game .open:after{content:"";position:absolute;inset:0}
+.game:focus-within{outline:2px solid #ffda78}
+#hall{width:min(735px,95vw);max-width:95vw;padding:0;max-height:91dvh;overflow:auto;background:linear-gradient(150deg,#115075,#052c50 48%,#031b35);box-shadow:0 24px 80px #000a,inset 0 0 0 4px #164e67;border-radius:21px;color:#fff4d3}
+#hall::backdrop{background:#000f23bd;backdrop-filter:blur(5px)}
+#hall [hidden]{display:none!important}
+#hall button{font-weight:650;font-size:14px}
+#hall .top,#hall .tools,#hall .bottom,.rrow{display:flex;align-items:center;gap:12px}
+#hall .top{padding:19px 22px;background:linear-gradient(105deg,#135d7fa6,#071e39);border-bottom:1px solid #62b3c762}
+#hall .top img{width:clamp(78px,21vw,145px);aspect-ratio:16/9;object-fit:cover;border:1px solid #ffda78;border-radius:10px}
+#hall h2{font-size:clamp(17px,3.5vw,24px);line-height:1.35;margin:0 0 5px;color:#ffe194}
+#hall small{color:#a3d5e9;font-size:13px}
+#hall #dismiss{margin-left:auto;border-radius:50%;font-size:22px;line-height:1;padding:0;width:36px;height:36px;flex:none}
+#hall .tools{padding:16px 20px 10px;gap:6px;flex-wrap:wrap}
+#hall .tools button{padding:7px 13px}
+#hall input,#hall select{background:#041f39;color:white;border:1px solid #4f91b1;min-width:0;padding:9px;border-radius:9px;font:inherit;font-size:14px}
+#hall input::placeholder{color:#9bbeca}
+#hall #findRoom{margin-left:auto;flex:1 1 130px;max-width:230px}
+#hallList{max-height:min(43dvh,393px);overflow:auto;padding:4px 20px 8px;overscroll-behavior:contain}
+.rrow{border-radius:12px;background:#041c35a8;border:1px solid #327393;margin:7px 0;padding:13px 14px}
+.rrow>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.rrow b,.rrow small{display:block}.rrow b{margin-bottom:5px;color:white}
+#hall .join{min-width:91px;color:#063645;background:linear-gradient(#9effe7,#39c5b7);border:1px solid #8ffff3}
+#hall button:disabled{background:#11334b;color:#96b3c7;border-color:#31516c;cursor:default}
+#hall .seat{font-size:14px;color:#8fffe3;font-weight:bold;white-space:nowrap;font-variant-numeric:tabular-nums}
+#hall .bottom{padding:15px 20px 18px;border-top:1px solid #62b3c751;flex-wrap:wrap;gap:8px}
+#hall .gold{width:auto;margin:0 0 0 auto;border-color:#ffde86}
+#hall form{display:grid;gap:13px;padding:20px}
+#hall label{display:grid;gap:6px}#hall form button{margin:0;width:100%}
+#hallStatus{padding:0 20px 10px;font-size:13px;color:#ffde94}
+#hallStatus:empty{display:none}
+#rooms .line{cursor:pointer;background:none;border:0;border-bottom:1px solid #39728c55;width:100%;border-radius:0;color:inherit}
+#rooms .line:hover{color:#ffe19a}
+@media(max-width:560px){#hall .top,#hall .bottom,#hall .tools{padding:12px}#hallList{padding:0 10px 7px}.rrow{padding:11px;gap:7px;flex-wrap:wrap}.rrow>div{flex-basis:100%}#hall .join{margin-left:auto}#hall #findRoom{max-width:none;flex-basis:100%}#hall .tools button{flex:1;padding:7px 4px}#hall .bottom button{flex:auto;padding:10px 6px}#hall .top img{display:none}}
+#hall[open],#modal[open]{animation:arrive7 .2s ease-out}
+@keyframes arrive7{from{opacity:0;transform:scale(.96) translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#hall[open],#modal[open]{animation:none}}
+.face7{display:inline-grid;place-items:center;flex:none;background:radial-gradient(circle at 32% 28%,#2c90a0,#103456);color:#fff6d0;border:1px solid #e7bf65;border-radius:50%;width:37px;height:37px;font-size:19px;overflow:hidden}
+.face7 img{width:100%;height:100%;object-fit:cover}
+.host7,.person7,.details7,#sampleInvite{display:flex;align-items:center;gap:8px}
+.host7{color:#ffdf91;min-width:0;overflow-wrap:anywhere}
+.host7 .face7{width:26px;height:26px;font-size:14px}
+.details7{flex-wrap:wrap;gap:6px 12px;font-size:13px}
+#hall .rrow .waiting{color:#6ff5bd}#hall .rrow .playing{color:#ff979c}#hall .rrow .closed{color:#bdc6d5}
+#hall .rrow{border-left:3px solid var(--edge,#61768a)}
+#hall .rrow.waiting{--edge:#47deb1}#hall .rrow.playing{--edge:#fa7881}
+.people7{max-height:37vh;overflow:auto}
+.person7{padding:9px 0;border-bottom:1px solid #8cddea22}
+.person7 div{flex:1;min-width:0;overflow-wrap:anywhere;font-size:14px}
+.person7 small{display:block;color:#9ddde1;margin-top:2px}
+.person7 button,#sampleInvite button{padding:6px 9px;font-size:13px}
+#sampleInvite{margin:0 20px 13px;flex-wrap:wrap}
+#inviteInbox button{display:block;width:100%;margin-bottom:8px;color:#ffdf91;overflow-wrap:anywhere}
+#hall #roomForm{margin:16px 20px;border-radius:14px;border:1px solid #4397ac;background:#031a32a6}
+#hall #roomForm input,#hall #roomForm select{width:100%;padding:12px}
+#hall #roomForm label{font-weight:600;color:#ffe19a}
+#hall #roomForm label:focus-within input,#hall #roomForm label:focus-within select{outline:2px solid #66e4d3}
+#hall #roomForm option{background:#082847;color:white}
+@media(max-width:560px){#hall #roomForm{margin:10px;padding:12px}.details7{gap:5px 9px}}
+#hall .tools #addRoom{order:5;margin:0;padding:9px 14px;white-space:nowrap}#hall #findRoom{max-width:none}
+ #hall #roomForm{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ #roomForm :is(#gameLabel,#titleLabel,#config7,#confirmRoom,#numberLabel),#roomForm #typeLabel:has(+[hidden]),#roomForm #typeLabel[hidden]+#secretLabel{grid-column:1/-1}
+ #config7,#wc7,#extras7{display:grid;gap:10px}#wc7,#extras7{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #hall #inside7{margin:16px 20px;padding:16px;background:#021e36a8;border:1px solid #447f99;border-radius:16px}
+ .room-head{display:flex;gap:10px;justify-content:space-between;overflow-wrap:anywhere;color:#ffdf94}.room-head span{white-space:nowrap;color:#89edda}
+ #seats7{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:14px}
+ #seats7 span{border:1px dashed #4d8099;color:#a8cbdd;text-align:center;border-radius:10px;padding:12px 2px;font-size:14px}
+ #seats7 span:first-child{background:#124e63;color:#ffe59f;border:1px solid #ecc275}
+ @media(max-width:560px){#hall .tools #addRoom{width:100%}#hall #roomForm{grid-template-columns:1fr}#hall .tools #findRoom{flex-basis:100%}#seats7{grid-template-columns:1fr 1fr}}
+ #sgsHost7{padding:9px 0;margin:8px 0;border-top:1px solid #459aa477;border-bottom:1px solid #459aa477}
+#sgsHost7 .sgsLine{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:4px 0}
+#sgsHost7 b{font-size:14px;color:#c0e9f6;margin-right:5px}
+#hall #sgsHost7 button,#hall .sgsBot button{padding:7px 12px;min-height:34px}
+#seats7 .sgsBot{background:#0c4053;border:1px solid #42a9a4;border-radius:10px;display:flex;align-items:center;justify-content:space-evenly;flex-wrap:wrap;padding:5px;gap:3px;font-size:14px}
+#hall .sgsBot button{background:#642e41;color:#ffe4df;border:1px solid #bf7678;font-size:12px;padding:4px 7px}
+#seats7>button{border:1px dashed #6eb8cd;color:#cbf6ff;background:#09405c}
+#hall #seats7>button:hover{background:#226982}
+@media(max-width:560px){#sgsHost7 b{width:100%}#hall #sgsHost7 button{flex:auto;padding:6px}#hall #inside7:has(#sgsHost7:not([hidden])){margin:8px;padding:10px}}
+#ready8{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;padding:12px;border:1px solid #d9a94c;border-radius:12px}#ready8[hidden]{display:none}#ready8 button{flex:1;min-height:46px}#ready8 .readyOn{background:#146c54;color:#d7ffdf}#ready8 button:disabled{opacity:.45;cursor:not-allowed}#ready8 small{flex-basis:100%;color:#bce7ed}</style><style>
+.profile,#roomTools9{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.profile{cursor:pointer}
+#roomTools9{margin-top:12px}#hall .danger{color:#ffc2bd;border-color:#b86666;background:#652d40}
+#seats7 .member{display:flex;flex-wrap:wrap;align-items:center;gap:6px;border:1px solid #3d869a;border-radius:11px;background:#0a3956;padding:9px;min-width:0;overflow-wrap:anywhere}
+#seats7 .member strong{flex:1;min-width:55px;font-size:14px}#seats7 .member small{width:100%;color:#78efcc}#seats7 .member .pending{color:#ffbb94}
+#seats7 .face7{padding:0;width:32px;height:32px}#seats7 .member button{padding:4px 8px;font-size:12px}
+#hall #ready8{position:sticky;bottom:0;background:#082842;z-index:2}
+#hall #ready8 button{font-size:17px}
+#rooms{max-height:26vh}
+#modal,#dissolveDialog{position:fixed;inset:0;margin:auto;width:min(420px,90vw);padding:24px;text-align:center;box-shadow:0 12px 60px #000a,0 0 24px #00b6e644;background:linear-gradient(145deg,#123c62,#031c39)}#modal::backdrop,#dissolveDialog::backdrop{background:#0009}#modal h2,#dissolveDialog h2{color:#ffda77;margin:0 0 12px}#modal p,#dissolveDialog p{line-height:1.6}#dissolveDialog .confirm-actions{display:flex;gap:12px;margin-top:24px}#dissolveDialog button{flex:1}#dissolveYes{background:linear-gradient(#a74444,#702727);border-color:#e99494;color:white}#rooms{max-height:240px;overflow:auto;scrollbar-width:thin}#modal form button{min-width:120px}#modal{color:#fff4d3;border:2px solid #d9a94c;border-radius:17px}#hallStatus:not(:empty){padding:10px;border-radius:8px;background:#123c62;color:#fff4d3}#hallStatus:empty{display:none}#hall:has(#inside7:not([hidden])) .bottom{display:none}
+#hall:has(#inside7:not([hidden])){width:min(840px,95vw)}
+#hall #ready8{position:static}
+@media(min-width:770px){
+ #hall:has(#inside7:not([hidden])) .top{padding:10px 16px}
+ #hall:has(#inside7:not([hidden])) .top img{width:100px}
+ #hall #inside7{margin:10px;padding:12px}
+ #hall #seats7{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:8px}
+ #hall #seats7:has(>:nth-child(2):last-child){grid-template-columns:1fr 1fr}
+ #hall #seats7 .member{padding:7px;gap:4px}
+ #hall #seats7 .member strong{font-size:13px}
+ #sgsHost7{padding:4px 0;margin:5px 0}
+ #hall #ready8{margin-top:8px;padding:7px 10px}
+ #hall #roomTools9{margin-top:8px}
+ #hall #roomTools9 button{padding:8px 14px}
+ #roomTools9 .danger{margin-left:auto}
+}
+#hall .face7,.face7{border:2px solid var(--ring,#eac272)!important;box-shadow:0 0 8px color-mix(in srgb,var(--ring,#eac272) 40%,transparent)}
+#hall #sampleInvite details{width:100%;padding:10px 12px;background:#062743;border:1px solid #3e849c;border-radius:12px}
+#sampleInvite summary{cursor:pointer;color:#ffdf94}
+.contacts12{max-height:180px;overflow:auto}
+#hall .contacts12 button{min-width:auto}
+#inviteInbox .invitation12{border:1px solid #e4b558;border-radius:12px;background:#0b4760;padding:10px;margin:0 0 10px;overflow-wrap:anywhere}
+#inviteInbox .invitation12 small{display:block;margin:6px 0}
+#inviteInbox .invitation12 button{display:inline-block;width:auto;padding:7px;margin:0 4px 0 0}
+#inviteInbox .invitation12 button:first-of-type{color:#103645;background:#7df1d7}
+.person7{flex-wrap:wrap}.person7>div{min-width:46px}.profile b{overflow-wrap:anywhere;min-width:0}
+@media(max-width:620px){#roomTools9 button{flex:auto;padding:8px}}
+.avList131{flex:1 1 300px;line-height:1.6;color:#c4efff;font-size:14px}
+#sgsHost7 button[aria-pressed=true]{background:linear-gradient(#ffe595,#d99b37);color:#132b45;opacity:1}
+#sgsHost7 button[aria-pressed=true]::before{content:'✓ '}
+#hall:has(#inside7:not([hidden])){width:min(1180px,96vw);max-width:96vw}
+#hall #inside7:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) clamp(282px,27vw,332px);gap:12px;background:none;border:0;padding:0;margin:12px}
+#table14,#roomChat14{min-width:0;background:#031f39d9;border:1px solid #407d99;border-radius:15px;padding:14px}
+#hall #roomChat14{display:flex;flex-direction:column;min-height:294px;background:linear-gradient(165deg,#0a3957,#041e35 72%);border-color:#488eaa}
+.rcTop,.rcCompose{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rcTop{color:#ffe1a0;border-bottom:1px solid #38627c;padding-bottom:10px;font-size:17px}
+#hall #other14{font-size:13px;padding:6px 9px;color:#bce9f7}
+.rcBody{position:relative;flex:1;min-height:145px}
+#messages14,#empty14{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#326281 transparent;padding:4px}
+#empty14{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;color:#b3dbe9;font-size:15px}
+#empty14 svg,#empty14 small{color:#83b8cf}
+#messages14:not(:empty)+#empty14{display:none}
+#messages14 article{display:flex;flex-direction:column;align-items:flex-start;margin:9px 0;gap:4px}
+#messages14 article.mine14{align-items:flex-end}
+#messages14 small{color:#9ad1e4;overflow-wrap:anywhere}
+#messages14 article div{max-width:92%;padding:8px 12px;border-radius:3px 14px 14px 14px;background:#154566;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.5;color:#f5fcff;text-align:left}
+#messages14 .mine14 div{background:#116767;border-radius:14px 3px 14px 14px}
+#messages14 .mine14 small{color:#87ead4}
+#hall #latest14{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);padding:5px 10px;font-size:13px}
+#notice14{color:#ffc597;font-size:13px}
+.rcCompose{border-top:1px solid #38627c;padding-top:10px}
+#hall #draft14{flex:1;min-width:0;width:0;padding:10px;font-size:15px}
+#hall #post14{flex:none;padding:10px 14px}
+@media(max-width:1080px){#hall #seats7{grid-template-columns:repeat(3,minmax(0,1fr))}#table14{padding:10px}}
+@media(max-width:860px){#hall #inside7:not([hidden]){grid-template-columns:1fr;margin:8px}#hall #roomChat14{height:320px}#hall #draft14{font-size:16px}}
+@media(max-width:560px){#hall #seats7{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#options15{position:fixed;inset:0;margin:auto;color:#dfedf7;border-radius:18px;border:1px solid #e5b960;background:linear-gradient(135deg,#0b4263,#041f39 85%);box-shadow:0 14px 70px #0009;width:min(660px,94vw);max-height:92dvh;padding:0;overflow:auto}
+#options15::backdrop{background:#001426bf;backdrop-filter:blur(4px)}
+#prefs15 header,#prefs15 footer{display:flex;align-items:center;gap:10px;padding:13px 20px;justify-content:flex-end;border-top:1px solid #35738f}
+#prefs15 header{justify-content:space-between;border:0;border-bottom:1px solid #35738f}
+#prefs15 h2{font-size:20px;color:#ffe19a;margin:0}
+#fields15{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:18px 20px}
+#fields15 label{display:grid;gap:6px;font-size:14px;color:#bae4f4;min-width:0}
+#fields15 :is(select,input,textarea){width:100%;min-width:0;background:#031d35;color:white;border:1px solid #47819e;border-radius:9px;padding:10px;font:inherit;font-size:15px}
+#fields15 :is(select,input,textarea):focus{outline:2px solid #55d5d0}
+#fields15 textarea{resize:vertical;min-height:70px}
+#fields15 .wide15{grid-column:1/-1}
+#fields15 [hidden]{display:none!important}
+#fields15 .note15{font-size:14px;color:#8ae4d5;border-top:1px solid #46738d;padding-top:10px}
+#warning15{color:#ffc0ad;font-size:14px;padding:0 20px 12px}
+#prefs15 footer button{width:auto;white-space:nowrap;min-width:92px;padding:10px 18px}#save15{flex:1}
+#warning15:empty{display:none}
+#hall .summary15{font-size:14px;flex:1 1 240px;line-height:1.6;overflow-wrap:anywhere;color:#c1e3f4}
+@media(max-width:560px){#fields15{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px;gap:10px}}
+#creating371{margin:14px 20px;padding:24px 12px;display:grid;justify-items:center;gap:12px;text-align:center;border:1px solid #4397ac;background:#031a32a6;border-radius:14px;color:#ffe19a}
+#creating371 strong{font-size:17px}#creating371 small{font-size:14px;line-height:1.5;color:#d4e9f1}
+.createSpinner371{width:28px;height:28px;border:3px solid #5b7886;border-top-color:#ffe19a;border-radius:50%;animation:create371spin .85s linear infinite}
+@keyframes create371spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.createSpinner371{animation:none}}
+@media(max-width:560px){#creating371{margin:10px;padding:22px 12px}#confirmRoom{touch-action:manipulation}}
+@media(max-width:820px), (max-width:1000px) and (max-height:540px) and (pointer:coarse){
+ #hall .tools #addRoom{order:-1;flex-basis:100%;width:100%}
+ #hall #roomForm #confirmRoom{width:100%;min-height:48px}
+}
+#roomFields374{display:contents}
+#hall #roomForm [aria-invalid="true"]{border-color:#ff9995;outline:2px solid #ff9995;outline-offset:-2px}
+@media(max-width:820px), (max-width:1000px) and (max-height:540px) and (pointer:coarse){
+ #hall[open]:has(#roomForm:not([hidden])){
+  display:flex;flex-direction:column;max-height:calc(100dvh - 16px);overflow:hidden;
+ }
+ #hall[open]:has(#roomForm:not([hidden])) .top{flex:none;padding:8px 12px;gap:8px}
+ #hall[open]:has(#roomForm:not([hidden])) .top img{display:none}
+ #hall[open]:has(#roomForm:not([hidden])) .top>div{min-width:0}
+ #hall[open]:has(#roomForm:not([hidden])) #hallTitle{font-size:18px;line-height:1.2;margin:0 0 3px;overflow-wrap:anywhere}
+ #hall[open]:has(#roomForm:not([hidden])) #hallInfo{display:block;font-size:12px}
+ #hall[open]:has(#roomForm:not([hidden])) #roomForm{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;min-width:0;overflow:hidden;margin:8px 10px 0;padding:0;gap:0;border:0;background:transparent}
+ #hall #roomFields374{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:10px;min-height:0;min-width:0;overflow:auto;flex:1 1 auto;overscroll-behavior:contain;scroll-padding:8px;padding:10px;border:1px solid #4397ac;border-radius:12px;background:#031a32a6}
+ #hall #roomFields374 label{min-width:0;gap:5px}
+ #hall #roomForm #confirmRoom{flex:none;width:100%;margin:8px 0 0;min-height:48px;font-size:16px}
+ #hall[open]:has(#roomForm:not([hidden])) #hallStatus{flex:none;margin:5px 10px 0;padding:6px 8px;max-height:20dvh;overflow:auto;overflow-wrap:anywhere;border-radius:8px;background:#49292d;color:#ffdddd;font-size:14px;line-height:1.35}
+ #hall[open]:has(#roomForm:not([hidden])) .bottom{flex:none;padding:7px 10px 9px;border-top:0}
+ #hall[open]:has(#roomForm:not([hidden])) .bottom #returnList{flex:1;font-size:14px}
+}
+@media (max-width:1000px) and (max-height:400px) and (pointer:coarse){
+ #hall #roomFields374{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px}
+ #hall[open]:has(#roomForm:not([hidden])) .top{padding:4px 10px}
+ #hall[open]:has(#roomForm:not([hidden])) .bottom{padding:4px 10px 5px}
+ #hall #roomForm #confirmRoom{min-height:44px;margin-top:5px}
+}
+#hallConnection128[data-kind="sync"],#hallConnection128[data-kind="retry"],#hallConnection128[data-kind="offline"]{color:#ffcb92}
+</style><body><div class="ocean" aria-hidden="true" id="ocean"></div><div class="shell"><nav class="left panel"><div class="brand">♛ PARTY<br>WORLD<small>海龜桌遊王國</small></div><button data-view="全部">⌂　遊戲大廳</button><button data-view="全部">▦　遊戲分類</button><button id="quick">⚡　快速加入</button><button data-view="收藏">★　我的收藏</button><button data-view="最近">◷　最近遊玩</button><button id="profile">♙　個人中心</button><button id="settings">⚙　設定選項</button><button id="bulletinOpen122" type="button" aria-haspopup="dialog"><span class="bulletinNavLabel122">📣 平台公告</span><span id="bulletinBadge122" hidden></span></button><button id="health121" type="button">◉　連線狀態</button><button id="motion" aria-pressed="false">❋　暫停海底動畫</button><button id="sound7">♫　音效已關閉</button><footer>V3.7.6 · 海龜桌遊王國</footer></nav><main class="main"><div class="hero" role="img" aria-label="海龜吉祥物與海洋王國"></div><section class="panel"><div class="toolbar" id="filters"></div></section><section class="games" id="games"></section></main><aside class="right"><div class="panel profile">🐢　訪客玩家 <div class="muted">正在連線</div></div><section class="panel"><button id="noticeCenterButton119" type="button" aria-haspopup="dialog" class="noticeOpen119">🔔 通知中心<span id="noticeBadge119" hidden></span></button><h3>⚡ 快速加入</h3><div id="inviteInbox" hidden></div><div id="rooms" aria-label="房間狀態摘要" role="status"><div class="roomMini115"><strong id="openRoomCount115">—</strong><small>公開可入座</small></div><div class="roomMini115"><strong id="totalRoomCount115">—</strong><small>全部房間</small></div></div><button class="gold" id="allrooms" aria-haspopup="dialog">選擇房間</button></section><section class="panel"><h3>● 線上玩家</h3><p class="muted">尚未連接伺服器</p><div class="line">🐢 你 <span class="muted">本機預覽</span></div></section><section class="panel notice"><h3>📣 最新公告</h3><button id="bulletinPreview122" type="button" aria-haspopup="dialog"><strong id="bulletinPreviewTitle122">正在同步公告…</strong><span id="bulletinPreviewText122"></span></button></section></aside></div><dialog id="recentClear116" aria-labelledby="recentClearTitle116"><h2 id="recentClearTitle116">清除最近遊玩紀錄？</h2><p>這只會清除本瀏覽器的最近遊玩，不影響收藏與生涯戰績。</p><div><button type="button" id="recentClearNo116">取消</button><button type="button" id="recentClearYes116" class="gold">確認清除</button></div></dialog><dialog id="hall" aria-labelledby="hallTitle">
+<div class="top"><img id="hallArt" alt=""><div><h2 id="hallTitle"></h2><small id="hallInfo"></small><span id="hallConnection128" role="status" hidden></span></div><button id="dismiss" aria-label="關閉房間列表" autofocus>×</button></div>
+<div id="chooseRoom"><div class="roomSelect115"><label for="roomGame115">選擇遊戲</label><select id="roomGame115" aria-label="選擇遊戲房間"></select></div><div class="tools"><button data-scope="all">全部</button><button data-scope="open">公開可入座</button><button data-scope="private">私人房</button><button id="addRoom" type="button" class="gold">＋ 建立房間</button><input type="search" id="findRoom" aria-label="搜尋現有房間" placeholder="搜尋現有房間（非建立房名）"></div>
+ <div class="roomTools117"><label>狀態<select id="roomStatus117" aria-label="房間狀態"><option value="all">全部狀態</option><option value="waiting">等待中</option><option value="full">已滿員</option><option value="playing">遊玩中</option><option value="end">結算中</option><option value="spectate">可觀戰</option></select></label>
+ <label>排序<select id="roomSort117" aria-label="房間排序"><option value="available">優先可加入</option><option value="crowded">玩家最多</option><option value="vacant">空位最多</option><option value="name">房名排序</option></select></label><span id="roomSync117">正在同步房間…</span></div><div id="hallList"></div><div id="roomPages115" class="roomPages115" hidden><button type="button" id="prevRooms115" aria-label="上一頁房間">上一頁</button><span id="pageRooms115" role="status"></span><button type="button" id="nextRooms115" aria-label="下一頁房間">下一頁</button></div></div>
+<form id="roomForm" autocomplete="off" hidden><div id="roomFields374"><label id="gameLabel">選擇遊戲<select id="pickGame"></select></label><label id="titleLabel">房間名稱<input id="newTitle" maxlength="40" autocomplete="off" enterkeyhint="done" placeholder="輸入房間名稱"></label><label id="numberLabel">房號<input id="numberRoom" maxlength="6" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="characters" enterkeyhint="done" placeholder="輸入六位房號"></label><label id="typeLabel">房間類型<select id="kind"><option value="public">公開房</option><option value="private">私人房</option></select></label><label id="secretLabel">密碼<input id="secret" type="password" maxlength="64" autocomplete="off" enterkeyhint="done"></label><section id="config7" hidden>
+ <label id="capLabel">人數上限<select id="cap7"></select></label>
+ <div id="wc7" hidden><label>模式<select id="mode7"><option value="four">四夜</option><option value="one">單夜</option></select></label><label>選角<select id="assign7"><option value="random">隨機</option><option value="host">房主指定</option><option value="free">自由選擇</option></select></label></div>
+ <div id="extras7" hidden><button type="button" id="rules7">遊戲規則</button><button type="button" id="practice7">電腦練習模式</button></div></section>
+ </div><button type="submit" class="gold" id="confirmRoom"></button></form>
+<section id="creating371" hidden aria-live="polite" aria-busy="true"><span class="createSpinner371" aria-hidden="true"></span><strong id="creatingText371">正在建立房間…</strong><small>成功後會直接進入等待房，無須再次確認。</small></section>
+<section id="inside7" hidden><div id="table14"><div class="room-head"><b id="myRoom7"></b><span id="num7"></span></div><section id="sgsHost7" hidden aria-label="房主設定"></section><div id="seats7"></div><div id="ready8" hidden></div><div id="roomTools9" class="sgsLine"></div></div><aside id="roomChat14" aria-label="房間聊天">
+ <div class="rcTop"><strong>房間聊天</strong><button type="button" id="other14">全站／私訊</button></div>
+ <div class="rcBody"><div id="messages14" role="log" aria-label="房間訊息" aria-live="polite"></div>
+ <div id="empty14"><svg width="46" height="42" viewBox="0 0 50 44" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M35 22a16 14 0 1 0-26 5l-3 8 10-4a16 14 0 0 0 19-9Z"/><path d="M36 15c13 1 15 14 8 20l2 6-8-3c-5 2-11 0-14-4"/><path d="M11 18h3m4 0h3m4 0h3"/></svg><b>跟大家打聲招呼吧</b><small>只有房內玩家看得到訊息</small></div>
+ <button id="latest14" hidden>↓ 新訊息</button></div>
+ <div id="notice14" role="status"></div>
+ <div class="rcCompose"><input id="draft14" maxlength="500" autocomplete="off" placeholder="輸入房間訊息…" aria-label="輸入房間訊息"><button id="post14" class="gold">傳送</button></div>
+</aside>
+</section><button id="roomInviteCenter114" type="button" hidden>邀請中心</button><button id="roomFriends118" type="button" hidden>好友中心</button><button id="roomNotice119" type="button" hidden>🔔 通知中心</button><button id="roomBulletin122" type="button" aria-haspopup="dialog" hidden>公告與更新</button><div id="sampleInvite" hidden></div><div id="hallStatus" role="status"></div><div id="roomRecovery121" class="pw112Status" role="status" hidden></div><div id="pw112RoomStatus" class="pw112Status" role="status" hidden><span></span><button type="button">立即同步</button></div>
+<div class="bottom"><button id="returnList" hidden>‹ 返回列表</button><button id="reloadRooms">重新整理</button><button id="byNumber">輸入房號</button></div>
+</dialog>
+<dialog id="options15" aria-labelledby="title15">
+<form id="prefs15">
+<header><h2 id="title15"></h2><button type="button" id="close15" aria-label="關閉設定">×</button></header>
+<div id="fields15"></div>
+<div id="warning15" role="alert"></div>
+<footer><button type="button" id="cancel15">取消</button><button id="save15" class="gold" type="submit">儲存設定</button></footer>
+</form></dialog>
+<dialog id="dissolveDialog" aria-labelledby="dissolveTitle" aria-describedby="dissolveText"><h2 id="dissolveTitle">解散房間</h2><p id="dissolveText">確定要解散此房間嗎？<br>解散後，所有玩家將離開房間。</p><form method="dialog" class="confirm-actions"><button value="cancel" autofocus>取消</button><button id="dissolveYes" value="yes">確定解散</button></form></dialog><dialog id="modal" aria-labelledby="mt" aria-describedby="md"><h2 id="mt"></h2><p id="md"></p><form method="dialog"><button class="gold" autofocus>確定</button></form></dialog><script>const data=[{"name": "三國殺", "cat": "卡牌", "art": "/pwmedia376/fb20fae101dafbcc80f6f2d6c7a8336934ec857607946dce03a2840528399c1c.webp", "desc": "4–8 人 · 正式版 V1.0"}, {"name": "阿瓦隆", "cat": "推理", "art": "/pwmedia376/a5ab4db4de47b9fa07bc5603af72604c067e0f435a666b1590174bf092c543b3.webp", "desc": "正常開放"}, {"name": "白教堂血案", "cat": "策略", "art": "data:image/webp;base64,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", "desc": "多人連線測試"}, {"name": "誰是臥底", "cat": "推理", "art": "/pwmedia376/b55c4df50648d03c7113ca735098bb130cd981eb6c8eb848f5ebf85564f12276.webp", "desc": "正常開放"}, {"name": "海龜湯", "cat": "推理", "art": "/pwmedia376/b101d547dce5b46e8e96d2e069dc6198bccf341f1c47f1f3e717ce17326a1709.webp", "desc": "正常開放"}, {"name": "炸彈貓", "cat": "卡牌", "art": "/pwmedia376/e0da00979350de618312729e6e027343aff9215f3e3c470dfd8a35befa3bd185.webp", "desc": "多人連線測試"}, {"name": "矮人礦坑", "cat": "策略", "art": "/pwmedia376/239b2de5dabcfb8e20462dac713c25b3884ac0503bcc8af9f134acfac56e6133.webp", "desc": "多人連線測試"}, {"name": "拉／太陽神 RA", "cat": "策略", "art": "/pwmedia376/0f420807a7a91025cb5cd76a5b9b3511cdb264f951e866afe4b33452ba336cfb.webp", "desc": "2–5 人 · 正式開放"}, {"name": "驚爆倫敦 TIME BOMB", "cat": "推理", "art": "/pwmedia376/8bfd8fa2f4673ccd8ef8c83cdc0911e84e5a3f25bb9ef428c54b03bc51670144.webp", "desc": "4–8 人 · 測試版"}, {"name": "五子棋", "cat": "棋類", "icon": "⚫", "desc": "棋類對戰", "art": "/pwmedia376/71f3c9edae08cd2f1c37704b9357719dad0c88a164d9b3e354fa5ca6b130d7e8.jpg"}, {"name": "圍棋", "cat": "棋類", "icon": "⚪", "desc": "棋類對戰", "art": "/pwmedia376/3dbea8dacc3d036b12d008fdc02d19cf3288778d4a3106b02bcf4c8aa618f941.jpg"}, {"name": "中國象棋", "cat": "棋類", "icon": "象", "desc": "棋類對戰", "art": "/pwmedia376/4f393d992588df73b0cfc445185a572ca60a68dc5227cbc864b01245b68ab6b7.jpg"}, {"name": "西洋棋", "cat": "棋類", "icon": "♞", "desc": "棋類對戰", "art": "/pwmedia376/50ce931a4ee04608b5cff79766e72d08e8f438beecb3111b65bee1dacb88cfb9.jpg"}, {"name": "黑白棋", "cat": "棋類", "icon": "◐", "desc": "棋類對戰", "art": "/pwmedia376/b382d08a707a901352ffea5e30cf0dcf5370ef05dd1d473fd2c29de9ceb2f8db.jpg"}];const keys=['sgs','avalon','whitechapel','undercover','soup','cats','mine','ra','timebomb','gomoku','go','xiangqi','chess','reversi'];
+let view='全部',query='',fav=[],recent=[],availableOnly116=false,librarySignature116='';
+const $=id=>document.getElementById(id);
+const FAVORITES116='partyFavorites116',RECENT116='partyRecent116';
+const aliases116={sgs:'三國 殺 sanguosha',avalon:'avalon',whitechapel:'letters from whitechapel',undercover:'undercover',soup:'situation puzzle turtle soup',cats:'exploding kittens',mine:'saboteur 礦工 礦坑',ra:'ra 太陽神',timebomb:'time bomb timebomb',gomoku:'gomoku 五目',go:'go weiqi',xiangqi:'xiangqi chinese chess',chess:'chess 西洋棋 國際象棋',reversi:'reversi othello'};
+function readLocal116(name,fallback){try{const raw=localStorage.getItem(name);return raw===null?fallback:JSON.parse(raw)}catch{return fallback}}
+function readFavorites116(){
+ const old=readLocal116('pwPreviewFav',[]),saved=readLocal116(FAVORITES116,null);
+ const items=Array.isArray(saved)?saved:Array.isArray(old)?old.map(name=>keys[data.findIndex(g=>g.name===name)]):[];
+ return [...new Set(items.filter(k=>keys.includes(k)))];
+}
+function readRecent116(){
+ const raw=readLocal116(RECENT116,[]),seen=new Set();
+ return (Array.isArray(raw)?raw:[]).filter(x=>x&&keys.includes(x.game)&&Number.isFinite(x.ts)&&x.ts>0)
+ .sort((a,b)=>b.ts-a.ts).filter(x=>{if(seen.has(x.game))return false;seen.add(x.game);return true}).slice(0,14);
+}
+function saveFavorites116(next){
+ fav=[...new Set(next.filter(k=>keys.includes(k)))];
+ try{localStorage.setItem(FAVORITES116,JSON.stringify(fav));localStorage.setItem('pwPreviewFav',JSON.stringify(fav.map(k=>data[keys.indexOf(k)].name)))}catch{}
+}
+fav=readFavorites116();recent=readRecent116();
+function show(t,d){$('mt').textContent=t;$('md').textContent=d;if(!$('modal').open)$('modal').showModal()}
+function roomStats116(k){
+ if(!rows||k==='sgs'&&!sgOK)return null;
+ const matched=rows.filter(r=>r.game===k);
+ return {open:matched.filter(r=>!r.private&&canSit(r)).length,total:matched.length};
+}
+function roomLabel116(k){
+ const stats=roomStats116(k);
+ if(!stats)return {text:'房間數待同步',state:'unknown'};
+ if(!stats.total)return {text:'目前 0 間房',state:'idle'};
+ if(stats.open)return {text:'可加入 '+stats.open+' 間 · 共 '+stats.total+' 間房',state:'open'};
+ return {text:'可加入 0 間 · 共 '+stats.total+' 間房',state:'idle'};
+}
+function norm116(text){return String(text||'').normalize('NFKC').toLocaleLowerCase().trim()}
+function filteredGames116(){
+ const needle=norm116(query);
+ let list=view==='收藏'?[...fav]:view==='最近'?recent.map(x=>x.game):keys.filter(k=>view==='全部'||data[keys.indexOf(k)].cat===view);
+ list=list.filter(k=>keys.includes(k)&&(!needle||norm116([data[keys.indexOf(k)].name,data[keys.indexOf(k)].cat,aliases116[k]].join(' ')).includes(needle)));
+ if(availableOnly116)list=list.filter(k=>roomStats116(k)?.open>0);
+ return list;
+}
+function paintLibraryNav116(){
+ document.querySelectorAll('[data-view]').forEach(b=>{b.classList.toggle('active',b.dataset.view===view);b.setAttribute('aria-pressed',String(b.dataset.view===view))});
+ const f=document.querySelector('.left [data-view="收藏"]'),r=document.querySelector('.left [data-view="最近"]');
+ if(f)f.textContent='★　我的收藏'+(fav.length?' '+fav.length:'');
+ if(r)r.textContent='◷　最近遊玩'+(recent.length?' '+recent.length:'');
+ $('clearRecent116').hidden=view!=='最近'||!recent.length;
+ $('availableOnly116').checked=availableOnly116;$('availableOnly116').disabled=!rows;
+}
+function updateGameAvailability116(){
+ if(!document.getElementById('availableOnly116'))return;
+ if(availableOnly116){render();return}
+ paintLibraryNav116();
+ document.querySelectorAll('.game[data-game]').forEach(card=>{
+  const x=roomLabel116(card.dataset.game),label=card.querySelector('.gameAvailability116');
+  if(!label)return;
+  if(label.textContent!==x.text)label.textContent=x.text;
+  if(label.dataset.state!==x.state)label.dataset.state=x.state;
+ });
+}
+function makeGameCard116(k){
+ const x=data[keys.indexOf(k)],e=document.createElement('article');e.className='game';e.dataset.game=k;
+ if(x.name==='海龜湯')e.dataset.coverFocus='left';
+ if(x.art){const img=document.createElement('img');img.alt='';img.loading='lazy';img.decoding='async';img.src=x.art;e.append(img)}
+ else{const icon=document.createElement('div');icon.className='chess';icon.textContent=x.icon;e.append(icon)}
+ const open=document.createElement('button');open.type='button';open.className='open';open.setAttribute('aria-haspopup','dialog');
+ const title=document.createElement('b');title.textContent=x.name;
+ const desc=document.createElement('small');desc.textContent=x.desc;
+ const availability=document.createElement('span');availability.className='gameAvailability116';
+ const meta=roomLabel116(k);availability.textContent=meta.text;availability.dataset.state=meta.state;
+ open.append(title,desc,availability);
+ if(view==='最近'){
+  const record=recent.find(r=>r.game===k),date=document.createElement('small');date.className='recentTime116';
+  date.textContent='上次遊玩 '+new Date(record.ts).toLocaleString('zh-TW',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});open.append(date)
+ }
+ open.onclick=()=>openHall(k,true);
+ const star=document.createElement('button');star.type='button';star.className='star';star.textContent=fav.includes(k)?'★':'☆';
+ star.setAttribute('aria-label',(fav.includes(k)?'取消收藏 ':'收藏 ')+x.name);star.setAttribute('aria-pressed',String(fav.includes(k)));star.title=fav.includes(k)?'取消收藏':'加入收藏';
+ star.onclick=()=>{
+  // Re-read storage before modifying so another browser tab's changes aren't overwritten.
+  const current=readFavorites116(),next=current.includes(k)?current.filter(id=>id!==k):[...current,k];
+  saveFavorites116(next);librarySignature116='';render();
+  const focus=document.querySelector('.game[data-game="'+k+'"] .star')||document.querySelector('.game .star')||document.getElementById('gameSearch116');focus?.focus({preventScroll:true});
+ };
+ e.append(open,star);return e;
+}
+function render(){
+ paintLibraryNav116();
+ const list=filteredGames116();
+ const sig=JSON.stringify([view,list,fav,recent,availableOnly116,query,!!rows]);
+ if(sig===librarySignature116){document.querySelectorAll('.game[data-game]').forEach(card=>{const x=roomLabel116(card.dataset.game),label=card.querySelector('.gameAvailability116');if(label){label.textContent=x.text;label.dataset.state=x.state}});return}
+ librarySignature116=sig;
+ const games=$('games');games.replaceChildren();
+ for(const k of list)games.append(makeGameCard116(k));
+ if(!list.length){
+  const empty=document.createElement('div');empty.className='empty panel';
+  empty.textContent=availableOnly116?(!rows?'房間資料暫無法取得，請稍後再試。':'目前沒有符合條件的公開等待房。'):query?'沒有符合搜尋條件的遊戲。':view==='收藏'?'尚未收藏遊戲，點選遊戲右上角的星星即可收藏。':view==='最近'?'尚無遊玩紀錄，實際開始一局遊戲後將自動記錄。':'沒有符合條件的遊戲。';
+  if(view==='收藏'||view==='最近'||availableOnly116){const b=document.createElement('button');b.type='button';b.textContent=availableOnly116?'顯示全部遊戲':'返回遊戲大廳';b.onclick=()=>{view='全部';query='';availableOnly116=false;$('gameSearch116').value='';render()};empty.append(b)}
+  games.append(empty)
+ }
+}
+for(const n of ['全部','推理','策略','卡牌','棋類']){let b=document.createElement('button');b.type='button';b.dataset.view=n;b.textContent=n+' '+(n==='全部'?data.length:data.filter(x=>x.cat===n).length);$('filters').append(b)}
+const search116=document.createElement('input');search116.id='gameSearch116';search116.type='search';search116.placeholder='搜尋遊戲…';search116.setAttribute('aria-label','搜尋遊戲');search116.oninput=()=>{query=search116.value;render()};$('filters').append(search116);
+const availableLabel116=document.createElement('label');availableLabel116.className='availableFilter116';
+const availableInput116=document.createElement('input');availableInput116.id='availableOnly116';availableInput116.type='checkbox';availableInput116.onchange=()=>{availableOnly116=availableInput116.checked;render()};
+availableLabel116.append(availableInput116,document.createTextNode('有公開房可加入'));$('filters').append(availableLabel116);
+const clearButton116=document.createElement('button');clearButton116.id='clearRecent116';clearButton116.type='button';clearButton116.hidden=true;clearButton116.textContent='清除最近紀錄';clearButton116.onclick=()=>document.getElementById('recentClear116').showModal();$('filters').append(clearButton116);
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{
+ view=b.dataset.view;
+ if(b.closest('.left')){query='';search116.value='';availableOnly116=false;}
+ render()
+});
+function recentChanged116(){recent=readRecent116();if(view==='最近')render();else paintLibraryNav116()}
+window.addEventListener('storage',e=>{
+ if(e.key===RECENT116||e.key===null)recentChanged116();
+ if(e.key===FAVORITES116||e.key==='pwPreviewFav'||e.key===null){fav=readFavorites116();render();}
+});
+$('recentClearYes116').onclick=()=>{
+ try{localStorage.setItem(RECENT116,'[]')}catch{}
+ recent=[];librarySignature116='';$('recentClear116').close();render()
+};
+$('recentClearNo116').onclick=()=>$('recentClear116').close();
+const capacities=[8,10,6,12,12,5,10,5,8,2,2,2,2,2];
+const gameBy=k=>data[keys.indexOf(k)];
+const demo=false, hall=$('hall');
+const node=(tag,txt,cls='')=>{const n=document.createElement(tag);n.textContent=txt;n.className=cls;return n};
+let selected='',scope='all',action='',rows=null,sgOK=false,target=null,bridge=null;
+let roomPage115=1,roomListSig115='',joinBusy117=false,lastRoomSync117=0,shared128=null;
+let status117='all',sort117='available',creating371='';
+const pageSize115=()=>window.innerHeight<690?3:4;
+function syncRoomGames115(){
+ const el=$('roomGame115');
+ if(!el.options.length)for(const key of ['',...keys])el.add(new Option(key?gameBy(key).name:'全部遊戲',key));
+ for(const o of el.options){
+  const key=o.value,known=rows!==null&&(key!=='sgs'||sgOK);
+  const n=known?rows.filter(r=>!key||r.game===key).length:null;
+  const text=(key?gameBy(key).name:'全部遊戲')+' · '+(n===null?'—':(key===''&&!sgOK?'至少 ':'')+n+' 間');
+  if(o.text!==text)o.text=text;
+ }
+ if(el.value!==selected)el.value=selected;
+}
+
+if(demo){
+ sgOK=true;rows=keys.flatMap((game,i)=>['珊瑚灣新手桌','海星好友局','深海探險隊','月光島'].map((name,j)=>({
+ game,name,code:String(200001+i*10+j),host:['小海龜','藍鯨','珊瑚','小丑魚'][j],private:j===1,capacity:capacities[i],count:j===3?capacities[i]:j===2?Math.min(4,capacities[i]):Math.min(capacities[i]-1,j+1),phase:j===2?'playing':'lobby'
+ })));
+}
+const samplePeople=[{id:'a',name:'小海龜',status:'大廳中',avatar:'🐢'},{id:'b',name:'藍鯨',status:'大廳中',avatar:'🐳'},{id:'c',name:'珊瑚',status:'遊戲中',game:'avalon',avatar:'🐠'},{id:'d',name:'小丑魚',status:'大廳中',avatar:'🐡'}];
+let people=demo?samplePeople:[],own=null,current9=null,sounds=false,audio;
+try{sounds=localStorage.getItem('pwLobbySound')==='1'}catch{}
+function soundLabel(){
+ $('sound7').textContent=sounds?'♫　音效已開啟':'♫　音效已關閉';
+ $('sound7').setAttribute('aria-pressed',String(sounds));
+}
+function chime(type){
+ if(!sounds||document.hidden)return;
+ try{
+ const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+ audio=audio||new AC();if(audio.state==='suspended')audio.resume().catch(()=>{});
+ const tones={click:[480],open:[523,784],join:[523,659,784]}[type];
+ tones.forEach((hz,i)=>{const g=audio.createGain(),o=audio.createOscillator(),at=audio.currentTime+i*.082;
+ o.frequency.value=hz;g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(.045,at+.01);g.gain.exponentialRampToValueAtTime(.0001,at+(type==='click'?.07:.2));
+ o.connect(g);g.connect(audio.destination);o.start(at);o.stop(at+.22)})
+ }catch{}
+}
+soundLabel();$('sound7').onclick=()=>{sounds=!sounds;try{localStorage.setItem('pwLobbySound',sounds?'1':'0')}catch{}soundLabel();chime('open')};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.id!=='sound7'&&!b.matches('.open,.join,#quick,#allrooms,#rooms .line'))chime('click')},true);
+function avatar7(p){
+ const face=node('span','','face7');const src=bridge?.avatar?.(p?.avatar);
+ if(src){face.style.setProperty('--ring',bridge.ring(p?.avatar));const im=node('img','');im.src=src;im.alt='';face.append(im)}
+ else face.textContent=demo&&p?.avatar?p.avatar:Array.from(p?.name||'客')[0];
+ return face
+}
+function host7(row){
+ const match=people.filter(p=>p.name===row.host&&(demo||p.join&&String(p.join)===String(row.code)));
+ const p=match.length===1?match[0]:{name:row.host,avatar:row.hostAvatar};
+ const host=node('span','','host7');host.append(avatar7(p),node('span','♛ '+(row.host||'房主')));return host
+}
+function chess117(r){return keys.indexOf(r.game)>=9}
+function capacity117(r){return Number(r.seatCapacity)||(chess117(r)?2:Number(r.capacity)||12)}
+function count117(r){return Number.isFinite(r.seatCount)?r.seatCount:chess117(r)?Math.min(2,r.count):r.count}
+function vacancies117(r){return Math.max(0,capacity117(r)-count117(r))}
+function canSpectate117(r){return chess117(r)&&count117(r)>=2&&Math.max(0,r.count-2)<(r.spectatorCapacity||10)}
+function stateKey117(r){return r.phase==='end'?'end':r.phase!=='lobby'?'playing':vacancies117(r)===0?'full':'waiting'}
+function state7(row){
+ return {end:['結算中','closed'],playing:['遊玩中','playing'],full:['已滿員','closed'],waiting:['等待中','waiting']}[stateKey117(row)]
+}
+function rank7(r){return canSit(r)?r.private?1:0:canSpectate117(r)?r.private?3:2:4}
+function compare117(a,b){
+ const tie=()=>keys.indexOf(a.game)-keys.indexOf(b.game)||String(a.code).localeCompare(String(b.code));
+ if(sort117==='crowded')return count117(b)-count117(a)||rank7(a)-rank7(b)||tie();
+ if(sort117==='vacant')return (canSit(b)?vacancies117(b):0)-(canSit(a)?vacancies117(a):0)||rank7(a)-rank7(b)||tie();
+ if(sort117==='name')return String(a.name||'').localeCompare(String(b.name||''),'zh-Hant')||tie();
+ return rank7(a)-rank7(b)||tie();
+}
+const notice119={items:[],unread:0,available:false,error:'尚未同步通知',tab:'all',category:'all',busy:false,prefs:{sound:false,online:true,dnd:false,invites:true},sig:''};
+const noticeLabels119={friend_request:'好友申請',friend_accepted:'好友申請已接受',friend_declined:'好友申請已拒絕',invite:'房間邀請',private:'私人訊息',friend_online:'好友上線'};
+const noticeGroups119={friend_request:'friend',friend_accepted:'friend',friend_declined:'friend',invite:'invite',private:'private',friend_online:'online'};
+const noticeIcon119={friend:'♙',invite:'⚡',private:'✉',online:'●'};
+function noticeDescription119(n){
+ switch(n.kind){
+ case 'friend_request':return n.name+' 向你送出好友申請';
+ case 'friend_accepted':return n.name+' 接受了你的好友申請';
+ case 'friend_declined':return n.name+' 拒絕了你的好友申請';
+ case 'invite':return n.name+' 邀請你加入「'+n.detail+'」';
+ case 'private':return n.name+' 傳送了一則私人訊息';
+ case 'friend_online':return n.name+' 已上線';
+ default:return n.name
+ }
+}
+function noticeButtons119(){
+ const n=notice119.unread,badge=$('noticeBadge119');badge.hidden=!n;badge.textContent=n>99?'99+':String(n);
+ $('noticeCenterButton119').dataset.pending=String(n>0);$('noticeCenterButton119').setAttribute('aria-label','通知中心'+(n?'，'+n+' 則未讀':''));
+ const room=$('roomNotice119');room.textContent='🔔 通知中心'+(n?'（'+(n>99?'99+':n)+'）':'');room.dataset.pending=String(n>0)
+}
+function ensureNotices119(){
+ if($('noticeDialog119'))return;
+ const d=node('dialog','');d.id='noticeDialog119';d.setAttribute('aria-labelledby','noticeTitle119');
+ const header=node('div','','inviteHeader114'),title=node('h2','通知中心');title.id='noticeTitle119';const close=node('button','×');close.setAttribute('aria-label','關閉通知中心');close.onclick=()=>d.close();header.append(title,close);
+ const prefs=node('div','','noticePreferences119');
+ for(const [k,label] of [['sound','提示音'],['online','好友上線'],['dnd','勿擾（靜音）'],['invites','接收邀請']]){
+  const b=node('button','');b.type='button';b.dataset.noticepref=k;b.append(node('span',label),node('strong',''));b.onclick=()=>{bridge.noticeUnlock?.();bridge.noticeSetPref(k,!notice119.prefs[k])};prefs.append(b)
+ }
+ const tools=node('div','','noticeTools119'),tabs=node('div','','noticeTabs119');
+ for(const [v,label] of [['all','全部'],['unread','未讀']]){const b=node('button',label);b.type='button';b.dataset.noticetab=v;b.onclick=()=>{notice119.tab=v;renderNotices119(true)};tabs.append(b)}
+ const sel=node('select','');sel.id='noticeCategory119';sel.setAttribute('aria-label','通知分類');
+ for(const [v,label] of [['all','全部類型'],['friend','好友'],['invite','房間邀請'],['private','私訊'],['online','好友上線']])sel.add(new Option(label,v));
+ sel.onchange=()=>{notice119.category=sel.value;renderNotices119(true)};
+ const all=node('button','全部已讀');all.id='noticeAllRead119';all.type='button';all.onclick=()=>noticeMutate119('notice_read_all',{},null);
+ const reload=node('button','重新同步');reload.id='noticeReload119';reload.type='button';reload.onclick=async()=>{if(notice119.busy)return;notice119.busy=true;renderNotices119(true);try{const err=await bridge.noticeRefresh();$('noticeResult119').textContent=err||'已同步通知'}finally{notice119.busy=false;renderNotices119(true)}};
+ tools.append(tabs,sel,all,reload);
+ const sync=node('p','','muted');sync.id='noticeSync119';const status=node('p','');status.id='noticeResult119';status.setAttribute('role','status');
+ const list=node('div','','noticeList119');list.id='noticeList119';
+ d.append(header,prefs,tools,sync,status,list);document.body.append(d)
+}
+function openNotices119(){
+ ensureNotices119();notice119.tab='all';notice119.category='all';$('noticeCategory119').value='all';$('noticeResult119').textContent='';renderNotices119(true);
+ if(!$('noticeDialog119').open)$('noticeDialog119').showModal();bridge?.noticeUnlock?.();bridge?.noticeRefresh()
+}
+function noticeOpenTarget119(item){
+ const d=$('noticeDialog119');d?.close();
+ if(item.kind==='friend_request')openFriends118('incoming');
+ else if(item.kind==='friend_accepted'||item.kind==='friend_online')openFriends118('friends');
+ else if(item.kind==='invite')openInviteCenter114('in');
+ else if(item.kind==='private')bridge.whisper({id:item.actor,name:item.name});
+}
+async function noticeMutate119(op,extra,item){
+ if(notice119.busy||!notice119.available)return;
+ notice119.busy=true;renderNotices119(true);
+ try{
+  const error=await bridge.noticeAction(op,extra);
+  $('noticeResult119').textContent=error||(op==='notice_read_all'?'全部通知已標記為已讀':'');
+  if(!error&&item)noticeOpenTarget119(item)
+ }finally{notice119.busy=false;renderNotices119(true)}
+}
+function noticePrefsUpdate119(p){notice119.prefs={...notice119.prefs,...p};renderNotices119()}
+function noticeUpdate119(data,error){
+ notice119.error=error;notice119.available=!!data;
+ if(data){notice119.items=data.items;notice119.unread=data.unread}
+ noticeButtons119();renderNotices119()
+}
+function renderNotices119(force=false){
+ const d=$('noticeDialog119');if(!d)return;
+ const p=notice119.prefs,items=notice119.items.filter(n=>(notice119.tab==='all'||!n.read)&&(notice119.category==='all'||noticeGroups119[n.kind]===notice119.category));
+ const sig=JSON.stringify([items,notice119.tab,notice119.category,notice119.available,notice119.error,notice119.unread,notice119.busy,p]);
+ if(!force&&sig===notice119.sig)return;notice119.sig=sig;
+ d.querySelectorAll('[data-noticepref]').forEach(b=>{const k=b.dataset.noticepref;b.setAttribute('aria-pressed',String(!!p[k]));b.querySelector('strong').textContent=p[k]?'開啟':'關閉'});
+ d.querySelectorAll('[data-noticetab]').forEach(b=>{const t=b.dataset.noticetab;b.setAttribute('aria-pressed',String(t===notice119.tab));b.textContent=t==='all'?'全部':'未讀 '+notice119.unread});
+ $('noticeAllRead119').disabled=!notice119.unread||!notice119.available||notice119.busy;
+ $('noticeReload119').disabled=notice119.busy;
+ $('noticeSync119').textContent=notice119.available?(p.dnd?'勿擾已開啟，仍會保留通知和未讀數。':'近 30 天通知，最多 150 則；私訊內容保留在原聊天室。'):notice119.error||'正在同步通知…';
+ $('noticeSync119').dataset.offline=String(!notice119.available);
+ const list=$('noticeList119'),old=list.scrollTop;list.replaceChildren();
+ for(const n of items){
+  const row=node('article','','noticeRow119');row.dataset.noticeId=n.id;row.dataset.kind=n.kind;row.dataset.read=String(n.read);
+  const icon=node('span',noticeIcon119[noticeGroups119[n.kind]]||'•','noticeIcon119');icon.setAttribute('aria-hidden','true');
+  const body=node('div','','noticeBody119'),name=node('strong',noticeLabels119[n.kind]||'通知'),msg=node('div',noticeDescription119(n),'noticeText119'),meta=node('small',new Date(n.ts*1000).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false})+(n.read?' · 已讀':' · 未讀'));
+  body.append(name,msg,meta);
+  const actions=node('div','','noticeActions119');
+  if(!n.read){const read=node('button','標記已讀');read.type='button';read.disabled=notice119.busy||!notice119.available;read.onclick=()=>noticeMutate119('notice_read',{id:n.id},null);actions.append(read)}
+  if(n.kind!=='friend_declined'){
+   const label=n.kind==='private'?'開啟私訊':n.kind==='invite'?'查看邀請':n.kind==='friend_request'?'查看申請':'查看好友';
+   const view=node('button',label,'noticeView119');view.type='button';view.disabled=notice119.busy||!notice119.available;view.onclick=()=>n.read?noticeOpenTarget119(n):noticeMutate119('notice_read',{id:n.id},n);actions.append(view)
+  }
+  row.append(icon,body,actions);list.append(row)
+ }
+ if(!items.length)list.append(node('p',notice119.available?(notice119.tab==='unread'?'沒有未讀通知。':'目前沒有符合條件的通知。'):'尚未取得通知資料，請重新同步。','inviteEmpty114'));
+ list.scrollTop=old
+}
+const friend118={tab:'friends',query:'',data:{friends:[],incoming:[],outgoing:[],recent:[],blocked:[]},loaded:false,available:false,error:'尚未同步好友',busy:new Set(),sig:''};
+function friendRelation118(id){for(const t of ['friends','incoming','outgoing'])if(friend118.data[t].some(x=>x.id===id))return t;return ''}
+function friendBlocked118(id){return friend118.data.blocked?.includes(id)}
+function friendTotals118(){
+ const count=friend118.data.incoming.length,total=friend118.data.friends.length;
+ const text='好友中心'+(count?'（'+count+' 待回覆）':total?'（'+total+'）':'');
+ for(const b of [$('friendsButton118'),$('roomFriends118')])if(b){b.textContent=text;b.dataset.pending=String(count>0)}
+}
+function friendStatus118(u){
+ const live=rows!==null?people.find(p=>p.id===u.id):null;
+ return live?{...u,...live,lastGame:u.game}:{...u,lastGame:u.game,status:rows===null?'狀態待同步':'離線',presence:rows===null?'unknown':'offline',join:null,inviteEnabled:false};
+}
+function friendActionButton118(u,tab){
+ const rel=friendRelation118(u.id);
+ if(rel==='friends'){const b=node('button','好友','friendMark118');b.type='button';b.setAttribute('aria-label','查看好友 '+u.name);b.onclick=()=>openFriends118('friends');return b}
+ if(rel==='incoming'){const b=node('button','回覆申請','friendMark118');b.type='button';b.onclick=()=>openFriends118('incoming');return b}
+ if(rel==='outgoing'){const b=node('button','已申請','friendMark118');b.type='button';b.disabled=true;return b}
+ if(!friend118.available||friendBlocked118(u.id)||u.name==='匿名訪客')return null;
+ const b=node('button','加好友','friendMark118');b.type='button';b.setAttribute('aria-label','加好友 '+u.name);b.disabled=friend118.busy.has(u.id);b.onclick=()=>{if(tab!=='recent')openFriends118('outgoing',false);friendMutate118('social_request',u)};return b
+}
+function ensureFriends118(){
+ if($('friendCenter118'))return;
+ const d=node('dialog','');d.id='friendCenter118';d.setAttribute('aria-labelledby','friendTitle118');
+ const top=node('div','','inviteHeader114'),h=node('h2','好友中心');h.id='friendTitle118';const close=node('button','×');close.setAttribute('aria-label','關閉好友中心');close.onclick=()=>d.close();top.append(h,close);
+ const tabs=node('div','','friendTabs118');
+ for(const [id,label] of [['friends','我的好友'],['incoming','收到申請'],['outgoing','送出申請'],['recent','近期同玩']]){const b=node('button',label);b.dataset.friendtab=id;b.onclick=()=>{friend118.tab=id;friend118.query='';$('friendSearch118').value='';$('friendNotice118').textContent='';renderFriends118(true);if(id==='recent')bridge?.friendRefresh()};tabs.append(b)}
+ const controls=node('div','','friendControls118'),search=node('input','');search.id='friendSearch118';search.type='search';search.placeholder='搜尋玩家暱稱';search.setAttribute('aria-label','搜尋好友或申請');
+ search.oninput=()=>{friend118.query=search.value;renderFriends118(true)};
+ const reload=node('button','重新同步');reload.type='button';reload.onclick=async()=>{reload.disabled=true;try{const e=await bridge.friendRefresh();$('friendNotice118').textContent=e||'已同步好友資料'}finally{reload.disabled=false}};
+ controls.append(search,reload);
+ const sync=node('p','','muted');sync.id='friendSync118';const notice=node('p','');notice.id='friendNotice118';notice.setAttribute('role','status');
+ const note=node('p','','muted');note.id='friendNote118';
+ const list=node('div','','friendList118');list.id='friendList118';d.append(top,tabs,controls,sync,notice,note,list);document.body.append(d)
+}
+function openFriends118(tab='friends',refresh=true){
+ ensureFriends118();friend118.tab=tab;friend118.query='';$('friendSearch118').value='';$('friendNotice118').textContent='';renderFriends118(true);
+ if(!$('friendCenter118').open)$('friendCenter118').showModal();if(refresh)bridge?.friendRefresh()
+}
+async function friendMutate118(action,u){
+ if(friend118.busy.has(u.id)||!friend118.available)return;
+ friend118.busy.add(u.id);renderFriends118(true);people7();
+ const resultText={social_request:'已送出好友申請',social_accept:'已成為好友',social_decline:'已拒絕好友申請',social_cancel:'已取消好友申請',social_remove:'已移除好友'};
+ try{
+  const error=await bridge.friendAction(action,u.id);
+  $('friendNotice118').textContent=error||resultText[action]||'已更新好友';
+ }finally{friend118.busy.delete(u.id);renderFriends118(true);people7();guests12()}
+}
+function confirmRemove118(u){
+ let d=$('friendRemove118');
+ if(!d){d=node('dialog','');d.id='friendRemove118';d.setAttribute('aria-labelledby','friendRemoveTitle118');const h=node('h2','移除好友');h.id='friendRemoveTitle118';const p=node('p','');p.id='friendRemoveText118';const buttons=node('div','','inviteButtons114'),no=node('button','取消'),yes=node('button','確認移除','gold');no.onclick=()=>d.close();yes.id='friendRemoveYes118';buttons.append(no,yes);d.append(h,p,buttons);document.body.append(d)}
+ $('friendRemoveText118').textContent='確定移除「'+u.name+'」？雙方將不再是好友。';
+ $('friendRemoveYes118').onclick=()=>{d.close();friendMutate118('social_remove',u)};
+ if(!d.open)d.showModal()
+}
+function renderFriends118(force=false){
+ const d=$('friendCenter118');if(!d)return;
+ const tab=friend118.tab,arr=friend118.data[tab]||[],q=norm116(friend118.query);
+ const items=arr.filter(u=>!friendBlocked118(u.id)&&norm116(u.name).includes(q)).map(friendStatus118);
+ if(tab==='friends')items.sort((a,b)=>(presenceOrder115[a.presence]??3)-(presenceOrder115[b.presence]??3)||a.name.localeCompare(b.name,'zh-Hant'));
+ const sig=JSON.stringify([tab,items,friend118.available,friend118.error,[...friend118.busy],action,social114.items,friend118.data.friends.map(x=>x.id),friend118.data.incoming.map(x=>x.id),friend118.data.outgoing.map(x=>x.id),q,openRoom12?.full,openRoom12?.private]);
+ if(!force&&sig===friend118.sig)return;friend118.sig=sig;
+ const labels={friends:'我的好友',incoming:'收到申請',outgoing:'送出申請',recent:'近期同玩'};
+ d.querySelectorAll('[data-friendtab]').forEach(b=>{const t=b.dataset.friendtab;b.setAttribute('aria-pressed',String(t===tab));b.textContent=labels[t]+(t==='recent'?'':' '+friend118.data[t].length)});
+ $('friendSync118').textContent=friend118.available?'好友已同步 · 同一瀏覽器訪客識別':friend118.error||'好友連線中…';
+ $('friendSync118').dataset.offline=String(!friend118.available);
+ $('friendNote118').textContent=tab==='recent'?'近 30 天已結算的同桌對局，最多 30 位玩家。':tab==='friends'?'好友須經雙方同意。離線好友仍會保留。':tab==='incoming'?'好友申請有效期限 7 天，接受後雙方成為好友。':'等待對方回覆，可自行取消申請。';
+ const list=$('friendList118'),old=list.scrollTop;list.replaceChildren();
+ function button(parent,label,fn,disabled=false,cls=''){const b=node('button',label,cls);b.type='button';b.disabled=disabled;b.onclick=fn;parent.append(b);return b}
+ for(const u of items){
+  const card=node('article','','friendCard118');card.dataset.friendId=u.id;
+  const main=node('div','','friendPerson118'),label=node('div','','friendLabel118'),name=node('strong','','presenceName115');
+  name.append(presenceLamp115(u.presence||'offline'),peerName120(u));
+  const detail=tab==='recent'?[gameBy(u.lastGame)?.name||'桌遊','同玩 '+u.count+' 局',new Date(u.ts*1000).toLocaleDateString('zh-TW')].join(' · '):tab==='friends'?[u.status,gameBy(u.game)?.name,u.status==='大廳中'&&u.inviteEnabled===false?'暫停邀請':''].filter(Boolean).join(' · '):'有效至 '+new Date(u.expires*1000).toLocaleDateString('zh-TW');
+  label.append(name,node('small',detail));main.append(avatar7(u),label);
+  const tools=node('div','','friendActions118'),locked=!friend118.available||friend118.busy.has(u.id);
+  if(tab==='incoming'){button(tools,'接受',()=>friendMutate118('social_accept',u),locked,'gold');button(tools,'拒絕',()=>friendMutate118('social_decline',u),locked)}
+  else if(tab==='outgoing')button(tools,'取消申請',()=>friendMutate118('social_cancel',u),locked);
+  else{
+   const current=people.find(p=>p.id===u.id),online=current&&playerPresence115(current)!=='offline'&&rows!==null;
+   const match=online&&current.join&&rows?.find(r=>String(r.code)===String(current.join)&&r.game===current.game&&!r.private&&canSit(r));
+   if(action!=='waiting'&&match)button(tools,'加入房間',()=>{d.close();bridge.player(current)},locked,'gold');
+   if(action==='waiting'&&online&&current.status==='大廳中'&&current.inviteEnabled!==false&&bridge?.canFriendInvite?.()){
+    const pending=social114.items.some(i=>i.direction==='out'&&i.target===u.id&&i.status==='pending');
+    button(tools,pending?'待回覆':'邀請入房',async()=>{if(friend118.busy.has(u.id))return;friend118.busy.add(u.id);renderFriends118(true);try{const err=await bridge.invite(current);$('friendNotice118').textContent=err||'已送出房間邀請'}finally{friend118.busy.delete(u.id);renderFriends118(true)}},locked||pending,'gold')
+   }
+   if(online)button(tools,'私訊',()=>{d.close();bridge.whisper(current)},locked);
+   if(tab==='friends')button(tools,'移除',()=>confirmRemove118(u),locked,'friendRemoveButton118');
+   else {const add=friendActionButton118(u,'recent');if(add)tools.append(add)}
+  }
+  card.append(main,tools);list.append(card)
+ }
+ if(!items.length)list.append(node('div',!friend118.loaded?'正在載入好友資料…':q?'沒有符合條件的玩家':{friends:'尚無好友，從右側玩家列表選擇「加好友」。',incoming:'目前沒有收到好友申請。',outgoing:'目前沒有待回覆的好友申請。',recent:'近 30 天沒有可顯示的同玩紀錄。'}[tab],'inviteEmpty114'));
+ list.scrollTop=old
+}
+function friendsUpdate118(data,error){
+ friend118.error=error;friend118.available=!!data;
+ if(data){friend118.loaded=true;friend118.data={...friend118.data,...data}}
+ friendTotals118();people7();guests12();renderFriends118()
+}
+const social114={query:'',filter:'all',inviteTab:'in',guestQuery:'',items:[],busy:new Set(),sig:'',lastRender:''};
+const inviteLabels114={pending:'待回覆',joined:'已加入房間',declined:'已拒絕',cancelled:'已取消',expired:'已逾時',invalid:'房間已變更',unavailable:'暫不接受邀請'};
+function playerPresence115(u){return u.presence==='offline'||u.status==='離線'?'offline':u.presence==='playing'||['遊戲中','結算中'].includes(u.status)?'playing':'online'}
+const presenceOrder115={online:0,playing:1,offline:2};
+function presenceLamp115(kind){
+ const lamp=node('span','','presenceLamp115');lamp.dataset.state=kind;lamp.setAttribute('aria-hidden','true');return lamp;
+}
+function people7(){
+ const area=document.querySelector('.right section:nth-of-type(2)');
+ if(!area.querySelector('#peopleList114')){
+  const h=node('h3','');h.id='onlineTitle114';
+  const tools=node('div','','peopleTools114'),search=node('input','');search.id='playerSearch114';search.type='search';search.placeholder='搜尋玩家暱稱';search.setAttribute('aria-label','搜尋玩家暱稱');search.value=social114.query;
+  const select=node('select','');select.id='playerFilter114';select.setAttribute('aria-label','篩選線上玩家');for(const [v,t] of [['all','全部玩家'],['online','在線玩家'],['available','可邀請'],['lobby','大廳中'],['waiting','等待中'],['playing','遊玩／結算中'],['offline','近期離線']])select.add(new Option(t,v));select.value=social114.filter;
+  search.oninput=()=>{social114.query=search.value;people7()};select.onchange=()=>{social114.filter=select.value;people7()};
+  const pref=node('button','');pref.id='invitePreference114';pref.type='button';pref.onclick=()=>{if(!bridge)return;bridge.setInviteAllowed(!bridge.inviteAllowed());people7()};
+  const legend=node('div','','presenceLegend115');legend.setAttribute('aria-label','玩家狀態燈說明');
+  for(const [kind,text] of [['online','在線'],['playing','遊玩中'],['offline','離線']]){const item=node('span','');item.append(presenceLamp115(kind),node('span',text));legend.append(item)}
+  const group=node('div','','people7');group.id='peopleList114';tools.append(search,select,pref);
+  const friends=node('button','好友中心','friendsButton118');friends.id='friendsButton118';friends.type='button';friends.onclick=()=>openFriends118();area.replaceChildren(h,legend,friends,tools,group);friendTotals118()
+ }
+ $('onlineTitle114').textContent=rows?'線上玩家 '+people.filter(u=>playerPresence115(u)!=='offline').length:'尚未連線';
+ const enabled=bridge?.inviteAllowed?.()!==false,pref=$('invitePreference114');pref.textContent='接收邀請：'+(enabled?'開啟':'關閉');pref.setAttribute('aria-pressed',String(enabled));pref.disabled=!bridge;
+ const q=social114.query.trim().toLocaleLowerCase(),filter=social114.filter;
+ const shown=people.filter(u=>{
+  if(!u.name.toLocaleLowerCase().includes(q))return false;
+  if(filter==='online')return playerPresence115(u)!=='offline';
+  if(filter==='offline')return playerPresence115(u)==='offline';
+  if(filter==='available')return !u.self&&u.status==='大廳中'&&u.inviteEnabled!==false&&u.name!=='匿名訪客';
+  if(filter==='lobby')return u.status==='大廳中';
+  if(filter==='waiting')return u.status==='等待中';
+  if(filter==='playing')return ['遊戲中','結算中'].includes(u.status);
+  return true;
+ }).sort((a,b)=>Number(b.self)-Number(a.self)||presenceOrder115[playerPresence115(a)]-presenceOrder115[playerPresence115(b)]||Number(b.status==='大廳中')-Number(a.status==='大廳中')||a.name.localeCompare(b.name,'zh-Hant'));
+ const group=$('peopleList114'),sig=JSON.stringify([shown,friend118.available,friend118.data.friends.map(u=>u.id),friend118.data.incoming.map(u=>u.id),friend118.data.outgoing.map(u=>u.id),friend118.data.blocked,[...friend118.busy]]);
+ if(group.dataset.sig===sig)return;
+ const old=group.scrollTop;group.dataset.sig=sig;group.replaceChildren();
+ for(const u of shown){
+  const row=node('div','','person7'),label=node('div',''),located=u.join?rows?.filter(r=>String(r.code)===String(u.join)&&!r.private):[];
+  const key=u.game||(located?.length===1?located[0].game:''),presence=playerPresence115(u);
+  row.dataset.presence=presence;
+  const name=node('b','','presenceName115');name.append(presenceLamp115(presence),u.self?node('span',u.name+'（你）'):peerName120(u));
+  label.append(name,node('small',[gameBy(key)?.name,u.status,u.status==='大廳中'&&u.inviteEnabled===false?'暫停邀請':''].filter(Boolean).join(' · ')));
+  row.append(avatar7(u),label);
+  if(!demo&&u.join&&!u.self&&located?.some(r=>canSit(r)&&(!u.game||r.game===u.game))){const b=node('button','加入');b.onclick=()=>bridge.player(u);row.append(b)}
+  if(!u.self&&bridge&&presence!=='offline'){row.append(whisper12(u));const add=friendActionButton118(u);if(add)row.append(add)}group.append(row)
+ }
+ if(!shown.length)group.append(node('p',rows?'沒有符合條件的玩家':'正在連線…','muted'));
+ group.scrollTop=old;
+}
+function peerName120(u){
+ if(!bridge||!u.id||u.name==='匿名訪客')return node('span',u.name);
+ const b=node('button',u.name,'peerName120');b.type='button';b.title='查看玩家名片';b.setAttribute('aria-label','查看名片 '+u.name);b.onclick=()=>bridge.peerCard?.(u);return b;
+}
+function whisper12(u){
+ const b=node('button','私訊');b.type='button';b.setAttribute('aria-label','私訊 '+u.name);b.onclick=()=>bridge.whisper(u);return b
+}
+function ensureInviteCenter114(){
+ if($('inviteCenter114'))return;
+ const d=node('dialog','');d.id='inviteCenter114';d.setAttribute('aria-labelledby','inviteTitle114');
+ const top=node('div','','inviteHeader114'),h=node('h2','房間邀請');h.id='inviteTitle114';const close=node('button','×');close.setAttribute('aria-label','關閉邀請中心');close.onclick=()=>d.close();top.append(h,close);
+ const tabs=node('div','','inviteTabs114');
+ for(const [id,label] of [['in','收到的邀請'],['out','送出的邀請']]){const b=node('button',label);b.dataset.invitetab=id;b.onclick=()=>{social114.inviteTab=id;renderInviteCenter114(true)};tabs.append(b)}
+ const note=node('p','邀請有效時間為 2 分鐘；近期處理結果會暫時保留。','muted');
+ const status=node('p','');status.id='inviteStatus114';status.setAttribute('role','status');const list=node('div','');list.id='inviteList114';
+ d.append(top,tabs,note,status,list);document.body.append(d)
+}
+function openInviteCenter114(tab='in'){ensureInviteCenter114();social114.inviteTab=tab;$('inviteStatus114').textContent='';renderInviteCenter114(true);if(!$('inviteCenter114').open)$('inviteCenter114').showModal()}
+async function invitationAction114(item,which){
+ if(social114.busy.has(item.id))return;
+ social114.busy.add(item.id);renderInviteCenter114(true);
+ try{
+  if(which==='accept'){
+   if(action==='waiting'){if($('inviteStatus114'))$('inviteStatus114').textContent='請先離開目前的房間';return}
+   const ok=await bridge.accept(item);
+   if(ok){$('inviteCenter114')?.close();return}
+   if($('inviteStatus114'))$('inviteStatus114').textContent='尚未確認加入，請檢查房間及連線狀態。';
+  }else{
+   const error=await bridge.inviteDecision(item.id,which);
+   if($('inviteStatus114'))$('inviteStatus114').textContent=error||(which==='cancel'?'已取消邀請':'已拒絕邀請');
+  }
+ }finally{social114.busy.delete(item.id);renderInviteCenter114(true)}
+}
+function renderInviteCenter114(force=false){
+ if(!$('inviteCenter114'))return;
+ const tab=social114.inviteTab,items=social114.items.filter(i=>i.direction===tab),sig=JSON.stringify([tab,items,[...social114.busy],action]);
+ if(!force&&sig===social114.lastRender)return;social114.lastRender=sig;
+ const list=$('inviteList114'),old=list.scrollTop;list.replaceChildren();
+ document.querySelectorAll('[data-invitetab]').forEach(b=>{const dir=b.dataset.invitetab;b.setAttribute('aria-pressed',String(dir===tab));b.textContent=(dir==='in'?'收到的邀請':'送出的邀請')+' '+social114.items.filter(i=>i.direction===dir&&i.status==='pending').length});
+ for(const i of items){
+  const card=node('article','','inviteCard114');card.dataset.status=i.status;card.dataset.inviteId=i.id;
+  const first=node('div','','inviteLine114');first.append(node('strong',tab==='in'?i.name:i.targetName),node('span',inviteLabels114[i.status]||i.status,'inviteTag114'));
+  const room=node('p',[(gameBy(i.game)?.name||i.game),i.roomName].join(' · '));
+  const end=node('small',i.status==='pending'?'有效至 '+new Date(i.expires*1000).toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}):'更新於 '+new Date(i.updated*1000).toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',hour12:false}));
+  const buttons=node('div','','inviteButtons114');if(i.status==='pending'){
+   const add=(text,which,cls)=>{const b=node('button',text,cls);b.disabled=social114.busy.has(i.id)||(which==='accept'&&action==='waiting');b.onclick=()=>invitationAction114(i,which);buttons.append(b)};
+   if(tab==='in'){add('接受邀請','accept','gold');add('拒絕','decline','')}else add('取消邀請','cancel','');
+  }
+  card.append(first,room,end,buttons);list.append(card);
+ }
+ if(!items.length)list.append(node('p',tab==='in'?'目前沒有收到邀請。':'進入公開等待房後，就能邀請大廳中的玩家。','inviteEmpty114'));
+ list.scrollTop=old;
+}
+function inbox7(items){
+ social114.items=Array.isArray(items)?items:[];
+ const area=$('inviteInbox'),pending=social114.items.filter(i=>i.direction==='in'&&i.status==='pending');
+ const sig=JSON.stringify(pending.map(i=>[i.id,i.name,i.roomName]));
+ if(area.dataset.sig!==sig||!area.children.length){
+  area.dataset.sig=sig;area.replaceChildren();
+  const button=node('button','邀請中心'+(pending.length?'（'+pending.length+'）':''),'invitation114Open');button.id='inviteCenterButton114';button.onclick=()=>openInviteCenter114();area.append(button);
+  if(pending.length){const i=pending[0],p=node('p',i.name+' 邀請你加入 '+i.roomName,'invitePreview114');area.append(p)}
+ }
+ area.hidden=false;const hallButton=$('roomInviteCenter114');if(hallButton){hallButton.hidden=action!=='waiting';hallButton.textContent='邀請中心'+(pending.length?'（'+pending.length+'）':'')}
+ renderInviteCenter114();if(action==='waiting')guests12();
+}
+function guests12(){
+ const root=$('sampleInvite');
+ if(action!=='waiting'||!openRoom12||openRoom12.private||openRoom12.full){root.hidden=true;root.replaceChildren();return}
+ const list=people.filter(u=>!u.self&&u.status==='大廳中'&&u.name!=='匿名訪客'&&u.inviteEnabled!==false&&!friendBlocked118(u.id)).sort((a,b)=>Number(friendRelation118(b.id)==='friends')-Number(friendRelation118(a.id)==='friends'));
+ const sig=JSON.stringify([openRoom12.id,list,social114.items.filter(i=>i.direction==='out'&&i.status==='pending').map(i=>i.target),friend118.data.friends.map(u=>u.id)]);
+ if(root.dataset.sig===sig&&root.children.length){root.hidden=false;return}
+ const oldOpen=!!root.querySelector('details[open]'),searchWasFocused=document.activeElement?.id==='guestSearch114';
+ root.dataset.sig=sig;
+ const details=node('details',''),group=node('div','','contacts12'),search=node('input','');search.id='guestSearch114';search.type='search';search.value=social114.guestQuery;search.placeholder='搜尋可邀請玩家';search.setAttribute('aria-label','搜尋可邀請玩家');
+ details.open=oldOpen;details.append(node('summary','邀請線上玩家（'+list.length+'）'),search,group);
+ function drawGuests(){
+  group.replaceChildren();
+  const found=list.filter(u=>u.name.toLocaleLowerCase().includes(social114.guestQuery.trim().toLocaleLowerCase()));
+  if(!found.length)group.append(node('small',list.length?'沒有符合條件的玩家。':'目前沒有接受邀請的大廳玩家。'));
+  for(const u of found){
+   const row=node('div','','person7'),send=node('button','邀請','join');send.dataset.inviteTarget=u.id;send.setAttribute('aria-label','邀請 '+u.name);
+   const pending=social114.items.some(i=>i.direction==='out'&&i.target===u.id&&i.status==='pending');if(pending){send.textContent='待回覆';send.disabled=true}
+   send.onclick=async()=>{
+    send.disabled=true;const error=await bridge.invite(u);
+    if(error){info(error);send.disabled=false;return}
+    send.textContent='待回覆';info('已邀請 '+u.name+'，等待回覆');
+   };
+   row.append(avatar7(u),node('div',u.name+(friendRelation118(u.id)==='friends'?' · 好友':'')),whisper12(u),send);group.append(row)
+  }
+ }
+ search.oninput=()=>{social114.guestQuery=search.value;drawGuests()};drawGuests();root.hidden=false;root.replaceChildren(details);
+ if(searchWasFocused&&oldOpen){search.focus();try{search.setSelectionRange(search.value.length,search.value.length)}catch(e){}}
+}
+let openRoom12=null;
+function canSit(r){return r.phase==='lobby'&&vacancies117(r)>0}
+function filteredRooms(list,key,filter,q){
+ const words=norm116(q).split(/\s+/).filter(Boolean);
+ return list.filter(r=>{
+  if(!keys.includes(r.game)||key&&r.game!==key||filter==='private'&&!r.private||filter==='open'&&(!canSit(r)||r.private))return false;
+  if(status117!=='all'&&(status117==='spectate'?!canSpectate117(r):stateKey117(r)!==status117))return false;
+  const names=norm116([r.name,r.host,gameBy(r.game).name,aliases116[r.game]].join(' ')),code=norm116(r.code),hay=names+' '+code;
+  return words.every(w=>words.length>1&&/^\d+$/.test(w)?code===w||new RegExp('(?:^|[^0-9])'+w+'(?:[^0-9]|$)').test(names):hay.includes(w));
+ })
+}
+function info(msg=''){$('hallStatus').textContent=msg}
+function clearFormError374(){
+ for(const field of $('roomForm').querySelectorAll('[aria-invalid="true"]')){
+  field.removeAttribute('aria-invalid');field.removeAttribute('aria-describedby')
+ }
+}
+function formError374(field,message){
+ clearFormError374();info(message);
+ if(!mobileCreate373())return;
+ const el=$(field);el.setAttribute('aria-invalid','true');el.setAttribute('aria-describedby','hallStatus');
+ el.scrollIntoView({block:'nearest',inline:'nearest'});
+ // Focus only on validation failure, not when opening the settings.
+ el.focus({preventScroll:true})
+}
+function formCodeInput374(){
+ const number=$('numberRoom');
+ number.inputMode=$('pickGame').value==='sgs'?'text':'numeric';
+}
+function listRooms(){
+ const list=$('hallList'),q=$('findRoom').value;syncRoomGames115();
+ const matches=filteredRooms(rows||[],selected,scope,q).filter(r=>!shared128||r.game===shared128.game&&String(r.code)===shared128.code&&r.roomId117===shared128.id).sort(compare117);
+ const sync=$('roomSync117'),known=rows!==null&&(!selected||selected!=='sgs'||sgOK);
+ sync.dataset.state=known?(sgOK||selected&&selected!=='sgs'?'ok':'partial'):'lost';
+ sync.textContent=known?'已更新 '+new Date(lastRoomSync117||Date.now()).toLocaleTimeString('zh-TW',{hour12:false})+(!sgOK&&!selected?' · 部分遊戲未同步':' · 自動同步'):'尚未取得房間資料';
+ $('hallInfo').textContent=(demo?'離線示範 · ':'')+(!rows||selected==='sgs'&&!sgOK?'房間資料暫時無法取得':matches.length+' 間房間'+(!selected&&!sgOK?' · 三國殺暫無資料':''));
+ const size=pageSize115(),pages=Math.max(1,Math.ceil(matches.length/size));
+ roomPage115=Math.min(pages,Math.max(1,roomPage115));
+ $('roomPages115').hidden=pages<=1;$('prevRooms115').disabled=roomPage115<=1;$('nextRooms115').disabled=roomPage115>=pages;
+ $('pageRooms115').textContent='第 '+roomPage115+' / '+pages+' 頁 · '+matches.length+' 間';
+ const visible=matches.slice((roomPage115-1)*size,roomPage115*size);
+ const sig=JSON.stringify([selected,scope,q,status117,sort117,roomPage115,size,visible,rows!==null,sgOK,joinBusy117]);
+ if(sig===roomListSig115&&list.children.length)return;
+ const oldTop=list.scrollTop,focus=document.activeElement?.dataset?.roomJoin117;
+ roomListSig115=sig;list.replaceChildren();
+ for(const row of visible){
+ const box=node('div','','rrow'),intro=node('div',''),chess=chess117(row),spectate=canSpectate117(row),play=canSit(row);
+ const [state,style]=state7(row);box.className='rrow '+style;box.dataset.roomCode=String(row.code);box.dataset.roomState=stateKey117(row);
+ const detail=node('div','','details7');detail.append(host7(row),node('small','#'+row.code),node('span','● '+state,style),node('small',row.private?'私人房':'公開房'));
+ intro.append(node('b',(row.private?'🔒 ':'')+(!selected?gameBy(row.game).name+' · ':'')+(row.name||'未命名房間')),detail);
+ const join=node('button',play?(row.private?'輸入密碼':'加入房間'):spectate?(row.private?'密碼觀戰':'加入觀戰'):state,'join');
+ join.dataset.roomJoin117=row.game+'#'+row.code;join.disabled=joinBusy117||!play&&!spectate;
+ if(demo&&row.host==='你'){join.textContent='回到房間';join.disabled=false;}join.onclick=()=>{if(joinBusy117)return;if(demo&&row.host==='你')return waiting7(row);const guard={roomId117:row.roomId117,joinMode117:play?'seat':'spectate'};if(row.private)form('password',{...row,guard117:guard});else request(row.game,row.code,'',row.name,guard)};
+ const seat=node('div','','seat seat117');seat.append(node('b',count117(row)+' / '+capacity117(row)+' 人'),node('small',chess?'觀戰 '+Math.max(0,row.count-2)+' / '+(row.spectatorCapacity||10):play?'剩 '+vacancies117(row)+' 席':state));
+ box.append(intro,seat,join);list.append(box)
+ }
+ if(!matches.length)list.append(node('div',!rows||selected==='sgs'&&!sgOK?'請稍後重新整理房間列表':shared128?'這個分享連結的房間已不存在或已變更，請重新取得連結。':q||scope!=='all'||status117!=='all'?'沒有符合條件的房間':'目前沒有房間，可以建立第一桌。','empty'));
+ list.scrollTop=oldTop;if(focus){const btn=[...list.querySelectorAll('[data-room-join117]')].find(b=>b.dataset.roomJoin117===focus);if(btn&&!btn.disabled)btn.focus({preventScroll:true})}
+}
+const ranges7={avalon:[5,10,5],undercover:[3,12,6],soup:[2,12,6],gomoku:[2,2,2],go:[2,2,2],xiangqi:[2,2,2],chess:[2,2,2],reversi:[2,2,2],whitechapel:[2,6,6],sgs:[4,8,8],timebomb:[4,8,8],mine:[3,10,6],cats:[2,5,5],ra:[2,5,5]};
+function configure7(){
+ const key=$('pickGame').value,r=ranges7[key];
+ $('config7').hidden=action!=='create';$('capLabel').hidden=!r||keys.indexOf(key)>=9;$('wc7').hidden=key!=='whitechapel';
+ $('extras7').hidden=demo;$('practice7').hidden=!['sgs','timebomb'].includes(key);
+ $('cap7').replaceChildren();
+ if(r){for(let n=r[0];n<=r[1];n++)$('cap7').add(new Option(n+' 人',String(n)));$('cap7').value=String(r[2])}
+ $('hallArt').hidden=false;$('hallArt').src=gameBy(key).art;
+}
+$('rules7').onclick=()=>bridge?.rules($('pickGame').value);
+$('practice7').onclick=()=>bridge?.practice($('pickGame').value);
+
+function confirmDissolve12(){const d=document.getElementById('dissolveDialog');if(d.open)return Promise.resolve(false);return new Promise(resolve=>{d.returnValue='cancel';d.addEventListener('close',()=>resolve(d.returnValue==='yes'),{once:true});d.showModal()})}
+let lastRoom='',roomPrefs={};
+let channel14='',shown14='',sending14=false;
+const draft14=$('draft14'),log14=$('messages14'),notice14=$('notice14');
+function reset14(id){
+ window.pwMobileRoom127?.reset(id);
+ channel14=id;shown14='';draft14.value='';log14.replaceChildren();notice14.textContent='';
+ $('latest14').hidden=true;$('other14').textContent='全站／私訊'
+}
+function bottom14(){log14.scrollTop=log14.scrollHeight;$('latest14').hidden=true}
+$('latest14').onclick=bottom14;
+log14.onscroll=()=>{if(log14.scrollHeight-log14.scrollTop-log14.clientHeight<28)$('latest14').hidden=true};
+$('other14').onclick=()=>bridge.otherChat();
+function updateChat14(id,data,badge){
+ if(!id||id!==channel14)return;
+ $('other14').textContent='全站／私訊'+(badge?' ('+badge+')':'');
+ const list=data.messages.filter(m=>m.scope==='room');
+ window.pwMobileRoom127?.chat(id,list,data.self);
+ const sig=list.map(m=>m.id).join(',');
+ if(shown14===sig)return;
+ const atEnd=!shown14||log14.scrollHeight-log14.scrollTop-log14.clientHeight<35;
+ const top=log14.scrollTop;
+ shown14=sig;
+ const frag=document.createDocumentFragment();
+ for(const m of list){
+  const own=m.sender===data.self,row=node('article','',own?'mine14':'');
+  row.append(node('small',own?'你':m.name),node('div',m.text));frag.append(row)
+ }
+ log14.replaceChildren(frag);
+ if(atEnd||list.at(-1)?.sender===data.self)bottom14();
+ else{log14.scrollTop=top;$('latest14').hidden=false}
+}
+async function post14(){
+ const id=channel14,msg=draft14.value;
+ if(!id||sending14||!msg.trim())return;
+ sending14=true;$('post14').disabled=true;notice14.textContent='';
+ try{
+  const error=await bridge.postRoom(id,msg);
+  if(id!==channel14)return;
+  if(error)notice14.textContent=error;
+  else if(draft14.value===msg)draft14.value='';
+  draft14.focus()
+ }finally{sending14=false;$('post14').disabled=false}
+}
+$('post14').onclick=post14;
+draft14.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();post14()}};
+
+const editor15=$('options15'),form15=$('prefs15'),fields15=$('fields15');
+const labels15={fair:'公平隨機',fixed:'固定順序',random:'每輪隨機',opening:'開局隨機'};
+function summary15(r){
+ const o=r.setup15,bank=o.customized?'自訂題庫':[o.category,o.difficulty].filter(x=>x!=='全部').join('／')||'全部題庫';
+ if(r.game==='undercover')return [o.undercover+' 臥底'+(o.white?'＋白板':''),o.matches+' 局',labels15[o.mode],o.seconds+' 秒發言',bank].join(' · ');
+ const speaker=o.mode==='pick'?r.players.find(p=>p.id===o.master)?.name:'';
+ return [(speaker||({random:'隨機',rotate:'輪替'})[o.mode]||'房主')+'主持',o.seconds+' 秒',bank].join(' · ')
+}
+function edit15(r){
+ const uc=r.game==='undercover',opt=r.setup15;
+ $('title15').textContent=(uc?'誰是臥底':'海龜湯')+' · 遊戲設定';
+ $('warning15').textContent='';fields15.replaceChildren();
+ const controls={};
+ function field(key,title,items,lo,hi){
+  const wrap=node('label',title),x=node(Array.isArray(items)?'select':items==='text'?'textarea':'input','');
+  if(Array.isArray(items))for(const item of items)x.add(Array.isArray(item)?new Option(item[1],item[0]):new Option(item,item));
+  else if(items==='text'){wrap.className='wide15';x.maxLength=hi;x.rows=lo}
+  else{x.type='number';x.required=true;x.min=lo;x.max=hi}
+  x.name=key;x.value=opt[key]??'';wrap.append(x);fields15.append(wrap);controls[key]=x;return x
+ }
+ if(uc){
+  field('undercover','臥底人數',null,1,5);field('white','白板角色',[['false','不加入'],['true','加入 1 人']]);field('matches','總局數',null,1,20);
+  field('seconds','發言秒數',null,10,120);field('vote_seconds','投票秒數',null,15,90);field('rest','休息秒數',null,10,60);
+  field('mode','發言順序',Object.entries(labels15))
+ }else{
+  field('mode','主持方式',[['pick','指定'],['random','隨機'],['rotate','輪替']]);
+  field('master','主持人',r.players.map(p=>[p.id,p.name]));field('seconds','推理秒數',null,60,3600)
+ }
+ field('category','題庫分類',uc?["全部", "交通", "動物", "台灣特色", "娛樂", "校園", "飲料甜點", "情緒性格", "奇幻神話", "水果", "生活", "科技", "美食", "職業", "自然", "運動"]:["全部", "生活", "邏輯", "趣味", "懸疑", "恐怖"]);
+ field('difficulty','題目難度',uc?["全部", "簡單", "普通", "困難", "專家"]:["全部", "簡單", "普通", "困難"]);
+ const source=field('source','題目來源',[['bank','內建題庫'],['own','自訂題目']]);
+ source.value=opt.customized?'own':'bank';
+ if(uc)field('custom','自訂詞組（每行一組，用 / 分隔）','text',4,10000).placeholder='奶茶/咖啡';
+ else{field('question','湯面（開局後公開）','text',2,500);field('answer','湯底（僅主持人可見，結束後公開）','text',3,1500)}
+ const note=node('div','','wide15 note15');fields15.append(note);
+ function sync(){
+  const own=source.value==='own';
+  for(const k of ['custom','question','answer'])if(controls[k])controls[k].parentNode.hidden=!own;
+  for(const k of ['category','difficulty'])controls[k].disabled=own;
+  if(uc){
+   const need=2*(+controls.undercover.value+Number(controls.white.value==='true'))+1;
+   note.textContent='至少需要 '+need+' 人，平民須多於臥底與白板的總人數。'+(own?'每局使用一組不重複詞語。':'')
+  }else{
+   controls.mode.disabled=own;controls.master.disabled=own||controls.mode.value!=='pick';
+   note.textContent=own?'使用自訂題目時，由房主主持。':controls.mode.value==='rotate'?'第一輪由房主主持，之後依座位輪替。':'開局後只有主持人能看到湯底。'
+  }
+ }
+ for(const x of Object.values(controls))x.oninput=sync;
+ sync();
+ form15.onsubmit=async e=>{
+  e.preventDefault();const options={},own=source.value==='own';
+  for(const [k,x] of Object.entries(controls)){
+   if(k==='source')continue;
+   options[k]=x.type==='number'?Number(x.value):k==='white'?x.value==='true':x.tagName==='TEXTAREA'&&!own?'':x.value
+  }
+  if(!uc&&own)options.mode='pick';
+  if(!uc&&(own||options.mode!=='pick'))options.master=r.me;
+  if(own&&(uc?!options.custom.trim():!options.question.trim()||!options.answer.trim())){$('warning15').textContent=uc?'請填寫自訂詞組':'請填寫湯面與湯底';return}
+  $('save15').disabled=true;$('warning15').textContent='';
+  try{await bridge.act(r.game+'#'+r.code,'save_setup',{options})}finally{$('save15').disabled=false}
+ };
+ editor15.showModal()
+}
+$('cancel15').onclick=$('close15').onclick=()=>editor15.close();
+editor15.onclose=()=>{fields15.replaceChildren();form15.onsubmit=null};
+
+const sec16=t=>t?t+' 秒':'不限時';
+const clock16=t=>t?t+' 分鐘':'不限時';
+const chess16=['gomoku','go','xiangqi','chess','reversi'];
+const options16=r=>r.boardOptions||{minutes:10,size:9};
+function summary16(r){
+ const k=r.game;
+ if(k==='sgs'){const s=r.settings;return [s.shuffle?'隨機座位':'固定座位','選將 '+sec16(s.hero),'出牌 '+sec16(s.play),'響應 '+sec16(s.response),'棄牌 '+sec16(s.discard),'結算 '+sec16(s.result)].join(' · ')}
+ if(k==='mine'){const m=r.mine_rules;return [m.mode==='custom'?'自訂 '+m.rounds+' 輪':'經典三輪','回合 '+sec16(r.turn_seconds),r.offline_takeover?'離線自動託管':'關閉託管'].join(' · ')}
+ if(k==='whitechapel')return [r.mode==='one'?'單夜':'四夜',({host:'房主指定',random:'隨機分配',free:'自由選角'})[r.assignment],r.private?'私人房':'公開房'].join(' · ');
+ if(chess16.includes(k)){const o=options16(r);return (k==='go'?o.size+' 路 · ':'')+'每方 '+clock16(o.minutes)+' · 先手 '+(r.players[r.swap?1:0]?.name||'等待入座')}
+ return (k==='cats'?'至少 2 人即可開局':'滿 '+r.capacity+' 人開局')+' · '+(r.private?'私人房':'公開房')
+}
+async function confirm16(title,msg,label){
+ const d=$('dissolveDialog');if(d.open)return false;
+ const nodes=[$('dissolveTitle'),$('dissolveText'),$('dissolveYes')],old=nodes.map(n=>Array.from(n.childNodes));
+ nodes.forEach((n,i)=>n.textContent=[title,msg,label][i]);
+ try{return await confirmDissolve12()}finally{nodes.forEach((n,i)=>n.replaceChildren(...old[i]))}
+}
+function edit16(r){
+ const k=r.game,values={},types={},rows={};
+ $('title15').textContent=gameBy(k).name+' · 遊戲設定';
+ $('warning15').textContent='';fields15.replaceChildren();
+ function field(key,title,value,items,kind='text'){
+  const wrap=node('label',title),x=node(items?'select':'input','');
+  if(items)for(const entry of items){const [v,t]=Array.isArray(entry)?entry:[entry,entry];x.add(new Option(t,v))}
+  else{x.type=kind;x.maxLength=kind==='password'?64:40;wrap.className='wide15';x.autocomplete='off';x.required=kind!=='password'}
+  types[key]=typeof value;x.value=String(value);x.name=key;
+  rows[key]=wrap;values[key]=x;wrap.append(x);fields15.append(wrap);return x
+ }
+ const seconds=(key,title,v,nums)=>field(key,title,v,nums.map(n=>[n,sec16(n)]));
+ const bool=(key,title,v,yes,no)=>field(key,title,v,[[true,yes],[false,no]]);
+ const note=t=>fields15.append(node('div',t,'note15 wide15'));
+ let action='settings',payload=x=>x;
+ if(k==='sgs'){
+  const s=r.settings;
+  bool('shuffle','座位順序',s.shuffle,'隨機洗牌','固定座位');
+  seconds('hero','選將時間',s.hero,[15,30,45,60,90]);
+  seconds('play','出牌時間',s.play,[30,45,60,90,120,180,0]);
+  seconds('response','響應時間',s.response,[10,15,20,30,45,60]);
+  seconds('discard','棄牌時間',s.discard,[15,20,30,45,60]);
+  seconds('result','結算時間',s.result,[10,15,20,30,60]);
+  note('設定同步給全房玩家，開始選將後鎖定。');payload=settings=>({settings})
+ }else if(chess16.includes(k)){
+  action='ch_settings';const o=options16(r);
+  field('minutes','每方用時',o.minutes,[3,5,10,15,30,0].map(n=>[n,clock16(n)]));
+  if(k==='go')field('size','棋盤大小',o.size,[9,13,19].map(n=>[n,n+' 路']));
+  note('變更設定或交換先後手後，對手需重新準備。')
+ }else{
+  field('roomName','房間名稱',r.name);
+  const [lo,hi]=ranges7[k];field('capacity','人數上限',r.capacity,Array.from({length:hi-lo+1},(_,i)=>i+lo).filter(n=>n>=r.players.length).map(n=>[n,n+' 人']));
+  if(k==='whitechapel'){
+   action='room_settings';
+   field('gameMode','遊戲模式',r.mode,[['one','單夜'],['four','四夜']]);
+   field('assignment','選角方式',r.assignment,[['random','隨機分配'],['host','房主指定'],['free','自由選角']]);
+   const privacy=field('privacy','房間類型',r.private?'private':'public',[['public','公開房'],['private','私人房']]);
+   const pw=field('password','密碼','',null,'password');pw.placeholder=r.private?'留空保留原密碼':'輸入私人房密碼';
+   privacy.onchange=()=>{rows.password.hidden=privacy.value!=='private';pw.required=!r.private&&!rows.password.hidden};privacy.onchange();
+   note('調整人數、模式或選角會清除角色意願，玩家需重新準備。')
+  }else if(k==='mine'){
+   const m=r.mine_rules;
+   seconds('turn_seconds','回合出牌時間',r.turn_seconds,[30,45,60,90,120,180,0]);
+   bool('offline_takeover','離線 30 秒後',r.offline_takeover,'電腦託管','等待玩家');
+   const mode=field('mode','玩法',m.mode,[['classic','經典'],['custom','自訂']]);
+   field('rounds','輪數',m.rounds,[1,3,5,7]);
+   const bad=field('bad','壞矮人人數',m.bad,[[0,'預設'],1,2,3,4]);
+   for(const o of bad.options)o.disabled=+o.value>Math.floor((r.players.length-1)/2);
+   field('hand','起始手牌',m.hand,[[0,'預設'],4,5,6]);
+   field('goal_x','礦藏距離',m.goal_x,[[6,'短'],[8,'標準'],[10,'長']]);
+   mode.onchange=()=>{for(const key of ['rounds','bad','hand','goal_x'])values[key].disabled=mode.value==='classic'};mode.onchange();
+   payload=({mode,rounds,bad,hand,goal_x,...rest})=>({...rest,mine_rules:{mode,rounds,bad,hand,goal_x}});
+   note('自訂時壞矮人須少於好矮人。儲存後，其他真人玩家需重新準備。')
+  }else note('儲存後，其他玩家需重新準備。')
+ }
+ form15.onsubmit=async e=>{
+  e.preventDefault();const out={};
+  for(const [key,x] of Object.entries(values))out[key]=types[key]==='number'?Number(x.value):types[key]==='boolean'?x.value==='true':x.value;
+  if('roomName' in out&&!(out.roomName=out.roomName.trim())){$('warning15').textContent='請填寫房間名稱';return}
+  $('warning15').textContent='';$('save15').disabled=true;
+  try{await bridge.act(k+'#'+r.code,action,payload(out))}finally{$('save15').disabled=false}
+ };
+ editor15.showModal()
+}
+
+function liveRoom(r){
+ const recovery=$('roomRecovery121'),offline=r.players.filter(p=>!p.bot&&p.online===false&&Number.isFinite(p.holdSeconds121));
+ const event=r.waiting121?.event?.message||'';
+ const message=[offline.length?offline.length+' 位玩家暫時離線，最早座位保留剩 '+Math.min(...offline.map(p=>p.holdSeconds121))+' 秒。':'',event].filter(Boolean).join(' ');
+ recovery.textContent=message;recovery.hidden=!message;
+ $('roomInviteCenter114').hidden=false;
+ const k=r.game,sg=k==='sgs',ch=keys.indexOf(k)>=9,host=sg?r.me===r.host:r.host;
+ const id=k+'#'+r.code,players=r.players,me=players.find(p=>p.id===r.me);
+ const cap=r.capacity||capacities[keys.indexOf(k)],count=players.length;
+ if(editor15.open&&(!host||channel14!==id))editor15.close();
+ if(channel14!==id)reset14(id);
+ const free=['undercover','avalon','soup'].includes(k);
+ const bots=free||sg||k==='mine';
+ const check=JSON.stringify([id,host,r.hostId,cap,r.botDifficulty,r.ai_difficulty,players.map(p=>[p.id,p.name,p.bot,p.ready,p.online,p.settling,p.avatar]),r.assignment,r.mode,r.avOptions,r.setup15,r.settings,r.name,r.private,r.turn_seconds,r.mine_rules,r.offline_takeover,r.boardOptions,r.swap,players.map(p=>p.choice)]);
+ if(action==='waiting'&&hall.open&&lastRoom===check)return;
+ if(action!=='waiting'||selected!==k||$('num7').dataset.id!==id){
+  roomPrefs={};$('num7').dataset.id=id;switchMode('waiting');chime('join')
+ }
+ lastRoom=check;selected=k;openRoom12={id,private:r.private??rows?.find(x=>x.game===k&&x.code===r.code)?.private??true,full:count>=cap};guests12();
+ $('inside7').hidden=false;$('returnList').hidden=true;$('dismiss').hidden=true;
+ $('hallArt').src=gameBy(k).art;$('hallArt').hidden=false;
+ $('hallTitle').textContent=gameBy(k).name+' · 等待玩家';
+ $('hallInfo').textContent='房號 '+r.code+(r.private?' · 私人房':'');
+ $('myRoom7').textContent=r.name;$('num7').textContent=count+' / '+cap+' 人';
+ const controls=$('sgsHost7'),seats=$('seats7'),panel=$('ready8'),tools=$('roomTools9');
+ for(const e of [controls,seats,panel,tools]){e.replaceChildren();e.hidden=false}
+ function btn(el,t,fn,off=false,cls='',live=true){
+  const b=node('button',t,cls);b.disabled=off;
+  if(live){b.dataset.roomLive128='true';b.setAttribute('aria-disabled',String(off||hall.dataset.sync128==='blocked'))}
+  b.onclick=()=>{if(live&&hall.dataset.sync128==='blocked'){info('正在同步房間，請稍候再操作。');return}return fn()};
+  el.append(b);return b
+ }
+ const act=(a,d={})=>{info();bridge.act(id,a,d)};
+ const group=t=>{const e=node('div','','sgsLine');e.append(node('b',t));controls.append(e);return e};
+ const locked=players.some(p=>p.settling);
+ if(host&&!ch){
+  const resize={sgs:'capacity',mine:'settings',cats:'settings',ra:'ra_capacity',whitechapel:'room_settings',timebomb:'tb_capacity'}[k]||'seat_limit';
+  const line=group('人數上限');
+  for(let i=ranges7[k][0];i<=ranges7[k][1];i++)btn(line,i+' 人',()=>act(resize,{capacity:i}),locked||i<count||i===cap,i===cap?'active':'')
+  if(['ra','whitechapel','mine','cats'].includes(k)&&players.some(p=>!p.bot&&p.id!==r.me&&p.ready))line.append(node('small','調整人數後，其他玩家需重新準備'))
+ }
+ if(host&&bots){
+  const line=group('電腦難度');
+  for(const [v,t] of [['easy','簡單'],['normal','普通'],['hard','困難'],...(free?[['expert','專家']]:[])]){
+   btn(line,t,()=>{if(free){roomPrefs.level=t;lastRoom='';liveRoom(r)}else if(sg)act('botDifficulty',{difficulty:v});else act('settings',{ai_difficulty:v})},locked,(free?(roomPrefs.level||'普通')===t:(r.botDifficulty||r.ai_difficulty||'normal')===v)?'active':'')
+  }
+  const add=group('電腦玩家');
+  for(const fill of [false,true])btn(add,fill?'一鍵補滿':'＋ 加入電腦',()=>act(sg?(fill?'fillBots':'addBot'):fill&&!free?'bot_fill':'bot_add',{count:fill?cap-count:1,...(free&&fill?{fillTo:'capacity'}:{}),level:roomPrefs.level||'普通'}),locked||count>=cap)
+ }
+ if((k==='undercover'||k==='soup')&&r.setup15){
+  const line=group('本局玩法');line.append(node('span',summary15(r),'summary15'));
+  if(host)btn(line,'遊戲設定',()=>edit15(r),false,'gold')
+ }
+ if(!free){
+  const line=group(ch?'對局設定':'本局玩法');
+  line.append(node('span',summary16(r),'summary15'));
+  if(host){
+   if(!['ra','timebomb'].includes(k))btn(line,'遊戲設定',()=>edit16(r),locked,'gold');
+   if(ch)btn(line,r.swap?'取消交換':'交換先後手',()=>act('ch_swap'),count<2)
+  }
+  if(k==='whitechapel'&&r.assignment!=='random')line.append(node('small','多人想當傑克時，從候選者中抽選。無人選擇則全員抽選。'))
+ }
+
+ if(k==='avalon'){
+  const opts=r.avOptions||{},line=group('角色模式');
+  const choice=(key,label,on,selected,off=false)=>{
+   const b=btn(line,label,()=>act('av_option',{option:key,enabled:on}),!host||off,selected?'active':'');
+   b.setAttribute('aria-pressed',String(selected))
+  };
+  choice('basic','完整角色',false,!opts.basic);
+  choice('basic','基本角色',true,!!opts.basic);
+  choice('lake','湖中女神',!opts.lake,!!opts.lake);
+  choice('lancelot','藍斯洛特',!opts.lancelot,!!opts.lancelot,count<7);
+  if(count<7)line.append(node('small','藍斯洛特需 7 人'));
+  const preview=group('角色預覽');
+  if(count<5)preview.append(node('small','滿 5 人後顯示本局角色組合'));
+  else {
+   const tally=new Map();
+   for(const name of r.avPreview||[])tally.set(name,(tally.get(name)||0)+1);
+   preview.append(node('span',Array.from(tally,([name,n])=>name+(n>1?' × '+n:'')).join('、'),'avList131'))
+  }
+ }
+ controls.hidden=!controls.childElementCount;
+ let waiting=0;
+ players.forEach((p,i)=>{
+  const h=sg?p.id===r.host:ch?p.id===r.hostId:(p.host??(i===0)),watch=ch&&i>=2;
+  const ok=free||h||p.bot||p.ready||watch;
+  if(!ok)waiting++;
+  const e=node('div','','member');
+  e.dataset.seatSelf=String(p.id===r.me);
+  e.dataset.seatState=p.online===false&&!p.bot?'offline':p.settling?'settling':watch?'watching':ok?'ready':'waiting';
+  e.append(p.bot?node('b','🤖'):avatar7(p),node('strong',(h?'♛ ':'')+p.name+(p.id===r.me?'（你）':'')));
+  if(ch&&!watch)e.append(node('small',i===(r.swap?1:0)?'先手':'後手'));
+  if(k==='whitechapel'&&r.assignment!=='random'){
+   const label=p.choice?'傑克意願':'警方意願';
+   if((host&&r.assignment==='host')||(p.id===r.me&&r.assignment==='free'))btn(e,label,()=>act('choose',{target:p.id,choice:!p.choice}),false,p.choice?'active':'');
+   else e.append(node('small',label))
+  }
+  if(host&&!p.bot&&p.id!==r.me){
+   if(['whitechapel','mine'].includes(k))btn(e,'轉移房主',async()=>{
+    if(await confirm16('轉移房主','將房主交給「'+p.name+'」？','確認轉移'))act(k==='mine'?'transfer_host':'transfer',{target:p.id,...(r.actionContext123?{actionContext123:r.actionContext123}:{})})
+   },locked);
+   if(['whitechapel','ra','timebomb'].includes(k)||free)btn(e,'移出',async()=>{
+    if(await confirm16('移出玩家','要讓「'+p.name+'」離開房間嗎？','確認移出'))act('kick',{target:p.id,...(r.actionContext123?{actionContext123:r.actionContext123}:{})})
+   },locked,'danger')
+  }
+  if(p.bot&&host)btn(e,'移除',()=>act(sg?'removeBot':free?'kick':'bot_remove',{target:p.id}),locked,'danger');
+  const seatLabel=node('small',watch?'觀戰中':p.settling?'結算中':p.bot?'✓ 電腦已準備':h?'✓ 房主已準備':free?'已入座':ok?'✓ 已準備':'尚未準備',ok?'':'pending');
+  seatLabel.classList.add('seatLabel127');
+  if(p.online===false&&!p.bot)seatLabel.dataset.offline='true';
+  e.append(seatLabel);seats.append(e)
+ });
+ for(let i=count;i<cap;i++)seats.append(node('span','等待加入'));
+ const need=k==='undercover'&&r.setup15?2*(r.setup15.undercover+Number(r.setup15.white))+1:['sgs','ra','timebomb'].includes(k)?cap:ranges7[k][0];
+ const missing=need-count;
+ const status=locked?'等待結算完成':missing>0?(need===cap?'需滿員，還差 ':'還需要 ')+missing+' 位玩家':waiting?'等待 '+waiting+' 位玩家準備':host?'可以開始遊戲':'等待房主開始';
+ panel.append(node('b',status));
+ if(host&&free&&missing>0&&count+missing<cap)btn(panel,'補到 '+need+' 人',()=>act('bot_add',{count:missing,fillTo:'minimum',level:roomPrefs.level||'普通'}),locked);
+ if(host)btn(panel,sg?'開始選將':'開始遊戲',()=>act('start',k==='avalon'?{useRoomOptions:true}:['soup','undercover'].includes(k)?{fromSetup:true}:roomPrefs),locked||missing>0||waiting>0,'gold');
+ else if(!free&&me&&(!ch||players.indexOf(me)<2))btn(panel,me.ready?'取消準備':'立即準備',()=>act(ch?'ch_ready':k==='ra'?'ra_ready':k==='timebomb'?'tb_ready':'ready',{ready:!me.ready}),locked,me.ready?'readyOn':'gold');
+
+ btn(tools,'遊戲規則',()=>bridge.roomRules(),false,'',false);
+ btn(tools,'複製房號',()=>PWRoom123.copy(r.code,info),false,'',false);
+ btn(tools,'分享房間',()=>PWShare128.show(k,String(r.code),r.roomId117,!!r.private,info),false,'',false);
+
+ btn(tools,host?'解散房間':'離開房間',async()=>{
+  const accepted=host?await confirmDissolve12():await confirm16('離開房間','你將離開此房間並返回大廳。','確認離開');
+  if(accepted)act(host?'close_room':'leave',r.actionContext123?{actionContext123:r.actionContext123}:{})
+ },locked,'danger');
+ if(!hall.open)hall.showModal()
+}
+hall.addEventListener('cancel',e=>{if(action==='waiting'||joinBusy117)e.preventDefault()});
+function switchMode(mode){if(mode!=='create'&&creating371)finishCreate371(false);if(mode!=='waiting')$('roomRecovery121').hidden=true;
+ $('roomInviteCenter114').hidden=mode!=='waiting';$('roomFriends118').hidden=mode!=='waiting';$('roomNotice119').hidden=mode!=='waiting';$('roomBulletin122').hidden=mode!=='waiting';$('dismiss').hidden=false;
+ $('inside7').hidden=true;
+ $('sampleInvite').hidden=true;action=mode;$('chooseRoom').hidden=!!mode;$('roomForm').hidden=!mode||mode==='waiting';$('returnList').hidden=!mode;
+ for(const id of ['reloadRooms','byNumber','addRoom'])$(id).hidden=!!mode;
+ $('secret').value='';info();
+}
+function showList(){
+ switchMode('');$('addRoom').textContent=mobileCreate373()?'＋ 新增房間設定':'＋ 建立房間';$('hallArt').hidden=!selected;if(selected)$('hallArt').src=gameBy(selected).art;$('hallTitle').textContent=selected?gameBy(selected).name+' · 遊戲房':'快速加入 · 全部遊戲房';
+ document.querySelectorAll('[data-scope]').forEach(b=>{b.classList.toggle('active',b.dataset.scope===scope);b.setAttribute('aria-pressed',String(b.dataset.scope===scope))});
+ listRooms()
+}
+const mobileCreate373=()=>matchMedia('(max-width:820px), (max-width:1000px) and (max-height:540px) and (pointer:coarse)').matches;
+function openHall(key='',fromCard=false){if(joinBusy117)return;shared128=null;chime('open');
+ roomPage115=1;roomListSig115='';selected=keys.includes(key)?key:'';scope='all';status117='all';sort117='available';$('roomStatus117').value=status117;$('roomSort117').value=sort117;$('findRoom').value='';$('hallArt').hidden=!selected;if(selected)$('hallArt').src=gameBy(selected).art;
+ showList();
+ // Only skip the empty list on an actual card tap and known unfiltered zero rooms.
+ // Quick join, share links, unknown room data, and nonempty lists keep their original entry.
+ if(fromCard&&mobileCreate373()&&selected&&rows!==null&&(demo||bridge?.roomListFresh?.(selected))&&(selected!=='sgs'||sgOK)&&!rows.some(r=>r.game===selected))form('create');
+ if(!hall.open)hall.showModal();$('hallList').scrollTop=0;bridge?.refresh()
+}
+window.pwOpenSharedRoom128=share=>{
+ if(joinBusy117||!share||!keys.includes(share.game))return;openHall(share.game);shared128=share;$('findRoom').value=share.code;roomListSig115='';listRooms();
+};
+function form(mode,row=null){
+ if(joinBusy117)return;target=row;switchMode(mode);$('roomForm').reset();clearFormError374();$('roomFields374').scrollTop=0;const create=mode==='create';
+ $('gameLabel').hidden=!!selected||!!row;$('pickGame').value=selected||row?.game||keys[0];formCodeInput374();
+ $('numberLabel').hidden=mode!=='code';$('titleLabel').hidden=$('typeLabel').hidden=!create;
+ $('secretLabel').hidden=create;$('secretLabel').firstChild.textContent=mode==='code'?'私人房密碼（公開房留空）':'房間密碼';
+ $('hallTitle').textContent=create?(mobileCreate373()?'房間設定':'建立房間'):row?row.name||row.code:'輸入房號加入';
+ $('confirmRoom').textContent=create?'建立示範房間':'加入房間';
+ if(create&&!demo)$('confirmRoom').textContent=mobileCreate373()?'建立房間':'確認並進入房間';$('returnList').textContent=mobileCreate373()?'查看房間列表':'‹ 返回列表';configure7();
+ $('hallInfo').textContent=(demo?'離線示範 · ':'')+gameBy($('pickGame').value).name+(row?' · #'+row.code:'');
+ hall.scrollTop=0;
+ // On touch screens do not raise the keyboard before the player taps the actual field.
+ if(mobileCreate373())$('dismiss').focus({preventScroll:true});
+ else $(create?'newTitle':row?'secret':'numberRoom').focus();
+}
+function lockCreate371(state){
+ creating371=state;joinBusy117=true;
+ $('roomForm').hidden=true;$('creating371').hidden=false;
+ $('creatingText371').textContent=state==='recovering'?'正在確認建立結果…':'正在建立房間…';
+ $('hallTitle').textContent='建立房間處理中';
+ for(const id of ['confirmRoom','dismiss','returnList','addRoom','byNumber'])$(id).disabled=true;
+ $('returnList').hidden=true;$('dismiss').hidden=true;
+ info(state==='recovering'?'連線中斷或回應延遲，正在確認原房間；請勿重複建立。':'');
+}
+function finishCreate371(restore=true){
+ if(!creating371)return;
+ creating371='';joinBusy117=false;$('creating371').hidden=true;
+ for(const id of ['confirmRoom','dismiss','returnList','addRoom','byNumber'])$(id).disabled=false;
+ if(restore&&action==='create'){
+  $('roomForm').hidden=false;$('returnList').hidden=false;$('dismiss').hidden=false;
+  $('hallTitle').textContent=mobileCreate373()?'房間設定':'建立房間';
+ }
+}
+async function submitCreate371(key,name,priv,pw,options){
+ if(joinBusy117||!bridge)return;
+ lockCreate371('sending');
+ try{
+  const ok=await bridge.create(key,name,priv,priv?pw:'',options);
+  if(!creating371||action!=='create')return;
+  const state=bridge.entryStatus?.();
+  if(state==='pending'||state==='inRoom'||ok){lockCreate371('recovering');return}
+  if(!$('hallStatus').textContent)info('尚未建立房間，請確認連線或房間資料後再試。');
+  finishCreate371()
+ }catch(e){
+  if(!creating371||action!=='create')return;
+  if(bridge.entryStatus?.()==='pending'){lockCreate371('recovering');return}
+  info(e?.message||'建立房間未完成，請稍後再試。');finishCreate371()
+ }
+}
+async function request(key,code,password,name,guard117){
+ if(demo){chime('join');switchMode('');showList();info('示範操作 · 已選擇「'+(name||code)+'」，未連線至遊戲伺服器。');return}
+ if(joinBusy117||!bridge)return;
+ if(guard117){
+  const current=rows?.find(r=>r.game===key&&String(r.code)===String(code));
+  if(!current||key==='sgs'&&!sgOK||guard117.roomId117&&current.roomId117!==guard117.roomId117||!(guard117.joinMode117==='seat'?canSit(current):canSpectate117(current))){
+   info('房間狀態已變更，請返回列表重新選擇。');bridge.refresh();return
+  }
+ }
+ joinBusy117=true;const mode=action;
+ for(const id of ['confirmRoom','dismiss','returnList','addRoom','byNumber'])$(id).disabled=true;
+ if(!action)listRooms();
+ info('正在加入房間…');
+ try{const ok=await bridge.join(key,code,password,guard117);if(!ok&&action===mode&&$('hallStatus').textContent==='正在加入房間…')info('尚未加入房間，請確認連線或稍後再試。')}
+ finally{joinBusy117=false;$('secret').value='';for(const id of ['confirmRoom','dismiss','returnList','addRoom','byNumber'])$(id).disabled=false;if(!action){listRooms();bridge.refresh()}}
+}
+keys.forEach(k=>$('pickGame').add(new Option(gameBy(k).name,k)));
+$('pickGame').onchange=()=>{clearFormError374();info();formCodeInput374();configure7();$('hallInfo').textContent=(demo?'離線示範 · ':'')+gameBy($('pickGame').value).name};
+$('kind').onchange=()=>{$('secretLabel').hidden=$('kind').value!=='private';if($('secretLabel').hidden){$('secret').value='';if($('secret').getAttribute('aria-invalid')==='true'){clearFormError374();info()}}};
+$('roomForm').addEventListener('input',e=>{if(e.target.getAttribute('aria-invalid')==='true'){clearFormError374();info()}});
+$('roomForm').addEventListener('keydown',e=>{
+ if(mobileCreate373()&&e.key==='Enter'&&e.target.tagName==='INPUT'&&!e.isComposing&&e.keyCode!==229){
+  e.preventDefault();e.target.blur()
+ }
+});
+$('roomForm').onsubmit=e=>{
+ e.preventDefault();if(joinBusy117)return;clearFormError374();const key=$('pickGame').value,pw=$('secret').value,code=$('numberRoom').value.trim(),priv=$('kind').value==='private';
+ if(action==='create'){
+ const existing=rows?.find(r=>r.host==='你');if(demo&&existing){waiting7(existing);return info('你已有房間，請先解散再建立新房。')}const name=$('newTitle').value.trim();if(!name)return formError374('newTitle','請填寫房間名稱。');if(priv&&!pw)return formError374('secret','請設定私人房密碼。');
+ const options={capacity:ranges7[key]?Number($('cap7').value):capacities[keys.indexOf(key)],mode:$('mode7').value,assignment:$('assign7').value};
+ if(!demo){if(!bridge)return info('尚未連線');if(bridge.roomListFresh&&!bridge.roomListFresh(key)){bridge.refresh();return info('正在確認最新房間資料，請同步後再建立。')}void submitCreate371(key,name,priv,pw,options);return}
+ let n=700000;while(rows.some(r=>r.code===String(n)))n++;const id=String(n);
+ rows.unshift({name,game:key,private:priv,code:id,host:'你',count:1,capacity:options.capacity,phase:'lobby',mode:options.mode,assignment:options.assignment,demoPassword:priv?pw:''});
+ side();waiting7(rows[0]);info('示範房間已建立 · #'+id+'，重新載入後清除。');return
+ }
+ if(action==='password'&&!pw)return formError374('secret','請輸入密碼。');
+ if(action==='code'&&!(key==='sgs'?/^[a-f0-9]{6}$/i:/^\d{6}$/).test(code))return formError374('numberRoom','請輸入正確的六位房號。');
+ if(demo){const r=rows.find(r=>r.game===key&&r.code===(target?.code||code));if(!r)return info('沒有這間示範房。');if(!canSit(r))return info('房間已滿或遊戲已開始。');if(r.private&&pw!==(r.demoPassword||'1234'))return info(r.demoPassword?'密碼不正確。':'示範私人房密碼為 1234。')}
+ request(key,target?.code||code,pw,target?.name,target?.guard117)
+};
+$('returnList').onclick=()=>{if(joinBusy117)return;clearFormError374();showList();if(own)info('房間仍保留，可從列表回到房間。')};$('byNumber').onclick=()=>form('code');$('addRoom').onclick=()=>form('create');
+$('reloadRooms').onclick=()=>{if(demo){listRooms();info('已重新整理示範房間。')}else bridge?.refresh()};
+$('dismiss').onclick=()=>{if(!joinBusy117)hall.close()};hall.onclose=()=>{$('secret').value='';target=null};
+hall.addEventListener('click',e=>{if(action==='waiting'||joinBusy117||e.target!==hall)return;const r=hall.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)hall.close()});
+$('findRoom').oninput=()=>{shared128=null;roomPage115=1;listRooms()};
+$('roomStatus117').onchange=()=>{status117=$('roomStatus117').value;roomPage115=1;listRooms()};
+$('roomSort117').onchange=()=>{sort117=$('roomSort117').value;roomPage115=1;listRooms()};
+$('roomGame115').onchange=()=>{shared128=null;selected=$('roomGame115').value;roomPage115=1;showList()};
+$('prevRooms115').onclick=()=>{roomPage115--;listRooms()};
+$('nextRooms115').onclick=()=>{roomPage115++;listRooms()};
+window.addEventListener('resize',()=>{if(hall.open&&!action)listRooms()});
+document.querySelectorAll('[data-scope]').forEach(b=>b.onclick=()=>{scope=b.dataset.scope;roomPage115=1;showList()});
+function side(){
+ const available=$('openRoomCount115'),total=$('totalRoomCount115');
+ const list=rows?.filter(r=>keys.includes(r.game));
+ const prefix=rows!==null&&!sgOK?'≥':'';
+ available.textContent=list?prefix+list.filter(r=>!r.private&&canSit(r)).length:'—';
+ total.textContent=list?prefix+list.length:'—';
+ syncRoomGames115();updateGameAvailability116();
+}
+side();if(demo)people7();$('quick').onclick=$('allrooms').onclick=()=>openHall();
+const connection112Bar=node('div','','pw112Status');connection112Bar.id='pw112LobbyStatus';connection112Bar.setAttribute('role','status');connection112Bar.hidden=true;connection112Bar.append(node('span'),node('button','立即同步'));document.querySelector('.left').append(connection112Bar);
+function paintConnection112(info){
+ if(creating371==='recovering'&&action==='create'&&bridge?.entryStatus?.()==='idle'){
+  finishCreate371();$('hallStatus').textContent='未找到本次建立的房間，可以重新嘗試。';
+ }
+ const waiting=action==='waiting'&&hall.open,el=waiting?$('pw112RoomStatus'):connection112Bar,other=waiting?connection112Bar:$('pw112RoomStatus');
+ other.hidden=true;if(!info)return;el.hidden=info.kind==='online';el.dataset.kind=info.kind;
+ const flag=$('hallConnection128'),offline=!['online','restored'].includes(info.kind),blocked=waiting&&offline;
+ const formGame=action==='create'||action==='code'||action==='password'?$('pickGame').value:selected;
+ const stale=!waiting&&!!formGame&&!demo&&bridge?.roomListFresh&&!bridge.roomListFresh(formGame);
+ const showFlag=waiting||hall.open&&(offline||stale||info.kind==='restored');
+ flag.hidden=!showFlag;
+ if(showFlag){const label=stale&&!offline?'正在確認遊戲房間資料':info.label;flag.dataset.kind=stale&&!offline?'sync':info.kind;if(flag.textContent!==label)flag.textContent=label}
+ 
+ const next=blocked?'blocked':'ready';if(hall.dataset.sync128!==next){hall.dataset.sync128=next;for(const button of hall.querySelectorAll('[data-room-live128]'))button.setAttribute('aria-disabled',String(blocked||button.disabled))}
+ 
+ const t=info.label+(info.detail?' · '+info.detail:'');if(el.querySelector('span').textContent!==t)el.querySelector('span').textContent=t;
+ const b=el.querySelector('button');b.hidden=info.kind==='restored';b.onclick=()=>bridge.refresh();
+}
+window.connectLobby=api=>{
+ let profileSig125='',sideSig125='';
+ function performance125(paused){document.body.classList.toggle('pw125-background',!!paused)}
+
+ bridge=api;$('health121').onclick=api.health;$('noticeCenterButton119').onclick=$('roomNotice119').onclick=openNotices119;document.addEventListener('pointerdown',()=>bridge.noticeUnlock?.(),{passive:true});$('roomInviteCenter114').onclick=()=>openInviteCenter114('out');$('roomFriends118').onclick=()=>openFriends118('friends');$('profile').onclick=api.profile;$('settings').onclick=api.settings;
+ document.querySelector('.left footer').textContent='V3.7.6';
+
+ return {performance125,noticeUpdate:noticeUpdate119,noticePrefs:noticePrefsUpdate119,closeNotices:()=>{$('noticeDialog119')?.close();window.pwBulletin122?.close()},friendsUpdate:friendsUpdate118,wantsRecent:()=>$('friendCenter118')?.open&&friend118.tab==='recent',recentChanged:recentChanged116,connection:paintConnection112,closeOptions:()=>{editor15.close();$('shareRoom128')?.close();$('dissolveDialog')?.close('cancel');$('pw123CopyDialog')?.close()},closeFriends:()=>{$('friendRemove118')?.close();$('friendCenter118')?.close()},room:liveRoom,chat:updateChat14,inbox:inbox7,home(){editor15.close();$('shareRoom128')?.close();$('dissolveDialog')?.close('cancel');window.pwBulletin122?.close();$('noticeDialog119')?.close();$('friendCenter118')?.close();$('friendRemove118')?.close();reset14('');openRoom12=null;if(action==='waiting'){hall.close();showList()}},update(list,ok,person,users){
+ rows=list;sgOK=ok;if(list!==null)lastRoomSync117=Date.now();people=users;
+ const sideNext=JSON.stringify([list,ok]);if(sideNext!==sideSig125){sideSig125=sideNext;side()}
+ if(hall.open&&!action)listRooms();
+ const card=document.querySelector('.profile'),face=users.find(u=>u.self)||{avatar:api.face()},profileNext=JSON.stringify([face.avatar,person]);
+ if(profileNext!==profileSig125||!card.firstChild){profileSig125=profileNext;card.replaceChildren(avatar7(face),node('b',person));card.onclick=api.profile}
+ people7();guests12();inbox7(api.invites?.()||[]);renderFriends118();
+ },error:msg=>{if(editor15.open)$('warning15').textContent=msg;else info(msg)},close:()=>{if(hall.open)chime('join');hall.close()}}
+};
+
+$('profile').onclick=()=>show('個人中心','訪客模式，尚未接入帳號服務。');$('settings').onclick=()=>show('設定選項','此原型先供版面確認，正式設定將於後續整合。');render();const sea=document.getElementById('ocean');for(let i=0;i<28;i++){let b=document.createElement('i');b.className='bubble';let n=5+(i*13%24);b.style.cssText=`left:${i*37%100}%;width:${n}px;height:${n}px;--dur:${12+i%13}s;--delay:-${i*3%25}s`;sea.append(b)}for(let i=0;i<9;i++){let f=document.createElementNS('http://www.w3.org/2000/svg','svg');f.setAttribute('class','fish');f.setAttribute('viewBox','0 0 100 45');f.style.cssText=`--y:${25+i*7}%;--size:${25+i%4*12}px;--dur:${25+i*4}s;--delay:-${i*7}s`;f.innerHTML='<path d="M5 22 Q35 -8 75 22 Q35 52 5 22 M73 22 L98 5 L98 39 Z" transform="translate(100 0) scale(-1 1)"/>';sea.append(f)}document.getElementById('motion').onclick=function(){let off=document.body.classList.toggle('motion-off');this.textContent=off?'❋　啟用海底動畫':'❋　暫停海底動畫';this.setAttribute('aria-pressed',String(off))};</script><style id="social114Css">
+.peopleTools114{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;margin-bottom:8px}
+.peopleTools114 #playerSearch114{grid-column:1/-1}
+.peopleTools114 input,.peopleTools114 select,#guestSearch114{min-width:0;width:100%;box-sizing:border-box;border:1px solid #47809a;border-radius:7px;background:#061e32;color:#e9f6ff;font-size:13px;padding:8px}
+.peopleTools114 button{padding:7px 5px;font-size:12px;white-space:normal}
+#invitePreference114[aria-pressed=true]{border-color:#8fbea8;color:#afe8c7}#invitePreference114[aria-pressed=false]{border-color:#bd9273;color:#ffd6a1}
+.people7{max-height:34vh;scrollbar-gutter:stable}.person7{flex-wrap:wrap;gap:7px}.person7 b{color:#f1e4c4;font-size:14px}.person7 small{font-size:12px;line-height:1.4}
+#inviteInbox .invitation114Open{margin:0 0 6px;width:100%;font-weight:700;padding:8px;color:#ffe4a0;border-color:#af9b69}
+.invitePreview114{margin:0 0 9px;font-size:12px;line-height:1.4;color:#ffe4a0;overflow-wrap:anywhere}
+#inviteCenter114{width:min(610px,90vw);max-width:90vw;max-height:84dvh;box-sizing:border-box;background:linear-gradient(145deg,#103c56,#081e31);border:1px solid #e9c975;border-radius:16px;padding:19px;color:#f5ead1;box-shadow:0 20px 60px #000b}
+#inviteCenter114::backdrop{background:#02111cb0;backdrop-filter:blur(3px)}
+.inviteHeader114,.inviteLine114{display:flex;justify-content:space-between;align-items:center;gap:10px}.inviteHeader114 h2{margin:0;color:#ffdb91;font-size:21px}
+.inviteHeader114 button{font-size:20px;min-width:38px;min-height:34px}
+.inviteTabs114{display:flex;gap:8px;margin:18px 0 8px}.inviteTabs114 button{flex:1;min-height:38px}.inviteTabs114 button[aria-pressed=true]{background:linear-gradient(#ffe9a9,#d49a32)!important;color:#172c3a!important;border-color:#ffe6a4!important;font-weight:700}
+#inviteList114{display:grid;gap:9px;max-height:49dvh;overflow:auto;scrollbar-gutter:stable}
+.inviteCard114{border:1px solid #3f7089;border-radius:10px;background:#09283e;padding:12px}.inviteCard114[data-status=pending]{border-color:#d7b76c}
+.inviteCard114 p{font-size:14px;margin:8px 0;color:#dceef5;overflow-wrap:anywhere}.inviteCard114 strong{overflow-wrap:anywhere}.inviteCard114 small{font-size:12px;color:#a9c7d8}
+.inviteTag114{font-size:12px;font-weight:700;flex:none;color:#b9d4e3}.inviteCard114[data-status=pending] .inviteTag114{color:#ffe094}.inviteCard114[data-status=joined] .inviteTag114{color:#99e5bd}
+.inviteButtons114{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}.inviteButtons114 button{min-width:90px;min-height:36px}.inviteButtons114 .gold{width:auto;margin:0}.inviteButtons114 button:disabled{opacity:.5}
+.inviteEmpty114{text-align:center;padding:32px 12px;color:#a5c8d9}#inviteStatus114{font-size:13px;color:#ffe4a5;min-height:0}
+#roomInviteCenter114{margin:0 20px 10px;padding:8px 14px;font-weight:700;border-color:#b49755}#guestSearch114{margin:8px 0}.contacts12{scrollbar-gutter:stable}
+</style>
+<style id="quickRooms115Css">
+#rooms{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:none!important;height:auto!important;overflow:visible!important;scrollbar-width:none!important;margin:8px 0 4px}
+.roomMini115{display:grid;gap:4px;padding:10px 4px;text-align:center;border:1px solid #48768b;border-radius:9px;background:#061f34}
+.roomMini115 strong{font-size:22px;line-height:1.15;color:#ffdc89;font-variant-numeric:tabular-nums}
+.roomMini115 small{color:#b5d7e5;font-size:12px;line-height:1.4}
+#allrooms{margin-top:10px;min-height:40px;font-weight:700}
+#hall:has(#chooseRoom:not([hidden])){width:min(820px,95vw);max-height:91dvh}
+.roomSelect115{display:flex;align-items:center;gap:12px;padding:14px 20px 4px}
+.roomSelect115 label{color:#f6d793;font-weight:700;font-size:14px;white-space:nowrap}
+#hall #roomGame115{flex:1;min-width:0;width:100%;font-size:15px;padding:10px 12px;background:#09273e}
+#hall .roomPages115{display:flex;align-items:center;justify-content:center;gap:15px;padding:7px 20px 14px;color:#bedaeb;font-size:13px}
+#hall .roomPages115 button{min-width:84px;padding:8px 12px}#hall .roomPages115 button:disabled{opacity:.42}
+#hall #hallList{max-height:48dvh;overflow:auto;scrollbar-gutter:stable}
+@media(max-width:560px){.roomSelect115{padding:12px 12px 2px;gap:8px}.roomSelect115 label{font-size:13px}#hall #roomGame115{font-size:14px}}
+</style><style id="presence1151Css">
+.presenceLegend115{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin:-3px 0 10px;color:#c6def0;font-size:12px}
+.presenceLegend115>span{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.presenceLamp115{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none;background:#35d994;box-shadow:0 0 7px #35d99485;border:1px solid #a4f4ca}
+.presenceLamp115[data-state=playing]{background:#ffd33f;box-shadow:0 0 7px #ffd33f90;border-color:#ffec99}
+.presenceLamp115[data-state=offline]{background:#f0515b;box-shadow:0 0 7px #f0515b70;border-color:#ffacb2}
+.presenceName115{display:flex!important;align-items:center;gap:6px;line-height:1.35}.presenceName115>span:last-child{min-width:0;overflow-wrap:anywhere}
+.person7[data-presence=offline] .face7{filter:saturate(.45);opacity:.75}
+.person7[data-presence=offline] small{color:#ffaaaa}
+.person7[data-presence=playing] small{color:#ffe293}
+</style><style id="library116Css">
+.gameAvailability116{display:inline-flex;align-items:center;justify-content:center;gap:5px;max-width:100%;color:#b6d1df;font-size:11px;font-weight:700;line-height:1.35;padding:2px 5px}
+.gameAvailability116[data-state=open]{color:#9cf0c6}.gameAvailability116[data-state=open]::before{content:'';height:6px;width:6px;background:#49da9d;border-radius:50%;flex:none}
+.gameAvailability116[data-state=unknown]{color:#d7c69c}
+.game .recentTime116{font-size:10px;color:#cddeeb}
+.game .star[aria-pressed=true]{color:#ffdc75;border-color:#e2bc63;background:#17314b}
+#filters .availableFilter116{display:flex;align-items:center;gap:5px;font-size:12px;color:#d8e8ef;white-space:nowrap;padding:5px 6px}
+#filters .availableFilter116 input{width:15px;min-width:0;height:15px;flex:none;padding:0;margin:0;accent-color:#d8b057}
+#filters .availableFilter116:has(input:disabled){opacity:.55}
+#filters #clearRecent116{font-size:12px;min-height:30px}#filters #clearRecent116[hidden]{display:none!important}
+#recentClear116{position:fixed;inset:0;margin:auto;width:min(420px,90vw);box-sizing:border-box;padding:22px;color:#e9f2f8;background:linear-gradient(145deg,#103a54,#081c30);border:1px solid #e2c17b;border-radius:15px;box-shadow:0 18px 60px #0009}
+#recentClear116::backdrop{background:#021323b0;backdrop-filter:blur(3px)}
+#recentClear116 h2{font-size:20px;color:#f7d68a;margin:0 0 12px}#recentClear116 p{font-size:14px;line-height:1.65}
+#recentClear116>div{display:flex;gap:9px;justify-content:flex-end;margin-top:18px}
+#recentClear116 button{min-width:90px;width:auto;margin:0}
+.games .empty button{display:block;margin:14px auto 0;border-color:#d6b66d;color:#ffe4a6}
+</style><style id="roomStatus117Css">
+.roomTools117{padding:2px 20px 7px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#hall .roomTools117 label{display:flex;align-items:center;gap:7px;color:#c8e1ed;font-size:13px}
+#hall .roomTools117 select{min-width:120px;padding:7px 9px;font-size:13px;background:#09273e;color:#f7e6c8}
+#roomSync117{margin-left:auto;font-size:12px;color:#9fddc1}
+#roomSync117[data-state=lost],#roomSync117[data-state=partial]{color:#ffd18f}
+#hall .seat117{display:grid;gap:2px;text-align:right;min-width:82px;flex:0 0 auto}
+#hall .seat117 b{margin:0;color:#aff6d9;font-size:14px}
+#hall .seat117 small{font-size:11px;color:#bfd4de;font-weight:400}
+#hall .rrow[data-room-state=full] .seat117 b{color:#ffb7a8}
+#hall .rrow[data-room-state=playing]{border-left-color:#eac66b}
+#hall .rrow[data-room-state=full]{border-left-color:#eb8984}
+#hall .rrow[data-room-state=end]{border-left-color:#7594ac}
+#hall .details7 .closed{color:#ffb7a8}
+#hall .details7 .playing{color:#ffe18e}
+#hall .details7 .waiting{color:#98ebc0}
+@media(max-width:560px){.roomTools117{padding:2px 12px 7px;gap:6px}#roomSync117{flex-basis:100%;margin:0}}
+</style><style id="friends118Css">
+#friendsButton118{width:100%;margin:0 0 8px;padding:8px 9px;color:#ffe7a5;border-color:#b49b64;font-weight:700}
+#friendsButton118[data-pending=true],#roomFriends118[data-pending=true]{background:linear-gradient(#ffe6a5,#c8973e);color:#16364d}
+#roomFriends118{margin:0 20px 10px 0;padding:8px 14px;font-weight:700;border-color:#b49b64}
+#friendCenter118,#friendRemove118{position:fixed;inset:0;margin:auto;box-sizing:border-box;background:linear-gradient(145deg,#103c56,#081e31);border:1px solid #e9c975;border-radius:16px;color:#f5ead1;box-shadow:0 20px 60px #000b}
+#friendCenter118{width:min(720px,94vw);max-width:94vw;max-height:88dvh;padding:19px}
+#friendRemove118{width:min(420px,90vw);padding:20px}
+#friendCenter118::backdrop,#friendRemove118::backdrop{background:#02111cb0;backdrop-filter:blur(3px)}
+#friendRemove118 h2{color:#ffdc91;margin:0 0 12px;font-size:20px}
+.friendTabs118{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:16px 0 10px}
+.friendTabs118 button{min-height:38px;padding:8px 5px;font-size:14px}
+.friendTabs118 button[aria-pressed=true]{background:linear-gradient(#ffe9a9,#d49a32);color:#172c3a;border-color:#ffe6a4;font-weight:700}
+.friendControls118{display:flex;gap:8px;align-items:center}
+.friendControls118 input{flex:1;width:100%;min-width:0;background:#061e32;border:1px solid #47809a;border-radius:8px;color:#eaf7ff;padding:10px;font-size:14px}
+.friendControls118 button{white-space:nowrap;padding:10px}
+#friendSync118{color:#a9e5c9;margin:10px 0 4px;font-size:12px}#friendSync118[data-offline=true]{color:#ffd18f}
+#friendNotice118{margin:6px 0;color:#ffdf99;font-size:14px}#friendNotice118:empty{display:none}
+#friendNote118{font-size:12px;line-height:1.5;margin:6px 0 10px;color:#c1d7e4}
+.friendList118{display:grid;gap:8px;max-height:48dvh;overflow:auto;scrollbar-gutter:stable}
+.friendCard118{background:#09283e;border:1px solid #3f7089;border-radius:10px;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.friendPerson118{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+.friendLabel118{min-width:0;overflow-wrap:anywhere;display:grid;gap:4px}.friendLabel118 strong{font-size:15px;color:#ffdf99}
+.friendLabel118 small{font-size:12px;color:#bcd9e7;line-height:1.4}
+.friendActions118{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:6px;max-width:52%}
+.friendActions118 button{font-size:13px;padding:8px 10px;min-height:34px;white-space:nowrap}
+.friendActions118 .gold{width:auto;margin:0;color:#182e3d}
+.friendRemoveButton118{color:#ffb6b0;border-color:#9c6867}
+.friendMark118{font-size:12px!important;white-space:nowrap;border-color:#aa9665!important;color:#ffe4a4!important}
+.presenceLamp115[data-state=unknown]{background:#9aacb8;border-color:#b9c9d4;box-shadow:none}
+@media(max-width:580px){.friendTabs118{grid-template-columns:repeat(2,minmax(0,1fr))}.friendCard118{flex-wrap:wrap}.friendActions118{max-width:100%;width:100%}.friendList118{max-height:40dvh}}
+</style><style id="notice119Css">
+#noticeCenterButton119{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;margin:0 0 10px;padding:9px 11px;color:#ffe6a2;border-color:#b49b64;font-weight:700}
+#noticeBadge119{min-width:22px;border-radius:12px;padding:2px 6px;background:#dc655d;color:#fff;font-variant-numeric:tabular-nums;font-size:12px;text-align:center}
+#noticeBadge119[hidden]{display:none!important}
+#noticeCenterButton119[data-pending=true],#roomNotice119[data-pending=true]{border-color:#f9d38a;box-shadow:0 0 0 1px #e4bc5e55}
+#roomNotice119{margin:0 20px 10px 0;padding:8px 14px;font-weight:700;border-color:#b49b64}
+#noticeDialog119{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(760px,94vw);max-width:94vw;max-height:89dvh;padding:20px;background:linear-gradient(145deg,#103c56,#081e31);border:1px solid #e9c975;border-radius:16px;color:#f5ead1;box-shadow:0 20px 60px #000b}
+#noticeDialog119::backdrop{background:#02111cb0;backdrop-filter:blur(3px)}
+.noticePreferences119{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:17px 0 12px}
+.noticePreferences119 button{display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;font-size:13px;padding:9px 4px;min-height:60px}
+.noticePreferences119 button strong{padding:4px 10px;border-radius:7px;border:1px solid #966d73;background:#412a39;color:#ffc2ba;font-size:14px}
+.noticePreferences119 button[aria-pressed=true] strong{border-color:#5aab84;background:#163e3b;color:#9cf0c4}
+.noticePreferences119 button[data-noticepref=dnd][aria-pressed=true] strong{border-color:#c79b4e;color:#ffe4a3;background:#4a3d23}
+.noticeTools119{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.noticeTabs119{display:flex;gap:5px}
+.noticeTools119 button,.noticeTools119 select{padding:9px 10px;font-size:13px;border-radius:8px}
+.noticeTools119 select{background:#09273e;color:#efdba7;border:1px solid #497a92;min-width:120px;flex:1}
+.noticeTabs119 button[aria-pressed=true]{background:linear-gradient(#ffe9a9,#d49a32);color:#172c3a;border-color:#ffe6a4;font-weight:700}
+#noticeSync119{font-size:12px;color:#b8d8e7;line-height:1.5;margin:10px 0}
+#noticeSync119[data-offline=true]{color:#ffcf91}
+#noticeResult119{color:#ffde99;font-size:13px;margin:8px 0}#noticeResult119:empty{display:none}
+.noticeList119{display:grid;gap:8px;max-height:49dvh;overflow:auto;scrollbar-gutter:stable}
+.noticeRow119{display:flex;align-items:center;gap:10px;border:1px solid #3f7089;border-radius:10px;background:#09283e;padding:11px}
+.noticeRow119[data-read=false]{border-left:3px solid #ffd579;background:#123b51}
+.noticeIcon119{height:34px;width:34px;border-radius:8px;flex:none;display:grid;place-items:center;color:#ffd98a;background:#08263d;border:1px solid #47768b;font-size:19px}
+.noticeRow119[data-kind=friend_online] .noticeIcon119{color:#54db9e}
+.noticeBody119{display:grid;gap:4px;flex:1;min-width:0;overflow-wrap:anywhere}
+.noticeBody119 strong{color:#ffdfa0;font-size:14px}.noticeText119{color:#eff5f8;font-size:14px;line-height:1.4}.noticeBody119 small{font-size:11px;color:#bdd2df}
+.noticeActions119{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.noticeActions119 button{font-size:12px;padding:7px 9px;min-height:32px;white-space:nowrap}
+.noticeActions119 .noticeView119{border-color:#caa763;color:#ffe4a0}
+@media(max-width:560px){.noticePreferences119{grid-template-columns:repeat(2,minmax(0,1fr))}.noticeRow119{flex-wrap:wrap}.noticeActions119{width:100%}.noticeList119{max-height:40dvh}}
+</style><style>.person7 .peerName120,.friendPerson118 .peerName120{max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:0!important;padding:0!important;background:none!important;color:#f3dca7!important;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;box-shadow:none!important;text-align:left}.peerName120:focus-visible{outline:2px solid #92d6f9;outline-offset:3px}</style><dialog id="bulletinDialog122" aria-labelledby="bulletinTitle122">
+  <header class="bulletinHeader122"><div><h2 id="bulletinTitle122">平台公告</h2><p>公告與版本更新紀錄</p></div><button type="button" id="bulletinClose122" aria-label="關閉平台公告" autofocus>×</button></header>
+  <div class="bulletinTabs122" role="group" aria-label="公告分類">
+    <button type="button" data-bulletin-tab="announcements" aria-pressed="true">平台公告</button>
+    <button type="button" data-bulletin-tab="releases" aria-pressed="false">版本紀錄</button>
+  </div>
+  <div id="bulletinControls122">
+    <div class="bulletinTools122"><input type="search" id="bulletinSearch122" placeholder="搜尋公告或版本…" aria-label="搜尋公告或版本"><select id="bulletinFilter122" aria-label="公告類型"><option value="all">全部公告</option><option value="unread">未讀公告</option><option value="important">重要提醒</option><option value="update">版本更新</option><option value="general">一般公告</option></select><button type="button" id="bulletinReadAll122">全部已讀</button></div>
+  </div>
+  <div id="bulletinList122" aria-label="公告與版本列表"></div>
+  <div id="bulletinDetail122" hidden></div>
+  <footer class="bulletinFooter122"><span id="bulletinSync122" role="status" aria-live="polite">正在同步…</span><button type="button" id="bulletinRefresh122">重新同步</button></footer>
+</dialog>
+<style id="bulletinCss122">
+#bulletinOpen122{display:flex;align-items:center;justify-content:space-between;gap:4px;padding-left:8px;padding-right:8px;font-size:14px;white-space:nowrap}.bulletinNavLabel122{white-space:nowrap;min-width:0}#bulletinOpen122 #bulletinBadge122{flex:none;padding:2px 5px}
+#bulletinBadge122,.bulletinUnread122{background:#bd8738;color:#fff6db;border-radius:20px;padding:2px 8px;font-size:12px;font-weight:700;white-space:nowrap}
+#bulletinBadge122[hidden]{display:none!important}
+#roomBulletin122{margin:0 12px 10px 0;padding:8px 14px;color:#ffdfa0;border-color:#af9b69;font-weight:700}
+#bulletinPreview122{width:100%;margin:0;text-align:left;display:grid;gap:6px;padding:9px 10px;border:1px solid #416782;background:#092f47}
+#bulletinPreviewTitle122{font-size:13px;color:#ffdfa0;line-height:1.45;overflow-wrap:anywhere}
+#bulletinPreviewText122{font-size:12px;color:#bcd9e8;line-height:1.45;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#bulletinDialog122{position:fixed;inset:0;margin:auto;width:min(730px,94vw);max-width:94vw;max-height:90dvh;padding:20px;box-sizing:border-box;background:linear-gradient(145deg,#123e59,#081d31 75%);border:1px solid #f0cb76;border-radius:17px;color:#f5ead1;box-shadow:0 20px 60px #000b}
+#bulletinDialog122::backdrop{background:#02111cc9;backdrop-filter:blur(4px)}
+#bulletinDialog122[open]{display:flex;flex-direction:column;gap:14px}
+#bulletinDialog122 [hidden]{display:none!important}
+.bulletinHeader122{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:0 0 12px;border-bottom:1px solid #3c6980}
+.bulletinHeader122 h2{font-size:23px;color:#ffdc91;margin:0 0 4px}.bulletinHeader122 p{color:#accdde;font-size:13px;margin:0}
+#bulletinClose122{min-width:36px;height:36px;padding:4px 9px;font-size:22px;border-radius:50%;margin:0}
+.bulletinTabs122,.bulletinTools122,.bulletinFooter122,.bulletinRow122{display:flex;gap:8px;align-items:center}
+.bulletinTabs122 button{flex:1;margin:0;min-height:40px;font-weight:700}
+.bulletinTabs122 button[aria-pressed=true]{background:linear-gradient(#ffecb0,#e2ae50)!important;border-color:#ffdf90!important;color:#1d3347!important}
+.bulletinTools122{flex-wrap:wrap}
+.bulletinTools122 input,.bulletinTools122 select{background:#061e32;border:1px solid #4d819b;border-radius:8px;color:#f4e7cb;padding:10px;min-height:38px;font:inherit;font-size:14px}
+.bulletinTools122 input{min-width:150px;flex:1}.bulletinTools122 select{min-width:120px}.bulletinTools122 button{padding:9px 12px;margin:0;min-height:38px;font-size:13px}
+#bulletinList122,#bulletinDetail122{display:grid;align-content:start;gap:9px;min-height:100px;overflow:auto;max-height:55dvh;scrollbar-gutter:stable;overscroll-behavior:contain;padding:0 3px 3px 0}
+.bulletinCard122{display:grid;gap:7px;width:100%;text-align:left;padding:13px 14px;border:1px solid #3d6d86;background:#0b2b40;border-radius:10px;margin:0;white-space:normal}
+.bulletinCard122[data-unread=true]{border-left:4px solid #edc56b;background:#123b51}
+.bulletinRow122{justify-content:space-between}.bulletinMeta122{font-size:12px;color:#c7d7df}.bulletinTitle122{font-size:16px;color:#ffe0a2;line-height:1.4;overflow-wrap:anywhere}.bulletinSummary122{font-size:14px;line-height:1.5;color:#d8e9f0;overflow-wrap:anywhere}
+.bulletinRelease122{border:1px solid #3e6a83;background:#09293f;border-radius:10px;padding:13px 15px}
+.bulletinReleaseSummary122{cursor:pointer;line-height:1.6;color:#dce8ee;font-size:14px;overflow-wrap:anywhere}
+.bulletinVersion122{display:inline-block;color:#ffdb91;margin:0 12px 0 4px;font-size:14px}
+.bulletinRelease122 ul{margin:10px 0 2px;padding-left:25px;color:#dce9ee;font-size:14px;line-height:1.65}.bulletinRelease122 li+li{margin-top:4px}
+.bulletinBack122{justify-self:start;margin:0 0 6px;padding:8px 12px}.bulletinDetailTitle122{font-size:20px;color:#ffdf99;margin:0}
+#bulletinDetail122 p{margin:0 0 4px;color:#dfedf3;line-height:1.7;font-size:15px;overflow-wrap:anywhere}
+.bulletinEmpty122{padding:25px 12px;text-align:center;color:#a9c7da}
+.bulletinFooter122{padding-top:12px;border-top:1px solid #3c6980;justify-content:space-between;font-size:13px;color:#adc9d8}
+#bulletinSync122[data-offline=true]{color:#ffd28f}#bulletinRefresh122{margin:0;padding:9px 13px;white-space:nowrap}
+#bulletinDialog122 :focus-visible{outline:2px solid #9fdbff;outline-offset:2px}
+@media(max-width:600px){#bulletinDialog122{padding:14px;gap:10px}.bulletinTools122 input{flex-basis:100%}.bulletinTools122 select{flex:1}.bulletinHeader122 h2{font-size:20px}.bulletinReleaseSummary122{font-size:13px}#bulletinList122,#bulletinDetail122{max-height:47dvh}}
+</style>
+<script src="/bulletin122.js?v=3.7.6"></script>
+<style id="performance125">body.pw125-background #ocean,body.pw125-background #ocean *{animation-play-state:paused!important}</style>
+<link rel="stylesheet" href="/mobile126.css?v=3.7.6"><script src="/mobile126.js?v=3.7.6"></script>
+<link rel="stylesheet" href="/mobile127.css?v=3.7.6"><script src="/mobile127.js?v=3.7.6"></script>
+<link rel="stylesheet" href="/sync128.css?v=3.7.6"><script src="/sync128.js?v=3.7.6"></script>
+</body></html>

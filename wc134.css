@@ -1,0 +1,64 @@
+/* Embedded mobile presentation. Existing standalone and desktop controls remain in place. */
+body.wcEmbedded.wc134{display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;gap:4px;height:100dvh!important;min-height:0!important;max-height:100dvh!important;margin:0!important;padding:4px!important;overflow:hidden!important;overscroll-behavior:none;background:#111925}
+body.wcEmbedded.wc134> #wc134Network,body.wcEmbedded.wc134>footer,body.wcEmbedded.wc134>#curtain,body.wcEmbedded.wc134> a{display:none!important}
+body.wcEmbedded.wc134 #wc134Summary{grid-row:1;grid-column:1;align-self:start;padding:5px 7px;border:1px solid #566a81;border-radius:7px;background:#182c3a;color:#f6e5bd;font-size:13px;line-height:1.25;font-weight:650;overflow-wrap:anywhere}
+body.wcEmbedded.wc134 #wc134Summary.wc134Active{border-color:#74dc9c;background:#153c35;color:#dfffe5}
+body.wcEmbedded.wc134>header{grid-row:2;grid-column:1;display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:3px!important;min-height:40px;padding:0!important;min-width:0;overflow:hidden}
+body.wcEmbedded.wc134>header #gameInfo,body.wcEmbedded.wc134>header #full,body.wcEmbedded.wc134>header>input{display:none!important}
+body.wcEmbedded.wc134>header button{flex:1 1 auto;min-height:40px;font-size:13px!important;padding:4px 5px!important;margin:0;white-space:nowrap;border-color:#698290}
+body.wcEmbedded.wc134>header button:is(#minus,#plus){font-size:20px!important;min-width:40px;flex:0 0 40px}
+body.wcEmbedded.wc134>#view{grid-row:3;grid-column:1;height:100%!important;min-height:0!important;max-height:100%!important;width:100%!important;min-width:0;overflow:hidden!important;border:1px solid #53687e;border-radius:8px;touch-action:none}
+body.wcEmbedded.wc134 #map{touch-action:none}
+body.wcEmbedded.wc134 #nodes .legal{stroke:#52ff9b!important;stroke-width:3.4;fill:#50ff9a77!important}
+body.wcEmbedded.wc134 #wc134Dock{grid-row:4;grid-column:1;min-height:0;max-height:100%;min-width:0;padding:4px;overflow:auto;background:#172b3b;border:1px solid #526d82;border-radius:8px}
+body.wcEmbedded.wc134 #wc134Actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px}
+body.wcEmbedded.wc134 #wc134Actions>button,body.wcEmbedded.wc134 #wc134Actions select{min-height:44px;font-size:14px!important;flex:1 1 auto;margin:0;padding:4px 6px!important;border:1px solid #6b889d;color:#f5f4e7;background:#243f54}
+body.wcEmbedded.wc134 #wc134Actions>button.active{background:#b58c4d!important;border-color:#f5d897!important;color:#172231!important}
+body.wcEmbedded.wc134 #wc134Actions>button:disabled{opacity:.45;cursor:default}
+body.wcEmbedded.wc134 #wc134Actions>button[hidden],body.wcEmbedded.wc134 #wc134Actions label[hidden]{display:none!important}
+body.wcEmbedded.wc134 #wc134Actions label{display:flex;align-items:center;gap:4px;font-size:12px;min-width:0}
+body.wcEmbedded.wc134 #wc134Actions select{max-width:150px}
+body.wcEmbedded.wc134 #wc134Choose{background:linear-gradient(#e9d39c,#ac8350)!important;color:#172331!important;font-weight:750}
+body.wcEmbedded.wc134 #wc134Notice{color:#ffd6a0;font-size:12px;line-height:1.2;padding:2px 3px 4px}
+body.wcEmbedded.wc134 #wc134Role{display:none}
+body.wcEmbedded.wc134[data-wc134-tab=role]{grid-template-rows:minmax(0,1fr)}
+body.wcEmbedded.wc134[data-wc134-tab=role] :is(#wc134Summary,header,#view,#wc134Dock){display:none!important}
+body.wcEmbedded.wc134[data-wc134-tab=role] #wc134Role{display:block!important;grid-row:1;grid-column:1;min-height:0;overflow:auto;padding:14px 12px;background:linear-gradient(135deg,#1e3546,#111b2b);border:1px solid #6c7d92;border-radius:9px;color:#e6edf5;line-height:1.5;overflow-wrap:anywhere}
+body.wcEmbedded.wc134 #wc134Role h2{margin:0 0 10px;font-size:21px;color:#f1d5a1}
+body.wcEmbedded.wc134 #wc134Role h3{display:block!important;font-size:16px;color:#f1d5a1;margin:10px 0}
+body.wcEmbedded.wc134 #wc134Role p{white-space:pre-line;font-size:15px;line-height:1.5;margin:4px 0;padding:8px;background:#132536;border:1px solid #425b70;border-radius:7px}
+body.wcEmbedded.wc134 #wc134Role small{display:block;font-size:11px;color:#91aabd;line-height:1.4;margin-top:14px}
+#wc134Dialog{width:min(380px,94vw);max-height:94dvh;overflow:auto;padding:12px;border:1px solid #cdb37d;background:linear-gradient(#243c50,#142335);color:#eef5ff;border-radius:12px;box-shadow:0 14px 36px #0009}
+#wc134Dialog::backdrop{background:#061120cf;backdrop-filter:blur(2px)}
+#wc134Dialog h2{font-size:20px;margin:0 0 8px;color:#f9dfac}
+#wc134Dialog p{font-size:14px;line-height:1.4;margin:0 0 8px;overflow-wrap:anywhere}
+#wc134Dialog input{width:100%;min-height:40px;font-size:16px;color:#fff;background:#142434;border:1px solid #8196a8;border-radius:6px;padding:5px 8px}
+#wc134Choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;max-height:43dvh;overflow:auto;overscroll-behavior:contain;margin:8px 0}
+#wc134Choices button,#wc134DialogActions button{min-height:44px;font-size:15px;padding:6px!important;background:#284559;color:#fff;border:1px solid #7893a5;border-radius:7px}
+#wc134DialogActions{display:flex;gap:7px;margin-top:8px}
+#wc134DialogActions button{flex:1}
+#wc134Confirm{background:linear-gradient(#e8d29e,#b18a4e)!important;color:#172330!important;font-weight:bold}
+#wc134Dialog [hidden]{display:none!important}
+@media(max-height:290px) and (min-width:400px){
+ body.wcEmbedded.wc134{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ body.wcEmbedded.wc134>#view{grid-column:1;grid-row:1/3}
+ body.wcEmbedded.wc134>#wc134Summary{grid-column:2;grid-row:1}
+ body.wcEmbedded.wc134>header{grid-column:2;grid-row:2;align-self:start}
+ body.wcEmbedded.wc134>#wc134Dock{grid-column:2;grid-row:2;align-self:stretch;margin-top:44px;overflow:auto}
+ body.wcEmbedded.wc134 #wc134Actions{gap:3px}
+ body.wcEmbedded.wc134 #wc134Actions>button,body.wcEmbedded.wc134 #wc134Actions select{min-height:40px;font-size:13px!important}
+ body.wcEmbedded.wc134[data-wc134-tab=role]{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+ #wc134Dialog{padding:8px}
+ #wc134Dialog h2{font-size:17px;margin-bottom:4px}
+ #wc134Choices{max-height:28dvh;margin:4px 0;grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+/* Short landscape: toolbar above the map, full-height action dock at right. */
+@media(max-height:290px) and (min-width:400px){
+ body.wcEmbedded.wc134{grid-template-rows:auto minmax(0,1fr)}
+ body.wcEmbedded.wc134>header{grid-column:1;grid-row:1;align-self:stretch}
+ body.wcEmbedded.wc134>#view{grid-column:1;grid-row:2}
+ body.wcEmbedded.wc134>#wc134Summary{grid-column:2;grid-row:1;align-self:stretch}
+ body.wcEmbedded.wc134>#wc134Dock{grid-column:2;grid-row:2;margin-top:0}
+ body.wcEmbedded.wc134 #wc134Actions>button{min-height:40px;flex:1 1 auto}
+ body.wcEmbedded.wc134 #wc134Actions select{min-height:40px;font-size:13px!important;max-width:126px}
+}

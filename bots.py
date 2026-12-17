@@ -7,8 +7,13 @@ def manage(r,a,d,host,now):
  if level not in LEVELS:raise ValueError('無效難度')
  count=int(d.get('count',1))
  if not 0<=count<=12:raise ValueError('無效數量')
- limit=10 if r['game']=='avalon' else 12
- if a=='bot_fill':count=max(0,(2 if r['game']=='soup' else 5)-len(r['players']))
+ limit=r.get('capacity',10 if r['game']=='avalon' else 12)
+ if a=='bot_add' and d.get('fillTo') in ('capacity','minimum'):
+  goal=limit if d['fillTo']=='capacity' else {'soup':2,'undercover':3,'avalon':5}[r['game']]
+  if d['fillTo']=='minimum' and r['game']=='undercover':
+   o=r.get('_prefs15',{});goal=2*(o.get('undercover',1)+int(o.get('white',False)))+1
+  count=max(0,goal-len(r['players']))
+ if a=='bot_fill':count=max(0,min(limit,2 if r['game']=='soup' else 5)-len(r['players']))
  if len(r['players'])+count>limit:raise ValueError('房間已滿')
  for _ in range(count):
   names={p['name'] for p in r['players']};i=next(i for i in range(1,30) if f'電腦玩家 {i}' not in names)

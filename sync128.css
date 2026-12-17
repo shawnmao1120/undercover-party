@@ -1,0 +1,22 @@
+/* Shared synchronization status and public room link dialog. */
+#hall[data-sync128=blocked] button[data-room-live128]:not(:disabled){opacity:.48;cursor:not-allowed;filter:saturate(.45)}
+#hall[data-sync128=blocked] button[data-room-live128]:focus-visible{outline:2px solid #b3c3cf}
+#hall #hallConnection128{display:inline-flex;align-items:center;gap:5px;font-size:12px;line-height:1.3;color:#a4f0cd;margin-top:3px;font-weight:650}
+#hall #hallConnection128[hidden]{display:none!important}
+#hall #hallConnection128::before{content:'';width:8px;height:8px;border-radius:50%;background:#4ad49b;flex:none}
+#hall #hallConnection128[data-kind=sync],#hall #hallConnection128[data-kind=retry]{color:#ffe39b}
+#hall #hallConnection128[data-kind=sync]::before,#hall #hallConnection128[data-kind=retry]::before{background:#efb94f}
+#hall #hallConnection128[data-kind=offline]{color:#ffc2bc}
+#hall #hallConnection128[data-kind=offline]::before{background:#e77476}
+#shareRoom128 label{display:block;color:#cce4ef;font-size:14px;margin:0 0 6px}
+#shareRoom128 input{font-size:16px;letter-spacing:0;text-align:left;color:#dfedf8;margin:0 0 8px}
+#shareRoom128 #shareRoomStatus128{min-height:1.4em;margin:0;color:#aadfcb;overflow-wrap:anywhere}
+#shareRoom128 button{min-height:44px;white-space:normal}
+@media (max-width:820px), (max-width:1000px) and (max-height:540px) and (pointer:coarse){
+ #hall.mobileRoom127 .top>div{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 8px}
+ #hall.mobileRoom127 #hallTitle{flex-basis:100%}
+ #hall.mobileRoom127 #hallConnection128{font-size:11px;margin:0}
+ #shareRoom128{padding:15px}
+ #shareRoom128 .pwRoomActions123{flex-wrap:wrap}
+ #shareRoom128 .pwRoomActions123 button{flex:1 1 80px}
+}

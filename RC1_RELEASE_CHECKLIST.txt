@@ -1,0 +1,63 @@
+PARTY WORLD V3.7.0｜RC1.4 歷史驗收文件
+
+這是以前候選版的驗收流程。正式發布請使用 RELEASE_CHECKLIST.txt。
+
+PARTY WORLD V3.7.0 RC1.4｜發布候選版驗收與回復流程
+==================================================
+
+RC1.4 不新增玩法或手機特效模式。手機驗收時，確認錦囊發動固定中央、武將個人效果仍定位到對應武將，並檢查中央文字可讀性、連續錦囊、手牌歸零及橫向畫面。先在 party-world-beta 測試專案部署。
+本 ZIP 是相對既有完整 PARTY WORLD 專案的累積更新，不是完整初次安裝套件。
+不要直接覆蓋正式服，直到實際 Beta 驗收完成且正式服備份已確認。
+
+一、更新前備份兩種資料庫
+- career.sqlite3：戰績、玩家檔案、好友及相關功能（依安裝版本）。
+- ranked.sqlite3：排位帳號與積分。
+- 伺服器若使用環境變數 PARTY_CAREER_DB 或 RANK_DB，使用既有設定的位置；勿在不了解實際路徑時切換到新空白 DB。
+- 備份檔案是私人資料；不放進 GitHub repository、ZIP 更新包或公開目錄。若服務未設定持久儲存，先確認實際資料保留與可取得備份的方式。
+
+在既有完整專案根目錄（並且是你要備份的資料所在執行環境）：
+  python storage121.py status
+  python storage121.py --database ranked status
+  python storage121.py backup /path/to/private/career-before-rc1.sqlite3
+  python storage121.py --database ranked backup /path/to/private/ranked-before-rc1.sqlite3
+  python storage121.py verify /path/to/private/career-before-rc1.sqlite3
+  python storage121.py verify /path/to/private/ranked-before-rc1.sqlite3
+以上目的路徑請替換為自己的私有位置。備份不會覆蓋已有檔案。
+舊版若未有新版 storage121.py，可單獨使用本包工具在相同資料所在環境備份。
+若從未開啟排位，ranked DB 可能尚未建立；可記錄為未使用，而不是假設帳號遺失。
+僅下載 GitHub ZIP 不等於備份 Render 正在使用的資料庫。
+
+二、RC1 更新方式
+- 解壓，保持 sgs/ 子資料夾結構。覆蓋既有 Beta 專案相同路徑。
+- 不刪除原有圖片、音效、題庫、地圖、原有程式資源或部署設定。
+- 不改變正式服網址、服務類型、啟動指令或環境變數。
+- 可於本機或有 shell 的環境，用下列指令檢查：
+  python release_check.py --smoke
+  python release_check.py --stability
+  python release_check.py --stability --soak-seconds 60
+  --soak-seconds 10 至 600 秒，在隔離測試伺服器執行實際定時更新及多房間並行輪詢。這是有限時間驗收，不代表長期營運負載保證。
+  --stability 包含 --smoke 並額外隔離慢連線與回應中斷、14 款實際開局及並行狀態讀取；不會修改正式資料。
+  若既有服務預期兩個資料庫均已存在，可加 --require-existing-db。
+  --smoke 在本機 loopback 運行獨立測試服務與暫存 DB；不會連線 Render、不會修改正式資料。
+  資料庫若不存在，預設警告，並非代表已備份；如本應存在，先停止更新並查明。
+- 實際部署前維持原使用的 Python 與 Node.js 環境設定（本地測試 Python >= 3.11、Node.js >= 18）。
+- 既有啟動指令仍為 python server.py（沿用目前服務設定），HTTP 健康檢查路徑 /healthz。
+- 重新開啟大廳，左下角或手機「更多」應標示 V3.7.0 RC1.4。
+
+三、正式版放行前（須在實際站執行，而非僅本機模擬）
+以下只要任一核心項目失敗，就維持 Beta 測試服、先修復再驗收。RC1.4 不會自動發布正式服。
+[ ] Render 部署成功，健康檢查有回應且版本正確；兩個 Node 引擎能進入遊戲。
+[ ] 電腦與 iPhone 使用不同玩家：公開/私人房建立、加入、F5、準備、開始、解散。
+[ ] 三國殺至少一場完整對局：選將放大與確認、圓桌距離、動畫不遮字、技能與結算；4/5/8 人及手牌變零、陣亡動畫應跟隨對應武將。
+[ ] 矮人礦坑：裝備損壞提示、地圖縮放、玩家/紀錄分頁。
+[ ] 其他 12 款均建立房間、開始、操作、返回房間；優先真人連線。
+[ ] 確認既有戰績與隱私設定；排位功能目前停止開放，確認其資料庫保留即可，不在網站重新開放排位。
+[ ] 手機直向/橫向、切到背景/回前景、重新連線；另有 Android 裝置時也測。
+[ ] 對仍在遊玩的玩家公告維護，等待房間清空，再部署正式服。
+[ ] 記下正式服上一個可用 Git commit、原啟動指令、環境變數與兩個 DB 備份位置。
+
+四、回復與限制
+- RC1 只是候選版；本機測試不等於實際 Render 服務驗收。
+- 遊戲進行狀態主要在記憶體中；重啟可能清除正在進行的房間。
+- 發現重大問題時，先停止新正式部署、保留伺服器日誌，回到上一個已知可用版本並檢查資料相容性。
+- 不自動回灌舊 DB。恢復備份前先停止寫入、保存最新資料，確認要恢復的時間點；否則可能覆蓋新版期間新增的紀錄。

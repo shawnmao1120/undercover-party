@@ -1,4 +1,4 @@
-import random,time
+import random,time,uuid,career
 BANK=[
 ('生活','簡單','他每天按電梯到七樓，再走到十樓；下雨天卻直接到十樓。','他身高不夠，平常只能按到七樓，下雨時用雨傘按十樓。'),
 ('邏輯','簡單','兩個人下棋，各贏三局，沒有和局。','他們並不是互相下棋。'),
@@ -13,15 +13,27 @@ BANK=[
 ('恐怖','困難','每晚門外都有腳步聲，打開門卻沒有任何人。','隔壁的錄音設備定時播放腳步聲作為音效測試。'),
 ('邏輯','普通','他把一張紙剪成兩半，卻得到三張紙。','原本是兩張重疊的紙，只剪開其中一張。'),
 ]
-def finish(r,msg):
+def save_career(r):
+ s=r.get('soup')
+ if not s or not s.get('_result') or s.get('_saved'):return
+ try:
+  roster=s['_roster']
+  career.record('soup',roster,[s['_result']]*len(roster),match=s['_match'],roles=[q['role'] for q in roster])
+  s['_saved']=True
+ except Exception as exc:print('[SOUP career]',type(exc).__name__,flush=True)
+def finish(r,msg,solved=False):
+ if r['phase']!='soup':return
+ s=r['soup'];s['_result']='solved' if solved else 'unsolved'
  r.update(phase='end',message=msg,deadline=0)
+ save_career(r)
 def update(r,now):
  if r['phase']=='soup' and now>=r['deadline']:finish(r,'時間到，公開答案')
+ if r['phase']=='end':save_career(r)
 def act(r,p,a,d,host):
  update(r,time.time()); s=r.get('soup'); pid=p['id']
  if a=='start':
   if not host or r['phase'] not in ('lobby','end') or len(r['players'])<2:raise ValueError('至少兩人，僅房主可開始')
-  ids=[q['id'] for q in r['players']]; mode=d.get('mode'); prev=s.get('master') if s else None
+  ids=[q['id'] for q in r['players']]; mode=d.get('mode'); prev=s.get('master') if s else r.get('_lastSoup15')
   master=random.choice(ids) if mode=='random' else ids[(ids.index(prev)+1)%len(ids)] if mode=='rotate' and prev in ids else d.get('master',ids[0]);
   if master not in ids:raise ValueError('主持人無效')
   question=str(d.get('question','')).strip()[:500]; answer=str(d.get('answer','')).strip()[:1500]
@@ -31,7 +43,7 @@ def act(r,p,a,d,host):
    pool=[x for x in BANK if d.get('category','全部') in ('全部',x[0]) and d.get('difficulty','全部') in ('全部',x[1]) and x[2] not in r['used']]
    if not pool:raise ValueError('此分類題庫已用完，請切換分類或新建房間')
    _,_,question,answer=random.choice(pool);r['used'].append(question)
-  s=dict(master=master,question=question,answer=answer,log=[]);r.update(soup=s,phase='soup',message='推理開始',deadline=time.time()+max(60,min(3600,int(d.get('seconds',600)))))
+  s=dict(master=master,question=question,answer=answer,log=[],_match=uuid.uuid4().hex,_roster=[dict(visitor=q.get('visitor'),bot=q.get('bot',False),spectator=q.get('spectator',False),role='host' if q['id']==master else 'solver') for q in r['players']]);r.update(soup=s,phase='soup',message='推理開始',deadline=time.time()+max(60,min(3600,int(d.get('seconds',600)))))
  elif a.startswith('soup_'):
   if r['phase']!='soup' or not s:raise ValueError('本局尚未開始或已結束')
   if a=='soup_ask':
@@ -49,7 +61,7 @@ def act(r,p,a,d,host):
     t=str(d.get('text','')).strip()[:300]
     if not t or len(s['log'])>=200:raise ValueError('提示空白或紀錄已滿')
     s['log'].append(dict(name='主持人提示',text=t,reply='提示'))
-   elif a=='soup_finish':finish(r,'推理成功！' if d.get('solved') else '主持人公開答案')
+   elif a=='soup_finish':finish(r,'推理成功！' if d.get('solved') is True else '主持人公開答案',d.get('solved') is True)
  out=dict(game='soup',phase=r['phase'],name=r['name'],message=r['message'],deadline=r['deadline'],host=host,me=pid,players=[dict(id=q['id'],name=q['name'],avatar=q['avatar'],online=time.time()-q['seen']<12,bot=q.get('bot',False),wins=q['wins'],games=q['games']) for q in r['players']])
  if s:out['soup']={k:v for k,v in s.items() if not k.startswith('_') and (k!='answer' or pid==s['master'] or r['phase']=='end')}
  return out

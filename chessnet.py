@@ -151,7 +151,15 @@ def act(r,p,a,d,host):
  tick(r,time.time())
  seat=r['players'].index(p);c=1 if seat==0 else -1
  if r.get('ranked') and a=='ch_request' and d.get('type')=='undo':raise ValueError('排位禁止悔棋')
- if a=='ch_ready':
+ opts=r.setdefault('boardOptions',dict(minutes=10,size=9))
+ if a=='ch_settings':
+  if not host or r['phase']!='lobby' or r.get('ranked'):raise ValueError('僅等待中的房主可設定')
+  minutes=d.get('minutes',opts['minutes']);size=d.get('size',opts['size'])
+  if type(minutes)!=int or minutes not in (0,3,5,10,15,30) or type(size)!=int or size not in (9,13,19):raise ValueError('請確認棋盤大小和對局時間')
+  if (minutes,size)!=(opts['minutes'],opts['size']):
+   opts.update(minutes=minutes,size=size)
+   for q in r['players']:q['ready']=False
+ elif a=='ch_ready':
   if seat>=2 or r['phase']=='playing':raise ValueError('不能準備')
   p['ready']=not p.get('ready',False)
  elif a=='ch_swap':
@@ -163,7 +171,9 @@ def act(r,p,a,d,host):
   if not all(q.get('ready') for q in r['players'][:2]):raise ValueError('雙方須準備')
   r.setdefault('ch_host',p['id'])
   if r.get('swap'):r['players'][0],r['players'][1]=r['players'][1],r['players'][0];r['swap']=False
-  start(r,d)
+  start(r,{**opts,**d})
+  opts['minutes']=r['minutes']
+  if r['game']=='go':opts['size']=r['w']
   for q in r['players']:q['ready']=False
   host=p['id']==r['ch_host']
  elif a in ('ch_move','ch_resign','ch_request','ch_reply'):
@@ -184,4 +194,4 @@ def act(r,p,a,d,host):
      z=r['history'].pop();r.update(board=z['b'],turn=z['t'],passes=z['passes'],lastmove=z['last'])
    r['request']=None
   r['rev']+=1
- return {k:r[k] for k in ('game','name','phase','board','w','h','turn','history','passes','result','lastmove','request','rev','clock','minutes','ranked','rankResult') if k in r}|{'me':p['id'],'host':host,'swap':r.get('swap',False),'players':[{'id':q['id'],'name':q['name'],'ready':q.get('ready',False),'wins':q['wins'],'games':q['games'],'online':time.time()-q['seen']<12,'reconnect':max(0,60-int(time.time()-q['seen']))} for q in r['players']]}
+ return {k:r[k] for k in ('game','name','phase','board','w','h','turn','history','passes','result','lastmove','request','rev','clock','minutes','ranked','rankResult') if k in r}|{'me':p['id'],'host':host,'hostId':r.get('ch_host',r['players'][0]['id']),'boardOptions':opts,'swap':r.get('swap',False),'players':[{'id':q['id'],'name':q['name'],'ready':q.get('ready',False),'wins':q['wins'],'games':q['games'],'online':time.time()-q['seen']<12,'reconnect':max(0,60-int(time.time()-q['seen']))} for q in r['players']]}

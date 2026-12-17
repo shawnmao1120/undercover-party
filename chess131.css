@@ -1,0 +1,81 @@
+/* Online chess-family mobile layout, separate from the existing desktop board. */
+body.pw129.chess131 #chessHall:not([hidden]){position:relative!important;flex:1 1 0!important;height:0!important;min-height:0!important;overflow:hidden!important;gap:4px!important}
+body.pw129.chess131 #chessHall .chessLayout{display:flex!important;position:relative;flex:1 1 0!important;min-height:0!important;height:0!important;min-width:0!important;gap:0!important;align-items:stretch!important;justify-content:stretch!important}
+body.pw129.chess131 #chessHall #chStatus{font-size:14px!important;line-height:1.25!important;margin:2px 0!important}
+body.pw129.chess131 #chessHall[data-turn131=self] #chStatus{color:#b5f4c7}
+body.pw129.chess131 #chessHall #chNetPanel{display:none!important}
+body.pw129.chess131 #chessHall[data-request131=true] #chNetPanel{display:flex!important;gap:4px;align-items:center;justify-content:center;max-height:110px;overflow:auto}
+body.pw129.chess131 #chessHall #chNetPanel .chRequestNotice{font-size:13px;padding:3px 7px;margin:0;border-radius:6px}
+body.pw129.chess131 #chessHall[data-request131=true] #chNetPanel button{min-height:44px;padding:4px 10px;margin:0}
+body.pw129.chess131 #ch131Stage{display:grid;grid-template-rows:minmax(0,1fr) auto auto;grid-template-areas:"board" "controls" "dock";min-width:0;min-height:0;height:100%;width:100%;gap:5px}
+body.pw129.chess131 #ch131Scroll{grid-area:board;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y pinch-zoom;border:1px solid #537789;border-radius:9px;background:rgba(4,27,41,.55);scrollbar-width:thin;position:relative}
+body.pw129.chess131 #ch131Canvas{display:grid;place-items:center;min-width:100%;min-height:100%;width:max-content;height:max-content;padding:4px;box-sizing:border-box}
+body.pw129.chess131 #chessHall #chessBoard{box-sizing:border-box;width:var(--board131-w,260px)!important;height:var(--board131-h,260px)!important;max-width:none!important;max-height:none!important;min-width:0!important;min-height:0!important;margin:0!important;padding:5px!important;border-width:3px!important;gap:0!important;touch-action:pan-x pan-y pinch-zoom!important;flex:none}
+body.pw129.chess131 #chessBoard button{min-width:0!important;min-height:0!important;height:100%!important;width:100%!important;margin:0!important;padding:0!important;touch-action:pan-x pan-y pinch-zoom!important;border-radius:0;overflow:visible!important}
+body.pw129.chess131 #chessBoard button.pending131{z-index:4;outline:3px solid #2cf5fe!important;outline-offset:-3px;background-color:#22c8da62!important;box-shadow:inset 0 0 0 2px #072f41!important}
+body.pw129.chess131 #chessBoard button.pending131:after{content:'';position:absolute;inset:19%;border:2px solid #eafcff;border-radius:50%;background:#a8fbff44;pointer-events:none;z-index:6}
+body.pw129.chess131 #ch131Controls,body.pw129.chess131 #ch131Dock{display:grid;min-width:0;gap:5px;background:#09283d;border:1px solid #557a90;border-radius:9px;padding:5px}
+body.pw129.chess131 #ch131Controls{grid-area:controls;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+body.pw129.chess131 #ch131Zooms{display:grid;grid-template-columns:44px minmax(60px,1fr) 44px;gap:4px;min-width:0}
+body.pw129.chess131 #ch131Controls button,body.pw129.chess131 #ch131Dock button{min-width:0;min-height:44px;margin:0;padding:5px 7px;border-radius:7px;background:#143d56;color:#f3faff;border:1px solid #62879b;font-weight:650;font-size:14px;line-height:1.2;white-space:normal}
+body.pw129.chess131 #ch131ZoomOut,body.pw129.chess131 #ch131ZoomIn{font-size:23px!important}
+body.pw129.chess131 #ch131Dock{grid-area:dock;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);align-items:center}
+body.pw129.chess131 #ch131Selection{grid-column:1/-1;min-width:0;font-weight:650;font-size:14px;line-height:1.2;color:#f8dd9d;overflow-wrap:anywhere}
+body.pw129.chess131 #ch131Promotion{grid-column:1/-1;font-size:16px;min-height:44px;width:100%;background:#092137;color:#fff}
+body.pw129.chess131 #ch131Confirm{background:linear-gradient(#f5df9f,#c89c51)!important;color:#132b3c!important;border-color:#edcf8b!important}
+body.pw129.chess131 #ch131Confirm:disabled,body.pw129.chess131 #ch131Controls button:disabled,body.pw129.chess131 #ch131Cancel:disabled{opacity:.45}
+body.pw129.chess131 #chessHall .chessLayout>aside.ch131ActionMenu{display:none!important;position:absolute;bottom:calc(84px + 4px);right:4px;width:min(250px,100%);z-index:20;background:#09283d!important;box-shadow:0 6px 22px #0009;border:1px solid #c6ab75;padding:8px!important;border-radius:9px;flex-wrap:wrap;gap:6px}
+body.pw129.chess131 #chessHall.ch131ToolsOpen .chessLayout>aside.ch131ActionMenu{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}
+body.pw129.chess131 #chessHall .chessLayout>aside.ch131ActionMenu button{min-height:44px!important;margin:0!important;padding:5px!important}
+body.pw129.chess131 #chessHall .chessLayout>aside.ch131ActionMenu button[hidden]{display:none!important}
+body.pw129.chess131 #pw110ChessSide{display:none!important}
+body.pw129.chess131[data-pw129-tab=log] #ch131Stage,body.pw129.chess131[data-pw129-tab=info] #ch131Stage{display:none!important}
+body.pw129.chess131:is([data-pw129-tab=log],[data-pw129-tab=info]) #pw110ChessSide{display:flex!important;flex-direction:column;flex:1 1 0;height:100%;max-height:none!important;overflow:auto;min-height:0;margin:0!important;width:100%}
+body.pw129.chess131[data-pw129-tab=log] #pw110ChessSide #pw18Side,body.pw129.chess131[data-pw129-tab=log] #pw110ChessRoster,body.pw129.chess131[data-pw129-tab=log] #pw110ChessInfo>h3:first-child{display:none!important}
+body.pw129.chess131[data-pw129-tab=log] #pw110ChessLog{height:auto;max-height:none!important;min-height:60px;font-size:16px;line-height:1.7}
+body.pw129.chess131[data-pw129-tab=info] #pw110ChessLog,body.pw129.chess131[data-pw129-tab=info] #pw110ChessInfo>h3:not(:first-child){display:none!important}
+body.pw129.chess131 #pw110ChessSide #pw18Side{position:static!important}
+body.pw129.chess131 #pw110ChessSide #pw18Tabs button,body.pw129.chess131 #pw110ChessSide #pw18Send{min-height:44px;font-size:15px}
+body.pw129.chess131 #pw110ChessSide #pw18Input{font-size:16px;min-height:44px}
+body.pw129.chess131 #pw110ChessInfo h3{font-size:17px}
+body.pw129.chess131 #pw129Tabs button{font-size:14px}
+body.pw129.chess131 #chessHall.chWaiting .chessLayout{display:flex!important}
+body.pw129.chess131 #chResult .chResultCard{max-height:100%;overflow:auto;padding:15px}
+body.pw129.chess131 #chResult .chResultCard button{min-height:44px}
+@media(orientation:landscape) and (max-height:540px){
+ body.pw129.chess131 #ch131Stage{grid-template-columns:minmax(0,1fr) minmax(174px,27%);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"board controls" "board dock";gap:5px}
+ body.pw129.chess131 #ch131Controls{grid-template-columns:minmax(0,1fr);align-content:start}
+ body.pw129.chess131 #ch131Dock{align-content:center;overflow:auto;grid-template-columns:1fr}
+ body.pw129.chess131 #ch131Selection,body.pw129.chess131 #ch131Promotion{grid-column:1}
+ body.pw129.chess131 #chessHall .chessLayout>aside.ch131ActionMenu{bottom:0;right:0}
+ body.pw129.chess131 #pw18Bar{grid-template-areas:"room clock menu" "conn conn conn";padding:4px 9px!important}
+ body.pw129.chess131 #pw129Tabs{padding:3px;gap:4px}
+ body.pw129.chess131 #pw129Tabs button{min-height:40px}
+}
+/* Ensure the board uses the real viewport center, not its desktop named grid area. */
+body.pw129.chess131 #ch131Canvas{display:flex;align-items:center;justify-content:center}
+body.pw129.chess131 #chessHall #chessBoard{grid-area:auto!important;align-self:center!important;justify-self:center!important}
+body.pw129.chess131 #chessBoard:is([data-kind=gomoku],[data-kind=go]) button.target:not(.pending131):after{display:none!important}
+@media(orientation:landscape) and (max-height:540px){
+ body.pw129.chess131 #chessHall #chStatus{display:none!important}
+ body.pw129.chess131 #ch131Dock{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);align-content:start;align-items:center}
+ body.pw129.chess131 #ch131Selection,body.pw129.chess131 #ch131Promotion{grid-column:1/-1}
+ body.pw129.chess131 #ch131Controls,body.pw129.chess131 #ch131Dock{padding:4px;gap:4px}
+ body.pw129.chess131 #ch131Controls button,body.pw129.chess131 #ch131Dock button{min-height:44px}
+}
+body.pw129.chess131 main .shell>.content{gap:0!important}
+body.pw129.chess131 #chessBoard:is([data-kind=gomoku],[data-kind=go]) button.target:not(.pending131){box-shadow:none!important}
+@media(orientation:landscape) and (max-height:360px){
+ body.pw129.chess131 #ch131Stage{grid-template-columns:minmax(0,1fr) minmax(136px,24%) minmax(132px,24%);grid-template-rows:minmax(0,1fr);grid-template-areas:"board controls dock"}
+ body.pw129.chess131 #ch131Controls{align-content:center;grid-template-columns:minmax(0,1fr)}
+ body.pw129.chess131 #ch131Zooms{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.pw129.chess131 #ch131ZoomFit{grid-column:1/-1;grid-row:2}
+ body.pw129.chess131 #ch131Dock{grid-template-columns:minmax(0,1fr);align-content:center}
+ body.pw129.chess131 #ch131Selection,body.pw129.chess131 #ch131Promotion{grid-column:1}
+ body.pw129.chess131 #ch131Controls button,body.pw129.chess131 #ch131Dock button{min-height:40px;padding:3px 4px;font-size:13px}
+ body.pw129.chess131 #pw18Bar{padding:3px 7px!important;grid-template-columns:minmax(0,1fr) auto auto auto;grid-template-areas:"room clock conn menu"}
+ body.pw129.chess131 #pw18Bar #pw18Conn{max-width:100px;font-size:11px}
+ body.pw129.chess131 #pw18Bar .pw18Room span{font-size:11px;line-height:1.15;-webkit-line-clamp:1}
+ body.pw129.chess131 #pw18Bar .pw18Room b{font-size:14px}
+ body.pw129.chess131 #pw18Bar #pw129Menu{min-height:40px}
+}
