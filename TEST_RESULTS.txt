@@ -1,14 +1,19 @@
-A1.6.6 local verification
-PASS Inline JS and mobile135.js syntax.
-PASS Original 8 PCM types: finite samples, no clipped sample, nonzero RMS.
-PASS 5-second MP3 preview encoded from exact original PCM generator.
-PASS Chromium desktop and mobile layouts: real 4-player network attack starts
-     draw sound at card use, swing during flight, hit only after confirmed result.
-PASS Public replay on both layouts: different dodge/block result sounds,
-     canvas progress at both sound cues, repeated polling does not re-trigger.
-PASS FX off: both layouts play audio-only result sequence.
-PASS Sound off, zero volume, mute during animation and active node cleanup.
-PASS npm test (core & AI), groupfx, herofx164 and stability.
-Desktop suite completed before browser context disposal caused a test harness
-error opening a new page; mobile suite was re-run separately and completed.
-No physical iPhone playback or live Render deployment this turn.
+A1.6.7 local regression results
+
+PASS JavaScript syntax (all nonempty inline scripts and mobile135.js).
+PASS Actual multiplayer API attack and response, verified server HP decrement,
+     both 390x844 and 1440x900 Chromium layouts.
+PASS Public-snapshot replay: 2-point hit, generic damage, danger, rescue
+     source attribution, revive and death in both layouts.
+PASS Both damage styles and life effects are direct children of body,
+     have pointer-events:none, board-sized bounds and visible pixels
+     outside the hero portrait; no layout change or JS errors.
+PASS Effects disabled clears/avoids new outcome canvases in both layouts.
+PASS 320x640, 8 seats, hit/dodge/block renderer; matching swing + outcome
+     audio, damage scars only on hit, visible canvas fits screen.
+PASS Emptying hand during effect preserves target ID in small layout.
+PASS core.js, server.js and mobile135.css are byte-identical to A1.6.6.
+Note: life-state scenarios other than the actual hit were tested using
+public state replay, not by playing every scenario through the server.
+Chromium responsive emulation is not a physical iPhone Safari test.
+No remote service was changed or deployed.

@@ -216,6 +216,7 @@
   if(skill)return {kind:'skill',id:actorId,source:actorId,label:skill[1].slice(0,12),text:line,weight:4};
   if(rest==='摸牌')return {kind:'draw',id:actorId,source:actorId,label:'摸牌',text:line,weight:1};
   if(/^棄牌|^棄置/.test(rest))return {kind:'discard',id:actorId,source:actorId,label:'棄牌',text:line,weight:1};
+  if(rest==='使用桃救援')return null; // confirmed life event provides the animation
   const info=typeof visualEvent==='function'?visualEvent(line):{};
   const targeted=rest.match(/^對 (.+) 使用殺$/)||rest.match(/^使用\s+[^ ]+ 對 (.+)$/)||rest.match(/^放置\s+[^ ]+ 至 (.+)$/);
   const card=info.card||rest.match(/^放置 (樂不思蜀|閃電) 至 /)?.[1]||(targeted&&/^對 .* 使用殺$/.test(rest)?'殺':null);
@@ -275,6 +276,7 @@
   const amount=e.kind==='attack'&&/^−\d+$/.test(e.label||'')?Number(e.label.slice(1)):null;
   let canvas=e.heroSkill?sgs164Play(e.heroSkill,()=>positionMotion(entry),true):centered&&e.direction?sgs161PlayDirection(e.direction,()=>positionMotion(entry),true):null;
   if(e.heroSkill&&!canvas){finishMotion(entry,false);return false}
+  if(!canvas&&!centered&&e.life){canvas=sgs167PlayLife(e.life,()=>positionMotion(entry),true);if(!canvas){finishMotion(entry,false);return false}}
   if(!canvas&&!centered&&e.variant==='lightning'&&e.kind==='attack')canvas=sgs162aThunder(e.id,amount,()=>positionMotion(entry),true);
   if(!canvas&&!centered&&e.combat&&fxQuality===2){
    canvas=sgs163PlayWeapon(e.combat,()=>positionMotion(entry),true,true);
@@ -294,7 +296,7 @@
  const motionRank=e=>e.kind==='death'?100:e.weight+(e.anchor==='center'?.5:e.kind==='skill'?.25:0);
  // A1.6.5: only one visible movie canvas, FIFO within each public update.
  // Minor visuals are expendable under load; actual combat and named effects are not coalesced.
- const importantMotion=e=>!!(e.heroSkill||e.anchor==='center'||e.combat||e.kind==='death'||e.variant==='lightning'||e.kind==='skill'||e.kind==='attack');
+ const importantMotion=e=>!!(e.life||e.heroSkill||e.anchor==='center'||e.combat||e.kind==='death'||e.variant==='lightning'||e.kind==='skill'||e.kind==='attack');
  function trimMotionQueue(){
   const now=performance.now();
   motionQueue=motionQueue.filter(e=>e.expires>now&&(!state?.winner||e.kind==='death'));
@@ -355,14 +357,17 @@
     else if(e.result==='block')add('dodge',target+' 抵擋攻擊',e.target,'抵擋',3,e.source,null,'抵擋',null,e);
     else if(e.result==='shieldBreak')add('attack',target+' 的防禦被突破',e.target,'破盾',4,e.source,'break','破盾',null,e);
    }
+   const lines=typeof freshLogs==='function'?freshLogs(old.logs,snap.logs):[];
+   for(const e of sgs167StateEvents(old,v,(v.combatFx||[]).filter(q=>q.seq>old.seq),lines)){
+    const id=e.target,p=snap.players.get(id);if(!p)continue;
+    const kind=e.kind==='death'?'death':e.kind==='damage'||e.kind==='danger'?'attack':'heal';
+    const badge=e.kind==='death'?'陣亡':e.kind==='danger'?'瀕危':e.kind==='revive'?'脫離瀕危':e.kind==='damage'?'體力 −'+e.amount:'體力 +'+e.amount;
+    const text=e.kind==='rescue'&&e.source?name(e.source)+' 救援 '+p.name+'，'+badge:p.name+' · '+badge;
+    add(kind,text,id,badge,e.kind==='death'?6:e.kind==='danger'?6:5,e.source,null,badge);
+    events.at(-1).life=e;
+   }
    for(const [id,p] of snap.players){
-    const q=old.players.get(id);if(!q||!q.hero||!p.hero)continue;
-    if(q.alive!==false&&p.alive===false){add('death',p.name+' 已陣亡',id,'陣亡',6);continue}
-    if(Number.isFinite(p.hp)&&Number.isFinite(q.hp)&&p.hp!==q.hp){
-     const diff=p.hp-q.hp;
-     if(diff>0)add('heal',p.name+' 恢復 '+diff+' 點體力',id,'體力 +'+diff,4,null,null,'+'+diff);
-     else if(!handled.has(id))add('attack',p.name+' 體力減少 '+(-diff)+' 點',id,'體力 −'+(-diff),5,null,null,'−'+(-diff));
-    }
+    const q=old.players.get(id);if(!q||!q.hero||!p.hero||p.alive===false)continue;
     for(const slot of new Set([...Object.keys(q.equip),...Object.keys(p.equip)])){
      const before=q.equip[slot],after=p.equip[slot];
      if(before?.id===after?.id&&before?.name===after?.name)continue;
@@ -371,7 +376,6 @@
      else if(before)add('equip',p.name+' 失去裝備 '+before.name,id,'失去 '+before.name,4);
     }
    }
-   const lines=typeof freshLogs==='function'?freshLogs(old.logs,snap.logs):[];
    const logMotion=sgs164Notices(sgs162CastNotices(lines,v,old.groupCastSeq||0),v,old.skillSeq164||0).map(({line,direction,heroSkill})=>heroSkill?{kind:'skill',id:heroSkill.source,source:heroSkill.source,label:heroSkill.name,text:line,weight:4,heroSkill}:direction?.group?{kind:'card',anchor:'center',id:direction.source,source:direction.source,label:direction.name,text:line,weight:4,direction}:publicLogMotion(line,snap.players)).filter(Boolean);
    // Combat results and card-play logs may refer to the same action. Keep named
    // skills, but avoid playing a duplicate card animation for an actual hit/dodge.
