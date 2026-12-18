@@ -24,7 +24,7 @@ def rejects(route,action,**data):
 try:
     html=get('/whitechapel.html')
     script=re.search(r'src="(/whitechapel\.js\?v=[^"]+)"',html).group(1)
-    assert 'wc-api6' in script
+    assert 'wc-api7' in script
     js=get(script)
     route=re.search(r"PW112\.post\('([^']+)',\{action:'wc_'\+a",js).group(1)
     assert route=='/api',route
@@ -74,8 +74,25 @@ try:
         state=advance_public_phase(state,jack_token,'setup',3)
         for t in tokens:
             assert not post(route,'wc_state',code=key,token=t,i=0,mode='walk')['g']['crime']
-        state=post(route,'wc_state',code=key,token=police_token,i=0,mode='walk')
-        advance_public_phase(state,police_token,'deploy',5)
+        def ordered_views(i,phase,mode='walk'):
+            vv=[post(route,'wc_state',code=key,token=t,i=4,mode=mode) for t in tokens]
+            assert all(v['g']['phase']==phase and v['turnInfo']['currentDetective']==i for v in vv)
+            indexes=[j for j,v in enumerate(vv) if v['turnInfo']['active']]
+            assert len(indexes)==1
+            owner=indexes[0]
+            assert vv[owner]['role']==1+i%(n-1)
+            assert all(sum(q['active'] for q in v['roster'])==1 for v in vv)
+            assert all(not v['legal'] for j,v in enumerate(vv) if j!=owner)
+            assert all(v['turnInfo']['detectives'][i]['active'] for v in vv)
+            return tokens[owner],vv[owner]
+        for i in range(5):
+            owner,v=ordered_views(i,'deploy')
+            assert v['legal']
+            rejects(route,'wc_click',code=key,token=owner,i=(i+1)%5,mode='walk',id=v['legal'][0])
+            rejects(route,'wc_click',code=key,token=jack_token,i=i,mode='walk',id=v['legal'][0])
+            post(route,'wc_click',code=key,token=owner,i=i,mode='walk',id=v['legal'][0],policeTurn=v['turnInfo']['policeTurn'])
+        print('PASS ordered deployment and wrong-seat rejection',n)
+
         state=post(route,'wc_state',code=key,token=jack_token,i=0,mode='walk')
         state=advance_public_phase(state,jack_token,'crime',1)
         assert state['g']['crime'] is not None
@@ -95,6 +112,20 @@ try:
             if i==secret_idx:assert view['role']==0 and view['g']['jack']==state['g']['jack']
             else:assert view['role']!=0 and 'jack' not in view['g'] and 'trail' not in view['g']
         print('PASS own location remains available to the authorized role during the other side’s turn only:',n,'players')
+        last_key=None
+        for phase in ('move','action'):
+            for i in range(5):
+                owner,v=ordered_views(i,phase)
+                key_now=v['turnInfo']['policeTurn']
+                if last_key:rejects(route,'wc_pass',code=key,token=owner,i=i,mode='walk',policeTurn=last_key)
+                rejects(route,'wc_pass',code=key,token=owner,i=(i+1)%5,mode='walk')
+                rejects(route,'wc_pass',code=key,token=jack_token,i=i,mode='walk')
+                if phase=='move' and i==0 and v['legal']:
+                    post(route,'wc_click',code=key,token=owner,i=i,mode='walk',id=v['legal'][0],policeTurn=key_now)
+                else:post(route,'wc_pass',code=key,token=owner,i=i,mode='walk',policeTurn=key_now)
+                last_key=key_now
+        assert post(route,'wc_state',code=key,token=jack_token,i=0,mode='walk')['g']['phase']=='jack'
+        print('PASS ordered movement and investigation, rejected stale/out-of-order operations',n)
 
         post('/api','restart_game',code=code,token=tokens[0])
         state=post('/api','state',code=code,token=tokens[0])

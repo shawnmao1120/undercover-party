@@ -20,5 +20,5 @@ for(const role of [0,1,2,5]){
 }
 assert.match(desktop,/wcHomeOutcome\(g,d\.role\)/);assert.match(mobile,/wcHomeOutcome\(g,d\.role\)/);
 assert.match(desktop,/d\.role===0&&d\.g&&d\.g\.phase!=='jack'\)\{mode='walk';q\.mode=mode\}/);
-assert.match(html,/wc-api6/);
+assert.match(html,/wc-api7/);
 console.log('PASS desktop/mobile home outcome, next-night text, private role guard, completed-turn mode reset and cache version');

@@ -18,8 +18,8 @@
  function signature(d,q){return JSON.stringify([q?.code,d.role,d.g,d.p,d.owned,d.legal,q?.i,q?.mode])}
  function move(n,dest){if(!n)return;if(!anchors.has(n)){let mark=document.createComment('wc134');n.before(mark);anchors.set(n,mark)}dest.append(n)}
  function rearrange(on){
-  if(on){move($('wcTravelStatus'),bar);move($('who').closest('label'),bar);for(const k of ['walk','coach','alley','search','arrest','pass','nextNight'])move($(k),bar);bar.append(chooser)}
-  else{for(const [n,mark] of anchors){mark.after(n);mark.remove()}anchors.clear();for(const opt of $('who').options){opt.disabled=false;opt.textContent=opt.dataset.original||opt.textContent}for(const k of ['walk','coach','alley','search','arrest','pass','nextNight']){$(k).hidden=false;if(!['walk','coach','alley'].includes(k))$(k).removeAttribute('aria-pressed')}$('who').closest('label').hidden=false;close()}
+  if(on){move($('wcTravelStatus'),bar);move($('wcPoliceTurn'),bar);for(const k of ['walk','coach','alley','search','arrest','pass','nextNight'])move($(k),bar);bar.append(chooser)}
+  else{for(const [n,mark] of anchors){mark.after(n);mark.remove()}anchors.clear();for(const opt of $('who').options){opt.disabled=false;opt.textContent=opt.dataset.original||opt.textContent}for(const k of ['walk','coach','alley','search','arrest','pass','nextNight']){$(k).hidden=false;if(!['walk','coach','alley'].includes(k))$(k).removeAttribute('aria-pressed')}$('who').closest('label').hidden=true;close()}
  }
  function apply(){
   body.classList.toggle('wc134',enabled);body.dataset.wc134Tab=enabled&&tab==='role'?'role':'game';
@@ -39,15 +39,12 @@
   const attr=document.createElement('small');attr.textContent=footer.querySelector('small')?.textContent||'';role.append(attr);
  }
  function refresh(){
-  if(!enabled||!latest?.g){chooser.disabled=true;if(enabled){summary.textContent='正在同步遊戲身分，請稍候…';summary.classList.remove('wc134Active');delete summary.dataset.wcHomeOutcome;$('wcTravelStatus').hidden=true;$('who').closest('label').hidden=true;for(const k of ['walk','coach','alley','search','arrest','pass','nextNight'])$(k).hidden=true}return}
+  if(!enabled||!latest?.g){chooser.disabled=true;if(enabled){summary.textContent='正在同步遊戲身分，請稍候…';summary.classList.remove('wc134Active');delete summary.dataset.wcHomeOutcome;$('wcTravelStatus').hidden=true;$('wcPoliceTurn').hidden=true;$('who').closest('label').hidden=true;for(const k of ['walk','coach','alley','search','arrest','pass','nextNight'])$(k).hidden=true}return}
   const d=latest,{ph,own,pending}=labels(d),police=['move','action'].includes(ph);
-  for(const opt of $('who').options){opt.dataset.original ||= opt.textContent;const n=+opt.value;opt.disabled=!d.owned?.includes(n)||d.g.done.includes(n);opt.textContent='警探 '+opt.dataset.original+(d.g.done.includes(n)?'（已完成）':'')}
-  // Select an actually owned unfinished piece when entering a new turn.
-  if(own&&police&&pending.length&&!pending.includes(+$('who').value)){
-   $('who').value=String(pending[0]);$('who').dispatchEvent(new Event('change'));
-  }
-  const controls=ph==='jack'?(d.role===0?['walk','coach','alley']:[]):ph==='move'?['who','pass']:ph==='action'?['who','search','arrest','pass']:ph==='nightEnd'?['nextNight']:[];
-  $('who').closest('label').hidden=!controls.includes('who');
+  // The server has assigned the current detective. No manual color selector.
+  $('who').closest('label').hidden=true;
+  const controls=ph==='jack'?(d.role===0?['walk','coach','alley']:[]):ph==='move'?['pass']:ph==='action'?['search','arrest','pass']:ph==='nightEnd'?['nextNight']:[];
+  $('who').closest('label').hidden=true;
   for(const k of ['walk','coach','alley','search','arrest','pass','nextNight']){
    const b=$(k);b.hidden=!controls.includes(k);
    if(!['walk','coach','alley'].includes(k)){b.classList.toggle('active',k===latestMode());if(['search','arrest'].includes(k))b.setAttribute('aria-pressed',String(k===latestMode()))}

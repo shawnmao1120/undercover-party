@@ -11,6 +11,25 @@ def reach(at,street,block=()):
    if v.isdigit()==street:out.add(v)
    else:q.append(v)
  return out
+POLICE_PHASES=('deploy','move','action')
+DETECTIVE_COLORS=('藍','綠','紫','橙','紅')
+def police_index(r):
+ g=r['g'];ph=g['phase']
+ if ph=='deploy':return len(r['p']) if len(r['p'])<5 else None
+ if ph in ('move','action'):return next((i for i in range(5) if i not in g['done']),None)
+ return None
+def detective_owner(r,i):
+ return r['order'][1+i%(len(r['order'])-1)]
+def police_turn_key(r):
+ i=police_index(r);g=r['g']
+ if i is None:return None
+ return ':'.join(map(str,(g['night'],g['turn'],g['phase'],i,len(g.get('checked',{}).get(str(i),[])))))
+def turn_allowed(r,role,token):
+ ph=r['g']['phase']
+ if ph in POLICE_PHASES:
+  i=police_index(r)
+  return i is not None and detective_owner(r,i)==token
+ return role==0 and ph in ('setup','crime','jack','nightEnd')
 def legal(r,i,mode):
  g=r['g']; p=r['p']; ph=g['phase']; j=g.get('jack'); h=g.get('hide')
  if ph=='setup':return set(RED)-set(g['targets'])-set(g['used'])-{h} if h else {x for x in IDS if x.isdigit()}
@@ -89,9 +108,10 @@ def act(d):
   ph=g['phase'];
   # Match the ordinary-movement fallback in legal(), including stale client modes.
   if ph=='jack' and mode not in ('walk','coach','alley'):mode='walk'
-  jack=ph in ('setup','crime','jack','nightEnd'); allowed=(role==0)==jack and ph!='end'; owned=list(range(5)) if len(m)==2 else [x for x in range(5) if x%(len(m)-1)==role-1];
+  allowed=turn_allowed(r,role,t); owned=[x for x in range(5) if detective_owner(r,x)==t]; current=police_index(r);
   if a in ('click','pass','next'):
-   if not allowed or (ph in ('move','action') and i not in owned):raise ValueError('非你的回合或警探')
+   if d.get('policeTurn') is not None and d['policeTurn']!=police_turn_key(r):raise ValueError('警探順序已更新，請重新同步')
+   if not allowed or (ph in POLICE_PHASES and i!=current):raise ValueError('尚未輪到此警探，請等待順序')
    x=str(d.get('id','')); L=legal(r,i,mode)
    if a=='next' and ph=='nightEnd':g.update(phase='setup',night=g['night']+1,turn=0,jack=None,targets=[],trail=[],done=[],checked={},coaches=2,alleys=1,mid=None,crime=None,clues=[],note='',result='',lastSpecialMove=None);r['p']=[]
    elif a=='pass' and ph in ('move','action') and i not in g['done']:g['done'].append(i)
@@ -147,11 +167,20 @@ def act(d):
      logs.append(dict(name='系統',message=outcome,time=now))
    r['events']=logs[-150:]
   save_career(r)
-  ph=g['phase'];allowed=((role==0)==(ph in ('setup','crime','jack','nightEnd'))) and ph!='end'; view={k:v for k,v in g.items() if role==0 or k not in ('hide','jack','trail','targets','used','mid','coaches','alleys')}
+  ph=g['phase'];allowed=turn_allowed(r,role,t);current=police_index(r); view={k:v for k,v in g.items() if role==0 or k not in ('hide','jack','trail','targets','used','mid','coaches','alleys')}
   # Only the completed match exposes the two final board markers. Intermediate
   # night transitions and private route history retain the existing visibility.
   if ph=='end':view['resultReveal']={'hide':g.get('hide'),'position':g.get('jack')}
-  return dict(events=r.get('events',[]), roster=[dict(slot=list(m).index(k),role='傑克' if k==r['order'][0] else '警探',active=(k==r['order'][0] if ph in ('setup','crime','jack','nightEnd') else k!=r['order'][0] and (ph=='deploy' or any(r['order'][1+x%(len(m)-1)]==k and x not in g['done'] for x in range(5))) if ph in ('deploy','move','action') else False)) for k in m],turnInfo=dict(active=allowed, actors=[m[r['order'][0]]] if ph in ('setup','crime','jack','nightEnd') else ([m[k] for k in r['order'][1:]] if ph!='end' else []), detectives=[dict(name=m[r['order'][1+x%(len(m)-1)]],done=x in g['done']) for x in range(5)]),players=list(m.values()),role=role,g=view,p=r['p'],legal=sorted(legal(r,i,mode)) if allowed and (ph not in ('move','action') or i in owned) and ph!='nightEnd' else [],owned=owned,room=dict(host=t==r['host'],chat=r['chat']))
+  order=r['order']
+  actor=order[0] if ph in ('setup','crime','jack','nightEnd') else (detective_owner(r,current) if current is not None else None)
+  detectives=[dict(name=m[detective_owner(r,x)],color=DETECTIVE_COLORS[x],done=x<len(r['p']) if ph=='deploy' else x in g['done'],active=x==current) for x in range(5)]
+  # Reads return choices for the authoritative current detective, not the
+  # stale client dropdown. Mutations must still match its exact index.
+  choice_index=current if current is not None else i
+  return dict(events=r.get('events',[]),
+   roster=[dict(slot=list(m).index(k),role='傑克' if k==order[0] else '警探',active=k==actor) for k in m],
+   turnInfo=dict(active=allowed,actors=[m[actor]] if actor is not None else [],detectives=detectives,currentDetective=current,policeTurn=police_turn_key(r)),
+   players=list(m.values()),role=role,g=view,p=r['p'],legal=sorted(legal(r,choice_index,mode)) if allowed and ph!='nightEnd' else [],owned=owned,room=dict(host=t==r['host'],chat=r['chat']))
  return dict(players=list(m.values()),role=role,g=None,p=[],legal=[],room=dict(name=r['name'],capacity=r['capacity'],mode=r['mode'],assignment=r['assignment'],host=t==r['host'],me=list(m).index(t),members=[dict(name=m[k],ready=r['ready'][k],host=k==r['host'],choice=r['choice'].get(k,False)) for k in m],chat=r['chat']))
 
 
