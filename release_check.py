@@ -1,4 +1,4 @@
-"""V3.8.0 RC2.1 local pre-deployment check. No publication or production database writes."""
+"""V3.8.0 RC2.2 local pre-deployment check. No publication or production database writes."""
 from pathlib import Path
 import argparse
 import gzip
@@ -17,7 +17,7 @@ import re
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT=Path(__file__).resolve().parent
-VERSION='V3.8.0 RC2.1'
+VERSION='V3.8.0 RC2.2'
 GAMES={'sgs':4,'avalon':5,'whitechapel':2,'undercover':3,'soup':2,'cats':2,'mine':3,'ra':3,'timebomb':4,'gomoku':2,'go':2,'xiangqi':2,'chess':2,'reversi':2}
 PYTHON_FILES='server request380 career avatars377a profile378 achievement3710 cosmetic3711 static125 sgs_bridge check_sgs ra_bridge ra_room timebomb_room whitechapel cardgames cardgames_legacy ranked chessnet avalon chat soup bots localbots social notice119 profile120 lifecycle121 storage121 mine_ai'.split()
 DATA_FILES='questions.json alleys.json clues.json edges.json nodes.json whitechapel_maps.json announcements122.json'.split()
@@ -147,10 +147,10 @@ def smoke(stability=False,soak_seconds=0):
                     if VERSION.encode() not in asset or b'V3.7.0 RC1.4' in asset:raise RuntimeError('Incorrect formal version in '+name)
             with get('/announcements122.json') as response:
                 bulletin=json.load(response)
-            if bulletin['announcements'][0]['id']!='v380rc21-release' or bulletin['announcements'][0]['version']!=VERSION or not bulletin['announcements'][0]['pinned'] or bulletin['releases'][0]['version']!=VERSION:raise RuntimeError('Incorrect official bulletin')
+            if bulletin['announcements'][0]['id']!='v380rc22-release' or bulletin['announcements'][0]['version']!=VERSION or not bulletin['announcements'][0]['pinned'] or bulletin['releases'][0]['version']!=VERSION:raise RuntimeError('Incorrect official bulletin')
             for name in ['/','/sgs/index.html','/ra.html','/whitechapel.html']:
                 with get(name) as response:
-                    assert b'/net139.js?v=3.8.0-rc2.1' in response.read(), name+' must reload the RC2 connection module'
+                    assert b'/net139.js?v=3.8.0-rc2.2' in response.read(), name+' must reload the RC2 connection module'
             print('PASS official desktop/mobile version, release bulletin, all 4 connection-module cache keys',flush=True)
             for name in ['/career.sqlite3','/ranked.sqlite3','/server.py','/sgs/server.js','/release_check.py','/RELEASE_README.txt']:
                 try:
@@ -826,4 +826,4 @@ if __name__=='__main__':
         if args.smoke or args.stability:smoke(args.stability,args.soak_seconds)
     except Exception as e:
         import traceback;traceback.print_exc();print('FAIL',str(e),file=sys.stderr);sys.exit(1)
-    print('V3.8.0 RC2.1 local pre-deployment check passed; live Render and physical devices still require verification.',flush=True)
+    print('V3.8.0 RC2.2 local pre-deployment check passed; live Render and physical devices still require verification.',flush=True)

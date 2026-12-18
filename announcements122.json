@@ -2,11 +2,25 @@
   "schema": 1,
   "announcements": [
     {
+      "id": "v380rc22-release",
+      "revision": 1,
+      "kind": "important",
+      "version": "V3.8.0 RC2.2",
+      "pinned": true,
+      "title": "V3.8.0 RC2.2 戰場文字修正",
+      "summary": "電腦版中央出牌訊息字體放大。",
+      "body": [
+        "調整電腦版三國殺戰場中央出牌與結算訊息，字體由 12px 改為隨桌面寬度調整的 18–26px。",
+        "長訊息允許換行，不用省略號截斷；手機圓桌、戰鬥特效及遊戲規則維持原樣。",
+        "包含 RC2.1 個人裝扮單一捲軸修正。"
+      ]
+    },
+    {
       "id": "v380rc21-release",
       "revision": 1,
       "kind": "important",
       "version": "V3.8.0 RC2.1",
-      "pinned": true,
+      "pinned": false,
       "title": "V3.8.0 RC2.1 個人裝扮介面修正",
       "summary": "頭像選單改為單一捲動區域。",
       "body": [
@@ -637,6 +651,15 @@
     }
   ],
   "releases": [
+    {
+      "version": "V3.8.0 RC2.2",
+      "title": "戰場文字修正",
+      "changes": [
+        "調整電腦版三國殺戰場中央出牌與結算訊息，字體由 12px 改為隨桌面寬度調整的 18–26px。",
+        "長訊息允許換行，不用省略號截斷；手機圓桌、戰鬥特效及遊戲規則維持原樣。",
+        "包含 RC2.1 個人裝扮單一捲軸修正。"
+      ]
+    },
     {
       "version": "V3.8.0 RC2.1",
       "title": "個人裝扮介面修正",

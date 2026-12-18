@@ -23,7 +23,7 @@ def health121():
   if time.monotonic()<bridge.retry_at:return "recovering"
   if child is None:return "idle"
   return "running" if child.poll() is None else "recovering"
- return {"version":"V3.8.0 RC2.1","core":"online","sgs":engine(sgs_bridge),"ra":engine(ra_bridge),"database":storage121.status(),"waitGrace":lifecycle121.WAIT_GRACE,"serverNow":int(time.time())}
+ return {"version":"V3.8.0 RC2.2","core":"online","sgs":engine(sgs_bridge),"ra":engine(ra_bridge),"database":storage121.status(),"waitGrace":lifecycle121.WAIT_GRACE,"serverNow":int(time.time())}
 # Live presence remains separate from recent departures (no chat access for offline entries).
 recent_offline115={}
 PRESENCE_TIMEOUT115=30
