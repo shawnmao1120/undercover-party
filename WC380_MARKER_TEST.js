@@ -41,5 +41,5 @@ assert.match(html,/<g id="wcCrimeMarker" pointer-events="none"/);
 assert.match(html,/wcDrawPublicCrime\(game\);wcDrawPrivateFootprint\(game\);wcDrawFinalReveal\(game\);if\(game\)/);
 assert.match(html,/function transform\(\).*wcSizePublicCrime\(\)/);
 assert.match(js,/publicCrime=wcPublicCrimeId\(g\)/);assert.match(mobile,/crime=wcPublicCrimeId\(g\)/);
-assert.match(js,/PW112\.post\('\/api'/);assert.match(html,/whitechapel\.js\?v=3\.8\.0-wc-api7/);
+assert.match(js,/PW112\.post\('\/api'/);assert.match(html,/whitechapel\.js\?v=3\.8\.0-wc-api8/);
 console.log('PASS public-only marker, phase guard, zoom/viewport scaling, redraw/no duplication, night reset, desktop/mobile status, previous API fix');

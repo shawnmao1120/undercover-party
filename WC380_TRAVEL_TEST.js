@@ -27,5 +27,5 @@ for(const phase of ['setup','move','action','nightEnd','end'])assert.equal(selec
 assert.match(desktop,/wcPaintTravel\(state.g,state.role,mode,true\)/);
 assert.match(desktop,/d\.g\.mid&&mode!=='coach'/);
 assert.match(mobile,/move\(\$\('wcTravelStatus'\),bar\)/);
-assert.match(html,/wc-api7/);
+assert.match(html,/wc-api8/);
 console.log('PASS selected button, instant pending indicator, remaining charges, locked selection, unavailable actions, role privacy, mobile placement and reload recovery');

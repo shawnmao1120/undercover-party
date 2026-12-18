@@ -4,6 +4,37 @@ body.wcEmbedded.wc134 #wc134Summary.wc134Special{border-color:#f6cc72;background
 #wc134Guide[data-wc-home-outcome="private"],body.wcEmbedded.wc134 #wc134Summary[data-wc-home-outcome="private"]{border-color:#ffcf80!important;background:#4c3423!important;color:#fff0cb!important}
 body.wcEmbedded #nextNight.wcHomeNext:not(:disabled){background:linear-gradient(#f7dfa2,#b99249)!important;color:#18202a!important;border-color:#ffe7a9!important;font-weight:750}
 
+
+
+/* Persistent end-only reveal panel. */
+#wc134Guide.wcFinalStage,body.wcEmbedded.wc134 #wc134Summary.wcFinalStage{display:flex;flex-direction:column;gap:5px;text-align:center;padding:8px!important;border:1px solid #f5d47e!important;background:#162c3b!important;color:#fff4d8!important}
+.wcFinalHeading{font-size:clamp(19px,1.6vw,26px);font-weight:800;line-height:1.2;color:#ffe5a1}
+.wcFinalLocations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:560px;width:100%;align-self:center}
+.wcFinalPlace{border:1px solid #af89e4;border-radius:7px;background:#3e2b58;padding:4px;color:#f1dcff;font-size:15px;line-height:1.2;overflow-wrap:anywhere}
+.wcFinalPlace[data-kind="position"]{border-color:#ffdc79;background:#49391c;color:#ffedb0}
+.wcFinalPlace strong{display:block;font-size:clamp(19px,2vw,26px);font-weight:850;line-height:1.15}
+.wcFinalCaption{font-size:12px;color:#c5d9e4;font-weight:500}
+body.wcEmbedded:not(.wc134):has(#wc134Guide.wcFinalStage) #view{height:calc(100dvh - 225px)}
+body.wcEmbedded.wc134 #wc134Summary .wcFinalHeading{font-size:18px}
+body.wcEmbedded.wc134 #wc134Summary .wcFinalPlace{font-size:12px}
+body.wcEmbedded.wc134 #wc134Summary .wcFinalPlace strong{font-size:21px}
+body.wcEmbedded.wc134 #wc134Summary .wcFinalCaption{font-size:11px}
+
+/* Enlarged stage prompt, shared by the desktop guide and mobile summary. */
+#wc134Guide.wcSetupStage,body.wcEmbedded.wc134 #wc134Summary.wcSetupStage{
+ display:flex;flex-direction:column;gap:5px;text-align:center;padding:8px 12px!important;
+ border:1px solid #d7bb74!important;border-radius:9px!important;background:linear-gradient(110deg,#172b42,#14384c)!important;color:#e1eef5!important;min-width:0
+}
+#wc134Guide.wcSetupStage[data-setup-own="true"],body.wcEmbedded.wc134 #wc134Summary.wcSetupStage[data-setup-own="true"]{
+ border-color:#f5d37d!important;background:linear-gradient(110deg,#233b4b,#263c37)!important
+}
+.wcSetupHeadline{font-size:clamp(22px,1.65vw,28px);font-weight:800;line-height:1.23;color:#ffe09a;overflow-wrap:anywhere;margin:0}
+.wcSetupMeta{font-size:14px;line-height:1.4;font-weight:550;color:#d6e5ee;white-space:pre-line;overflow-wrap:anywhere}
+body.wcEmbedded.wc134 #wc134Summary .wcSetupHeadline{font-size:19px;line-height:1.28}
+body.wcEmbedded.wc134 #wc134Summary .wcSetupMeta{font-size:13px;line-height:1.35}
+@media(max-width:360px){body.wcEmbedded.wc134 #wc134Summary .wcSetupHeadline{font-size:18px}}
+/* Keep the existing map visible after growing the desktop guide. */
+body.wcEmbedded:not(.wc134):has(#wc134Guide.wcSetupStage) #view{height:calc(100dvh - 195px)}
 #wcPoliceTurn[hidden],#wcTravelStatus[hidden]{display:none!important}
 #wcPoliceTurn:not([hidden]){display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid #8eafbf;border-radius:8px;background:#153749;color:#e2f0fa;font-size:15px;line-height:1.35;font-weight:750;overflow-wrap:anywhere;min-width:0}
 #wcPoliceTurn[data-own="true"]{border-color:#f3d17c;background:#3b3421;color:#ffe6a7}
@@ -89,6 +120,25 @@ function wcSizePrivateFootprint(){
  anchor.querySelector('.wcFootprintSymbol').setAttribute('transform',`scale(${Math.max(1,scale*.85)/scale})`);
 }
 /* WC380_PRIVATE_FOOTPRINT_END */
+/* WC380_SETUP_PROMPT_START */
+function wcSetupPrompt(d){
+ if(d?.g?.phase!=='setup')return null;
+ // Waiting players always receive exactly the same generic prompt.
+ // Do not include any secret choices or progress in the public banner.
+ if(d.role!==0)return {own:false,title:'傑克：秘密據點及目標設定中'};
+ return {own:true,title:d.g.hide?'秘密設定：選擇目標':'秘密設定：選擇秘密據點'};
+}
+function wcPaintSetupPrompt(container,d){
+ const info=wcSetupPrompt(d);
+ container.classList.toggle('wcSetupStage',!!info);
+ if(!info){delete container.dataset.setupOwn;return}
+ container.dataset.setupOwn=String(info.own);
+ const meta=container.textContent.trim(),title=document.createElement('div'),caption=document.createElement('div');
+ title.className='wcSetupHeadline';title.textContent=info.title;
+ caption.className='wcSetupMeta';caption.textContent=meta;
+ container.replaceChildren(title,document.createTextNode('\n'),caption);
+}
+/* WC380_SETUP_PROMPT_END */
 /* WC380_POLICE_ORDER_START */
 function wcPoliceTurnInfo(d){
  const ph=d?.g?.phase,ti=d?.turnInfo,i=ti?.currentDetective;
@@ -152,25 +202,56 @@ function wcFinalRevealText(g){
  const r=wcFinalReveal(g);if(!r)return '';
  return '藏身處：'+(r.hide||'—')+'｜最終位置：'+(r.position||'—');
 }
+function wcFinalResultMessage(g){
+ if(g?.phase!=='end')return null;
+ const detail=wcFinalRevealText(g);
+ return (g.result||'本局結束')+(detail?'\n'+detail:'\n位置資料尚未同步');
+}
+function wcPaintFinalPrompt(container,g){
+ const final=g?.phase==='end',r=wcFinalReveal(g);
+ container.classList.toggle('wcFinalStage',final);
+ if(!final)return;
+ const heading=document.createElement('div');
+ heading.className='wcFinalHeading';heading.textContent='本局結束：'+(g.result||'已完成');
+ const places=document.createElement('div');places.className='wcFinalLocations';
+ for(const [kind,label,id] of [['hide','秘密據點',r?.hide],['position','傑克最終位置',r?.position]]){
+  const tile=document.createElement('div');tile.className='wcFinalPlace';tile.dataset.kind=kind;
+  const title=document.createElement('span');title.textContent=label;
+  const value=document.createElement('strong');value.textContent=id?'第 '+id+' 格':'等待位置資料';
+  tile.append(title,value);places.append(tile);
+ }
+ const caption=document.createElement('div');caption.className='wcFinalCaption';
+ caption.textContent=r?'紫色：秘密據點　金色：最終位置'+(r.hide&&r.hide===r.position?'（兩者重合）':''):'等待伺服器同步終局資料';
+ container.replaceChildren(heading,places,caption);
+}
+// Fit the entire board once after terminal state becomes visible, never during play.
+let wcFitFinalKey='';
+function wcFitFinalBoard(g,code){
+ const r=wcFinalReveal(g);
+ if(!r){wcFitFinalKey='';return}
+ const key=JSON.stringify([code,r.hide,r.position,view.clientWidth,view.clientHeight]);
+ if(key===wcFitFinalKey||view.clientWidth<10||view.clientHeight<10)return;
+ wcFitFinalKey=key;fit();
+}
 function wcDrawFinalReveal(g){
  const layer=$('wcFinalRevealMarker');layer.replaceChildren();
  const r=wcFinalReveal(g);if(!r)return;
- const marks=r.hide&&r.hide===r.position?[{id:r.hide,label:'藏身處／最終位置',color:'#d5b0ff',width:105,bg:'#3d2955'}]:
- [{id:r.hide,label:'藏身處',color:'#cba5ff',width:64,bg:'#39274b'},{id:r.position,label:'最終位置',color:'#ffdc79',width:78,bg:'#483719'}];
+ const marks=r.hide&&r.hide===r.position?[{id:r.hide,label:'藏身處／最終位置',color:'#ffdc79',width:170,bg:'#483719'}]:
+ [{id:r.hide,label:'藏身處',color:'#cba5ff',width:112,bg:'#39274b'},{id:r.position,label:'最終位置',color:'#ffdc79',width:124,bg:'#483719'}];
  for(const m of marks){
   const n=nodes.find(n=>n.id===m.id);if(!n)continue;
   const a=el('g',{transform:`translate(${n.x} ${n.y})`,'data-final-node':m.id,'data-label-width':m.width,'pointer-events':'none'},layer);
   const title=el('title',{},a);title.textContent=m.label+' '+m.id;
   const shape=el('g',{'class':'wcRevealSymbol'},a);
-  el('circle',{class:'wcRevealRingBack',cx:0,cy:0,r:12,stroke:'#151923','stroke-width':5,fill:'none'},shape);
-  el('circle',{class:'wcRevealRing',cx:0,cy:0,r:12,stroke:m.color,'stroke-width':3,'stroke-dasharray':'4 2',fill:'none'},shape);
+  el('circle',{class:'wcRevealRingBack',cx:0,cy:0,r:17,stroke:'#151923','stroke-width':7,fill:'none'},shape);
+  el('circle',{class:'wcRevealRing',cx:0,cy:0,r:17,stroke:m.color,'stroke-width':4,fill:'none'},shape);
   // A diamond inside the public final ring is distinct from the private footprint.
-  el('path',{d:'M0 -6 L6 0 0 6 -6 0Z',fill:m.color,stroke:'#29232a','stroke-width':1},shape);
+  el('path',{d:'M0 -8 L8 0 0 8 -8 0Z',fill:m.color,stroke:'#29232a','stroke-width':1},shape);
   el('path',{class:'wcRevealLeader',d:'M0 12 V17',stroke:m.color,'stroke-width':1.6,fill:'none'},shape);
   const label=el('g',{class:'wcRevealLabel'},shape);
-  el('rect',{x:-m.width/2,y:-17,width:m.width,height:20,rx:5,fill:m.bg,stroke:m.color,'stroke-width':1.4},label);
-  const text=el('text',{x:0,y:-3,'text-anchor':'middle','font-size':11,fill:'#fff7e8','font-weight':800},label);
-  text.textContent=m.label;
+  el('rect',{x:-m.width/2,y:-22,width:m.width,height:26,rx:5,fill:m.bg,stroke:m.color,'stroke-width':1.4},label);
+  const text=el('text',{x:0,y:-3,'text-anchor':'middle','font-size':13,fill:'#fff7e8','font-weight':800},label);
+  text.textContent=m.label+' '+m.id;
  }
  wcSizeFinalReveal();
 }
@@ -178,15 +259,15 @@ function wcSizeFinalReveal(){
  const layer=$('wcFinalRevealMarker');if(!layer||!Number.isFinite(scale)||scale<=0)return;
  for(const a of layer.children){
   const n=nodes.find(n=>n.id===a.dataset.finalNode);if(!n)continue;
-  const s=a.querySelector('.wcRevealSymbol'),r=Math.max(12,10.5*scale),px=n.x*scale+tx,py=n.y*scale+ty,half=Number(a.dataset.labelWidth)/2+2;
+  const s=a.querySelector('.wcRevealSymbol'),r=Math.max(17,10.5*scale),px=n.x*scale+tx,py=n.y*scale+ty,half=Number(a.dataset.labelWidth)/2+2;
   a.style.display=px< -r||px>view.clientWidth+r||py< -r||py>view.clientHeight+r?'none':'';
   s.setAttribute('transform',`scale(${1/scale})`);
   for(const k of ['.wcRevealRingBack','.wcRevealRing'])s.querySelector(k).setAttribute('r',r);
-  const above=py+r+26>view.clientHeight&&py-r-26>=0;
+  const above=py+r+33>view.clientHeight&&py-r-33>=0;
   const x=Math.max(half-px,Math.min(0,view.clientWidth-half-px));
-  const y=above?-r-6:r+23;
+  const y=above?-r-7:r+28;
   s.querySelector('.wcRevealLabel').setAttribute('transform',`translate(${x} ${y})`);
-  s.querySelector('.wcRevealLeader').setAttribute('d',`M0 ${above?-r:r} L${x} ${above?y+3:y-17}`);
+  s.querySelector('.wcRevealLeader').setAttribute('d',`M0 ${above?-r:r} L${x} ${above?y+4:y-22}`);
  }
 }
 /* WC380_FINAL_REVEAL_END */
@@ -204,7 +285,7 @@ function handoff(phase){game.phase=phase;game.done=new Set();game.mode=null;game
 function finish(msg){game.result=msg;game.publicLog.push('第 '+game.night+' 夜：'+msg);game.phase=msg.startsWith('傑克勝利')&&game.night<4?'nightEnd':'end';if(game.phase==='end'&&msg.startsWith('傑克勝利'))game.result='傑克勝利：成功逃過四夜';draw()}
 function nextPolice(){if(game.done.size===5){if(game.phase==='move'){game.phase='action';game.done=new Set();game.mode=null;draw()}else if(game.turn>=15)finish('警方勝利：傑克未能及時返回藏身處');else handoff('jack')}else draw()}
 function gameClick(id){if(!gameLegal().includes(id)){ $('status').textContent='此操作不合法';return }let i=+$('who').value;if(game.phase==='setup'){if(!game.hide){game.hide=id;draw()}else{game.targets.push(id);if(game.targets.length===game.victims+1){pawns=[];handoff('deploy')}else draw()}}else if(game.phase==='deploy'){pawns.push(id);if(pawns.length===5)handoff('crime');else draw()}else if(game.phase==='crime'){game.jack=id;game.crime=id;game.used.push(id);game.trail=new Set([id]);game.privateLog.push('第 '+game.night+' 夜案發：'+id);handoff('jack')}else if(game.phase==='jack'){let t=game.travel;if(t==='coach'&&!game.mid){game.mid=id;draw();return}if(t==='coach'){game.trail.add(game.mid);game.coaches--;game.turn+=2}else{if(t==='alley')game.alleys--;game.turn++}game.privateLog.push(t+'：'+game.jack+(game.mid?' → '+game.mid:'')+' → '+id);game.publicLog.push('第 '+game.turn+' 步：'+({walk:'步行',coach:'馬車',alley:'小巷'}[t]));game.mid=null;game.travel='walk';game.jack=id;game.trail.add(id);if(id===game.hide&&t==='walk')finish('傑克勝利：返回藏身處');else handoff('move')}else if(game.phase==='move'){pawns[i]=id;game.done.add(i);nextPolice()}else if(game.phase==='action'){if(game.mode==='arrest'){if(id===game.jack){finish('警方勝利：成功逮捕');return}game.note='逮捕失敗：'+id;game.publicLog.push(game.note);game.done.add(i)}else{if(game.checked.has(id))return;game.checked.add(id);if(game.trail.has(id)){clues.add(id);game.note='找到線索：'+id;game.publicLog.push(game.note);game.done.add(i)}else{game.note='沒有線索：'+id;game.publicLog.push(game.note);if(gameLegal().length===0)game.done.add(i)}}if(game.done.has(i)){game.mode=null;game.checked.clear()}nextPolice()}}
-function gameRender(){let g=game,i=+$('who').value;let privateView=!g.cover&&['setup','jack','crime'].includes(g.phase);$('gameInfo').textContent='第 '+g.night+'/4 夜｜第 '+g.turn+'/15 步｜'+({setup:'秘密設定',crime:'選擇案發地',nightEnd:'本夜結束',deploy:'警方部署',jack:'傑克移動',move:'警方移動',action:'警方調查',end:'結束'}[g.phase]);$('status').textContent=g.cover?'交接中':['end','nightEnd'].includes(g.phase)?g.result:g.phase==='setup'?(g.hide?'依序選 '+g.victims+' 個真目標及 1 個假目標（已選 '+g.targets.length+'）':'選秘密藏身處'):g.phase==='crime'?'選擇真目標作為案發地':g.phase==='deploy'?'選擇五個黃色警察起點：'+pawns.length+'/5':g.phase==='jack'?'傑克位置 '+g.jack+'｜藏身處 '+g.hide+'｜'+(g.mid?'選馬車第二站':'選擇目的地'):'案發地 '+g.crime+'｜已完成 '+g.done.size+'/5｜'+(g.note||'');if(privateView&&g.jack&&g.wcOnlineRole!==0){let n=nodes.find(n=>n.id===g.jack);el('circle',{cx:n.x,cy:n.y,r:9,fill:'#e33',stroke:'white','pointer-events':'none'},$('pawns'))}if(privateView&&g.hide){let n=nodes.find(n=>n.id===g.hide);el('circle',{cx:n.x,cy:n.y,r:13,fill:'none',stroke:'#f6a','stroke-width':3,'pointer-events':'none'},$('pawns'))}for(let id of ['edit','relocate','import','export','reset','clue','inspect'])$(id).disabled=true;for(let id of ['search','arrest'])$(id).disabled=g.cover||g.phase!=='action'||g.done.has(i)||!!g.mode;$('pass').disabled=g.cover||!['move','action'].includes(g.phase)||g.done.has(i);$('who').disabled=g.cover||!!g.mode||g.phase==='deploy';updateTravel();}
+function gameRender(){let g=game,i=+$('who').value;let privateView=!g.cover&&['setup','jack','crime'].includes(g.phase);$('gameInfo').textContent='第 '+g.night+'/4 夜｜第 '+g.turn+'/15 步｜'+({setup:'秘密設定',crime:'選擇案發地',nightEnd:'本夜結束',deploy:'警方部署',jack:'傑克移動',move:'警方移動',action:'警方調查',end:'結束'}[g.phase]);$('status').textContent=g.cover?'交接中':['end','nightEnd'].includes(g.phase)?g.result:g.phase==='setup'&&g.wcOnlineRole!==undefined?(g.wcOnlineRole===0?'請完成秘密設定':'等待傑克完成秘密設定'):g.phase==='setup'?(g.hide?'依序選 '+g.victims+' 個真目標及 1 個假目標（已選 '+g.targets.length+'）':'選秘密藏身處'):g.phase==='crime'?'選擇真目標作為案發地':g.phase==='deploy'?'選擇五個黃色警察起點：'+pawns.length+'/5':g.phase==='jack'?'傑克位置 '+g.jack+'｜藏身處 '+g.hide+'｜'+(g.mid?'選馬車第二站':'選擇目的地'):'案發地 '+g.crime+'｜已完成 '+g.done.size+'/5｜'+(g.note||'');if(privateView&&g.jack&&g.wcOnlineRole!==0){let n=nodes.find(n=>n.id===g.jack);el('circle',{cx:n.x,cy:n.y,r:9,fill:'#e33',stroke:'white','pointer-events':'none'},$('pawns'))}if(privateView&&g.hide){let n=nodes.find(n=>n.id===g.hide);el('circle',{cx:n.x,cy:n.y,r:13,fill:'none',stroke:'#f6a','stroke-width':3,'pointer-events':'none'},$('pawns'))}for(let id of ['edit','relocate','import','export','reset','clue','inspect'])$(id).disabled=true;for(let id of ['search','arrest'])$(id).disabled=g.cover||g.phase!=='action'||g.done.has(i)||!!g.mode;$('pass').disabled=g.cover||!['move','action'].includes(g.phase)||g.done.has(i);$('who').disabled=g.cover||!!g.mode||g.phase==='deploy';updateTravel();}
 $('gameStart').onclick=()=>{if(game&&!confirm('重新開始？'))return;editing=relocating=clueMode=false;selected=null;clues.clear();pawns=yellow.slice(0,5);game={phase:'setup',night:1,victims:1,targets:[],used:[],hide:null,jack:null,turn:0,done:new Set(),checked:new Set(),cover:false,mode:null,travel:'walk',mid:null,coaches:3,alleys:2,privateLog:[],publicLog:[]};draw()};$('gameEnd').onclick=()=>{game=null;$('curtain').style.display='none';for(let id of ['edit','relocate','import','export','reset','clue','inspect','who'])$(id).disabled=false;for(let id of ['pass','search','arrest'])$(id).disabled=true;$('gameInfo').textContent='';pawns=[...starts];clues.clear();draw()};$('pass').onclick=()=>{if(!game||$('pass').disabled)return;game.done.add(+$('who').value);game.mode=null;game.checked.clear();nextPolice()};for(let mode of ['search','arrest'])$(mode).onclick=()=>{if(!game||$(mode).disabled)return;game.mode=mode;game.checked.clear();game.note=mode==='search'?'選相鄰編號搜尋':'選相鄰編號逮捕';draw()};$('ready').onclick=()=>{if(!game)return;game.cover=false;game.note='';$('curtain').style.display='none';draw()};for(let id of ['pass','search','arrest'])$(id).disabled=true;
 
 function updateTravel(){let g=game,ok=g&&!g.cover&&g.phase==='jack';$('walk').disabled=!ok||!!g.mid;$('coach').disabled=!ok||!!g.mid||g.coaches<1||g.turn>13;$('alley').disabled=!ok||!!g.mid||g.alleys<1;$('cancelCoach').disabled=!ok||!g.mid;$('log').disabled=!g||g.cover;$('coach').textContent='馬車 ('+(ok?g.coaches:'—')+')';$('alley').textContent='小巷 ('+(ok?g.alleys:'—')+')';for(let t of ['walk','coach','alley'])$(t).classList.toggle('active',!!ok&&g.travel===t);if(g&&g.wcOnlineRole!==undefined)wcPaintTravel(g,g.wcOnlineRole,g.travel,!!g.wcTravelPending)}
@@ -214,4 +295,4 @@ $('nextNight').onclick=()=>{if(!game||game.phase!=='nightEnd')return;game.night+
 $('saveGame').onclick=()=>{if(!game||game.cover||!confirm('存檔包含傑克秘密資料，請由傑克保管。確定匯出？'))return;let data={version:8,game,pawns,clues:[...clues],who:$('who').value};let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,(k,v)=>v instanceof Set?[...v]:v)],{type:'application/json'}));a.download='whitechapel-save.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 $('loadGame').onclick=()=>$('saveFile').click();$('saveFile').onchange=async()=>{try{let d=JSON.parse(await $('saveFile').files[0].text()),g=d.game;let ids=new Set(nodes.map(n=>n.id));if(d.version!==8||!g||!Number.isInteger(g.night)||g.night<1||g.night>4||!['setup','deploy','crime','jack','move','action','nightEnd','end'].includes(g.phase)||!Array.isArray(d.pawns)||!d.pawns.every(x=>ids.has(x))||!Array.isArray(g.targets)||!Array.isArray(g.used)||!Array.isArray(g.privateLog)||!Array.isArray(g.publicLog)||![g.hide,g.jack,g.crime,g.mid].every(x=>x==null||ids.has(x)))throw Error('存檔格式錯誤');for(let k of ['done','checked','trail'])g[k]=new Set(g[k]||[]);game=g;pawns=d.pawns;clues=new Set(d.clues||[]);$('who').value=d.who;editing=false;game.cover=true;$('curtain').style.display='flex';$('curtainText').textContent=['setup','jack','crime'].includes(g.phase)?'請交給傑克玩家':'請交給警方玩家';draw()}catch(e){alert('讀檔失敗：'+e.message)}finally{$('saveFile').value=''}};
 const end8=$('gameEnd').onclick;$('gameEnd').onclick=()=>{end8();$('nextNight').disabled=true;$('saveGame').disabled=true};$('nextNight').disabled=true;$('saveGame').disabled=true;
-fit();draw();updateTravel();</script><script src="/net139.js?v=3.8.0-final"></script><script src="/whitechapel.js?v=3.8.0-wc-api7"></script><a href="/" style="position:fixed;bottom:12px;right:12px;z-index:9999;background:#29231f;color:white;padding:10px;border-radius:8px">返回 PARTY WORLD 大廳</a><link rel="stylesheet" href="/wc134.css?v=3.8.0-final"><script src="/wc134.js?v=3.8.0-wc-api7"></script></html>
+fit();draw();updateTravel();</script><script src="/net139.js?v=3.8.0-final"></script><script src="/whitechapel.js?v=3.8.0-wc-api8-reveal2"></script><a href="/" style="position:fixed;bottom:12px;right:12px;z-index:9999;background:#29231f;color:white;padding:10px;border-radius:8px">返回 PARTY WORLD 大廳</a><link rel="stylesheet" href="/wc134.css?v=3.8.0-final"><script src="/wc134.js?v=3.8.0-wc-api8-reveal2"></script></html>

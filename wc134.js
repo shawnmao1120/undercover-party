@@ -24,12 +24,12 @@
  function apply(){
   body.classList.toggle('wc134',enabled);body.dataset.wc134Tab=enabled&&tab==='role'?'role':'game';
   dock.hidden=summary.hidden=role.hidden=!enabled;rearrange(enabled);
-  if(enabled){refresh();if(tab==='game'&&mapView.clientWidth>10&&mapView.clientHeight>10&&(!Number.isFinite(scale)||scale<=0))fit()}
+  if(enabled){refresh();if(tab==='game')wcFitFinalBoard(latest?.g,request?.code);if(tab==='game'&&mapView.clientWidth>10&&mapView.clientHeight>10&&(!Number.isFinite(scale)||scale<=0))fit()}
  }
  function labels(d){
   const g=d.g,ph=g.phase,names={setup:'設定階段',deploy:'部署階段',crime:'準備階段',jack:'移動階段',move:'移動階段',action:'調查階段',nightEnd:'本夜結束',end:'遊戲結束'},pending=(d.owned||[]).filter(i=>!g.done.includes(i)),own=!!d.turnInfo?.active&&(!['move','action'].includes(ph)||pending.length>0);
   summary.textContent='身分：'+(d.role===0?'傑克':'警探')+' · 第 '+g.night+' 夜 · 第 '+g.turn+' 回合 · '+(names[ph]||'')+' · '+(ph==='end'?'遊戲結束':own?'輪到你':'等待其他玩家');
-  const crime=wcPublicCrimeId(g);if(crime)summary.textContent+=' · 案發點 '+crime;const ownPosition=wcPrivateJackId({...g,wcOnlineRole:d.role});if(ownPosition)summary.textContent+=' · 我的位置 '+ownPosition;const special=wcSpecialMoveNotice(g),reveal=wcFinalRevealText(g);if(special&&ph!=='end')summary.textContent+=' · '+special;if(reveal)summary.textContent+=' · '+reveal;summary.classList.toggle('wc134Special',!!special&&ph!=='end');summary.classList.toggle('wc134Active',own&&ph!=='end');const outcome=wcHomeOutcome(g,d.role);summary.dataset.wcHomeOutcome=outcome?.kind||'';if(outcome)summary.textContent=outcome.text+' · '+summary.textContent;return {ph,own,pending}
+  const crime=wcPublicCrimeId(g);if(crime)summary.textContent+=' · 案發點 '+crime;const ownPosition=wcPrivateJackId({...g,wcOnlineRole:d.role});if(ownPosition)summary.textContent+=' · 我的位置 '+ownPosition;const special=wcSpecialMoveNotice(g),reveal=wcFinalRevealText(g);if(special&&ph!=='end')summary.textContent+=' · '+special;if(reveal)summary.textContent+=' · '+reveal;summary.classList.toggle('wc134Special',!!special&&ph!=='end');summary.classList.toggle('wc134Active',own&&ph!=='end');const outcome=wcHomeOutcome(g,d.role);summary.dataset.wcHomeOutcome=outcome?.kind||'';if(outcome)summary.textContent=outcome.text+' · '+summary.textContent;wcPaintSetupPrompt(summary,d);wcPaintFinalPrompt(summary,g);return {ph,own,pending}
  }
  function renderRole(d){
   const key=JSON.stringify([d.role,d.g,d.owned,$('wc134Guide')?.textContent,$('status').textContent]);if(key===selectionSig)return;selectionSig=key;role.replaceChildren();const h=document.createElement('h2');h.textContent='我的身分：'+(d.role===0?'傑克':'警方');role.append(h);
@@ -39,7 +39,7 @@
   const attr=document.createElement('small');attr.textContent=footer.querySelector('small')?.textContent||'';role.append(attr);
  }
  function refresh(){
-  if(!enabled||!latest?.g){chooser.disabled=true;if(enabled){summary.textContent='正在同步遊戲身分，請稍候…';summary.classList.remove('wc134Active');delete summary.dataset.wcHomeOutcome;$('wcTravelStatus').hidden=true;$('wcPoliceTurn').hidden=true;$('who').closest('label').hidden=true;for(const k of ['walk','coach','alley','search','arrest','pass','nextNight'])$(k).hidden=true}return}
+  if(!enabled||!latest?.g){chooser.disabled=true;if(enabled){summary.textContent='正在同步遊戲身分，請稍候…';summary.classList.remove('wc134Active');wcPaintSetupPrompt(summary,null);wcPaintFinalPrompt(summary,null);delete summary.dataset.wcHomeOutcome;$('wcTravelStatus').hidden=true;$('wcPoliceTurn').hidden=true;$('who').closest('label').hidden=true;for(const k of ['walk','coach','alley','search','arrest','pass','nextNight'])$(k).hidden=true}return}
   const d=latest,{ph,own,pending}=labels(d),police=['move','action'].includes(ph);
   // The server has assigned the current detective. No manual color selector.
   $('who').closest('label').hidden=true;
@@ -81,7 +81,7 @@
   close();tell('');
  };
  window.PWWc134={
-  render(d,q,send){latest=d;request=q;commit=send;ctx=signature(d,q);if(enabled)refresh()},
+  render(d,q,send){latest=d;request=q;commit=send;ctx=signature(d,q);if(enabled){refresh();wcFitFinalBoard(d.g,q?.code)}},
   select,ask,
   pending(on){waiting=on},
   invalidate(){if(enabled){request=null;legal=[];chooser.disabled=true;close();tell('同步可用位置中…')}},

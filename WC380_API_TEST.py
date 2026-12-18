@@ -24,7 +24,7 @@ def rejects(route,action,**data):
 try:
     html=get('/whitechapel.html')
     script=re.search(r'src="(/whitechapel\.js\?v=[^"]+)"',html).group(1)
-    assert 'wc-api7' in script
+    assert 'wc-api8' in script
     js=get(script)
     route=re.search(r"PW112\.post\('([^']+)',\{action:'wc_'\+a",js).group(1)
     assert route=='/api',route
