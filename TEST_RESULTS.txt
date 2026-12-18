@@ -1,54 +1,13 @@
-SGS V1.1 A1.6.4 — 本機測試摘要
-2026-12-19
-所有測試均在獨立本機測試專案執行，非 Render 正式服。
- 
-[後端]
-npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
-
-> sanguosha-beta11@1.0.0-beta.3 test
-> node test.js && node ai-test.js
-
-4–8 player selection and privacy tests passed
-Counter parity, delayed judgments, lightning transfer and rescue passed
-b.3 harvest, group counters, rescue continuation, duel, borrow and card recycling passed
-c equipment response, armor, multi-target, bow, crossbow and follow-up tests passed
-094a ten active skills smoke tests passed
-094b eight passive skill scenarios passed
-094b2 five trigger scenarios passed
-094b3 three judgment skill scenarios passed
-094b4 naked and tieqi scenarios passed
-094b5 tuxi and yiji scenarios passed
-094b6 three scenarios passed
-094b7 five scenarios passed
-094c three interaction scenarios passed
-094c2 group jianxiong, chained liuli and empty deck passed
-094c3 multi-damage ganglie passed
-094c4 converted slash physical materials passed
-094c5 discard continuation and multi-target card conservation passed
-095 identity victory, death rewards and premature reset rejection passed
-096 reconnect credentials, duplicate ready, online status and host migration passed
-096b selection, play and discard timeouts passed
-096c delayed duplicate and stale revision rejection passed
-096d counter, rescue, harvest, lianying and room cleanup timeouts passed
-5 AI checks passed
-PASS 12 group cast cases: 4/5/8 seats, same name, dead seat excluded, caster inclusion and immutable IDs, no private data
-PASS Yiji individual allocation, invalid/duplicate card rejection, legacy pass, keep-all, one-deadline recovery, multi-damage continuation, decline-before-draw
-PASS skill events: exact source/target IDs despite duplicate names, one/two targets, conversion, invalid requests, private-data exclusion, sequence and 32-entry cap
-PASS duplicate, stale, invalid credential, offline, host migration, reconnect
-
-[瀏覽器 — Chromium]
-• 39 種樣式 × 2 種版面 = 78 次繪製檢查：通過。
-  桌面 1440×900、手機 390×844（模擬視窗），8 人戰場。
-  逐一驗證實際像素存在、目標位於正確座位、畫布範圍、中心結算與其他座位透明遮罩、
-  不攔截點擊、畫布像素上限 600000；使用測試用公開事件重播，並非 39 項完整實戰。
-• 公開 ID 檢驗、同名玩家、舊序號去重與安全後備：通過。
-• 實際 4 人房間，孫權制衡，兩端收到同一伺服器事件並各自播放：通過。
-• 公開事件重播：仁德跨座位，手機清空手牌後重新定位、切換紀錄頁清理、
-  減少動態與關閉特效：通過。
-• 上版回歸：實際多人群體錦囊施放（五穀豐登／南蠻入侵）通過；
-  閃電放置、命中與青龍偃月刀傷害視覺（公開事件重播）均通過。
-• JavaScript 語法驗證及 ZIP CRC 驗證通過。
- 
-[測試範圍]
-尚未在實體 iPhone Safari、其他瀏覽器或 Render 實際部署驗證。
-空城、謙遜只保留動畫樣式，不新增未受理的鎖定技觸發。
+A1.6.5 — local verification
+PASS JavaScript syntax: all inline scripts, mobile135.js
+PASS backend npm test (core + AI), groupfx-test, yiji-hotfix-test,
+     herofx164-test and stability-test.
+PASS desktop and mobile Chromium 8-seat public-snapshot replay:
+     hero skill -> group trick -> weapon impact, shared visual lane (max one main canvas),
+     no pointer interception, hand reflow, no repeat on polling,
+     cancellation on effect off and next skill after re-enable.
+PASS actual 4-seat network game group-cast events across both layouts.
+PASS 5-seat public-snapshot replay: lightning placement and damage remain separate,
+     weapon source and impact targets unchanged on both layouts.
+No new game rules, assets or server deployment.
+No physical iPhone or live Render testing this turn.

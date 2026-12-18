@@ -292,55 +292,43 @@
   entry.observer.observe(canvas.parentElement,{childList:true});return true;
  }
  const motionRank=e=>e.kind==='death'?100:e.weight+(e.anchor==='center'?.5:e.kind==='skill'?.25:0);
+ // A1.6.5: only one visible movie canvas, FIFO within each public update.
+ // Minor visuals are expendable under load; actual combat and named effects are not coalesced.
+ const importantMotion=e=>!!(e.heroSkill||e.anchor==='center'||e.combat||e.kind==='death'||e.variant==='lightning'||e.kind==='skill'||e.kind==='attack');
  function trimMotionQueue(){
   const now=performance.now();
   motionQueue=motionQueue.filter(e=>e.expires>now&&(!state?.winner||e.kind==='death'));
-  motionQueue.sort((a,b)=>motionRank(b)-motionRank(a));motionQueue=motionQueue.slice(0,8);
+  while(motionQueue.length>8){
+   let i=motionQueue.findIndex(e=>!importantMotion(e));if(i<0)i=motionQueue.findIndex(e=>e.kind!=='death');if(i<0)i=0;
+   motionQueue.splice(i,1);
+  }
  }
  function enqueueMotion(e){
-  if(e.anchor==='center'||e.heroSkill){
-   // Multiple public trick logs in one poll play in order, not at a hero.
-   motionQueue.push({...e,expires:performance.now()+5000});return;
+  if(!importantMotion(e)){
+   // Only the newest low-impact action for a seat is necessary.
+   motionQueue=motionQueue.filter(q=>importantMotion(q)||motionKey(q)!==motionKey(e));
   }
-  if(e.weight>=4&&!motionQueue.some(q=>motionKey(q)===motionKey(e)))motionQueue.push({...e,expires:performance.now()+(e.kind==='death'?5000:2000)});
+  motionQueue.push({...e,expires:performance.now()+(e.kind==='death'?10000:importantMotion(e)?9000:3000)});
  }
  function drainMotion(){
   if(!motionAllowed()){clearMotion();return}
   trimMotionQueue();
-  while(activeMotion.size<2&&motionQueue.length){
-   const i=motionQueue.findIndex(e=>!activeMotion.has(motionKey(e)));if(i<0)break;
-   const [e]=motionQueue.splice(i,1);startMotion(e);
-  }
+  while(activeMotion.size<1&&motionQueue.length){startMotion(motionQueue.shift())}
  }
  function playMobileMotion(events){
   if(!events.length||!motionAllowed())return;
-  // One center trick and a seat can play together. The shared two-canvas
-  // budget still protects death; unrelated seat actions never steal a trick.
-  const best=new Map(),centerEvents=[],skillEvents=[];
+  const casts=[],outcomes=[],minor=new Map();
   for(const e of events){
    if(state.winner&&e.kind!=='death')continue;
-   if(e.anchor==='center'){centerEvents.push(e);continue}
-   if(e.heroSkill){skillEvents.push(e);continue}
+   if(e.anchor==='center'||e.heroSkill){casts.push(e);continue}
    if(!e.id||!state.players.some(p=>p.id===e.id))continue;
-   if(!best.has(e.id)||motionRank(e)>motionRank(best.get(e.id)))best.set(e.id,e);
+   if(importantMotion(e)){outcomes.push(e);continue}
+   if(!minor.has(e.id)||motionRank(e)>motionRank(minor.get(e.id)))minor.set(e.id,e);
   }
-  // freshLogs is newest-first; present successive center casts oldest-first.
-  for(const e of [...best.values(),...centerEvents.reverse(),...skillEvents.reverse()].sort((a,b)=>motionRank(b)-motionRank(a))){
-   const key=motionKey(e),existing=activeMotion.get(key);
-   if(existing){
-    if(key===CENTER_KEY||e.heroSkill){enqueueMotion(e);continue}
-    if(existing.event.kind==='death'||motionRank(existing.event)>motionRank(e))continue;
-    finishMotion(existing,false);
-   }
-   if(activeMotion.size>=2){
-    const weakest=[...activeMotion.values()].filter(q=>q.event.kind!=='death'&&(q.event.anchor!=='center'&&!q.event.heroSkill||e.kind==='death')).sort((a,b)=>motionRank(a.event)-motionRank(b.event))[0];
-    if(weakest&&motionRank(e)>motionRank(weakest.event))finishMotion(weakest,false);
-   }
-   if(key!==CENTER_KEY&&!e.heroSkill)motionQueue=motionQueue.filter(q=>motionKey(q)!==key||motionRank(q)>motionRank(e));
-   if(activeMotion.size<2&&!activeMotion.has(key)){startMotion(e);continue}
-   enqueueMotion(e);
-  }
-  trimMotionQueue();paintEvents();
+  // The public log list is newest-first, and actual results are oldest-first.
+  // Casts from a poll precede its impact/death. Never interrupt an active effect.
+  for(const e of [...casts.reverse(),...outcomes,...minor.values()])enqueueMotion(e);
+  trimMotionQueue();drainMotion();paintEvents();
  }
  // Public state only. Do not derive events from private hands or hidden roles.
  function syncEvents(v,on){
