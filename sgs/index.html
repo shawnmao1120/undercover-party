@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>三國殺 V1.1 Alpha 1.6.1</title><style>html[data-sgs-loading],html[data-sgs-loading] body{background:#032742!important;overflow:hidden!important}
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>三國殺 V1.1 Alpha 1.6.1a</title><style>html[data-sgs-loading],html[data-sgs-loading] body{background:#032742!important;overflow:hidden!important}
 html[data-sgs-loading] body>:not(#sgsBoot){opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 #sgsBoot{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;overflow:auto;background:radial-gradient(ellipse at 50% -15%,#118eae 0%,#054b71 42%,#021932 95%);color:white;text-align:center;font:16px system-ui,sans-serif;transition:opacity .22s .11s}
 #sgsBoot.fade>div{opacity:0;transition:opacity .11s}#sgsBoot.fade{opacity:0;pointer-events:none}
@@ -146,7 +146,7 @@ body.battle #players li .portraitHit31{position:absolute;pointer-events:none;z-i
 @media(max-height:650px){body.battle #players .seatInfo{font-size:9px}body.battle #players li{padding:2px;gap:1px}}
 
 .battle-hit,.battle-death{animation:none!important;translate:none!important}.battle-hit .heroPortrait,.battle-death .heroPortrait{translate:none!important}.deathOverlay,.deathOverlay.death29{animation:none!important}.battle-heal{animation:none!important}
-</style><main><div id="battleNotice" role="status" hidden></div><button id="homeButton" onclick="returnHome()">⌂ 返回大廳</button><h1>三國殺 · 多人房間</h1><small>V1.1 Alpha 1.6.1｜多人戰場介面測試</small><div id="toolbar"><button id="autoPlay21" hidden>電腦代打</button><button id="effects" aria-pressed="true">特效：電影</button><button id="sound" aria-pressed="true">音效：開</button><label>音效音量 <input id="volume" aria-label="音效音量" type="range" min="0" max="100" value="80"><output id="volumeText">80%</output></label><button id="bgmToggle" aria-pressed="true">音樂：開</button><label>音樂音量 <input id="bgmVolume" aria-label="背景音樂音量" type="range" min="0" max="100" value="20"><output id="bgmText">20%</output></label><button id="fullscreen">全螢幕</button><button id="battleLeave" hidden>離開房間</button></div><section id="entry"><p><input id="name" placeholder="暱稱" maxlength="24"><select id="capacity" aria-label="遊玩人數"><option value="4">4 人</option><option value="5">5 人</option><option value="6">6 人</option><option value="7">7 人</option><option value="8">8 人</option></select><button id="create">建立房間</button></p><input id="code" placeholder="房間代碼" maxlength="6"><button id="join">加入房間</button></section><section id="lobby" hidden><h2 id="heading"></h2><div id="roomTools"><button id="copyCode">複製房號</button><button id="leave">離開房間</button></div><p id="readyCount"></p><ul id="players"></ul><div id="roomControls"><button id="ready">立即準備</button><span id="sizes"></span><button id="start">等待玩家加入</button></div></section><section id="game" hidden><p id="timer" aria-live="off"></p><div id="clockTrack" role="progressbar" aria-label="剩餘操作時間" aria-valuemin="0" aria-valuemax="100"><div id="clockFill"></div></div><h2 id="identity"></h2><h3>我的手牌</h3><div id="resolution" aria-live="polite">等待卡牌結算</div><div id="handPanel"><div id="offers"></div><small id="sgs13HandLabel"><span class="sgs13DesktopHelp">你的手牌 · 右鍵放大查看　</span><span id="sgs13HandHint" role="status" aria-live="polite"></span></small><div id="target33" hidden></div><div id="discard33" hidden role="status"></div><div id="hand"></div><div id="actions"></div></div><pre id="logs" style="white-space:pre-wrap"></pre></section><p id="status" role="status"></p><a href="practice.html">單機練習</a></main><dialog id="choiceDialog" class="artPreview" oncancel="event.preventDefault()"><h2>選擇卡牌</h2></dialog><div id="resultFx" hidden role="dialog" aria-label="對局結算"><div><div class="warSparks" aria-hidden="true"><i style="--x:0%;--t:3s;--d:-0s"></i><i style="--x:37%;--t:4s;--d:-1s"></i><i style="--x:74%;--t:5s;--d:-2s"></i><i style="--x:11%;--t:6s;--d:-3s"></i><i style="--x:48%;--t:7s;--d:-4s"></i><i style="--x:85%;--t:3s;--d:-5s"></i><i style="--x:22%;--t:4s;--d:-6s"></i><i style="--x:59%;--t:5s;--d:-0s"></i><i style="--x:96%;--t:6s;--d:-1s"></i><i style="--x:33%;--t:7s;--d:-2s"></i><i style="--x:70%;--t:3s;--d:-3s"></i><i style="--x:7%;--t:4s;--d:-4s"></i><i style="--x:44%;--t:5s;--d:-5s"></i><i style="--x:81%;--t:6s;--d:-6s"></i><i style="--x:18%;--t:7s;--d:-0s"></i><i style="--x:55%;--t:3s;--d:-1s"></i><i style="--x:92%;--t:4s;--d:-2s"></i><i style="--x:29%;--t:5s;--d:-3s"></i><i style="--x:66%;--t:6s;--d:-4s"></i><i style="--x:3%;--t:7s;--d:-5s"></i><i style="--x:40%;--t:3s;--d:-6s"></i><i style="--x:77%;--t:4s;--d:-0s"></i><i style="--x:14%;--t:5s;--d:-1s"></i><i style="--x:51%;--t:6s;--d:-2s"></i><i style="--x:88%;--t:7s;--d:-3s"></i><i style="--x:25%;--t:3s;--d:-4s"></i><i style="--x:62%;--t:4s;--d:-5s"></i><i style="--x:99%;--t:5s;--d:-6s"></i></div><div class="warBanner" aria-hidden="true"><span>漢</span><span>三國・戰報</span><span>戰</span></div><div class="warSeal" aria-hidden="true"></div><h2></h2><p></p><div class="warActions"><button id="resultReturn" type="button">返回房間並重新準備</button><button type="button" onclick="this.closest('#resultFx').hidden=true">查看對局／聊天</button><button id="resultLeave" type="button">返回大廳</button></div></div></div><style id="rc13cStyle">
+</style><main><div id="battleNotice" role="status" hidden></div><button id="homeButton" onclick="returnHome()">⌂ 返回大廳</button><h1>三國殺 · 多人房間</h1><small>V1.1 Alpha 1.6.1a｜多人戰場介面測試</small><div id="toolbar"><button id="autoPlay21" hidden>電腦代打</button><button id="effects" aria-pressed="true">特效：電影</button><button id="sound" aria-pressed="true">音效：開</button><label>音效音量 <input id="volume" aria-label="音效音量" type="range" min="0" max="100" value="80"><output id="volumeText">80%</output></label><button id="bgmToggle" aria-pressed="true">音樂：開</button><label>音樂音量 <input id="bgmVolume" aria-label="背景音樂音量" type="range" min="0" max="100" value="20"><output id="bgmText">20%</output></label><button id="fullscreen">全螢幕</button><button id="battleLeave" hidden>離開房間</button></div><section id="entry"><p><input id="name" placeholder="暱稱" maxlength="24"><select id="capacity" aria-label="遊玩人數"><option value="4">4 人</option><option value="5">5 人</option><option value="6">6 人</option><option value="7">7 人</option><option value="8">8 人</option></select><button id="create">建立房間</button></p><input id="code" placeholder="房間代碼" maxlength="6"><button id="join">加入房間</button></section><section id="lobby" hidden><h2 id="heading"></h2><div id="roomTools"><button id="copyCode">複製房號</button><button id="leave">離開房間</button></div><p id="readyCount"></p><ul id="players"></ul><div id="roomControls"><button id="ready">立即準備</button><span id="sizes"></span><button id="start">等待玩家加入</button></div></section><section id="game" hidden><p id="timer" aria-live="off"></p><div id="clockTrack" role="progressbar" aria-label="剩餘操作時間" aria-valuemin="0" aria-valuemax="100"><div id="clockFill"></div></div><h2 id="identity"></h2><h3>我的手牌</h3><div id="resolution" aria-live="polite">等待卡牌結算</div><div id="handPanel"><div id="offers"></div><small id="sgs13HandLabel"><span class="sgs13DesktopHelp">你的手牌 · 右鍵放大查看　</span><span id="sgs13HandHint" role="status" aria-live="polite"></span></small><div id="target33" hidden></div><div id="discard33" hidden role="status"></div><div id="hand"></div><div id="actions"></div></div><pre id="logs" style="white-space:pre-wrap"></pre></section><p id="status" role="status"></p><a href="practice.html">單機練習</a></main><dialog id="choiceDialog" class="artPreview" oncancel="event.preventDefault()"><h2>選擇卡牌</h2></dialog><div id="resultFx" hidden role="dialog" aria-label="對局結算"><div><div class="warSparks" aria-hidden="true"><i style="--x:0%;--t:3s;--d:-0s"></i><i style="--x:37%;--t:4s;--d:-1s"></i><i style="--x:74%;--t:5s;--d:-2s"></i><i style="--x:11%;--t:6s;--d:-3s"></i><i style="--x:48%;--t:7s;--d:-4s"></i><i style="--x:85%;--t:3s;--d:-5s"></i><i style="--x:22%;--t:4s;--d:-6s"></i><i style="--x:59%;--t:5s;--d:-0s"></i><i style="--x:96%;--t:6s;--d:-1s"></i><i style="--x:33%;--t:7s;--d:-2s"></i><i style="--x:70%;--t:3s;--d:-3s"></i><i style="--x:7%;--t:4s;--d:-4s"></i><i style="--x:44%;--t:5s;--d:-5s"></i><i style="--x:81%;--t:6s;--d:-6s"></i><i style="--x:18%;--t:7s;--d:-0s"></i><i style="--x:55%;--t:3s;--d:-1s"></i><i style="--x:92%;--t:4s;--d:-2s"></i><i style="--x:29%;--t:5s;--d:-3s"></i><i style="--x:66%;--t:6s;--d:-4s"></i><i style="--x:3%;--t:7s;--d:-5s"></i><i style="--x:40%;--t:3s;--d:-6s"></i><i style="--x:77%;--t:4s;--d:-0s"></i><i style="--x:14%;--t:5s;--d:-1s"></i><i style="--x:51%;--t:6s;--d:-2s"></i><i style="--x:88%;--t:7s;--d:-3s"></i><i style="--x:25%;--t:3s;--d:-4s"></i><i style="--x:62%;--t:4s;--d:-5s"></i><i style="--x:99%;--t:5s;--d:-6s"></i></div><div class="warBanner" aria-hidden="true"><span>漢</span><span>三國・戰報</span><span>戰</span></div><div class="warSeal" aria-hidden="true"></div><h2></h2><p></p><div class="warActions"><button id="resultReturn" type="button">返回房間並重新準備</button><button type="button" onclick="this.closest('#resultFx').hidden=true">查看對局／聊天</button><button id="resultLeave" type="button">返回大廳</button></div></div></div><style id="rc13cStyle">
 body.battle #tableCenter .pileRow{gap:clamp(18px,2vw,32px);align-items:start}
 body.battle #tableCenter .pile{width:clamp(78px,6.6vw,112px);height:auto;min-height:0;background:none!important;border:0;box-shadow:none;overflow:visible;display:flex;gap:2px;padding:0;filter:none}
 body.battle #tableCenter .pile::before{content:"";display:block;width:100%;aspect-ratio:5/7;background-size:contain;background-repeat:no-repeat;background-position:center;border-radius:5px;box-shadow:2px 2px #b29a6a,4px 4px #44372a,6px 6px #a18a60,8px 8px #30271e,0 9px 15px #0009}
@@ -822,11 +822,11 @@ function sgs16DesktopTrick(name){
  * Public cast text is matched exactly to uniquely named public participants.
  * No private data, outcome inference, or rules changes. */
 const sgs161Profiles=Object.freeze({
- '過河拆橋':{color:'#ffbc72',motif:'fracture',duration:1350},
- '順手牽羊':{color:'#66efe2',motif:'tether',duration:1350},
- '樂不思蜀':{color:'#d6afff',motif:'seal',duration:1480},
- '無中生有':{color:'#ffdb85',motif:'creation',duration:1420},
- '閃電':{color:'#a9c8ff',motif:'storm-seal',duration:1480}
+ '過河拆橋':{color:'#ff9b42',motif:'fracture',duration:1650},
+ '順手牽羊':{color:'#3cffdc',motif:'tether',duration:1650},
+ '樂不思蜀':{color:'#c88aff',motif:'seal',duration:1720},
+ '無中生有':{color:'#ffcf55',motif:'creation',duration:1680},
+ '閃電':{color:'#91beff',motif:'storm-seal',duration:1720}
 });
 function sgs161Direction(line,players){
  if(typeof line!=='string'||!Array.isArray(players))return null;
@@ -896,13 +896,13 @@ function sgs161PlayDirection(event,valid,compact=false){
  if(!profile||!sgs16Allowed()||!valid()||!sgs161Geometry(event))return null;
  const canvas=document.createElement('canvas');
  canvas.className='sgs161DirectionCanvas';
- Object.assign(canvas.dataset,{effect:event.name,sourceId:event.source,targetId:event.target,motif:profile.motif,layout:compact?'mobile':'desktop'});
+ Object.assign(canvas.dataset,{effect:event.name,sourceId:event.source,targetId:event.target,motif:profile.motif,layout:compact?'mobile':'desktop',intensity:'enhanced'});
  canvas.setAttribute('aria-hidden','true');
  Object.assign(canvas.style,{position:'fixed',pointerEvents:'none',zIndex:'24',display:'block',margin:'0',padding:'0',border:'0',background:'transparent'});
  document.body.append(canvas);
  const ctx=canvas.getContext('2d');
  if(!ctx){canvas.remove();return null}
- let raf=0,stopped=false,start=performance.now(),key='';
+ let raf=0,stopped=false,start=performance.now(),key='',pathKey='',cachedBend=null;
  canvas.cancelCinema35=()=>{if(stopped)return;stopped=true;cancelAnimationFrame(raf);canvas.remove()};
  const {color,motif,duration}=profile,self=event.source===event.target;
  function line(points,ink,width,alpha=1){
@@ -911,16 +911,46 @@ function sgs161PlayDirection(event,valid,compact=false){
   points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();
  }
  function ring(x,y,r,alpha,sides=0,rot=0){
-  ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=1.8;ctx.beginPath();
+  ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=compact?2.5:3.4;ctx.beginPath();
   if(sides){for(let i=0;i<=sides;i++){let a=rot+i*Math.PI*2/sides;ctx[i?'lineTo':'moveTo'](x+Math.cos(a)*r,y+Math.sin(a)*r)}}
-  else ctx.arc(x,y,r,0,Math.PI*2);ctx.stroke();
+  else ctx.arc(x,y,r,0,Math.PI*2);
+  ctx.lineWidth=compact?8:12;ctx.globalAlpha=alpha*.21;ctx.stroke();
+  ctx.lineWidth=compact?4.0:5.5;ctx.globalAlpha=alpha*.82;ctx.stroke();
+  ctx.strokeStyle='#fff9de';ctx.lineWidth=compact?1.5:2.1;ctx.globalAlpha=alpha;ctx.stroke();
  }
  function spark(x,y,r,alpha){
-  line([{x:x-r,y},{x:x+r,y}], '#fff5d8',1.5,alpha);
-  line([{x,y:y-r},{x,y:y+r}],color,1.8,alpha);
+  line([{x:x-r,y},{x:x+r,y}], color,compact?4:6,alpha*.65);
+  line([{x,y:y-r},{x,y:y+r}],color,compact?4:6,alpha*.72);
+  line([{x:x-r*.8,y},{x:x+r*.8,y}], '#fffdf3',compact?1.8:2.8,alpha);
+  line([{x,y:y-r*.8},{x,y:y+r*.8}],'#fffdf3',compact?1.8:2.8,alpha);
+ }
+ // Layered glow strokes use no image sprites or costly per-pixel blur filter.
+ function glowLine(points,alpha,scale=1){
+  line(points,color,(compact?22:36)*scale,alpha*.16);
+  line(points,color,(compact?13:22)*scale,alpha*.48);
+  line(points,color,(compact?6.8:11)*scale,alpha*.94);
+  line(points,'#fff9e8',(compact?2.8:4.2)*scale,alpha);
+ }
+ function halo(x,y,r,alpha){
+  if(alpha<=0)return;
+  const grad=ctx.createRadialGradient(x,y,0,x,y,r);
+  grad.addColorStop(0,'#fff9e8');grad.addColorStop(.28,color);
+  grad.addColorStop(1,'transparent');
+  ctx.globalAlpha=alpha;ctx.fillStyle=grad;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+ }
+ function seatOutline(info,box,alpha){
+  if(alpha<=0)return;
+  const q=info.r,x=q.left-box.left-2.7,y=q.top-box.top-2.7,w=q.width+5.4,h=q.height+5.4;
+  ctx.beginPath();
+  if(typeof ctx.roundRect==='function')ctx.roundRect(x,y,w,h,8);
+  else ctx.rect(x,y,w,h);
+  ctx.strokeStyle=color;ctx.strokeLinejoin='round';
+  ctx.lineWidth=compact?9:13;ctx.globalAlpha=alpha*.28;ctx.stroke();
+  ctx.lineWidth=compact?4.6:6.3;ctx.globalAlpha=alpha*.9;ctx.stroke();
+  ctx.strokeStyle='#fff9e8';ctx.lineWidth=compact?1.6:2.1;ctx.globalAlpha=alpha;ctx.stroke();
  }
  function card(x,y,s,angle,alpha){
-  ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.globalAlpha=alpha;ctx.fillStyle='#202936';ctx.strokeStyle=color;ctx.lineWidth=1.5;
+  ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.globalAlpha=alpha;ctx.fillStyle='#7e571d';ctx.strokeStyle='#fff4ca';ctx.lineWidth=compact?2:3;
   ctx.fillRect(-s*.32,-s*.5,s*.64,s);ctx.strokeRect(-s*.32,-s*.5,s*.64,s);
   ring(0,0,s*.18,alpha,4,Math.PI/4);ctx.restore();
  }
@@ -938,44 +968,91 @@ function sgs161PlayDirection(event,valid,compact=false){
     Object.assign(canvas.style,{left:box.left+'px',top:box.top+'px',width:w+'px',height:h+'px'});
    }
    ctx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);ctx.clearRect(0,0,w,h);ctx.globalCompositeOperation='source-over';
-   const t=(now-start)/duration,fade=Math.min(1,t*9,(1-t)*5),r=Math.max(10,Math.min(compact?22:45,b.size*.38)),ra=Math.max(9,Math.min(compact?17:32,a.size*.35));
-   // Source glow -> traveling ribbon -> cast sigil on target. No hit/damage animation.
-   ring(a.x,a.y,ra*(.75+t*.55),Math.max(0,1-t*1.85)*fade,6,t*1.7);
+   const t=(now-start)/duration,fade=Math.min(1,t*12,(1-t)*6),
+     r=Math.max(compact?17:28,Math.min(compact?35:67,b.size*.65)),
+     ra=Math.max(compact?15:24,Math.min(compact?28:50,a.size*.58));
+   canvas.dataset.progress=t.toFixed(3);
+   // Accent the source seat and build a visible launch flare before the flight.
+   const castAlpha=fade*Math.max(0,1-t*1.4);
+   seatOutline(a,box,castAlpha*.95);
+   halo(a.x,a.y,ra*1.5,castAlpha*.34);
+   ring(a.x,a.y,ra*(.72+t*.7),castAlpha,6,t*2.5);
+   if(t<.30){const u=t/.30;ring(a.x,a.y,ra*(.6+u*.85),castAlpha*(1-u*.55),0);}
+
    if(!self){
-    const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1,curve=Math.min(len*.16,compact?42:88);
-    const bend={x:(a.x+b.x)/2-dy/len*curve,y:(a.y+b.y)/2+dx/len*curve};
+    const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1;
+    // Evaluate several curved paths when seat positions/layout change, favoring
+    // free board space instead of sending a projectile behind a central panel.
+    const obstacles=[...g.seats,...g.board.querySelectorAll('#resolution,.pileRow')].map(el=>{
+     const q=el.getBoundingClientRect();return {x:q.left-box.left,y:q.top-box.top,r:q.right-box.left,b:q.bottom-box.top,center:el.id==='resolution'};
+    });
+    const pk=[w,h,a.x,a.y,b.x,b.y,...obstacles.flatMap(o=>[o.x,o.y,o.r,o.b])].map(n=>Math.round(n)).join(',');
+    if(pk!==pathKey||!cachedBend){
+     pathKey=pk;let best=-Infinity;
+     const cap=Math.min(compact?186:340,Math.max(70,len*.86));
+     const mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
+     for(const f of [.22,-.22,.46,-.46,.72,-.72,1,-1,0]){
+      const offset=cap*f,c={x:mid.x-dy/len*offset,y:mid.y+dx/len*offset};
+      let score=-Math.abs(offset)/cap*1.2;
+      for(let j=1;j<30;j++){
+       const u=j/30,v=1-u,x=v*v*a.x+2*v*u*c.x+u*u*b.x,y=v*v*a.y+2*v*u*c.y+u*u*b.y;
+       if(x<6||x>w-6||y<6||y>h-6){score-=5;continue}
+       const obs=obstacles.filter(o=>x>o.x-5&&x<o.r+5&&y>o.y-5&&y<o.b+5);
+       if(!obs.length)score+=2;
+       else score-=obs.some(o=>!o.center)?1.8:.85;
+      }
+      if(score>best){best=score;cachedBend=c}
+     }
+    }
+    const bend=cachedBend;
     const pt=u=>({x:(1-u)*(1-u)*a.x+2*u*(1-u)*bend.x+u*u*b.x,y:(1-u)*(1-u)*a.y+2*u*(1-u)*bend.y+u*u*b.y});
-    const head=Math.min(1,Math.max(0,(t-.06)/.52)),tail=Math.max(0,head-.36);
-    if(t<.83&&head>0){
-     const points=Array.from({length:compact?14:24},(_,i)=>pt(tail+(head-tail)*i/(compact?13:23)));
-     const trace=Array.from({length:compact?14:24},(_,i)=>pt(head*i/(compact?13:23)));
-     line(trace,color,compact?4:6,.32*fade*Math.min(1,(.83-t)*7));
-     const alpha=fade*Math.min(1,(.83-t)*7);
-     line(points,color,compact?8:13,.15*alpha);line(points,color,3.3,.72*alpha);line(points,'#fff1c7',1.1,.96*alpha);
-     const q=pt(head);spark(q.x,q.y,compact?6:10,alpha);
-     for(let i=0;i<(compact?5:10);i++){
-      let p=pt(Math.max(0,head-i*.035));spark(p.x+Math.sin(i*4+t*18)*5,p.y+Math.cos(i*4+t*18)*5,2.4,alpha*(1-i/(compact?6:11)));
+    const head=Math.min(1,Math.max(0,(t-.09)/.48)),tail=Math.max(0,head-.40);
+    if(t<.88&&head>0){
+     const count=compact?18:30;
+     const points=Array.from({length:count},(_,i)=>pt(tail+(head-tail)*i/(count-1)));
+     const trace=Array.from({length:count},(_,i)=>pt(head*i/(count-1)));
+     const alpha=fade*Math.min(1,(.88-t)*6);
+     glowLine(trace,alpha*.63,.65);
+     glowLine(points,alpha,1);
+     // Luminous flying head, with a clear forward-pointing tip.
+     const q=pt(head),prev=pt(Math.max(0,head-.035)),ang=Math.atan2(q.y-prev.y,q.x-prev.x),sz=compact?9:16;
+     halo(q.x,q.y,sz*2.3,alpha*.77);
+     const wings=[{x:q.x-Math.cos(ang-.55)*sz*1.65,y:q.y-Math.sin(ang-.55)*sz*1.65},q,{x:q.x-Math.cos(ang+.55)*sz*1.65,y:q.y-Math.sin(ang+.55)*sz*1.65}];
+     glowLine(wings,alpha,.72);
+     spark(q.x,q.y,sz*.68,alpha);
+     for(let i=0;i<(compact?9:16);i++){
+      let p=pt(Math.max(0,head-i*.026)),jitter=compact?10:17;
+      spark(p.x+Math.sin(i*4+t*18)*jitter,p.y+Math.cos(i*4+t*18)*jitter,compact?3.2:5,alpha*(1-i/(compact?10:17)));
      }
     }
    }
-   const arrival=self?.08:.47,u=Math.max(0,(t-arrival)/(1-arrival));
+   const arrival=self?.10:.49,u=Math.max(0,(t-arrival)/(1-arrival));
    if(t>arrival){
-    const alpha=fade*Math.min(1,u*7);
+    const alpha=fade*Math.min(1,u*8),burst=alpha*Math.max(0,1-u*.78);
+    seatOutline(b,box,alpha);
+    halo(b.x,b.y,r*1.8,burst*.46);
+    // Bold expanding cast ring, kept separate from actual damage or success.
+    ring(b.x,b.y,r*(.55+u*.92),burst,0);
+    ring(b.x,b.y,r*(.36+u*.65),burst*.82,8,u*1.6);
+    for(let i=0;i<(compact?7:12);i++){
+     const n=compact?7:12,ang=i*Math.PI*2/n+.26,near=r*(.32+u*.68),far=near+r*(.18+(1-u)*.23);
+     glowLine([{x:b.x+Math.cos(ang)*near,y:b.y+Math.sin(ang)*near},{x:b.x+Math.cos(ang)*far,y:b.y+Math.sin(ang)*far}],burst*.8,.48);
+    }
     if(motif==='fracture'){
      // Two bronze bridge-shaped fragments and crossing fracture traces.
      for(let side of [-1,1]){
       ctx.save();ctx.translate(b.x+side*r*u*.6,b.y);ctx.rotate(side*u*.7);
-      line([{x:side*r*.12,y:-r*.56},{x:side*r*.67,y:-r*.56},{x:side*r*.67,y:r*.24},{x:side*r*.12,y:r*.24}],color,3,alpha);
-      line([{x:side*r*.5,y:r*.24},{x:side*r*.5,y:r*.7}],color,2,alpha);ctx.restore();
+      glowLine([{x:side*r*.12,y:-r*.56},{x:side*r*.67,y:-r*.56},{x:side*r*.67,y:r*.24},{x:side*r*.12,y:r*.24}],alpha,.65);
+      glowLine([{x:side*r*.5,y:r*.24},{x:side*r*.5,y:r*.7}],alpha,.48);ctx.restore();
      }
-     for(let i=0;i<6;i++){let ang=i*Math.PI/3+u*.5;spark(b.x+Math.cos(ang)*r*u,b.y+Math.sin(ang)*r*u,3,alpha)}
+     for(let i=0;i<8;i++){let ang=i*Math.PI/4+u*.5;spark(b.x+Math.cos(ang)*r*u,b.y+Math.sin(ang)*r*u,compact?4:7,alpha)}
     }else if(motif==='tether'){
      ring(b.x,b.y,r*(1.05-u*.2),alpha,6,-u*2);ring(b.x,b.y,r*.65,alpha*.85,4,u*2);
      // Lasso curls, not a transferred card: resolution remains authoritative.
      for(let i=0;i<3;i++){const ang=i*2.094+u*5;spark(b.x+Math.cos(ang)*r*.9,b.y+Math.sin(ang)*r*.9,4,alpha)}
     }else if(motif==='seal'||motif==='storm-seal'){
      ring(b.x,b.y,r,alpha,6,u*.55);ring(b.x,b.y,r*.72,alpha*.7,0);ring(b.x,b.y,r*.47,alpha,4,Math.PI/4);
-     if(motif==='storm-seal')line([{x:b.x+r*.2,y:b.y-r*.58},{x:b.x-r*.24,y:b.y+r*.02},{x:b.x+r*.08,y:b.y+r*.02},{x:b.x-r*.13,y:b.y+r*.56}], '#eaf4ff',2.5,alpha);
+     if(motif==='storm-seal')glowLine([{x:b.x+r*.25,y:b.y-r*.73},{x:b.x-r*.29,y:b.y+r*.02},{x:b.x+r*.15,y:b.y+r*.02},{x:b.x-r*.2,y:b.y+r*.72}],alpha,.9);
      else for(let i=0;i<4;i++){const ang=i*Math.PI/2;spark(b.x+Math.cos(ang)*r*.94,b.y+Math.sin(ang)*r*.94,4,alpha)}
     }else{
      ring(b.x,b.y,r*(.6+u*.55),alpha,8,u*1.7);
@@ -1387,7 +1464,7 @@ function pw17Sync(v){
  pw17Init();document.body.classList.add('pw17');
  if(pw17Toolbar.parentNode!==pw17Bar){pw17Bar.append(pw17Toolbar);for(const [item] of pw17Prefs)$('pw17Controls').append(item)}
  const me=v.players.find(q=>q.id===v.me),acting=v.players.find(q=>q.id===(v.pending?.actor||v.turn));
- $('pw17Name').textContent='三國殺 V1.1 A1.6.1 · '+(v.name||v.code);
+ $('pw17Name').textContent='三國殺 V1.1 A1.6.1a · '+(v.name||v.code);
  $('pw17Meta').textContent='房號 '+v.code+' · '+(v.host===v.me?'房主':'玩家')+' · '+v.players.length+'/'+v.capacity+' 人 · '+(me?.role||'等待選將')+(acting?' · '+acting.name+' 操作中':'');
  $('pw17Name').title=$('pw17Name').textContent;$('pw17Meta').title=$('pw17Meta').textContent;
  const seconds=v.deadline?Math.max(0,Math.ceil((v.deadline-v.serverNow)/1000)):null;
@@ -1422,7 +1499,7 @@ PW112.watch(sgsChat112,()=>{if(pw17ChatMode&&pw17Tab==='chat')pw17Chat('chat_pol
 function pw112SgsPaint(){const el=$('pw17Conn');if(!el)return;const info=sgsNet112.info();el.dataset.failed=String(!['online','restored'].includes(info.kind));if(el.textContent!=='● '+info.label)el.textContent='● '+info.label;el.title=info.detail;el.dataset.kind=info.kind;el.setAttribute('aria-label',info.label+(info.detail?'：'+info.detail:''))}
 function pw17Failure(e){pw112SgsPaint()}
 setInterval(()=>{if(session)pw112SgsPaint()},500);
-</script><link rel="stylesheet" href="/sgs/mobile135.css?v=sgs-1.1-a161"><style>/* V1.1 Alpha 1 — readable presentation only. */
+</script><link rel="stylesheet" href="/sgs/mobile135.css?v=sgs-1.1-a161a"><style>/* V1.1 Alpha 1 — readable presentation only. */
 body.battle #status:has(.sgs11Track){display:flex;align-items:center;justify-content:center;gap:12px;padding:5px 9px;min-width:0}
 .sgs11Track{display:flex;align-items:center;gap:3px;flex:0 0 auto}
 .sgs11Step{background:#173348;color:#abc6d9;border:1px solid #3b596c;border-radius:5px;padding:4px 9px;font-size:13px;line-height:1.3;white-space:nowrap}
@@ -1510,7 +1587,7 @@ body.sgs135.pw17.battle #handPanel>small#sgs13HandLabel:not([hidden]){display:bl
 body.sgs135.pw17.battle #sgs13HandLabel .sgs13DesktopHelp{display:none}
 body.sgs135.pw17.battle #players.sgs1381Ring li[data-sgs13-reason] .sgs1381Dist{font-size:11px!important;color:#ffbaaa!important}
 body.battle #sgs13HandLabel[hidden]{display:none!important}
-</style><script src="/sgs/mobile135.js?v=sgs-1.1-a161"></script><style id="sgs11a14SkillStyle">
+</style><script src="/sgs/mobile135.js?v=sgs-1.1-a161a"></script><style id="sgs11a14SkillStyle">
 #actions .sgs14Skill{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;white-space:normal;text-align:center;padding:6px 10px;min-width:94px;max-width:240px;border-color:#c5aa68;background:#2b302b;color:#ffe6ab}
 #actions .sgs14Skill strong{font-size:14px;line-height:1.2;color:inherit}
 #actions .sgs14Skill small{font-size:11px;line-height:1.2;color:inherit;opacity:.95;white-space:normal}

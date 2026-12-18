@@ -1,0 +1,60 @@
+A1.6.1a 本機測試報告
+所有內嵌 JavaScript 語法檢查通過。
+最終版實際本機兩用戶端及手機快照測試通過；首次桌面截圖操作逾時，移除測試程式的截圖等待後獨立複測桌面及生命週期通過。
+比較測試僅反映兩個標準化進度的光效像素，並非實際體感倍數。
+PASS 過河拆橋 mobile {'source': '8e57689c0b7f', 'target': 'b0d668dce5d8', 'mobile': True, 'motif': 'fracture', 'inside': True, 'anchors': True, 'clearText': True, 'budget': 145888, 'pointer': 'none', 'n': 1}
+PASS 過河拆橋 desktop {'source': '8e57689c0b7f', 'target': 'b0d668dce5d8', 'mobile': False, 'motif': 'fracture', 'inside': True, 'anchors': True, 'clearText': True, 'budget': 599040, 'pointer': 'none', 'n': 1}
+PASS real targeted cast on two independent clients
+PASS exact parser safety
+PASS 過河拆橋 mobile {'source': '2c7e1876546c', 'target': 'b19d8dacf245', 'mobile': True, 'motif': 'fracture', 'inside': True, 'anchors': True, 'clearText': True, 'budget': 145888, 'pointer': 'none', 'n': 1}
+PASS 順手牽羊 mobile {'source': '2c7e1876546c', 'target': 'b19d8dacf245', 'mobile': True, 'motif': 'tether', 'inside': True, 'anchors': True, 'clearText': True, 'budget': 145888, 'pointer': 'none', 'n': 1}
+PASS 樂不思蜀 mobile {'source': '2c7e1876546c', 'target': 'b19d8dacf245', 'mobile': True, 'motif': 'seal', 'inside': True, 'anchors': True, 'clearText': True, 'budget': 145888, 'pointer': 'none', 'n': 1}
+PASS 無中生有 mobile {'source': '2c7e1876546c', 'target': '2c7e1876546c', 'mobile': True, 'motif': 'creation', 'inside': True, 'anchors': True, 'clearText': True, 'budget': 145888, 'pointer': 'none', 'n': 1}
+PASS 閃電 mobile {'source': '2c7e1876546c', 'target': '2c7e1876546c', 'mobile': True, 'motif': 'storm-seal', 'inside': True, 'anchors': True, 'clearText': True, 'budget': 145888, 'pointer': 'none', 'n': 1}
+PASS intensity comparison mobile {'old': [{'bright': 400, 'visible': 1127, 'energy': 546.0980392156839, 'progress': 0.349}, {'bright': 561, 'visible': 1476, 'energy': 751.4862745098063, 'progress': 0.723}], 'new': [{'bright': 2603, 'visible': 5640, 'energy': 3017.2745098038877, 'progress': 0.348}, {'bright': 4401, 'visible': 6393, 'energy': 4540.968627451057, 'progress': 0.721}]}
+PASS 萬箭齊發 mobile {'motif': 'volley', 'mobile': True, 'inside': True, 'hero': False, 'counts': True, 'fg': True, 'budget': 10120, 'pointer': 'none', 'n': 1, 'rect': [115.328125, 88], 'text': '座位8_3 使用 萬箭齊發'}
+PASS 過河拆橋 mobile {'motif': 'shatter', 'mobile': True, 'inside': True, 'hero': False, 'counts': True, 'fg': True, 'budget': 10120, 'pointer': 'none', 'n': 1, 'rect': [115.328125, 88], 'text': '座位8_3 使用 過河拆橋 對 座位8_1'}
+PASS 過河拆橋 desktop {'source': '2c7e1876546c', 'target': 'b19d8dacf245', 'mobile': False, 'motif': 'fracture', 'inside': True, 'anchors': True, 'clearText': True, 'budget': 599040, 'pointer': 'none', 'n': 1}
+
+桌面重新測試及生命週期：
+PASS exact parser safety
+PASS 過河拆橋 desktop {'source': 'da5918825e7d', 'target': '8b82882db451', 'mobile': False, 'motif': 'fracture', 'inside': True, 'anchors': True, 'clearText': True, 'budget': 599040, 'pointer': 'none', 'n': 1}
+PASS 順手牽羊 desktop {'source': 'da5918825e7d', 'target': '8b82882db451', 'mobile': False, 'motif': 'tether', 'inside': True, 'anchors': True, 'clearText': True, 'budget': 599040, 'pointer': 'none', 'n': 1}
+PASS 樂不思蜀 desktop {'source': 'da5918825e7d', 'target': '8b82882db451', 'mobile': False, 'motif': 'seal', 'inside': True, 'anchors': True, 'clearText': True, 'budget': 599040, 'pointer': 'none', 'n': 1}
+PASS 無中生有 desktop {'source': 'da5918825e7d', 'target': 'da5918825e7d', 'mobile': False, 'motif': 'creation', 'inside': True, 'anchors': True, 'clearText': True, 'budget': 599040, 'pointer': 'none', 'n': 1}
+PASS 閃電 desktop {'source': 'da5918825e7d', 'target': 'da5918825e7d', 'mobile': False, 'motif': 'storm-seal', 'inside': True, 'anchors': True, 'clearText': True, 'budget': 599040, 'pointer': 'none', 'n': 1}
+PASS intensity comparison desktop {'old': [{'bright': 204, 'visible': 1551, 'energy': 554.8862745097953, 'progress': 0.349}, {'bright': 902, 'visible': 2378, 'energy': 1257.6470588235356, 'progress': 0.723}], 'new': [{'bright': 4736, 'visible': 17168, 'energy': 7189.160784313505, 'progress': 0.341}, {'bright': 15502, 'visible': 22914, 'energy': 16141.388235293765, 'progress': 0.725}]}
+PASS 萬箭齊發 desktop {'motif': 'volley', 'mobile': False, 'inside': True, 'hero': False, 'counts': True, 'fg': True, 'budget': 71575, 'pointer': 'none', 'n': 1, 'rect': [408.9375, 174.609375], 'text': '座位8_8 使用 萬箭齊發'}
+PASS 過河拆橋 desktop {'motif': 'shatter', 'mobile': False, 'inside': True, 'hero': False, 'counts': True, 'fg': True, 'budget': 71575, 'pointer': 'none', 'n': 1, 'rect': [408.9375, 174.609375], 'text': '座位8_8 使用 過河拆橋 對 座位8_1'}
+PASS 樂不思蜀 mobile {'source': 'da5918825e7d', 'target': '8b82882db451', 'mobile': True, 'motif': 'seal', 'inside': True, 'anchors': True, 'clearText': True, 'budget': 145888, 'pointer': 'none', 'n': 1}
+PASS 樂不思蜀 mobile {'source': 'da5918825e7d', 'target': '8b82882db451', 'mobile': True, 'motif': 'seal', 'inside': True, 'anchors': True, 'clearText': True, 'budget': 43175, 'pointer': 'none', 'n': 1}
+PASS 順手牽羊 mobile {'source': 'da5918825e7d', 'target': '8b82882db451', 'mobile': True, 'motif': 'tether', 'inside': True, 'anchors': True, 'clearText': True, 'budget': 210184, 'pointer': 'none', 'n': 1}
+PASS zero-hand resize, tab, reduced motion, FX OFF; no uncaught JS exceptions
+
+規則回歸：
+4–8 player selection and privacy tests passed
+Counter parity, delayed judgments, lightning transfer and rescue passed
+b.3 harvest, group counters, rescue continuation, duel, borrow and card recycling passed
+c equipment response, armor, multi-target, bow, crossbow and follow-up tests passed
+094a ten active skills smoke tests passed
+094b eight passive skill scenarios passed
+094b2 five trigger scenarios passed
+094b3 three judgment skill scenarios passed
+094b4 naked and tieqi scenarios passed
+094b5 tuxi and yiji scenarios passed
+094b6 three scenarios passed
+094b7 five scenarios passed
+094c three interaction scenarios passed
+094c2 group jianxiong, chained liuli and empty deck passed
+094c3 multi-damage ganglie passed
+094c4 converted slash physical materials passed
+094c5 discard continuation and multi-target card conservation passed
+095 identity victory, death rewards and premature reset rejection passed
+096 reconnect credentials, duplicate ready, online status and host migration passed
+096b selection, play and discard timeouts passed
+096c delayed duplicate and stale revision rejection passed
+096d counter, rescue, harvest, lianying and room cleanup timeouts passed
+5 AI checks passed
+PASS duplicate, stale, invalid credential, offline, host migration, reconnect
+
+未經實體 iPhone Safari 或 Render 測試。
