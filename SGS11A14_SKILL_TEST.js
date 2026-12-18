@@ -1,0 +1,55 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const html=fs.readFileSync(path.join(__dirname,'sgs/index.html'),'utf8');
+const section=(a,b)=>html.slice(html.indexOf(a),html.indexOf(b,html.indexOf(a)+a.length));
+const helpers=section('let sgs13LatestView','/* SGS11A13_HAND_HINT_END */');
+const skill=section('function sgs14SkillModel','/* SGS11A14_SKILLS_END */');
+const support=section('function seatDistance','\nfunction paintSeatChoice')+'\n'+section('function canPlaySlash','function targetPick')+'\n'+section('function responseNeed','\nfunction skillDialog');
+const calls=[];
+class Node {
+ constructor(){this.children=[];this.dataset={};this.classList={add(){}};this.style={};this.attrs={}}
+ append(...n){this.children.push(...n)} setAttribute(k,v){this.attrs[k]=v}
+}
+const ctx=vm.createContext({console,document:{createElement:()=>new Node()},skillBtn:(a,l,f)=>{const b=new Node();b.textContent=l;b.onclick=f;a.append(b);return b},call:(...a)=>calls.push(a),pickCards28:(...a)=>calls.push(['pick',...a]),chooseSeats:(...a)=>calls.push(['seats',...a]),boardPick:(...a)=>calls.push(['board',...a]),openZhiheng:v=>calls.push(['zhiheng',v])});
+vm.runInContext(support+'\n'+helpers+'\n'+skill+'\nthis.api={sgs14SkillModel,sgs14SelectionText,skillButtons}',ctx);
+const {sgs14SkillModel:model,sgs14SelectionText:selection,skillButtons:buttons}=ctx.api;
+const card=(name,suit,id=1)=>({name,suit,id,rank:3});
+const player=(id,hero,extra={})=>({id,name:id,hero,alive:true,hp:4,maxHp:4,handCount:1,equip:{},judge:[],...extra});
+const view=(hero,hand=[],extra={})=>({started:true,phase:'play',turn:'p',me:'p',hand,skills:{},players:[player('p',hero),player('b','張飛',{hp:2}),player('c','甄姬')],...extra});
+const get=(v,n)=>model(v).find(x=>x.name===n);
+const check=(v,n,ready,reason)=>{const x=get(v,n);assert.ok(x,n);assert.equal(x.ready,ready,n);if(reason)assert.match(x.reason,reason);return x};
+const h=[card('殺','♥'),card('閃','♠',2)];
+check(view('孫權',h),'制衡',true);check(view('孫權',h,{skills:{制衡:true}}),'制衡',false,/已發動/);check(view('孫權'),'制衡',false,/1 張/);
+check(view('黃蓋'),'苦肉',true);
+check(view('劉備',h),'仁德',true);check(view('劉備',h,{skills:{仁德:2}}),'仁德',true);
+check(view('華佗',h),'青囊',true);let v=view('華佗',h);v.players[1].hp=4;check(v,'青囊',false,/合法目標/);
+check(view('孫尚香',h),'結姻',true);check(view('孫尚香',[h[0]]),'結姻',false,/2 張/);
+v=view('貂蟬',h);check(v,'離間',false,/合法目標/);v.players[2].hero='諸葛亮';v.players[2].handCount=0;
+let it=check(v,'離間',true);assert.deepEqual(Array.from(it.targets,q=>q.id),['c']);assert.deepEqual(Array.from(it.second,q=>q.id),['b']);
+check(view('周瑜',h),'反間',true);check(view('周瑜'),'反間',false,/手牌/);
+check(view('關羽',h),'武聖',true);check(view('關羽',h,{slashUsed:true}),'武聖',false,/已使用殺/);
+check(view('趙雲',h),'龍膽',true);check(view('甘寧',h),'奇襲',true);
+check(view('大喬',h),'國色',false,/方塊/);check(view('大喬',[card('閃','♦')]),'國色',true);
+const response=(hero,phase,cardName,hand=h,extra={})=>view(hero,hand,{turn:'b',phase,pending:{actor:'p',cardName,target:'p'},...extra});
+assert.equal(model(response('關羽','dodge','殺')).length,0);
+check(response('關羽','group','南蠻入侵'),'武聖',true);
+assert.equal(check(response('趙雲','dodge','殺'),'龍膽',true).as,'閃');
+assert.equal(check(response('趙雲','duel','決鬥'),'龍膽',true).as,'殺');
+check(response('甄姬','dodge','殺'),'傾國',true);check(response('華佗','rescue','殺'),'急救',true);
+assert.equal(model(response('華佗','rescue','殺',h,{turn:'p'})).length,0);
+assert.equal(model(response('關羽','counter','決鬥')).length,0);
+assert.equal(check(response('趙雲','lordAssist','',h,{pending:{actor:'p',assistNeed:'殺'}}),'龍膽',true).as,'殺');
+check(view('劉備',h,{role:'主公'}),'激將',true);check(view('劉備',h,{role:'主公',skills:{激將失敗:true}}),'激將',false,/已失敗/);
+v=response('曹操','dodge','殺',h,{role:'主公'});check(v,'護駕',true);v.pending.lordAsked=true;check(v,'護駕',false,/已請求/);
+assert.equal(model(view('劉備',h,{turn:'b'})).length,0);
+assert.equal(model(view('劉備',h,{winner:'反賊'})).length,0);
+v=view('劉備',h);v.players[0].alive=false;assert.equal(model(v).length,0);
+assert.match(selection(0,2,2),/還需選 2/);assert.match(selection(1,1,3),/最多可再選 2/);assert.match(selection(2,2,2),/已達/);
+let a=new Node();buttons(view('孫權',h),a);assert.equal(a.children[0].disabled,false);a.children[0].onclick();assert.equal(calls.pop()[0],'zhiheng');
+a=new Node();buttons(view('孫權'),a);assert.equal(a.children[0].disabled,true);a.children[0].onclick();assert.equal(calls.length,0);
+a=new Node();buttons(response('趙雲','dodge','殺'),a);a.children[0].onclick();let pick=calls.pop();assert.equal(pick[0],'pick');assert.equal(pick[2][0].name,'殺');pick[5]([1]);assert.equal(calls.pop()[1].as,'閃');
+v=view('貂蟬',h);v.players[2].hero='諸葛亮';v.players[2].handCount=0;a=new Node();buttons(v,a);a.children[0].onclick();pick=calls.pop();pick[5]([1]);let first=calls.pop();assert.equal(first[0],'seats');first[4](['c']);let second=calls.pop();assert.deepEqual(Array.from(second[2],q=>q.id),['b']);second[6]();assert.equal(calls.pop()[0],'seats');
+assert.match(html,/v\.matchId,v\.me,v\.role,v\.slashUsed/);
+assert.match(html,/\['cardsDialog28','targetDialog','zhihengDialog'\]/);
+assert.match(html,/sgs14Skill:disabled/);
+console.log('PASS active skills, once-per-turn checks, targets, conversions, response and lord skills, selection counts, disabled buttons, back navigation, stale selection guard');

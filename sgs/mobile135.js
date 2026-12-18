@@ -110,7 +110,7 @@
   const enabled=!listMode&&!!slots[n]&&i>=0;
   board.classList.toggle('sgs1381Ring',enabled);
   const layout=$('sgs1381Layout');if(layout)layout.textContent=enabled?'切換玩家列表':'切換圓桌';
-  if(!enabled){for(const seat of board.querySelectorAll('[data-ring-index]')){seat.removeAttribute('aria-label');seat.removeAttribute('aria-pressed');seat.removeAttribute('role');seat.tabIndex=seatChoice?.ids.includes(seat.id.slice(5))?0:-1}return}
+  if(!enabled){for(const seat of board.querySelectorAll('[data-ring-index]')){seat.removeAttribute('aria-label');seat.removeAttribute('aria-pressed');seat.removeAttribute('role');seat.tabIndex=seatChoice&&(seatChoice.ids.includes(seat.id.slice(5))||seatChoice.reasons?.[seat.id.slice(5)])?0:-1}return}
   const me=v.players[i],live=v.players.filter(p=>p.alive),mi=live.indexOf(me);
   const neighbors=new Set(mi>=0&&live.length>1?[live[(mi+1)%live.length].id,live[(mi+live.length-1)%live.length].id]:[]);
   for(const [index,p] of v.players.entries()){
@@ -133,7 +133,7 @@
     mini.replaceChildren(top,miniElement('div','sgs1381Name',p.name),hp,d);
    }
    seat.dataset.ringNeighbor=String(neighbor);seat.dataset.ringDead=String(dead);
-   seat.setAttribute('aria-label',label);seat.setAttribute('role','button');
+   seat.setAttribute('aria-label',label+(seatChoice?.reasons?.[p.id]?'，'+seatChoice.reasons[p.id].message:''));seat.setAttribute('role','button');
   }
   sizeRing();paintRingChoice();if(detailId)updateDetail();
  }
@@ -390,8 +390,8 @@
   if(!active||!$('sgs137Event'))return;
   const visual=[...activeMotion.values()].sort((a,b)=>motionRank(b.event)-motionRank(a.event))[0]?.event;
   const shown=visual||eventLast;
-  const e=$('sgs137Event'),kind=shown?.kind||'idle';
-  const label=({attack:'傷害',heal:'恢復',death:'陣亡',equip:'裝備',dodge:'防禦',skill:'技能',victory:'結算',card:'卡牌',draw:'摸牌',discard:'棄牌',idle:'戰況'})[kind]||'戰況';
+  const e=$('sgs137Event'),kind=shown?sgs11FeedbackKind(shown.text,shown.kind):'idle';
+  const label=sgs11FeedbackLabels[kind]||'戰況';
   if(e.dataset.kind!==kind)e.dataset.kind=kind;
   if($('sgs137Kind').textContent!==label)$('sgs137Kind').textContent=label;
   const text=shown?.text||'等待戰鬥動態';
@@ -412,7 +412,7 @@
   if(on)init();const changed=on!==active;active=on;
   document.body.classList.toggle('sgs135',on);
   syncEvents(v,on);
-  if(!on){paintMotionPreference();if(changed){closeDetail();$('players')?.classList.remove('sgs1381Ring','sgs1381Short');for(const seat of $('players').querySelectorAll('[data-ring-index]')){seat.removeAttribute('aria-label');seat.removeAttribute('aria-pressed');seat.removeAttribute('role');seat.tabIndex=seatChoice?.ids.includes(seat.id.slice(5))?0:-1}delete document.body.dataset.sgs135Tab;delete document.body.dataset.sgs135Select;delete document.body.dataset.sgs136Discard;toggleMenu(false);setInspect(false);document.body.style.removeProperty('--sgs135-height');document.body.style.removeProperty('--sgs135-notice-top')}return}
+  if(!on){paintMotionPreference();if(changed){closeDetail();$('players')?.classList.remove('sgs1381Ring','sgs1381Short');for(const seat of $('players').querySelectorAll('[data-ring-index]')){seat.removeAttribute('aria-label');seat.removeAttribute('aria-pressed');seat.removeAttribute('role');seat.tabIndex=seatChoice&&(seatChoice.ids.includes(seat.id.slice(5))||seatChoice.reasons?.[seat.id.slice(5)])?0:-1}delete document.body.dataset.sgs135Tab;delete document.body.dataset.sgs135Select;delete document.body.dataset.sgs136Discard;toggleMenu(false);setInspect(false);document.body.style.removeProperty('--sgs135-height');document.body.style.removeProperty('--sgs135-notice-top')}return}
   viewport();
   if(room!==v.code||changed){if(room!==v.code){clearMotion();listMode=false;closeDetail()}room=v.code;tab='battle';targetKey='';sync.last='';select('battle');setInspect(false)}
   const choosing=!!v.offers?.length&&!v.players.find(p=>p.id===v.me)?.hero;
@@ -422,8 +422,9 @@
   const discarding=!v.winner&&v.phase==='discard'&&v.turn===v.me&&me?.alive;
   document.body.dataset.sgs136Discard=String(!!discarding);
   const forced=discarding||v.pending?.actor===v.me;
-  const inspectButton=$('sgs135Inspect');inspectButton.hidden=choosing||!v.hand?.length||forced;
-  if(choosing||!v.hand?.length||forced)setInspect(false);
+  const inspectButton=$('sgs135Inspect');inspectButton.hidden=choosing||!v.hand?.length;
+  const inspectContext=JSON.stringify([v.code,v.matchId,v.phase,v.turn,v.pending?.actor,!!v.winner]);
+  if(choosing||!v.hand?.length||sync.inspectContext!==inspectContext)setInspect(false);sync.inspectContext=inspectContext;
   if(forced||choosing||v.winner)closeDetail();
   deadlineAt=v.deadline&&Number.isFinite(v.serverNow)?performance.now()+Math.max(0,v.deadline-v.serverNow):0;
   paintClock();

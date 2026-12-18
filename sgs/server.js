@@ -31,9 +31,47 @@ const tricks={過河拆橋:6,順手牽羊:5,決鬥:3,無中生有:4,南蠻入侵
 const makeDeck=()=>Object.entries(basicSpec).flatMap(([name,suits])=>Object.entries(suits).flatMap(([suit,ranks])=>ranks.map(rank=>({name,suit,rank})))).concat(Object.entries(equipment).map(([name,[slot,range,suit,rank]])=>({name,slot,range,suit,rank}))).concat(Object.entries(tricks).flatMap(([name,n])=>Array.from({length:n},(_,i)=>({name,suit:["♠","♥","♣","♦"][i%4],rank:i+1,trick:true}))));
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=crypto.randomInt(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 const core=require('./core')({fail,shuffle,makeDeck});
-function reset(r){collect(r);for(const k of Object.keys(r))if(!['code','capacity','players','host','revision','name','private','passwordHash','botDifficulty','settings'].includes(k))delete r[k];r.started=false;r.phase='lobby';for(const p of r.players){for(const k of Object.keys(p))if(!['id','secret','name','lastSeen','requests','visitor','avatar','bot'].includes(k))delete p[k];p.ready=!!p.bot}}
+function reset(r){botPace12.delete(r);collect(r);for(const k of Object.keys(r))if(!['code','capacity','players','host','revision','name','private','passwordHash','botDifficulty','settings'].includes(k))delete r[k];r.started=false;r.phase='lobby';for(const p of r.players){for(const k of Object.keys(p))if(!['id','secret','name','lastSeen','requests','visitor','avatar','bot'].includes(k))delete p[k];p.ready=!!p.bot}}
 function setup(r){if(settings(r).shuffle)shuffle(r.players);r.matchId=crypto.randomUUID();r.phase='lord';let rr=shuffle([...roles[r.capacity]]);r.players.forEach((p,i)=>{p.role=rr[i];p.hand=[];p.offers=[]});let lord=r.players.find(p=>p.role==='主公');r.lord=lord.id;let fixed=['曹操','劉備','孫權'];lord.offers=fixed.concat(shuffle(Object.keys(heroes).filter(h=>!fixed.includes(h))).slice(0,2));}
 function select(r,p,h){if(!['lord','select'].includes(r.phase)||p.hero||!p.offers.includes(h))fail('無效選將');p.hero=h;p.offers=[];p.hp=heroes[h][0]+(p.role==='主公'&&r.capacity>=5?1:0);if(r.phase==='lord'){if(p.id!==r.lord)fail('主公優先');let pool=shuffle(Object.keys(heroes).filter(x=>x!==h));for(let q of r.players)if(q!==p)q.offers=pool.splice(0,3);r.phase='select'}if(r.players.every(q=>q.hero)){core.start(r)}}
+// Alpha 1.2: server-side pacing, private per-room schedule. Polls never
+// reset or advance the schedule; no client acknowledgements are required.
+const BOT_PACE12=Object.freeze({first:900,quiet:650,select:900,turn:1500,card:1900,combat:2600,death:3200,max:3600});
+const botPace12=new WeakMap();
+function paceSnapshot12(r){
+ return {match:r.matchId,phase:r.phase,turn:r.turn,logs:[...(r.logs||[])],seq:r.combatSeq||0,alive:r.players.filter(p=>p.alive!==false).length};
+}
+function paceLogs12(old,logs){
+ for(let overlap=Math.min(old.length,logs.length);overlap>0;overlap--){
+  if(logs.slice(-overlap).every((line,i)=>line===old[i]))return logs.slice(0,logs.length-overlap);
+ }
+ return logs.slice();
+}
+function paceDelay12(before,r,action){
+ if(action==='start'||['lord','select'].includes(r.phase))return BOT_PACE12.select;
+ const lines=paceLogs12(before.logs,r.logs||[]);
+ const visible=lines.filter(line=>/摸牌|判定|勝利|陣亡|發動|閉月|流離|使用|裝備|響應|打出|恢復|點傷害|點體力/.test(line));
+ const dramatic=visible.some(line=>/南蠻入侵|萬箭齊發|桃園結義|五穀豐登|決鬥|無懈可擊|閃電|點傷害|發動/.test(line));
+ const fx=Math.max(0,(r.combatSeq||0)-before.seq);
+ let delay=BOT_PACE12.quiet;
+ if(r.players.filter(p=>p.alive!==false).length<before.alive||lines.some(line=>line.includes('陣亡')))delay=BOT_PACE12.death;
+ else if(dramatic||fx)delay=BOT_PACE12.combat;
+ else if(['play','skill','discard'].includes(action)||visible.some(line=>!/ 摸牌$/.test(line)))delay=BOT_PACE12.card;
+ else if(before.turn!==r.turn||visible.length)delay=BOT_PACE12.turn;
+ // Multiple public effects in a single atomic rules operation get extra time.
+ return Math.min(BOT_PACE12.max,delay+Math.min(2,Math.max(0,visible.length-1))*350);
+}
+function paceAfter12(r,before,action,now=Date.now()){
+ if(!r.started||r.winner){botPace12.delete(r);return}
+ const prev=botPace12.get(r),delay=paceDelay12(before,r,action);
+ botPace12.set(r,{match:r.matchId,due:Math.max(prev&&prev.match===r.matchId?prev.due:0,now+delay)});
+}
+function paceReady12(r,now=Date.now()){
+ const prev=botPace12.get(r);
+ if(!prev||prev.match!==r.matchId){botPace12.set(r,{match:r.matchId,due:now+BOT_PACE12.first});return false}
+ return now>=prev.due;
+}
+
 // Server-authoritative deadlines; one automatic operation per expired window.
 const DEFAULTS={play:60,response:20,hero:30,discard:30,result:20,shuffle:true};
 const OPTIONS={play:[30,45,60,90,120,180,0],response:[10,15,20,30,45,60],hero:[15,30,45,60,90],discard:[15,20,30,45,60],result:[10,15,20,30,60]};
@@ -45,7 +83,7 @@ if(turn!==r.turn)delete r.playLeft;
 if(phase==='play'){if(old!=='play'||turn!==r.turn){let left=r.playLeft;delete r.playLeft;r.deadline=duration?now+(left??duration):undefined}else if(!r.deadline&&duration)r.deadline=now+duration;}
 else if(phase!==old||turn!==r.turn||r.clockActor!==r.pending?.actor||renew&& !['lord','select','discard'].includes(phase))r.deadline=now+duration;
 r.clockPhase=phase;r.clockTurn=r.turn;r.clockActor=r.pending?.actor;}
-function expire(r,force=false){if(!r.started||r.winner){settle(r);return false}if(core.recoverDeadTurn(r)){r.revision=(r.revision||0)+1;clock(r,true);return true}if(!force&&(!r.deadline||Date.now()<r.deadline))return false;
+function expire(r,force=false){if(!r.started||r.winner){botPace12.delete(r);settle(r);return false}const before=paceSnapshot12(r);if(core.recoverDeadTurn(r)){r.revision=(r.revision||0)+1;clock(r,true);paceAfter12(r,before,'recover');return true}if(!force&&(!r.deadline||Date.now()<r.deadline))return false;
  let p=r.players.find(q=>q.id===(r.pending?.actor??r.turn));let a={action:'respond',cardId:null};
  if(r.phase==='lord'||r.phase==='select'){for(const q of r.players.filter(q=>!q.hero&&q.offers?.length))select(r,q,q.offers[0]);}
  else {if(!p?.alive)return false;
@@ -56,16 +94,27 @@ function expire(r,force=false){if(!r.started||r.winner){settle(r);return false}i
  else if(r.phase==='yijiGive'){a.cardId=r.pending.yijiCards[0]?.id;a.target=p.id;}
  else if(r.phase==='trickpick'){let t=r.players.find(q=>q.id===r.pending.target);if(t.hand.length)a.slot='hand';else if(t.judge.length){a.slot='judge';a.judgeId=t.judge[0].id}else a.slot=Object.keys(t.equip).find(k=>t.equip[k]);}
  core.action(r,p,a);}
- r.revision=(r.revision||0)+1;clock(r,true);return true;
+ r.revision=(r.revision||0)+1;clock(r,true);paceAfter12(r,before,'timeout');return true;
 }
 const controlled=p=>p.bot||p.autoPlay||!online(p);
 function botStep(r){
- if(!r.started||r.winner)return false;
- if(core.recoverDeadTurn(r)){r.revision=(r.revision||0)+1;clock(r,true);return true}
- let p;if(['lord','select'].includes(r.phase)){p=r.players.find(q=>controlled(q)&&!q.hero&&q.offers?.length);if(!p)return false;select(r,p,p.offers[0]);}
- else {p=r.players.find(q=>q.id===(r.pending?.actor??r.turn)&&controlled(q)&&q.alive);if(!p)return false;
- const a=botAction(r,p);try{core.action(r,p,a)}catch(e){return expire(r,true)}}
- r.revision=(r.revision||0)+1;clock(r,true);return true;
+ if(!r.started||r.winner){botPace12.delete(r);return false}
+ const before=paceSnapshot12(r);
+ if(core.recoverDeadTurn(r)){r.revision=(r.revision||0)+1;clock(r,true);paceAfter12(r,before,'recover');return true}
+ // Deadlines remain authoritative; paced bots do not extend them.
+ if(r.deadline&&Date.now()>=r.deadline)return false;
+ let p,kind;
+ if(['lord','select'].includes(r.phase)){
+  p=r.players.find(q=>controlled(q)&&!q.hero&&q.offers?.length);
+  if(!p||!paceReady12(r))return false;
+  kind='select';select(r,p,p.offers[0]);
+ }else{
+  p=r.players.find(q=>q.id===(r.pending?.actor??r.turn)&&controlled(q)&&q.alive);
+  if(!p||!paceReady12(r))return false;
+  const a=botAction(r,p);kind=a.action;
+  try{core.action(r,p,a)}catch(e){return expire(r,true)}
+ }
+ r.revision=(r.revision||0)+1;clock(r,true);paceAfter12(r,before,kind);return true;
 }
 // Infer allegiance only from public actions, never living opponents' roles.
 function botRelations(r,p){
@@ -157,7 +206,7 @@ function act(a){
  if(a.action==='list')return {rooms:[...rooms.values()].filter(r=>r.players.length).map(r=>({code:r.code,game:'sgs',name:r.name||'三國殺',private:!!r.private,host:r.players.find(p=>p.id===r.host)?.name||'',count:r.players.length,capacity:r.capacity,phase:r.winner?'end':r.started?'play':'lobby',roomId117:r.roomId117??=crypto.randomBytes(12).toString('hex')}))};let r,p;if(a.action==='create'){let code;do{code=crypto.randomBytes(3).toString('hex').toUpperCase()}while(rooms.has(code));let capacity=Number(a.capacity);if(!Number.isInteger(capacity)||capacity<4||capacity>8)fail('人數須為4至8');if(!String(a.name||'').trim())fail('請輸入暱稱');if(a.private&&!String(a.password||'').trim())fail('請設定密碼');r={code,capacity,roomId117:crypto.randomBytes(12).toString('hex'),players:[],started:false,name:String(a.roomName||'三國殺').slice(0,40),private:!!a.private,passwordHash:a.private?crypto.createHash('sha256').update(String(a.password)).digest('hex'):null};rooms.set(code,r)}else{r=rooms.get(String(a.code||'').toUpperCase());if(!r)fail('房間不存在',retiredReason121(String(a.code||'').toUpperCase(),a.secret))}
 if(['create','join'].includes(a.action)){if(a.action==='join'&&a.roomId117!==undefined&&a.roomId117!==r.roomId117)fail('房間已變更，請重新選擇房間');if(a.action==='join'&&a.joinMode117==='spectate')fail('此遊戲不支援觀戰');if(a.action==='join'&&r.private&&crypto.createHash('sha256').update(String(a.password||'')).digest('hex')!==r.passwordHash)fail('房間密碼錯誤');if(a.action==='join'&&typeof a.visitor==='string'&&/^[a-fA-F0-9-]{36}$/.test(a.visitor)){const old=r.players.find(p=>!p.bot&&p.visitor===a.visitor.toLowerCase());if(old){if(a.secret&&old.secret===a.secret){old.lastSeen=Date.now();return {...view(r,old),secret:old.secret}}fail('已有座位，請使用原瀏覽器重新連線')}}
 if(r.started||r.players.length>=r.capacity)fail('房間已滿或已開始');let name=String(a.name||'').trim().slice(0,24);if(!name)fail('請輸入暱稱');p={id:token().slice(0,12),secret:token(),name,avatar:typeof a.avatar==='string'&&/^pw(?:[0-9]|[1-5][0-9])f[0-7]$/.test(a.avatar)?a.avatar:'pw0f0',visitor:typeof a.visitor==='string'&&/^[a-fA-F0-9-]{36}$/.test(a.visitor)?a.visitor.toLowerCase():undefined,ready:false,lastSeen:Date.now()};r.players.push(p);r.revision=(r.revision||0)+1;if(!r.host)r.host=p.id;if(entryKey){entryReceipts112.set(entryKey,{code:r.code,secret:p.secret,at:Date.now()});while(entryReceipts112.size>4096)entryReceipts112.delete(entryReceipts112.keys().next().value)};return {...view(r,p),secret:p.secret}}
-p=r.players.find(p=>!p.bot&&p.secret===a.secret);if(!p)fail('無效房間憑證',retiredReason121(r.code,a.secret));p.lastSeen=Date.now();migrate(r);if(a.action!=='state'&&typeof a.requestId==='string'&&p.requests?.includes(a.requestId))return view(r,p);if(a.action!=='autoPlay'&&expire(r)&&!['state','leave'].includes(a.action))fail('操作已超時，請重新確認');if(['leave','close_room','reset'].includes(a.action)&&a.actionContext123!==undefined&&a.actionContext123!==actionContext123(r,p))fail('房間狀態已變更，請重新確認操作');if(!['state','leave','autoPlay','reset'].includes(a.action)&&a.revision!==undefined&&a.revision!==(r.revision||0))fail('操作已過期，請重新確認');if(p.autoPlay&&['skill','play','respond','discard','end','select'].includes(a.action))fail('請先取消電腦代打');switch(a.action){case 'autoPlay':if(!r.started||r.winner||p.alive===false||typeof a.enabled!=='boolean')fail('目前無法切換代打');p.autoPlay=a.enabled;break;case 'state':break;case 'botDifficulty':if(r.started||p.id!==r.host||!['easy','normal','hard'].includes(a.difficulty))fail('無法調整電腦難度');r.botDifficulty=a.difficulty;break;case 'addBot':case 'fillBots':case 'removeBot':{if(r.started||p.id!==r.host)fail('僅房主可於等待房間調整電腦');if(a.action==='removeBot'){let q=r.players.find(q=>q.bot&&q.id===a.target);if(!q)fail('找不到電腦');r.players=r.players.filter(x=>x!==q)}else{if(r.players.length>=r.capacity)fail('房間已滿');do{let n=1;while(r.players.some(q=>q.name==='電腦 '+n))n++;r.players.push({id:token().slice(0,12),bot:true,name:'電腦 '+n,ready:true,lastSeen:Date.now()})}while(a.action==='fillBots'&&r.players.length<r.capacity)}break;}case 'reset':if(!r.winner)fail('尚未結算');p.returned=true;settle(r);break;case 'settings':if(r.started||p.id!==r.host)fail('僅房主可於開局前設定');{let next=settings(r);for(const [k,v] of Object.entries(a.settings||{})){if(k==='shuffle'?typeof v!=='boolean':!OPTIONS[k]?.includes(v))fail('無效設定');next[k]=v}r.settings=next;}break;case 'skill':case 'play':case 'respond':case 'discard':case 'end':core.action(r,p,a);break;case 'capacity':{let n=Number(a.capacity);if(r.started||p.id!==r.host||!Number.isInteger(n)||n<4||n>8||n<r.players.length)fail('無法調整房間人數');r.capacity=n;break}case 'ready':if(r.started)fail('已開始');p.ready=!p.ready;break;case 'start':if(!r.started&&r.players.some(q=>!q.bot&&q!==p&&Date.now()-q.lastSeen>=30000))fail('仍有玩家離線，請等待重新連線或移除離線座位');if(p.id!==r.host||r.started||r.players.length!==r.capacity||!r.players.every(x=>x.ready))fail('須滿員且全員準備，由房主開始');r.started=true;setup(r);break;case 'select':select(r,p,a.hero);break;case 'close_room':if(r.started||p.id!==r.host||r.players.some(q=>q.settling))fail('無法解散');remember121(r,r.players,'room_dissolved',Date.now());rooms.delete(r.code);return {};case 'leave':if(r.started&&r.phase!=='finished'){p.bot=true;p.secret=undefined;p.visitor=undefined;p.ready=true;}else if(r.started){collect(r);p.bot=true;p.secret=undefined;p.visitor=undefined;p.returned=true;settle(r);}else r.players=r.players.filter(x=>x!==p);if(!r.players.some(q=>!q.bot)){collect(r);rooms.delete(r.code);}else{if(r.host===p.id)r.host=r.players.find(q=>!q.bot).id;r.revision=(r.revision||0)+1;}return {};default:fail('未知操作')}if(a.action!=='state'){if(typeof a.requestId==='string'){(p.requests??=[]).push(a.requestId);if(p.requests.length>256)p.requests.shift()}r.revision=(r.revision||0)+1;if(a.action!=='autoPlay')clock(r,true);}return view(r,p)}
+p=r.players.find(p=>!p.bot&&p.secret===a.secret);if(!p)fail('無效房間憑證',retiredReason121(r.code,a.secret));p.lastSeen=Date.now();migrate(r);if(a.action!=='state'&&typeof a.requestId==='string'&&p.requests?.includes(a.requestId))return view(r,p);if(a.action!=='autoPlay'&&expire(r)&&!['state','leave'].includes(a.action))fail('操作已超時，請重新確認');if(['leave','close_room','reset'].includes(a.action)&&a.actionContext123!==undefined&&a.actionContext123!==actionContext123(r,p))fail('房間狀態已變更，請重新確認操作');if(!['state','leave','autoPlay','reset'].includes(a.action)&&a.revision!==undefined&&a.revision!==(r.revision||0))fail('操作已過期，請重新確認');if(p.autoPlay&&['skill','play','respond','discard','end','select'].includes(a.action))fail('請先取消電腦代打');const paceBefore12=paceSnapshot12(r);switch(a.action){case 'autoPlay':if(!r.started||r.winner||p.alive===false||typeof a.enabled!=='boolean')fail('目前無法切換代打');p.autoPlay=a.enabled;break;case 'state':break;case 'botDifficulty':if(r.started||p.id!==r.host||!['easy','normal','hard'].includes(a.difficulty))fail('無法調整電腦難度');r.botDifficulty=a.difficulty;break;case 'addBot':case 'fillBots':case 'removeBot':{if(r.started||p.id!==r.host)fail('僅房主可於等待房間調整電腦');if(a.action==='removeBot'){let q=r.players.find(q=>q.bot&&q.id===a.target);if(!q)fail('找不到電腦');r.players=r.players.filter(x=>x!==q)}else{if(r.players.length>=r.capacity)fail('房間已滿');do{let n=1;while(r.players.some(q=>q.name==='電腦 '+n))n++;r.players.push({id:token().slice(0,12),bot:true,name:'電腦 '+n,ready:true,lastSeen:Date.now()})}while(a.action==='fillBots'&&r.players.length<r.capacity)}break;}case 'reset':if(!r.winner)fail('尚未結算');p.returned=true;settle(r);break;case 'settings':if(r.started||p.id!==r.host)fail('僅房主可於開局前設定');{let next=settings(r);for(const [k,v] of Object.entries(a.settings||{})){if(k==='shuffle'?typeof v!=='boolean':!OPTIONS[k]?.includes(v))fail('無效設定');next[k]=v}r.settings=next;}break;case 'skill':case 'play':case 'respond':case 'discard':case 'end':core.action(r,p,a);break;case 'capacity':{let n=Number(a.capacity);if(r.started||p.id!==r.host||!Number.isInteger(n)||n<4||n>8||n<r.players.length)fail('無法調整房間人數');r.capacity=n;break}case 'ready':if(r.started)fail('已開始');p.ready=!p.ready;break;case 'start':if(!r.started&&r.players.some(q=>!q.bot&&q!==p&&Date.now()-q.lastSeen>=30000))fail('仍有玩家離線，請等待重新連線或移除離線座位');if(p.id!==r.host||r.started||r.players.length!==r.capacity||!r.players.every(x=>x.ready))fail('須滿員且全員準備，由房主開始');r.started=true;setup(r);break;case 'select':select(r,p,a.hero);break;case 'close_room':if(r.started||p.id!==r.host||r.players.some(q=>q.settling))fail('無法解散');remember121(r,r.players,'room_dissolved',Date.now());rooms.delete(r.code);return {};case 'leave':if(r.started&&r.phase!=='finished'){p.bot=true;p.secret=undefined;p.visitor=undefined;p.ready=true;}else if(r.started){collect(r);p.bot=true;p.secret=undefined;p.visitor=undefined;p.returned=true;settle(r);}else r.players=r.players.filter(x=>x!==p);if(!r.players.some(q=>!q.bot)){collect(r);rooms.delete(r.code);}else{if(r.host===p.id)r.host=r.players.find(q=>!q.bot).id;r.revision=(r.revision||0)+1;}return {};default:fail('未知操作')}if(a.action!=='state'){if(typeof a.requestId==='string'){(p.requests??=[]).push(a.requestId);if(p.requests.length>256)p.requests.shift()}r.revision=(r.revision||0)+1;if(a.action!=='autoPlay')clock(r,true);if(['start','select','skill','play','respond','discard','end'].includes(a.action))paceAfter12(r,paceBefore12,a.action);else if(a.action==='autoPlay'&&a.enabled)paceAfter12(r,paceBefore12,'takeover');}return view(r,p)}
 const server=http.createServer(async(req,res)=>{res.setHeader('Cache-Control','no-store');if(req.method==='POST'&&['/api','/sgs/api'].includes(req.url)){try{let b='';for await(const c of req){b+=c;if(b.length>8192)fail('請求過大')}let v=act(JSON.parse(b));res.setHeader('Content-Type','application/json');res.end(JSON.stringify(v))}catch(e){res.statusCode=400;res.setHeader('Content-Type','application/json');res.end(JSON.stringify({error:e.message,roomStatus121:e.roomStatus121}))}return}const routes={'/':'index.html','/practice.html':'practice.html','/art.js':'art.js','/lobby':'lobby.html','/sgs/':'index.html','/sgs/practice.html':'practice.html','/sgs/art.js':'art.js'};let f=Object.hasOwn(routes,req.url)?routes[req.url]:null;if(!f){res.statusCode=404;return res.end()}res.setHeader('Content-Type',f==='art.js'?'text/javascript; charset=utf-8':'text/html; charset=utf-8');fs.createReadStream(path.join(__dirname,f)).pipe(res)});if(require.main===module){setInterval(sweep,1000).unref();server.listen(process.env.PORT||3000,'0.0.0.0');}// Internal test diagnostic, never exposed through HTTP.
 function audit(code){const r=rooms.get(code);if(!r?.deck)fail('No active deck');const cards=[...r.deck,...r.discard,...r.players.flatMap(p=>[...p.hand,...Object.values(p.equip),...p.judge]),...(r.attackCards||[]),...(r.activeTrick?[r.activeTrick]:[]),...(r.harvest?.cards||[]),...(['judgeSkill','tiandu'].includes(r.phase)&&r.pending?.judgeCard?[r.pending.judgeCard]:[]),...(r.pending?.yijiCards||[])];if(r.resolvingJudge)cards.push(r.resolvingJudge);const ids=cards.map(c=>c.id);const total=makeDeck().length;if(ids.length!==total||new Set(ids).size!==total||ids.some(id=>!Number.isInteger(id)||id<0||id>=total))fail(`Card conservation: ${ids.length}/${total}, unique ${new Set(ids).size}, phase ${r.phase}`);return total}
 // Private bridge data only. Never part of an HTTP game view.
