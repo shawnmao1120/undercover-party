@@ -274,6 +274,7 @@
   const fxName=e.fxName||({attack:e.variant==='lightning'?'閃電':e.variant==='break'?'破盾':'殺',dodge:'閃',heal:'桃',death:'英雄落幕'})[e.kind]||e.label||'戰鬥';
   const amount=e.kind==='attack'&&/^−\d+$/.test(e.label||'')?Number(e.label.slice(1)):null;
   let canvas=centered&&e.direction?sgs161PlayDirection(e.direction,()=>positionMotion(entry),true):null;
+  if(!canvas&&!centered&&e.variant==='lightning'&&e.kind==='attack')canvas=sgs162aThunder(e.id,amount,()=>positionMotion(entry),true);
   if(!canvas){
    if(centered)center.classList.add('sgsRc12CenterPlaying');
    canvas=centered&&sgs16TrickProfiles[fxName]
