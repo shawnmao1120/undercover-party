@@ -277,7 +277,7 @@
   if(e.heroSkill&&!canvas){finishMotion(entry,false);return false}
   if(!canvas&&!centered&&e.variant==='lightning'&&e.kind==='attack')canvas=sgs162aThunder(e.id,amount,()=>positionMotion(entry),true);
   if(!canvas&&!centered&&e.combat&&fxQuality===2){
-   canvas=sgs163PlayWeapon(e.combat,()=>positionMotion(entry),true);
+   canvas=sgs163PlayWeapon(e.combat,()=>positionMotion(entry),true,true);
    if(!canvas){finishMotion(entry,false);return false}
   }
   if(!canvas){
@@ -313,7 +313,7 @@
  function drainMotion(){
   if(!motionAllowed()){clearMotion();return}
   trimMotionQueue();
-  while(activeMotion.size<1&&motionQueue.length){startMotion(motionQueue.shift())}
+  while(activeMotion.size<1&&motionQueue.length){const e=motionQueue.shift();if(!startMotion(e)&&e.combat)sgs166CombatAudio(e.combat)}
  }
  function playMobileMotion(events){
   if(!events.length||!motionAllowed())return;
@@ -434,7 +434,7 @@
   // Only navigate when a new personal operation arrives, not on every clock tick.
   const key=JSON.stringify([v.phase,v.turn,v.pending?.actor,v.offers?.length,!!v.winner]);
   if(sync.last!==key&&tab!=='battle'&&(choosing||v.turn===v.me||v.pending?.actor===v.me)){select('battle')}
-  sync.last=key;paintRing();targets();paintMotionPreference();if(motionBatch.length)playMobileMotion(motionBatch);motionBatch=[];
+  sync.last=key;paintRing();targets();paintMotionPreference();if(motionBatch.length){if(motionAllowed())playMobileMotion(motionBatch);else if(!v.winner)for(const e of motionBatch)if(e.combat)sgs166CombatAudio(e.combat)}motionBatch=[];
  }
  setInterval(()=>{paintClock();paintEvents();if(active)paintMotionPreference()},250);
  window.addEventListener('resize',()=>{if(state)sync(state);refreshMotion()});

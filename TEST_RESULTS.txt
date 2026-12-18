@@ -1,13 +1,14 @@
-A1.6.5 — local verification
-PASS JavaScript syntax: all inline scripts, mobile135.js
-PASS backend npm test (core + AI), groupfx-test, yiji-hotfix-test,
-     herofx164-test and stability-test.
-PASS desktop and mobile Chromium 8-seat public-snapshot replay:
-     hero skill -> group trick -> weapon impact, shared visual lane (max one main canvas),
-     no pointer interception, hand reflow, no repeat on polling,
-     cancellation on effect off and next skill after re-enable.
-PASS actual 4-seat network game group-cast events across both layouts.
-PASS 5-seat public-snapshot replay: lightning placement and damage remain separate,
-     weapon source and impact targets unchanged on both layouts.
-No new game rules, assets or server deployment.
-No physical iPhone or live Render testing this turn.
+A1.6.6 local verification
+PASS Inline JS and mobile135.js syntax.
+PASS Original 8 PCM types: finite samples, no clipped sample, nonzero RMS.
+PASS 5-second MP3 preview encoded from exact original PCM generator.
+PASS Chromium desktop and mobile layouts: real 4-player network attack starts
+     draw sound at card use, swing during flight, hit only after confirmed result.
+PASS Public replay on both layouts: different dodge/block result sounds,
+     canvas progress at both sound cues, repeated polling does not re-trigger.
+PASS FX off: both layouts play audio-only result sequence.
+PASS Sound off, zero volume, mute during animation and active node cleanup.
+PASS npm test (core & AI), groupfx, herofx164 and stability.
+Desktop suite completed before browser context disposal caused a test harness
+error opening a new page; mobile suite was re-run separately and completed.
+No physical iPhone playback or live Render deployment this turn.
