@@ -84,13 +84,16 @@ def act(d):
   if t!=r['host'] or g or len(m)<2 or not all(r['ready'].values()):raise ValueError('需房主及至少兩人')
   candidates=[k for k in m if r['choice'].get(k)]
   jack=random.choice(candidates or list(m));r['order']=[jack]+[k for k in m if k!=jack];role=r['order'].index(t)
-  r['g']=g=dict(phase='setup',night=1,turn=0,hide=None,jack=None,targets=[],used=[],trail=[],done=[],checked={},coaches=3,alleys=2,mid=None,crime=None,clues=[],note='',result='')
+  r['g']=g=dict(phase='setup',night=1,turn=0,hide=None,jack=None,targets=[],used=[],trail=[],done=[],checked={},coaches=3,alleys=2,mid=None,crime=None,clues=[],note='',result='',lastSpecialMove=None)
  if g:
-  ph=g['phase']; jack=ph in ('setup','crime','jack','nightEnd'); allowed=(role==0)==jack and ph!='end'; owned=list(range(5)) if len(m)==2 else [x for x in range(5) if x%(len(m)-1)==role-1];
+  ph=g['phase'];
+  # Match the ordinary-movement fallback in legal(), including stale client modes.
+  if ph=='jack' and mode not in ('walk','coach','alley'):mode='walk'
+  jack=ph in ('setup','crime','jack','nightEnd'); allowed=(role==0)==jack and ph!='end'; owned=list(range(5)) if len(m)==2 else [x for x in range(5) if x%(len(m)-1)==role-1];
   if a in ('click','pass','next'):
    if not allowed or (ph in ('move','action') and i not in owned):raise ValueError('非你的回合或警探')
    x=str(d.get('id','')); L=legal(r,i,mode)
-   if a=='next' and ph=='nightEnd':g.update(phase='setup',night=g['night']+1,turn=0,jack=None,targets=[],trail=[],done=[],checked={},coaches=2,alleys=1,mid=None,crime=None,clues=[],note='',result='');r['p']=[]
+   if a=='next' and ph=='nightEnd':g.update(phase='setup',night=g['night']+1,turn=0,jack=None,targets=[],trail=[],done=[],checked={},coaches=2,alleys=1,mid=None,crime=None,clues=[],note='',result='',lastSpecialMove=None);r['p']=[]
    elif a=='pass' and ph in ('move','action') and i not in g['done']:g['done'].append(i)
    elif a=='click' and x in L:
     if ph=='setup':
@@ -107,7 +110,7 @@ def act(d):
      else:
       if mode=='coach':g['trail'].append(g['mid']);g['coaches']-=1
       if mode=='alley':g['alleys']-=1
-      g.update(jack=x,mid=None,turn=g['turn']+(2 if mode=='coach' else 1),phase='move',done=[]);g['trail'].append(x)
+      g.update(jack=x,mid=None,lastSpecialMove=mode if mode in ('coach','alley') else None,turn=g['turn']+(2 if mode=='coach' else 1),phase='move',done=[]);g['trail'].append(x)
       if x==g['hide'] and mode=='walk':g.update(phase='nightEnd' if g['night']<4 and r['mode']=='four' else 'end',result='傑克勝利')
     elif ph=='move':r['p'][i]=x;g['done'].append(i)
     elif ph=='action':
@@ -122,7 +125,11 @@ def act(d):
    else:raise ValueError('不合法操作')
    logs=r.setdefault('events',[])
    if ph=='setup': message='完成一項秘密設定'
-   elif ph=='jack': message='完成秘密移動' if g['phase']!='jack' else '正在進行秘密移動'
+   elif ph=='jack':
+    if g['phase']=='jack':message='正在進行秘密移動'
+    elif mode=='coach':message='使用了馬車！'
+    elif mode=='alley':message='使用了小巷！'
+    else:message='完成秘密移動'
    elif ph=='deploy': message='部署警探至 '+x
    elif ph=='crime': message='案發地點 '+x
    elif a=='next': message='開始下一夜'
@@ -133,10 +140,18 @@ def act(d):
    if len(g['done'])==5 and g['phase'] in ('move','action'):
     g['phase']='action' if g['phase']=='move' else ('end' if g['turn']>=15 else 'jack');g['done']=[];g['checked']={}
     if g['phase']=='end':g['result']='警方勝利：超時'
-   if g['phase']!=ph:logs.append(dict(name='系統',message='進入 '+{'setup':'秘密設定','deploy':'警方部署','crime':'案發階段','jack':'傑克移動','move':'警方移動','action':'警方調查','nightEnd':'本夜結束','end':'遊戲結束'}[g['phase']],time=now))
+   if g['phase']!=ph:
+    logs.append(dict(name='系統',message='進入 '+{'setup':'秘密設定','deploy':'警方部署','crime':'案發階段','jack':'傑克移動','move':'警方移動','action':'警方調查','nightEnd':'本夜結束','end':'遊戲結束'}[g['phase']],time=now))
+    if g['phase'] in ('nightEnd','end'):
+     outcome=('第 '+str(g['night'])+' 夜結束：'+g['result']+'，等待下一夜') if g['phase']=='nightEnd' else ('本局結束：'+g['result'])
+     logs.append(dict(name='系統',message=outcome,time=now))
    r['events']=logs[-150:]
   save_career(r)
-  ph=g['phase'];allowed=((role==0)==(ph in ('setup','crime','jack','nightEnd'))) and ph!='end'; view={k:v for k,v in g.items() if role==0 or k not in ('hide','jack','trail','targets','used','mid','coaches','alleys')};return dict(events=r.get('events',[]), roster=[dict(slot=list(m).index(k),role='傑克' if k==r['order'][0] else '警探',active=(k==r['order'][0] if ph in ('setup','crime','jack','nightEnd') else k!=r['order'][0] and (ph=='deploy' or any(r['order'][1+x%(len(m)-1)]==k and x not in g['done'] for x in range(5))) if ph in ('deploy','move','action') else False)) for k in m],turnInfo=dict(active=allowed, actors=[m[r['order'][0]]] if ph in ('setup','crime','jack','nightEnd') else ([m[k] for k in r['order'][1:]] if ph!='end' else []), detectives=[dict(name=m[r['order'][1+x%(len(m)-1)]],done=x in g['done']) for x in range(5)]),players=list(m.values()),role=role,g=view,p=r['p'],legal=sorted(legal(r,i,mode)) if allowed and (ph not in ('move','action') or i in owned) and ph!='nightEnd' else [],owned=owned,room=dict(host=t==r['host'],chat=r['chat']))
+  ph=g['phase'];allowed=((role==0)==(ph in ('setup','crime','jack','nightEnd'))) and ph!='end'; view={k:v for k,v in g.items() if role==0 or k not in ('hide','jack','trail','targets','used','mid','coaches','alleys')}
+  # Only the completed match exposes the two final board markers. Intermediate
+  # night transitions and private route history retain the existing visibility.
+  if ph=='end':view['resultReveal']={'hide':g.get('hide'),'position':g.get('jack')}
+  return dict(events=r.get('events',[]), roster=[dict(slot=list(m).index(k),role='傑克' if k==r['order'][0] else '警探',active=(k==r['order'][0] if ph in ('setup','crime','jack','nightEnd') else k!=r['order'][0] and (ph=='deploy' or any(r['order'][1+x%(len(m)-1)]==k and x not in g['done'] for x in range(5))) if ph in ('deploy','move','action') else False)) for k in m],turnInfo=dict(active=allowed, actors=[m[r['order'][0]]] if ph in ('setup','crime','jack','nightEnd') else ([m[k] for k in r['order'][1:]] if ph!='end' else []), detectives=[dict(name=m[r['order'][1+x%(len(m)-1)]],done=x in g['done']) for x in range(5)]),players=list(m.values()),role=role,g=view,p=r['p'],legal=sorted(legal(r,i,mode)) if allowed and (ph not in ('move','action') or i in owned) and ph!='nightEnd' else [],owned=owned,room=dict(host=t==r['host'],chat=r['chat']))
  return dict(players=list(m.values()),role=role,g=None,p=[],legal=[],room=dict(name=r['name'],capacity=r['capacity'],mode=r['mode'],assignment=r['assignment'],host=t==r['host'],me=list(m).index(t),members=[dict(name=m[k],ready=r['ready'][k],host=k==r['host'],choice=r['choice'].get(k,False)) for k in m],chat=r['chat']))
 
 
