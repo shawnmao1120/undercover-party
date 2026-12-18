@@ -91,7 +91,7 @@ function expire(r,force=false){if(!r.started||r.winner){botPace12.delete(r);sett
  else if(r.phase==='discard')a={action:'discard',cardId:p.hand[0]?.id};
  else if(r.phase==='bow')a.slot=null;
  else if(r.phase==='harvest')a.cardId=r.harvest.cards[0]?.id;
- else if(r.phase==='yijiGive'){a.cardId=r.pending.yijiCards[0]?.id;a.target=p.id;}
+ else if(r.phase==='yijiGive'){a.cardId=null;a.target=p.id;}
  else if(r.phase==='trickpick'){let t=r.players.find(q=>q.id===r.pending.target);if(t.hand.length)a.slot='hand';else if(t.judge.length){a.slot='judge';a.judgeId=t.judge[0].id}else a.slot=Object.keys(t.equip).find(k=>t.equip[k]);}
  core.action(r,p,a);}
  r.revision=(r.revision||0)+1;clock(r,true);paceAfter12(r,before,'timeout');return true;

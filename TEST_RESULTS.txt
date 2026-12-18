@@ -1,0 +1,31 @@
+PASS Yiji individual allocation, invalid/duplicate card rejection, legacy pass, keep-all, one-deadline recovery, multi-damage continuation, decline-before-draw
+4–8 player selection and privacy tests passed
+Counter parity, delayed judgments, lightning transfer and rescue passed
+b.3 harvest, group counters, rescue continuation, duel, borrow and card recycling passed
+c equipment response, armor, multi-target, bow, crossbow and follow-up tests passed
+094a ten active skills smoke tests passed
+094b eight passive skill scenarios passed
+094b2 five trigger scenarios passed
+094b3 three judgment skill scenarios passed
+094b4 naked and tieqi scenarios passed
+094b5 tuxi and yiji scenarios passed
+094b6 three scenarios passed
+094b7 five scenarios passed
+094c three interaction scenarios passed
+094c2 group jianxiong, chained liuli and empty deck passed
+094c3 multi-damage ganglie passed
+094c4 converted slash physical materials passed
+094c5 discard continuation and multi-target card conservation passed
+095 identity victory, death rewards and premature reset rejection passed
+096 reconnect credentials, duplicate ready, online status and host migration passed
+096b selection, play and discard timeouts passed
+096c delayed duplicate and stale revision rejection passed
+096d counter, rescue, harvest, lianying and room cleanup timeouts passed
+5 AI checks passed
+PASS duplicate, stale, invalid credential, offline, host migration, reconnect
+PASS real server desktop damage → activate → allocate to other → reconnect → keep remaining → resume play; private cards isolated; no JS exceptions
+PASS real server mobile damage → activate → allocate to other → reconnect → keep remaining → resume play; private cards isolated; no JS exceptions
+
+Syntax: inline scripts and both Node modules passed.
+Browser layout: desktop 1440x900, mobile 390x844, footer visible.
+No live Render deploy or physical-device test.
