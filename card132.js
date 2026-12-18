@@ -17,15 +17,58 @@ function open(opts){
 }
 function commit(){const q=modal;if(!q||!q.send)return;if(!q.guard()){close();window.pwInvalid?.('狀態已更新，請重新選擇');return}const v=q.value?.();if(q.value&&v===undefined)return;close();q.send(v)}
 function ask(o){open(o)}
+// Shared placement dialog, independent of the mobile-only game shell.
+const insertDialog=el('dialog','catInsertDialog');
+insertDialog.setAttribute('aria-labelledby','catInsertTitle');
+const insertTitle=el('h2','catInsertTitle');insertTitle.textContent='拆除成功 · 放回炸彈';
+const insertMsg=el('p','catInsertMessage');
+const insertChoices=el('div','catInsertChoices'),insertRange=el('input','catInsertRange');
+const insertCaption=el('div','catInsertCaption'),insertBounds=el('div','catInsertBounds');
+const insertActions=el('div','catInsertActions');
+const insertCancel=button('catInsertCancel','稍後選擇',()=>closeInsert());
+const insertYes=button('catInsertConfirm','確認放回',commitInsert);
+insertActions.append(insertCancel,insertYes);insertRange.type='range';insertRange.min='0';insertRange.step='1';insertRange.setAttribute('aria-label','自訂放回位置');
+insertCaption.setAttribute('aria-live','polite');
+insertDialog.append(insertTitle,insertMsg,insertChoices,insertRange,insertBounds,insertCaption,insertActions);
+document.body.append(insertDialog);
+let insertState=null;
+function closeInsert(){insertState=null;if(insertDialog.open)insertDialog.close()}
+insertDialog.addEventListener('cancel',e=>{e.preventDefault();closeInsert()});
+function validateInsert(){if(insertState&&!insertState.guard())closeInsert()}
+function pickInsert(position){
+ const q=insertState;if(!q)return;
+ const n=Number(position);
+ if(!Number.isInteger(n)||n<0||n>q.max)return;
+ q.position=n;insertRange.value=String(n);
+ for(const item of insertChoices.querySelectorAll('button')){const chosen=Number(item.dataset.position)===n;item.setAttribute('aria-pressed',String(chosen));item.classList.toggle('chosen',chosen)}
+ const gap=q.max-n;
+ insertCaption.textContent=q.max===0?'目前是空牌堆，將放回唯一位置。':n===q.max?'牌頂 · 下一張就是這張牌':n===0?'牌底 · 最下方':('自訂位置 · 前方有 '+gap+' 張牌');
+ insertYes.disabled=false;
+}
+insertRange.oninput=()=>pickInsert(insertRange.value);
+function commitInsert(){
+ const q=insertState;if(!q||q.position===null)return;
+ if(!q.guard()){closeInsert();window.pwInvalid?.('遊戲狀態已變更，請重新同步');return}
+ const n=q.position;closeInsert();q.send(n);
+}
 function insert(o){
- let slider,num,caption;
- const show=()=>{const n=Number(num.value);const ok=num.value!==''&&Number.isInteger(n)&&n>=0&&n<=o.max;yes.disabled=!ok;if(ok){slider.value=String(n);caption.textContent=n===0?(o.max===0?'空牌堆':'牌堆底部'):n===o.max?'牌堆頂端':'距底部 '+n+' 張'}else caption.textContent='請輸入 0 至 '+o.max+' 的整數'};
- open({title:'放回炸彈',message:'選擇牌堆位置，僅你可設定。0 為底部，'+o.max+' 為頂端。',guard:o.guard,label:'確認放回',send:o.send,value:()=>yes.disabled?undefined:Number(num.value),build(c){
-  caption=el('strong','card132PositionText');slider=el('input','card132PositionSlider');slider.type='range';slider.min='0';slider.max=String(o.max);slider.step='1';slider.value='0';slider.setAttribute('aria-label','放回位置');
-  num=el('input','card132Position');num.type='number';num.min='0';num.max=String(o.max);num.step='1';num.value='0';num.inputMode='numeric';num.setAttribute('aria-label','位置數字');
-  const bounds=el('div',null,'card132RangeBounds');for(const t of ['底部 0','頂端 '+o.max]){const span=el('span');span.textContent=t;bounds.append(span)}
-  slider.oninput=()=>{num.value=slider.value;show()};num.oninput=show;c.append(caption,slider,bounds,num);show()
- }})
+ if(!o.guard()||!Number.isSafeInteger(o.max)||o.max<0)return;
+ if(insertDialog.open){if(insertState?.guard())return;closeInsert()}
+ insertState={...o,position:null};
+ insertMsg.textContent='選擇放回牌堆的位置，只有你看得到這個選擇。目前牌堆有 '+o.max+' 張牌。';
+ insertChoices.replaceChildren();
+ const add=(title,description,position)=>{
+  const b=button(null,'',()=>pickInsert(position));b.dataset.position=String(position);b.setAttribute('aria-pressed','false');
+  const heading=el('strong');heading.textContent=title;const info=el('span');info.textContent=description;b.append(heading,info);insertChoices.append(b);
+ };
+ if(o.max===0)add('空牌堆','唯一位置',0);
+ else{add('牌頂','下一張抽取',o.max);if(o.max>1)add('牌堆中間','大約一半深度',Math.round(o.max/2));add('牌底','最下方',0)}
+ insertRange.max=String(o.max);insertRange.value=String(Math.round(o.max/2));insertRange.hidden=o.max<=1;
+ insertBounds.hidden=o.max<=1;insertBounds.replaceChildren();
+ for(const label of ['牌底','牌頂']){const span=el('span');span.textContent=label;insertBounds.append(span)}
+ insertCaption.textContent='請選擇位置，再按確認。';insertYes.disabled=true;
+ if(o.max===0)pickInsert(0);
+ insertDialog.showModal();insertChoices.querySelector('button')?.focus();
 }
 const catState=()=>window.partyCatsGame?.mobileState132?.();
 function catPreview(){
@@ -46,7 +89,7 @@ function decorateCats(){
  let ctl=$('cat132Controls');if(!ctl){ctl=el('div','cat132Controls');ctl.append(button('cat132View','查看卡牌',catPreview),button('cat132Target','選擇目標',catTargets),button('cat132Clear','取消選取',()=>window.partyCatsGame.clear132()));dock.querySelector('.pwCardHand').after(ctl)}
  const hint=dock.querySelector('.catTargetHint'),r=a.room,me=r.players.find(p=>p.id===r.me),mine=r.pending?.id===r.me;
  if(hint){
-  hint.textContent=a.sending?'送出中…':me?.dead?'已淘汰 · 你仍可觀戰':mine?(r.pending.type==='insert'?'請放回炸彈':a.selected>=0?'交出：'+a.name:'選擇要交出的手牌'):r.pending?'等待其他玩家指定操作':a.selected>=0?(a.name+(a.needsTarget?' · '+(r.players.find(p=>p.id===a.target)?.name||'請選目標'):'')):(r.turn===r.me?'輪到你 · 選牌或抽牌':'等待其他玩家 · 可查看手牌');
+  hint.textContent=a.sending?'送出中…':me?.dead?'已淘汰 · 你仍可觀戰':mine?(r.pending.type==='insert'?'請放回炸彈':a.selected>=0?'交出：'+a.name:'選擇要交出的手牌'):r.pending?'等待其他玩家指定操作':a.selected>=0?(a.name+(a.needsTarget?' · '+(r.players.find(p=>p.id===a.target)?.name||'請選目標'):'')):(r.turn===r.me?'輪到你 · 點選或連點兩下出牌':'等待其他玩家 · 可查看手牌');
   hint.setAttribute('role','status')
  }
  $('cat132View').disabled=a.selected<0||a.sending;$('cat132Clear').disabled=a.selected<0||a.sending;$('cat132Target').hidden=!a.needsTarget||!!r.pending;$('cat132Target').disabled=!a.targets.length||a.sending;
@@ -116,10 +159,11 @@ function clearTB(){
  tbDraft=null;tbPhase='';savedTop=0;savedStage=''
 }
 function sync(r){
+ validateInsert();
  const k=r?r.game+'#'+r.code:'';
  if(!r||key!==k){close();if(game==='cats')clearCats();if(game==='timebomb')clearTB();game='';room=null;key='';document.body.classList.remove('card132')}
  if(!r)return;key=k;game=r.game;room=r;document.body.classList.add('card132');validate();
  if(game==='cats')decorateCats();else if(r.tb)mountTB(r)
 }
-window.PWCard132={sync,tab(){},ask,insert,decorateCats,beforeTBRender,inspect,cut};
+window.PWCard132={sync,tab(){},ask,insert,validateInsert,decorateCats,beforeTBRender,inspect,cut};
 })();

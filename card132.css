@@ -142,3 +142,60 @@ body.pw129.card132 #cgCenter .catBodyR>h2{display:none!important}
    as a visible grid item when switching to the log or player page. */
 body.pw129.card132[data-pw19-game=cats]:is([data-pw129-tab=log],[data-pw129-tab=info]) #game:not([hidden])>#gameMain{display:none!important;visibility:hidden!important;pointer-events:none!important}
 body.pw129.card132[data-pw19-game=cats]:is([data-pw129-tab=log],[data-pw129-tab=info]) #game:not([hidden])>#rankSide{display:flex!important;grid-row:1!important;grid-column:1/-1!important;position:static!important;inset:auto!important;width:100%!important;height:100%!important;max-height:100%!important;min-height:0!important;min-width:0!important;overflow:auto!important;visibility:visible!important}
+
+/* Cats room only — larger cards, readable pile faces, and shared placement picker. */
+#catInsertDialog{width:min(530px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-sizing:border-box;margin:auto;overflow:auto;padding:clamp(13px,3vw,22px);color:#eaf5ff;background:linear-gradient(145deg,#173e55,#0a2134);border:1px solid #d5b46d;border-radius:16px;box-shadow:0 18px 60px #000b}
+#catInsertDialog::backdrop{background:#001020d9;backdrop-filter:blur(3px)}
+#catInsertDialog h2{font-size:clamp(20px,4.5vw,25px);line-height:1.25;color:#ffe1a0;margin:0 0 10px;text-align:center}
+#catInsertMessage{font-size:15px;line-height:1.4;color:#d5e7f3;margin:0 0 14px;text-align:center}
+#catInsertChoices{display:flex;gap:8px;flex-wrap:wrap}
+#catInsertChoices button{flex:1 1 95px;min-width:0;padding:12px 5px;min-height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;line-height:1.2;background:#132e42;color:#f0f7ff;border:1px solid #7195a7;border-radius:10px}
+#catInsertChoices button strong{font-size:17px;font-weight:750}
+#catInsertChoices button span{font-size:12px;color:#c6dfeb}
+#catInsertChoices button.chosen{background:#493b1f;border:2px solid #ffe1a0;box-shadow:0 0 0 2px #f6d68d33;color:#ffedb7}
+#catInsertChoices button.chosen span{color:#ffe4ab}
+#catInsertRange{display:block;width:100%;margin:10px 0 0;min-height:36px;accent-color:#ffe1a0;padding:0}
+#catInsertBounds{display:flex;justify-content:space-between;color:#c0d9e7;font-size:13px;line-height:1.2}
+#catInsertRange[hidden],#catInsertBounds[hidden]{display:none!important}
+#catInsertCaption{min-height:22px;color:#ffe4a5;font-size:15px;font-weight:700;line-height:1.4;text-align:center;margin:10px 0}
+#catInsertActions{display:flex;gap:8px}
+#catInsertActions button{flex:1;margin:0;min-height:46px;border:1px solid #7195a7;border-radius:8px;background:#16445d;color:#eaf5ff;font-size:15px;font-weight:650;padding:8px}
+#catInsertConfirm{background:linear-gradient(#f9e6b0,#c69a4a)!important;color:#172738!important;border-color:#e5c479!important}
+#catInsertConfirm:disabled{opacity:.45}
+#cgCenter[data-card-game=cats][data-phase=playing] .catDockR button[data-cat-index]{touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#cgCenter[data-card-game=cats][data-phase=playing] .catDockR button[data-cat-index] img{-webkit-user-drag:none;user-select:none}
+@media (min-width:900px){
+ body:not(.pw129) #cgCenter[data-card-game=cats][data-phase=playing] .catDockR .pwCardHand{height:clamp(175px,35dvh,380px)!important;gap:10px!important;padding:6px!important}
+ body:not(.pw129) #cgCenter[data-card-game=cats][data-phase=playing] .catDockR button.pwPlayingCard{flex:0 0 clamp(140px,15vw,235px)!important;max-width:none!important;height:100%!important;padding:5px!important}
+ body:not(.pw129) #cgCenter[data-card-game=cats][data-phase=playing] .catDockR .pwPlayingCard strong{font-size:clamp(15px,1.35vw,21px)!important;line-height:1.15}
+ body:not(.pw129) #cgCenter[data-card-game=cats][data-phase=playing] .catDockR .pwPlayingCard small{font-size:13px!important;line-height:1.25}
+ body:not(.pw129) #cgCenter[data-card-game=cats][data-phase=playing] .catBodyR .catPile{height:clamp(65px,calc(100cqh - 60px),245px)!important;gap:3px}
+ body:not(.pw129) #cgCenter[data-card-game=cats][data-phase=playing] .catBodyR .catDiscard img{width:100%!important;height:0!important;flex:1 1 0;min-height:0;max-height:none!important;object-fit:contain}
+ body:not(.pw129) #cgCenter[data-card-game=cats][data-phase=playing] .catBodyR .catPile strong{font-size:clamp(12px,1.2vw,19px)!important;line-height:1.15;text-align:center}
+ body:not(.pw129) #cgCenter[data-card-game=cats][data-phase=playing] .catBodyR .catTable b{font-size:15px!important}
+ body:not(.pw129) #cgCenter[data-card-game=cats][data-phase=playing] .catBodyR .catTable>div>small{font-size:13px!important}
+}
+@media (orientation:portrait){
+ body.pw129.card132 #cgCenter[data-card-game=cats][data-phase=playing] .catDockR .pwCardHand{height:clamp(115px,25dvh,200px)!important}
+ body.pw129.card132 #cgCenter[data-card-game=cats][data-phase=playing] .catDockR button.pwPlayingCard{flex-basis:clamp(94px,30vw,155px)!important}
+ body.pw129.card132 #cgCenter[data-card-game=cats][data-phase=playing] .catBodyR .catPile{width:min(100%,112px)!important;height:90px!important}
+ body.pw129.card132 #cgCenter[data-card-game=cats][data-phase=playing] .catBodyR .catDiscard img{height:62px!important}
+}
+@media (orientation:landscape) and (max-height:540px){
+ body.pw129.card132 #cgCenter[data-card-game=cats][data-phase=playing] .catDockR button.pwPlayingCard{flex-basis:100px!important}
+}
+
+/* Restore the available desktop battle height instead of squeezing the table. */
+@media (min-width:900px){
+ body:not(.pw129) #gameMain:has(>#cgCenter[data-card-game=cats][data-phase=playing]:not([hidden]))>section:has(>#status){display:none!important}
+ body:not(.pw129) #cgCenter[data-card-game=cats][data-phase=playing] .catBodyR{overflow:auto!important;min-height:0}
+ body:not(.pw129) #cgCenter[data-card-game=cats][data-phase=playing] .catBodyR>h2{display:none!important}
+ body:not(.pw129) #cgCenter[data-card-game=cats][data-phase=playing] .catBodyR .catSeats{margin:4px 0!important;gap:6px!important}
+ body:not(.pw129) #cgCenter[data-card-game=cats][data-phase=playing] .catBodyR .catSeats .catPlayer{margin:0!important;padding:5px 8px!important}
+ body:not(.pw129) #cgCenter[data-card-game=cats][data-phase=playing] .catSeats .catIdentity{gap:2px;line-height:1.2}
+ body:not(.pw129) #cgCenter[data-card-game=cats][data-phase=playing] .catBodyR .catTable{min-height:clamp(150px,22dvh,220px)!important;overflow:hidden!important;gap:36px!important;flex:1 0 auto}
+ body:not(.pw129) #cgCenter[data-card-game=cats][data-phase=playing] .catBodyR .catPile{height:clamp(90px,calc(100cqh - 58px),245px)!important;flex:none}
+ body:not(.pw129) #cgCenter[data-card-game=cats][data-phase=playing] .catBodyR .catPile strong{white-space:nowrap;font-size:clamp(12px,1.03vw,18px)!important;flex:none}
+ body:not(.pw129) #cgCenter[data-card-game=cats][data-phase=playing] .catDockR .pwCardHand{height:clamp(170px,32dvh,350px)!important}
+ body:not(.pw129) #cgCenter[data-card-game=cats][data-phase=playing] .catDockR h3{display:none!important}
+}
