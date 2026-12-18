@@ -8,7 +8,7 @@
  let motionBatch=[],motionQueue=[];
  const activeMotion=new Map();
  const CENTER_KEY="@tableCenter";
- const motionKey=e=>e.anchor==='center'?CENTER_KEY:e.id;
+ const motionKey=e=>e.heroSkill?'heroSkill164':e.anchor==='center'?CENTER_KEY:e.id;
  const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
  const btn=(id,label,fn)=>{const b=document.createElement('button');b.type='button';b.id=id;b.textContent=label;b.onclick=fn;return b};
  function toggleMenu(on){menu=!!on;document.body.classList.toggle('sgs135Menu',menu);$('sgs135More')?.setAttribute('aria-expanded',String(menu))}
@@ -273,7 +273,8 @@
   if(!positionMotion(entry)){finishMotion(entry,false);return false}
   const fxName=e.fxName||({attack:e.variant==='lightning'?'閃電':e.variant==='break'?'破盾':'殺',dodge:'閃',heal:'桃',death:'英雄落幕'})[e.kind]||e.label||'戰鬥';
   const amount=e.kind==='attack'&&/^−\d+$/.test(e.label||'')?Number(e.label.slice(1)):null;
-  let canvas=centered&&e.direction?sgs161PlayDirection(e.direction,()=>positionMotion(entry),true):null;
+  let canvas=e.heroSkill?sgs164Play(e.heroSkill,()=>positionMotion(entry),true):centered&&e.direction?sgs161PlayDirection(e.direction,()=>positionMotion(entry),true):null;
+  if(e.heroSkill&&!canvas){finishMotion(entry,false);return false}
   if(!canvas&&!centered&&e.variant==='lightning'&&e.kind==='attack')canvas=sgs162aThunder(e.id,amount,()=>positionMotion(entry),true);
   if(!canvas&&!centered&&e.combat&&fxQuality===2){
    canvas=sgs163PlayWeapon(e.combat,()=>positionMotion(entry),true);
@@ -297,7 +298,7 @@
   motionQueue.sort((a,b)=>motionRank(b)-motionRank(a));motionQueue=motionQueue.slice(0,8);
  }
  function enqueueMotion(e){
-  if(e.anchor==='center'){
+  if(e.anchor==='center'||e.heroSkill){
    // Multiple public trick logs in one poll play in order, not at a hero.
    motionQueue.push({...e,expires:performance.now()+5000});return;
   }
@@ -315,26 +316,27 @@
   if(!events.length||!motionAllowed())return;
   // One center trick and a seat can play together. The shared two-canvas
   // budget still protects death; unrelated seat actions never steal a trick.
-  const best=new Map(),centerEvents=[];
+  const best=new Map(),centerEvents=[],skillEvents=[];
   for(const e of events){
    if(state.winner&&e.kind!=='death')continue;
    if(e.anchor==='center'){centerEvents.push(e);continue}
+   if(e.heroSkill){skillEvents.push(e);continue}
    if(!e.id||!state.players.some(p=>p.id===e.id))continue;
    if(!best.has(e.id)||motionRank(e)>motionRank(best.get(e.id)))best.set(e.id,e);
   }
   // freshLogs is newest-first; present successive center casts oldest-first.
-  for(const e of [...best.values(),...centerEvents.reverse()].sort((a,b)=>motionRank(b)-motionRank(a))){
+  for(const e of [...best.values(),...centerEvents.reverse(),...skillEvents.reverse()].sort((a,b)=>motionRank(b)-motionRank(a))){
    const key=motionKey(e),existing=activeMotion.get(key);
    if(existing){
-    if(key===CENTER_KEY){enqueueMotion(e);continue}
+    if(key===CENTER_KEY||e.heroSkill){enqueueMotion(e);continue}
     if(existing.event.kind==='death'||motionRank(existing.event)>motionRank(e))continue;
     finishMotion(existing,false);
    }
    if(activeMotion.size>=2){
-    const weakest=[...activeMotion.values()].filter(q=>q.event.kind!=='death'&&(q.event.anchor!=='center'||e.kind==='death')).sort((a,b)=>motionRank(a.event)-motionRank(b.event))[0];
+    const weakest=[...activeMotion.values()].filter(q=>q.event.kind!=='death'&&(q.event.anchor!=='center'&&!q.event.heroSkill||e.kind==='death')).sort((a,b)=>motionRank(a.event)-motionRank(b.event))[0];
     if(weakest&&motionRank(e)>motionRank(weakest.event))finishMotion(weakest,false);
    }
-   if(key!==CENTER_KEY)motionQueue=motionQueue.filter(q=>motionKey(q)!==key||motionRank(q)>motionRank(e));
+   if(key!==CENTER_KEY&&!e.heroSkill)motionQueue=motionQueue.filter(q=>motionKey(q)!==key||motionRank(q)>motionRank(e));
    if(activeMotion.size<2&&!activeMotion.has(key)){startMotion(e);continue}
    enqueueMotion(e);
   }
@@ -345,7 +347,7 @@
   motionBatch=[];
   if(!v?.started){eventPrev=null;eventLast=null;eventBadges.clear();clearMotion();return}
   const key=JSON.stringify([v.code,v.matchId||'']);
-  const snap={key,logs:[...(v.logs||[])],seq:v.combatFx?.at(-1)?.seq||0,groupCastSeq:sgs162Seq(v),players:new Map(v.players.map(p=>[p.id,{id:p.id,name:p.name,hero:p.hero,hp:p.hp,alive:p.alive,equip:Object.fromEntries(Object.entries(p.equip||{}).filter(([,c])=>c?.name).map(([slot,c])=>[slot,{name:c.name,id:c.id}]))}]))};
+  const snap={key,logs:[...(v.logs||[])],seq:v.combatFx?.at(-1)?.seq||0,groupCastSeq:sgs162Seq(v),skillSeq164:sgs164Seq(v),players:new Map(v.players.map(p=>[p.id,{id:p.id,name:p.name,hero:p.hero,hp:p.hp,alive:p.alive,equip:Object.fromEntries(Object.entries(p.equip||{}).filter(([,c])=>c?.name).map(([slot,c])=>[slot,{name:c.name,id:c.id}]))}]))};
   const old=eventPrev;eventPrev=snap;
   if(!old||old.key!==key||snap.seq<old.seq){
    eventLast=null;eventBadges.clear();clearMotion();
@@ -382,7 +384,7 @@
     }
    }
    const lines=typeof freshLogs==='function'?freshLogs(old.logs,snap.logs):[];
-   const logMotion=sgs162CastNotices(lines,v,old.groupCastSeq||0).map(({line,direction})=>direction?.group?{kind:'card',anchor:'center',id:direction.source,source:direction.source,label:direction.name,text:line,weight:4,direction}:publicLogMotion(line,snap.players)).filter(Boolean);
+   const logMotion=sgs164Notices(sgs162CastNotices(lines,v,old.groupCastSeq||0),v,old.skillSeq164||0).map(({line,direction,heroSkill})=>heroSkill?{kind:'skill',id:heroSkill.source,source:heroSkill.source,label:heroSkill.name,text:line,weight:4,heroSkill}:direction?.group?{kind:'card',anchor:'center',id:direction.source,source:direction.source,label:direction.name,text:line,weight:4,direction}:publicLogMotion(line,snap.players)).filter(Boolean);
    // Combat results and card-play logs may refer to the same action. Keep named
    // skills, but avoid playing a duplicate card animation for an actual hit/dodge.
    motionBatch=[...events,...logMotion.filter(e=>e.anchor==='center'||!events.some(q=>q.source===(e.source||e.id)&&q.id===e.id&&['attack','dodge'].includes(q.kind)&&e.kind==='card'))];

@@ -1,7 +1,13 @@
-3 weapon checks passed
-2 lightning event checks passed
-PASS 12 group cast cases: 4/5/8 seats, same name, dead seat excluded, caster inclusion and immutable IDs, no private data
-PASS Yiji individual allocation, invalid/duplicate card rejection, legacy pass, keep-all, one-deadline recovery, multi-damage continuation, decline-before-draw
+SGS V1.1 A1.6.4 — 本機測試摘要
+2026-12-19
+所有測試均在獨立本機測試專案執行，非 Render 正式服。
+ 
+[後端]
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> sanguosha-beta11@1.0.0-beta.3 test
+> node test.js && node ai-test.js
+
 4–8 player selection and privacy tests passed
 Counter parity, delayed judgments, lightning transfer and rescue passed
 b.3 harvest, group counters, rescue continuation, duel, borrow and card recycling passed
@@ -25,46 +31,24 @@ c equipment response, armor, multi-target, bow, crossbow and follow-up tests pas
 096c delayed duplicate and stale revision rejection passed
 096d counter, rescue, harvest, lianying and room cleanup timeouts passed
 5 AI checks passed
+PASS 12 group cast cases: 4/5/8 seats, same name, dead seat excluded, caster inclusion and immutable IDs, no private data
+PASS Yiji individual allocation, invalid/duplicate card rejection, legacy pass, keep-all, one-deadline recovery, multi-damage continuation, decline-before-draw
+PASS skill events: exact source/target IDs despite duplicate names, one/two targets, conversion, invalid requests, private-data exclusion, sequence and 32-entry cap
 PASS duplicate, stale, invalid credential, offline, host migration, reconnect
 
-Browser snapshot matrix:
-PASS {'name': '過河拆橋', 'motif': 'shatter', 'palette': 'bronze', 'style': 'original-gallery', 'source': '19fa6c8f8865', 'targets': ['3aa5dc3a28a9'], 'correct': True, 'layout': 'desktop', 'bounded': True, 'clearText': True, 'other': True, 'budget': 599040, 'lit': 12587, 'pointer': 'none'}
-PASS {'name': '順手牽羊', 'motif': 'transfer', 'palette': 'gold', 'style': 'original-gallery', 'source': '19fa6c8f8865', 'targets': ['3aa5dc3a28a9'], 'correct': True, 'layout': 'desktop', 'bounded': True, 'clearText': True, 'other': True, 'budget': 599040, 'lit': 8841, 'pointer': 'none'}
-PASS {'name': '決鬥', 'motif': 'duel', 'palette': 'flame', 'style': 'original-gallery', 'source': '19fa6c8f8865', 'targets': ['3aa5dc3a28a9'], 'correct': True, 'layout': 'desktop', 'bounded': True, 'clearText': True, 'other': True, 'budget': 599040, 'lit': 21394, 'pointer': 'none'}
-PASS {'name': '無中生有', 'motif': 'cards', 'palette': 'gold', 'style': 'original-gallery', 'source': '19fa6c8f8865', 'targets': ['19fa6c8f8865'], 'correct': True, 'layout': 'desktop', 'bounded': True, 'clearText': True, 'other': True, 'budget': 599040, 'lit': 9052, 'pointer': 'none'}
-PASS {'name': '南蠻入侵', 'motif': 'wave', 'palette': 'crimson', 'style': 'original-gallery', 'source': '19fa6c8f8865', 'targets': ['6a90941598f0', 'fbe87328d139', '6aebf10f1aff', '3aa5dc3a28a9', '622609a50558', '2fb70bcacca4', '3c186b356473'], 'correct': True, 'layout': 'desktop', 'bounded': True, 'clearText': True, 'other': True, 'budget': 599040, 'lit': 27571, 'pointer': 'none'}
-PASS {'name': '萬箭齊發', 'motif': 'volley', 'palette': 'gold', 'style': 'original-gallery', 'source': '19fa6c8f8865', 'targets': ['6a90941598f0', 'fbe87328d139', '6aebf10f1aff', '3aa5dc3a28a9', '622609a50558', '2fb70bcacca4', '3c186b356473'], 'correct': True, 'layout': 'desktop', 'bounded': True, 'clearText': True, 'other': True, 'budget': 599040, 'lit': 9505, 'pointer': 'none'}
-PASS {'name': '桃園結義', 'motif': 'heal', 'palette': 'rose', 'style': 'original-gallery', 'source': '19fa6c8f8865', 'targets': ['19fa6c8f8865', '6a90941598f0', 'fbe87328d139', '6aebf10f1aff', '3aa5dc3a28a9', '622609a50558', '2fb70bcacca4', '3c186b356473'], 'correct': True, 'layout': 'desktop', 'bounded': True, 'clearText': True, 'other': True, 'budget': 599040, 'lit': 32968, 'pointer': 'none'}
-PASS {'name': '樂不思蜀', 'motif': 'bind', 'palette': 'rose', 'style': 'original-gallery', 'source': '19fa6c8f8865', 'targets': ['3aa5dc3a28a9'], 'correct': True, 'layout': 'desktop', 'bounded': True, 'clearText': True, 'other': True, 'budget': 599040, 'lit': 12427, 'pointer': 'none'}
-PASS {'name': '閃電', 'motif': 'lightning', 'palette': 'violet', 'style': 'original-gallery', 'source': '19fa6c8f8865', 'targets': ['19fa6c8f8865'], 'correct': True, 'layout': 'desktop', 'bounded': True, 'clearText': True, 'other': True, 'budget': 599040, 'lit': 11287, 'pointer': 'none'}
-PASS {'name': '五穀豐登', 'motif': 'harvest', 'palette': 'gold', 'style': 'original-gallery', 'source': '19fa6c8f8865', 'targets': ['19fa6c8f8865', '6a90941598f0', 'fbe87328d139', '6aebf10f1aff', '3aa5dc3a28a9', '622609a50558', '2fb70bcacca4', '3c186b356473'], 'correct': True, 'layout': 'desktop', 'bounded': True, 'clearText': True, 'other': True, 'budget': 599040, 'lit': 36679, 'pointer': 'none'}
-PASS {'name': '借刀殺人', 'motif': 'swap', 'palette': 'flame', 'style': 'original-gallery', 'source': '19fa6c8f8865', 'targets': ['3aa5dc3a28a9'], 'correct': True, 'layout': 'desktop', 'bounded': True, 'clearText': True, 'other': True, 'budget': 599040, 'lit': 5176, 'pointer': 'none'}
-PASS {'name': '無懈可擊', 'motif': 'counter', 'palette': 'violet', 'style': 'original-gallery', 'source': None, 'targets': [], 'correct': True, 'layout': 'desktop', 'bounded': True, 'clearText': True, 'other': True, 'budget': 599040, 'lit': 24123, 'pointer': 'none'}
-PASS {'name': '過河拆橋', 'motif': 'shatter', 'palette': 'bronze', 'style': 'original-gallery', 'source': '19fa6c8f8865', 'targets': ['3aa5dc3a28a9'], 'correct': True, 'layout': 'mobile', 'bounded': True, 'clearText': True, 'other': True, 'budget': 145888, 'lit': 1791, 'pointer': 'none'}
-PASS {'name': '順手牽羊', 'motif': 'transfer', 'palette': 'gold', 'style': 'original-gallery', 'source': '19fa6c8f8865', 'targets': ['3aa5dc3a28a9'], 'correct': True, 'layout': 'mobile', 'bounded': True, 'clearText': True, 'other': True, 'budget': 145888, 'lit': 3124, 'pointer': 'none'}
-PASS {'name': '決鬥', 'motif': 'duel', 'palette': 'flame', 'style': 'original-gallery', 'source': '19fa6c8f8865', 'targets': ['3aa5dc3a28a9'], 'correct': True, 'layout': 'mobile', 'bounded': True, 'clearText': True, 'other': True, 'budget': 145888, 'lit': 5883, 'pointer': 'none'}
-PASS {'name': '無中生有', 'motif': 'cards', 'palette': 'gold', 'style': 'original-gallery', 'source': '19fa6c8f8865', 'targets': ['19fa6c8f8865'], 'correct': True, 'layout': 'mobile', 'bounded': True, 'clearText': True, 'other': True, 'budget': 145888, 'lit': 1981, 'pointer': 'none'}
-PASS {'name': '南蠻入侵', 'motif': 'wave', 'palette': 'crimson', 'style': 'original-gallery', 'source': '19fa6c8f8865', 'targets': ['6a90941598f0', 'fbe87328d139', '6aebf10f1aff', '3aa5dc3a28a9', '622609a50558', '2fb70bcacca4', '3c186b356473'], 'correct': True, 'layout': 'mobile', 'bounded': True, 'clearText': True, 'other': True, 'budget': 145888, 'lit': 9996, 'pointer': 'none'}
-PASS {'name': '萬箭齊發', 'motif': 'volley', 'palette': 'gold', 'style': 'original-gallery', 'source': '19fa6c8f8865', 'targets': ['6a90941598f0', 'fbe87328d139', '6aebf10f1aff', '3aa5dc3a28a9', '622609a50558', '2fb70bcacca4', '3c186b356473'], 'correct': True, 'layout': 'mobile', 'bounded': True, 'clearText': True, 'other': True, 'budget': 145888, 'lit': 2794, 'pointer': 'none'}
-PASS {'name': '桃園結義', 'motif': 'heal', 'palette': 'rose', 'style': 'original-gallery', 'source': '19fa6c8f8865', 'targets': ['19fa6c8f8865', '6a90941598f0', 'fbe87328d139', '6aebf10f1aff', '3aa5dc3a28a9', '622609a50558', '2fb70bcacca4', '3c186b356473'], 'correct': True, 'layout': 'mobile', 'bounded': True, 'clearText': True, 'other': True, 'budget': 145888, 'lit': 12270, 'pointer': 'none'}
-PASS {'name': '樂不思蜀', 'motif': 'bind', 'palette': 'rose', 'style': 'original-gallery', 'source': '19fa6c8f8865', 'targets': ['3aa5dc3a28a9'], 'correct': True, 'layout': 'mobile', 'bounded': True, 'clearText': True, 'other': True, 'budget': 145888, 'lit': 2283, 'pointer': 'none'}
-PASS {'name': '閃電', 'motif': 'lightning', 'palette': 'violet', 'style': 'original-gallery', 'source': '19fa6c8f8865', 'targets': ['19fa6c8f8865'], 'correct': True, 'layout': 'mobile', 'bounded': True, 'clearText': True, 'other': True, 'budget': 145888, 'lit': 1609, 'pointer': 'none'}
-PASS {'name': '五穀豐登', 'motif': 'harvest', 'palette': 'gold', 'style': 'original-gallery', 'source': '19fa6c8f8865', 'targets': ['19fa6c8f8865', '6a90941598f0', 'fbe87328d139', '6aebf10f1aff', '3aa5dc3a28a9', '622609a50558', '2fb70bcacca4', '3c186b356473'], 'correct': True, 'layout': 'mobile', 'bounded': True, 'clearText': True, 'other': True, 'budget': 145888, 'lit': 7165, 'pointer': 'none'}
-PASS {'name': '借刀殺人', 'motif': 'swap', 'palette': 'flame', 'style': 'original-gallery', 'source': '19fa6c8f8865', 'targets': ['3aa5dc3a28a9'], 'correct': True, 'layout': 'mobile', 'bounded': True, 'clearText': True, 'other': True, 'budget': 145888, 'lit': 2336, 'pointer': 'none'}
-PASS {'name': '無懈可擊', 'motif': 'counter', 'palette': 'violet', 'style': 'original-gallery', 'source': None, 'targets': [], 'correct': True, 'layout': 'mobile', 'bounded': True, 'clearText': True, 'other': True, 'budget': 145888, 'lit': 5515, 'pointer': 'none'}
-PASS {'name': '萬箭齊發', 'motif': 'volley', 'palette': 'gold', 'style': 'original-gallery', 'source': '3aa5dc3a28a9', 'targets': ['622609a50558', '2fb70bcacca4', '3c186b356473', '19fa6c8f8865', '6a90941598f0', 'fbe87328d139', '6aebf10f1aff'], 'correct': True, 'layout': 'mobile', 'bounded': True, 'clearText': True, 'other': True, 'budget': 145888, 'lit': 1228, 'pointer': 'none'}
-PASS {'name': '萬箭齊發', 'motif': 'volley', 'palette': 'gold', 'style': 'original-gallery', 'source': '3aa5dc3a28a9', 'targets': ['622609a50558', '2fb70bcacca4', '3c186b356473', '19fa6c8f8865', '6a90941598f0', 'fbe87328d139', '6aebf10f1aff'], 'correct': True, 'layout': 'mobile', 'bounded': True, 'clearText': True, 'other': True, 'budget': 210184, 'lit': 3843, 'pointer': 'none'}
-PASS all 12 x2 layouts, hand reflow, tab cleanup, reduced motion, effect preference, no replay.
-
-Initial simultaneous two-client sample reached a nearly faded mobile animation; retested actual casts separately on both layouts.
-PASS {'name': '桃園結義', 'motif': 'heal', 'palette': 'rose', 'style': 'original-gallery', 'source': '5ddfa0e2e24c', 'targets': ['5ddfa0e2e24c', '8e549d71cf29', '86068c049346', '817c45df748d'], 'correct': True, 'layout': 'mobile', 'bounded': True, 'clearText': True, 'other': True, 'budget': 127088, 'lit': 6532, 'pointer': 'none'}
-PASS real group cast True
-PASS {'name': '南蠻入侵', 'motif': 'wave', 'palette': 'crimson', 'style': 'original-gallery', 'source': 'f9984904b4a3', 'targets': ['70cd4c93499b', 'da6adf4791d8', '049a9856a63e'], 'correct': True, 'layout': 'desktop', 'bounded': True, 'clearText': True, 'other': True, 'budget': 599040, 'lit': 16482, 'pointer': 'none'}
-PASS real group cast False
-PASS {'name': '閃電', 'motif': 'lightning', 'palette': 'violet', 'style': 'original-gallery', 'source': '5aa390b310e2', 'targets': ['5aa390b310e2'], 'correct': True, 'layout': 'mobile', 'bounded': True, 'clearText': True, 'other': True, 'budget': 127088, 'lit': 1850, 'pointer': 'none'}
-PASS retained real damage thunder and weapon visual True
-PASS {'name': '閃電', 'motif': 'lightning', 'palette': 'violet', 'style': 'original-gallery', 'source': '5aa390b310e2', 'targets': ['5aa390b310e2'], 'correct': True, 'layout': 'desktop', 'bounded': True, 'clearText': True, 'other': True, 'budget': 599040, 'lit': 10363, 'pointer': 'none'}
-PASS retained real damage thunder and weapon visual False
-
-Thunder and weapon regression uses public damage-event fixture replay; no actual random lightning judgment claimed.
-All inline scripts and mobile JS syntax passed. Core, server, mobile CSS and thunder/weapon renderer blocks unchanged.
+[瀏覽器 — Chromium]
+• 39 種樣式 × 2 種版面 = 78 次繪製檢查：通過。
+  桌面 1440×900、手機 390×844（模擬視窗），8 人戰場。
+  逐一驗證實際像素存在、目標位於正確座位、畫布範圍、中心結算與其他座位透明遮罩、
+  不攔截點擊、畫布像素上限 600000；使用測試用公開事件重播，並非 39 項完整實戰。
+• 公開 ID 檢驗、同名玩家、舊序號去重與安全後備：通過。
+• 實際 4 人房間，孫權制衡，兩端收到同一伺服器事件並各自播放：通過。
+• 公開事件重播：仁德跨座位，手機清空手牌後重新定位、切換紀錄頁清理、
+  減少動態與關閉特效：通過。
+• 上版回歸：實際多人群體錦囊施放（五穀豐登／南蠻入侵）通過；
+  閃電放置、命中與青龍偃月刀傷害視覺（公開事件重播）均通過。
+• JavaScript 語法驗證及 ZIP CRC 驗證通過。
+ 
+[測試範圍]
+尚未在實體 iPhone Safari、其他瀏覽器或 Render 實際部署驗證。
+空城、謙遜只保留動畫樣式，不新增未受理的鎖定技觸發。
