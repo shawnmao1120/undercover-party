@@ -17,7 +17,7 @@ def manage(r,a,d,host,now):
  if len(r['players'])+count>limit:raise ValueError('房間已滿')
  for _ in range(count):
   names={p['name'] for p in r['players']};i=next(i for i in range(1,30) if f'電腦玩家 {i}' not in names)
-  r['players'].append(dict(id=secrets.token_hex(5),token=secrets.token_urlsafe(24),name=f'電腦玩家 {i}',avatar=f'a{random.randrange(60)}f{random.randrange(8)}',bot=True,level=level,role='',word='',alive=True,wins=0,games=0,seen=now))
+  r['players'].append(dict(id=secrets.token_hex(5),token=secrets.token_urlsafe(24),name=f'電腦玩家 {i}',avatar=f'pw{random.randrange(60)}f{random.randrange(8)}',bot=True,level=level,role='',word='',alive=True,wins=0,games=0,seen=now))
 def decide(v,level):
  # Only the same view returned to a human player is used.
  me=v['me']; ids=[p['id'] for p in v['players']]; known=set(v['knownIds']); good=v['good']; role=v['role']; phase=v['phase']; skill=LEVELS.index(level)

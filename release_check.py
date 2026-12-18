@@ -1,4 +1,4 @@
-"""V3.7.6 local pre-deployment check. No publication or production database writes."""
+"""V3.7.7a local pre-deployment check. No publication or production database writes."""
 from pathlib import Path
 import argparse
 import gzip
@@ -17,11 +17,11 @@ import re
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT=Path(__file__).resolve().parent
-VERSION='V3.7.6'
+VERSION='V3.7.7a'
 GAMES={'sgs':4,'avalon':5,'whitechapel':2,'undercover':3,'soup':2,'cats':2,'mine':3,'ra':3,'timebomb':4,'gomoku':2,'go':2,'xiangqi':2,'chess':2,'reversi':2}
-PYTHON_FILES='server career static125 sgs_bridge check_sgs ra_bridge ra_room timebomb_room whitechapel cardgames cardgames_legacy ranked chessnet avalon chat soup bots localbots social notice119 profile120 lifecycle121 storage121 mine_ai'.split()
+PYTHON_FILES='server career avatars377a static125 sgs_bridge check_sgs ra_bridge ra_room timebomb_room whitechapel cardgames cardgames_legacy ranked chessnet avalon chat soup bots localbots social notice119 profile120 lifecycle121 storage121 mine_ai'.split()
 DATA_FILES='questions.json alleys.json clues.json edges.json nodes.json whitechapel_maps.json announcements122.json'.split()
-NODE_FILES='sgs/bridge.js sgs/server.js sgs/core.js sgs/art.js ra_bridge.js ra_server.js ra.js'.split()
+NODE_FILES='avatar377a_test.js sgs/bridge.js sgs/server.js sgs/core.js sgs/art.js ra_bridge.js ra_server.js ra.js'.split()
 
 def check(require_data=False):
     os.chdir(ROOT)
@@ -44,6 +44,7 @@ def check(require_data=False):
                 if not script.strip():continue
                 inline.write_text(script,encoding='utf-8')
                 subprocess.run([node,'--check',str(inline)],check=True,timeout=25)
+    subprocess.run([node,str(ROOT/'avatar377a_test.js')],check=True,stdout=sys.stdout)
     print('PASS static JavaScript and inline scripts',flush=True)
     print(f'PASS Python / Node / PORT / {len(files)} runtime files and JSON',flush=True)
     for label,raw in [('career',career.DB),('ranked',ranked.DB)]:
@@ -139,19 +140,21 @@ def smoke(stability=False,soak_seconds=0):
                     if VERSION.encode() not in asset or b'V3.7.0 RC1.4' in asset:raise RuntimeError('Incorrect formal version in '+name)
             with get('/announcements122.json') as response:
                 bulletin=json.load(response)
-            if bulletin['announcements'][0]['id']!='v376-release' or bulletin['announcements'][0]['version']!=VERSION or not bulletin['announcements'][0]['pinned'] or bulletin['releases'][0]['version']!=VERSION:raise RuntimeError('Incorrect official bulletin')
+            if bulletin['announcements'][0]['id']!='v377a-release' or bulletin['announcements'][0]['version']!=VERSION or not bulletin['announcements'][0]['pinned'] or bulletin['releases'][0]['version']!=VERSION:raise RuntimeError('Incorrect official bulletin')
             print('PASS official desktop/mobile version and release bulletin',flush=True)
             for name in ['/career.sqlite3','/ranked.sqlite3','/server.py','/sgs/server.js','/release_check.py','/RELEASE_README.txt']:
                 try:
                     with get(name):raise RuntimeError('Non-public file served: '+name)
                 except urllib.error.HTTPError as e:
                     if e.code!=404:raise
+            check_avatars377a(server,post,get)
             for g,n in GAMES.items():
                 route='/sgs/api' if g=='sgs' else '/api'
-                v=str(uuid.uuid4());rec=post(route,action='create',game=g,name='RC1 local check',visitor=v,roomName='RC1 local check',capacity=n,entryId=uuid.uuid4().hex)
+                v=str(uuid.uuid4());rec=post(route,action='create',game=g,name='RC1 local check',visitor=v,roomName='RC1 local check',capacity=n,entryId=uuid.uuid4().hex,avatar='pw59f7')
                 key='secret' if g=='sgs' else 'token'
                 auth=dict(code=rec['code'],visitor=v,**{key:rec[key]})
                 state=post(route,action='state',**auth)
+                assert next(q for q in state['players'] if q['id']==state['me'])['avatar']=='pw59f7',g+' avatar mismatch'
                 post(route,action='close_room',actionContext123=state['actionContext123'],**auth)
                 print('PASS local create/state/close:',g,flush=True)
             out=post('/ra-api',op='list')
@@ -186,10 +189,56 @@ def smoke(stability=False,soak_seconds=0):
                 print('PASS lost create response recovers original room and credential without duplicate',flush=True)
                 check_private_rooms(post,base)
                 check_housekeeping(server)
+                check_resource377(server,post,base)
                 stability_rooms(post,base,soak_seconds)
 
         finally:
             release.set();tick_stop.set();ticker.join(timeout=5);httpd.shutdown();httpd.server_close();t.join(timeout=5);server.sgs_bridge.close();server.ra_bridge.close()
+
+def check_avatars377a(server,post,get):
+    from contextlib import closing
+    import avatars377a,static125,social
+    names=[p for p in static125.PATHS if p.startswith('/avatars377a/')]
+    assert len(names)==60 and len(avatars377a.VALUES)==480
+    for name in names:
+        with get(name) as r:
+            assert hashlib.sha256(r.read()).hexdigest()==Path(name).stem
+            assert 'immutable' in r.headers.get('Cache-Control','') and r.headers.get('Content-Type')=='image/webp'
+    print('PASS all 60 new portrait HTTP assets, content hashes and immutable cache',flush=True)
+    v1,v2=str(uuid.uuid4()),str(uuid.uuid4())
+    def update(v,n,a):
+        result=post('/api',action='list',visitor=v,name=n,avatar=a)
+        return next(q for q in result['roster'] if q['self'])
+    a=update(v1,'Old Player','a119f7');b=update(v2,'Friend Player','pw59f7')
+    assert a['avatar']=='pw0f0' and b['avatar']=='pw59f7'
+    a_id,b_id=a['id'],b['id']
+    post('/api',action='social_request',visitor=v1,target=b_id)
+    post('/api',action='social_accept',visitor=v2,target=a_id)
+    changed=update(v1,'Old Player','pw14f3')
+    assert changed['id']==a_id and changed['name']==a['name'] and changed['avatar']=='pw14f3'
+    friends=post('/api',action='social_list',visitor=v2)['friends']
+    assert any(q['id']==a_id and q['avatar']=='pw14f3' for q in friends)
+    card=post('/api',action='profile_card',visitor=v2,target=a_id)
+    assert card['avatar']=='pw14f3' and card['friend']
+    # A dormant profile may still contain a retired ID; normalize at read without deleting rows.
+    with server.lock:
+        with closing(social.connect()) as conn,conn:
+            conn.execute('UPDATE social_profiles SET avatar=? WHERE id=?',('a119f7',a_id))
+        server.visitors.pop(v1,None)
+    assert post('/api',action='profile_card',visitor=v2,target=a_id)['avatar']=='pw0f0'
+    assert any(q['id']==a_id and q['avatar']=='pw0f0' for q in post('/api',action='social_list',visitor=v2)['friends'])
+    again=update(v1,'Old Player','pw14f3')
+    assert again['id']==a_id and post('/api',action='profile_card',visitor=v2,target=a_id)['avatar']=='pw14f3'
+    print('PASS legacy profile migration, new selection, preserved player ID/name/friends and offline fallback',flush=True)
+    # Validate old IDs and arbitrary values sent by an outdated direct client.
+    for g,route,n in [('sgs','/sgs/api',4),('avalon','/api',5)]:
+        visitor=str(uuid.uuid4());rec=post(route,action='create',game=g,capacity=n,name='Legacy avatar',visitor=visitor,avatar='a119f7',entryId=uuid.uuid4().hex)
+        key='secret' if g=='sgs' else 'token'
+        auth=dict(code=rec['code'],visitor=visitor,**{key:rec[key]})
+        state=post(route,action='state',**auth)
+        assert next(q for q in state['players'] if q['id']==state['me'])['avatar']=='pw0f0'
+        post(route,action='close_room',actionContext123=state['actionContext123'],**auth)
+    print('PASS legacy room avatar fallback in both Python and SGS Node engines',flush=True)
 
 def check_private_rooms(post,base):
     def rejected(route,**data):
@@ -242,6 +291,115 @@ def check_housekeeping(server):
         if 'rc14-old-visitor' in server.visitors or 'rc14-old-visitor' not in server.recent_offline115 or 'rc14-stale-visitor' in server.recent_offline115:raise RuntimeError('Incorrect presence expiry')
         server.entry_receipts112.pop(fresh,None);retired.pop(kept,None);server.recent_offline115.pop('rc14-old-visitor',None)
     print('PASS expired transient receipts/presence cleaned; valid recovery receipts kept',flush=True)
+
+def check_resource377(server,post,base):
+    # All fixtures are test-only, independent of real users and databases.
+    import chat, whitechapel, ra_bridge, sgs_bridge
+    now=time.time()
+    with server.lock:
+        chat.rates.update({'old377':now-61,'fresh377':now-0.5})
+        chat.muted.update({'old377':now-1,'fresh377':now+20})
+        chat.blocks.update({'empty377':set(),'keep377':{'blocked377'}})
+        chat.invites.update({'expire377':dict(status='pending',expires=now-1,updated=now-120),
+                             'live377':dict(status='pending',expires=now+60,updated=now),
+                             'history377':dict(status='declined',updated=now-601)})
+        whitechapel.R.update({'OLD377':dict(last=now-7201),'FRESH377':dict(last=now-7199),
+                              'PW999377':dict(last=now)})
+        before=len(chat.messages)
+        server.housekeep377(now)
+        assert 'old377' not in chat.rates and 'fresh377' in chat.rates
+        assert 'old377' not in chat.muted and 'fresh377' in chat.muted
+        assert 'empty377' not in chat.blocks and chat.blocks['keep377']=={'blocked377'}
+        assert chat.invites['expire377']['status']=='expired' and chat.invites['live377']['status']=='pending' and 'history377' not in chat.invites
+        assert len(chat.messages)==before and 'OLD377' not in whitechapel.R and 'FRESH377' in whitechapel.R and 'PW999377' not in whitechapel.R
+        for cache,keys in [(chat.rates,['fresh377']),(chat.muted,['fresh377']),(chat.blocks,['keep377']),
+                           (chat.invites,['expire377','live377']),(whitechapel.R,['FRESH377'])]:
+            for k in keys:cache.pop(k,None)
+    # Create REAL independent active games via HTTP.
+    def new_game(g,count):
+        auth=[]
+        for i in range(count):
+            v=str(uuid.uuid4());route='/sgs/api' if g=='sgs' else '/api'
+            args=dict(action='create' if i==0 else 'join',game=g,name='Resource check '+str(i),visitor=v,
+                      entryId=uuid.uuid4().hex,capacity=4 if g=='sgs' else count,roomName='Resource check '+g)
+            if auth:args['code']=auth[0]['code']
+            out=post(route,**args)
+            auth.append(dict(code=out['code'],visitor=v,**{('secret' if g=='sgs' else 'token'):out['secret' if g=='sgs' else 'token']}))
+        return auth
+    def core(a,action,**more):return post('/api',action=action,**a,**more)
+    wc=new_game('whitechapel',2)
+    core(wc[0],'room_settings',capacity=2,gameMode='one',assignment='host',roomName='Resource check whitechapel',privacy='public')
+    core(wc[0],'choose',target=core(wc[0],'state')['me'],choice=True)
+    core(wc[1],'ready',ready=True);core(wc[0],'start')
+    with server.lock:
+        key='PW'+wc[0]['code']
+        assert key in whitechapel.R
+        whitechapel.R[key]['last']=now-7201
+        server.housekeep377(now)
+        assert key in whitechapel.R
+        # Invalid standalone room token cannot extend retained lifetime.
+        old_stamp=whitechapel.R[key]['last']
+        try:whitechapel.act({'action':'wc_state','code':key,'token':'bad-resource-test'})
+        except ValueError:pass
+        else:raise AssertionError('invalid WC token accepted')
+        assert whitechapel.R[key]['last']==old_stamp
+    assert core(wc[0],'state')['phase']=='playing'
+    core(wc[0],'close_room')
+    assert key not in whitechapel.R
+    print('PASS expired chat caches / invitations, no history or block loss, standalone WC cleanup and integrated active-room protection',flush=True)
+    ra1=new_game('ra',2);ra2=new_game('ra',2)
+    for auth in [ra1,ra2]:
+        core(auth[1],'ra_ready');core(auth[0],'start')
+    with server.lock:
+        inner1=server.rooms[ra1[0]['code']]['ra_sessions'].copy()
+        inner2=server.rooms[ra2[0]['code']]['ra_sessions'].copy()
+    cred1=next(iter(inner1.values()));cred2=next(iter(inner2.values()))
+    # Even knowing a test credential, public port cannot send private retirement.
+    assert 'error' in ra_bridge.act({'retire':[cred2]})
+    state2=core(ra2[0],'ra_state')
+    assert not state2.get('error')
+    assert cred1['code'] in {r['code'] for r in ra_bridge.act({'op':'list'})['rooms']}
+    core(ra1[0],'restart_game');ra_bridge.maintenance377()
+    assert cred1['code'] not in {r['code'] for r in ra_bridge.act({'op':'list'})['rooms']}
+    assert cred2['code'] in {r['code'] for r in ra_bridge.act({'op':'list'})['rooms']}
+    state2after=core(ra2[0],'ra_state')
+    assert state2after['rev']==state2['rev'] and state2after['me']==state2['me'] and state2after['state']==state2['state']
+    # Repeat 8 actual reset/start cycles to verify no accumulation.
+    for i in range(8):
+        core(ra1[1],'ra_ready');core(ra1[0],'start')
+        with server.lock:creds=next(iter(server.rooms[ra1[0]['code']]['ra_sessions'].values())).copy()
+        core(ra1[0],'restart_game');ra_bridge.maintenance377()
+        ids={r['code'] for r in ra_bridge.act({'op':'list'})['rooms']}
+        assert creds['code'] not in ids and cred2['code'] in ids
+    core(ra1[0],'close_room');core(ra2[0],'close_room');ra_bridge.maintenance377()
+    assert cred2['code'] not in {r['code'] for r in ra_bridge.act({'op':'list'})['rooms']}
+    print('PASS RA private retirement inaccessible from public API; 10 abandoned engine rooms reclaimed; parallel active game identical',flush=True)
+    # Test simulated monotonic time, not real elapsed minutes.
+    if sgs_bridge.proc is not None:
+        assert not sgs_bridge.presence and not sgs_bridge.pending377
+        sgs_bridge.idle_since377=time.monotonic()-sgs_bridge.IDLE_ENGINE377-1
+        sgs_bridge.maintenance377()
+    assert sgs_bridge.proc is None
+    for _ in range(30):assert post('/sgs/api',action='list')=={'rooms':[]}
+    assert sgs_bridge.proc is None
+    sgs=new_game('sgs',1)
+    # A live waiting room is protected even with a forged aged idle clock.
+    child=sgs_bridge.proc;assert child is not None and child.poll() is None
+    sgs_bridge.idle_since377=time.monotonic()-sgs_bridge.IDLE_ENGINE377-1
+    sgs_bridge.maintenance377();assert sgs_bridge.proc is child
+    view=post('/sgs/api',action='state',**sgs[0])
+    post('/sgs/api',action='close_room',**sgs[0],actionContext123=view['actionContext123'])
+    assert not sgs_bridge.presence
+    # Force pending-settlement guard, then restore real observed state.
+    sgs_bridge.pending377=1;sgs_bridge.idle_since377=time.monotonic()-sgs_bridge.IDLE_ENGINE377-1
+    sgs_bridge.maintenance377();assert sgs_bridge.proc is child
+    sgs_bridge.pending377=0;sgs_bridge.idle_since377=time.monotonic()-sgs_bridge.IDLE_ENGINE377-1
+    sgs_bridge.maintenance377();assert sgs_bridge.proc is None
+    assert post('/sgs/api',action='list')=={'rooms':[]}
+    new=new_game('sgs',1);assert sgs_bridge.proc is not None and sgs_bridge.proc is not child
+    v=post('/sgs/api',action='state',**new[0])
+    post('/sgs/api',action='close_room',**new[0],actionContext123=v['actionContext123'])
+    print('PASS 30 cold empty SGS lists, lazy start, live-room and unsettled-result guards, idle shutdown and restart',flush=True)
 
 def stability_rooms(post,base,soak_seconds=0):
     # Independent guest credentials for each seat. All active game transitions
@@ -325,5 +483,5 @@ if __name__=='__main__':
         check(args.require_existing_db)
         if args.smoke or args.stability:smoke(args.stability,args.soak_seconds)
     except Exception as e:
-        print('FAIL',str(e),file=sys.stderr);sys.exit(1)
-    print('V3.7.6 local pre-deployment check passed; live Render and physical devices still require verification.',flush=True)
+        import traceback;traceback.print_exc();print('FAIL',str(e),file=sys.stderr);sys.exit(1)
+    print('V3.7.7a local pre-deployment check passed; live Render and physical devices still require verification.',flush=True)

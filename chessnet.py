@@ -1,4 +1,4 @@
-import career
+import career,avatars377a
 import time
 # Server-authoritative basic rules, matching V3.0.2.
 GAMES=('gomoku','go','xiangqi','chess','reversi')
@@ -194,4 +194,4 @@ def act(r,p,a,d,host):
      z=r['history'].pop();r.update(board=z['b'],turn=z['t'],passes=z['passes'],lastmove=z['last'])
    r['request']=None
   r['rev']+=1
- return {k:r[k] for k in ('game','name','phase','board','w','h','turn','history','passes','result','lastmove','request','rev','clock','minutes','ranked','rankResult') if k in r}|{'me':p['id'],'host':host,'hostId':r.get('ch_host',r['players'][0]['id']),'boardOptions':opts,'swap':r.get('swap',False),'players':[{'id':q['id'],'name':q['name'],'ready':q.get('ready',False),'wins':q['wins'],'games':q['games'],'online':time.time()-q['seen']<12,'reconnect':max(0,60-int(time.time()-q['seen']))} for q in r['players']]}
+ return {k:r[k] for k in ('game','name','phase','board','w','h','turn','history','passes','result','lastmove','request','rev','clock','minutes','ranked','rankResult') if k in r}|{'me':p['id'],'host':host,'hostId':r.get('ch_host',r['players'][0]['id']),'boardOptions':opts,'swap':r.get('swap',False),'players':[{'id':q['id'],'name':q['name'],'avatar':avatars377a.normalize(q.get('avatar')),'ready':q.get('ready',False),'wins':q['wins'],'games':q['games'],'online':time.time()-q['seen']<12,'reconnect':max(0,60-int(time.time()-q['seen']))} for q in r['players']]}

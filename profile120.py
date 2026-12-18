@@ -1,3 +1,4 @@
+import avatars377a
 """Guest profile privacy rules. No credential, private history, or room identifiers shared."""
 from contextlib import closing
 import social, notice119
@@ -64,4 +65,4 @@ def act(a,d,visitors,blocks,now,active=False):
   live=visitors.get(peer)
   if not (live and live.get('name')) and not friend and not (link and link[1]=='pending' and now-link[2]<social.REQUEST_TTL) and not social.has_played(c,v,peer,now):raise ValueError('目前無法查看此玩家名片')
   prefs=read(c,target);share=prefs['statsVisibility']=='all' or prefs['statsVisibility']=='friends' and friend
-  return {'id':target,'name':name,'avatar':avatar,'friend':friend,'online':bool(live and live.get('name')),'stats':aggregate(c,peer) if share else None}
+  return {'id':target,'name':name,'avatar':avatars377a.normalize(avatar),'friend':friend,'online':bool(live and live.get('name')),'stats':aggregate(c,peer) if share else None}

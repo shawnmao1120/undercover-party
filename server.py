@@ -1,3 +1,4 @@
+import avatars377a
 import sgs_bridge
 import career, static125
 import timebomb_room
@@ -14,6 +15,7 @@ INSTANCE121=secrets.token_hex(12)
 def drop_room121(code,r):
  rooms.pop(code,None)
  if r.get("game")=="whitechapel":whitechapel.R.pop("PW"+code,None)
+ if r.get("game")=="ra":ra_bridge.schedule_retire377(r.get("ra_sessions"))
 
 def health121():
  def engine(bridge):
@@ -21,7 +23,7 @@ def health121():
   if time.monotonic()<bridge.retry_at:return "recovering"
   if child is None:return "idle"
   return "running" if child.poll() is None else "recovering"
- return {"version":"V3.7.6","core":"online","sgs":engine(sgs_bridge),"ra":engine(ra_bridge),"database":storage121.status(),"waitGrace":lifecycle121.WAIT_GRACE,"serverNow":int(time.time())}
+ return {"version":"V3.7.7a","core":"online","sgs":engine(sgs_bridge),"ra":engine(ra_bridge),"database":storage121.status(),"waitGrace":lifecycle121.WAIT_GRACE,"serverNow":int(time.time())}
 # Live presence remains separate from recent departures (no chat access for offline entries).
 recent_offline115={}
 PRESENCE_TIMEOUT115=30
@@ -55,7 +57,7 @@ def prune_entries112(now):
   if now-v[2]>600:del entry_receipts112[k]
  while len(entry_receipts112)>4096:del entry_receipts112[next(iter(entry_receipts112))]
 
-bank=json.load(open('questions.json',encoding='utf-8')); avatars=['😀','😎','🐱','🐶','🦊','🐼','🐸','🐵','🐯','🐰','👻','🤖']+[f'turtle{i}' for i in range(1,13)]+[f'a{i}f{j}' for i in range(120) for j in range(8)]; words=[['奶茶','咖啡'],['火鍋','燒烤'],['貓咪','狗狗'],['手機','平板'],['海洋','湖泊'],['軍人','警察'],['蛋糕','麵包'],['電影','電視劇'],['捷運','火車'],['西瓜','哈密瓜']]
+bank=json.load(open('questions.json',encoding='utf-8')); avatars=avatars377a.VALUES; words=[['奶茶','咖啡'],['火鍋','燒烤'],['貓咪','狗狗'],['手機','平板'],['海洋','湖泊'],['軍人','警察'],['蛋糕','麵包'],['電影','電視劇'],['捷運','火車'],['西瓜','哈密瓜']]
 # Only the waiting room host may read or replace unpublished questions.
 def setup15(r,p,a,d,host):
  game=r['game']
@@ -158,6 +160,7 @@ def advance(r,text='',reason='完成'):
  if r['turn']>=len(r['order']):vote_start(r)
  else:r['deadline']=time.time()+r['seconds']
 def update(r,now):
+ if r.get("phase")=="lobby":return # No waiting-room AI/timer work.
  if r.get('game') in ('whitechapel','ra','timebomb')+cardgames.GAMES:return
  if r.get('game') in chessnet.GAMES:chessnet.tick(r,now);return
  for q in r['players']:
@@ -291,14 +294,15 @@ class H(SimpleHTTPRequestHandler):
     if 'public_id' not in profile:profile['public_id']=social.uid(visitor)
     if a=='list':
      profile['name']=str(d.get('name','')).strip()[:20]
-     profile['avatar']=d.get('avatar') if d.get('avatar') in avatars else avatars[0]
+     profile['avatar']=avatars377a.normalize(d.get('avatar'))
      if type(d.get('inviteEnabled')) is bool:profile['inviteEnabled']=d['inviteEnabled']
      if type(d.get('notifyOnline119')) is bool:profile['notifyOnline119']=d['notifyOnline119']
      if social.valid(visitor) and profile.get('name'):
       try:
        social.register(visitor,profile,now)
        if not profile.get('_social_blocks_loaded'):
-        chat.blocks.setdefault(profile['public_id'],set()).update(social.blocked_for(profile['public_id']))
+        saved_blocks=social.blocked_for(profile['public_id'])
+        if saved_blocks:chat.blocks.setdefault(profile['public_id'],set()).update(saved_blocks)
         profile['_social_blocks_loaded']=True
        if not profile.get('_notice_online119'):
         recipients={q['public_id'] for other,q in visitors.items() if other!=visitor and q.get('name') and q.get('public_id') and q.get('notifyOnline119',True) and now-q['seen']<=PRESENCE_TIMEOUT115}
@@ -413,7 +417,7 @@ class H(SimpleHTTPRequestHandler):
     elif r['phase']!='lobby' or len(r['players'])>=r.get('capacity',10 if r['game']=='avalon' else 12):raise ValueError('房間已滿或遊戲已開始')
     name=str(d.get('name','')).strip()[:20]
     if not name:raise ValueError('請輸入暱稱')
-    token=secrets.token_urlsafe(24);r['players'].append({'id':secrets.token_hex(5),'token':token,'name':name,'alive':True,'role':'','word':'','avatar':d.get('avatar') if d.get('avatar') in avatars else avatars[0],'wins':0,'games':0,'seen':time.time(),'visitor':visitor,'spectator':spectator,'ready':False})
+    token=secrets.token_urlsafe(24);r['players'].append({'id':secrets.token_hex(5),'token':token,'name':name,'alive':True,'role':'','word':'','avatar':avatars377a.normalize(d.get('avatar')),'wins':0,'games':0,'seen':time.time(),'visitor':visitor,'spectator':spectator,'ready':False})
     if entry_key:
      entry_receipts112[entry_key]=(code,token,now)
      while len(entry_receipts112)>4096:del entry_receipts112[next(iter(entry_receipts112))]
@@ -426,7 +430,7 @@ class H(SimpleHTTPRequestHandler):
    if a=='close_room' and r['phase']=='lobby' and not r.get('ranked'):
     if not host:raise ValueError('只有房主可以管理房間')
     lifecycle121.remember(code,r['players'],'room_dissolved',now)
-    del rooms[code];return b'{"left":true}'
+    drop_room121(code,r);return b'{"left":true}'
    if r.get('ranked') and a in ('close_room','end_game','restart_game','start','ch_swap','ch_ready'):raise ValueError('排位不允許此操作')
    if r.get('ranked') and a=='leave' and r['phase']=='playing':
     r['escape']=p['uid'];chessnet.finish(r,-1 if r['players'][0] is p else 1)
@@ -538,8 +542,23 @@ def housekeep_rc14(now):
  prune_entries112(now)
  lifecycle121.prune_retired(now)
  lifecycle121.prune(rooms,now,drop_room121)
+def housekeep377(now):
+ # Called with room lock; all operations are in-memory and nonblocking.
+ chat.prune_transient377(now)
+ whitechapel.prune377(now,rooms)
+
+def bridge_worker377(stop=None):
+ # Node I/O must not hold the Python room lock or game timer loop.
+ while True:
+  if stop is not None:
+   if stop.wait(2):return
+  else:time.sleep(2)
+  for engine in (ra_bridge,sgs_bridge):
+   try:engine.maintenance377()
+   except Exception as exc:print('[maintenance]',type(exc).__name__,flush=True)
+
 def tick(stop=None):
- last_sweep=0
+ last_sweep=last_trim=0
  while not (stop is not None and stop.is_set()):
   if stop is not None:
    if stop.wait(.25):break
@@ -548,9 +567,12 @@ def tick(stop=None):
    now=time.time()
    if now-last_sweep>=2:
     housekeep_rc14(now);last_sweep=now
+   if now-last_trim>=30:
+    housekeep377(now);last_trim=now
    for r in list(rooms.values()):
     try:update(r,time.time())
     except Exception as e:print("tick error",e,flush=True)
 if __name__=='__main__':
  threading.Thread(target=tick,daemon=True).start()
+ threading.Thread(target=bridge_worker377,daemon=True).start()
  ThreadingHTTPServer(('0.0.0.0',int(os.environ.get('PORT','8000'))),H).serve_forever()

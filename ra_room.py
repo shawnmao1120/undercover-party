@@ -6,11 +6,11 @@ def act(r,p,a,d,host,code,now):
   if out.get('error'): raise ValueError(out['error'])
   return out
  def reset():
-  r.pop('ra_sessions',None);r['phase']='lobby'
+  ra_bridge.schedule_retire377(r.pop('ra_sessions',None));r['phase']='lobby'
   for q in r['players']:q['ready']=False
  if a=='close_room':
   if not host:raise ValueError('只有房主可以管理房間')
-  r['players'].clear();return {'left':True}
+  ra_bridge.schedule_retire377(r.pop('ra_sessions',None));r['players'].clear();return {'left':True}
  if a=='leave':
   if r['phase']!='lobby':reset()
   r['players'].remove(p);return {'left':True}
@@ -34,9 +34,14 @@ def act(r,p,a,d,host,code,now):
  if a=='start':
   if not host or r['phase']!='lobby' or len(r['players'])!=r['capacity'] or not all(q['ready'] or q is p for q in r['players']):raise ValueError('需滿員且其他玩家準備完成')
   sessions={}; ec=None
-  for q in r['players']:
-   out=engine('create' if ec is None else 'join',code=ec,n=r['capacity'],name=q['name'],visitor=q.get('visitor'));ec=out['code'];sessions[q['id']]={'code':ec,'token':out['token']}
-  engine('start',**sessions[p['id']]);r['ra_sessions']=sessions;r['phase']='playing';r.pop('ra_recovery_notice',None)
+  try:
+   for q in r['players']:
+    out=engine('create' if ec is None else 'join',code=ec,n=r['capacity'],name=q['name'],visitor=q.get('visitor'));ec=out['code'];sessions[q['id']]={'code':ec,'token':out['token']}
+   engine('start',**sessions[p['id']])
+  except Exception:
+   ra_bridge.schedule_retire377(sessions)
+   raise
+  r['ra_sessions']=sessions;r['phase']='playing';r.pop('ra_recovery_notice',None)
  if a=='ra_state' or a=='ra_act':
   if not r.get('ra_sessions'):raise ValueError('遊戲尚未開始')
   try:out=engine('state' if a=='ra_state' else 'act',**r['ra_sessions'][p['id']],**({k:d.get(k) for k in ('fn','args','rev')} if a=='ra_act' else {}))

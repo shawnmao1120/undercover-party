@@ -3,7 +3,7 @@
  'use strict';
  const $=id=>document.getElementById(id), dialog=$('bulletinDialog122');
  if(!dialog)return;
- const cacheKey='party122.bulletin.cache.v376',readKey='party122.bulletin.read';
+ const cacheKey='party122.bulletin.cache.v377',readKey='party122.bulletin.read';
  const maxAge=7*86400000, labels={important:'重要提醒',update:'版本更新',general:'平台公告'};
  let data=null,synced=0,status='loading',tab='announcements',filter='all',search='',selected='',busy=false,origin=null;
  function get(key){try{return JSON.parse(localStorage.getItem(key)||'null')}catch{return null}}

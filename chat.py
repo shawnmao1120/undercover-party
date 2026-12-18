@@ -44,6 +44,19 @@ def check_invites(rooms,visitors,now,sgs):
   for ident,i in sorted(invites.items(),key=lambda x:x[1]['updated']):
    if len(invites)<=900:break
    if i['status']!='pending':del invites[ident]
+def prune_transient377(now):
+ # Only entries already expired by the public behavior. Nonempty block
+ # preferences, message history and live invitations remain untouched.
+ for uid,stamp in list(rates.items()):
+  if now-stamp>=60:rates.pop(uid,None)
+ for uid,until in list(muted.items()):
+  if now>=until:muted.pop(uid,None)
+ for uid,targets in list(blocks.items()):
+  if not targets:blocks.pop(uid,None)
+ for ident,i in list(invites.items()):
+  if i['status']=='pending' and now>=i['expires']:set_status(i,'expired',now)
+  elif i['status']!='pending' and now-i['updated']>INVITE_HISTORY:invites.pop(ident,None)
+
 def invite_view(i,uid):
  return {k:v for k,v in i.items() if not k.startswith('_')}|{'direction':'in' if i['target']==uid else 'out'}
 
@@ -64,7 +77,7 @@ def act(a,d,rooms,visitors,now,sgs=None):
   if rr.get('game') not in CHESS and rr['phase'] not in ('lobby','end') and any(q.get('visitor')==v for q in rr['players']):active=True
  scope=d.get('scope','global'); target=d.get('target'); code=d.get('code')
  if target is not None and not isinstance(target,str):raise ValueError('無效玩家')
- blocked=blocks.setdefault(uid,set()); admin=bool(os.environ.get('CHAT_ADMIN_KEY')) and secrets.compare_digest(str(d.get('key','')),os.environ['CHAT_ADMIN_KEY'])
+ blocked=blocks.get(uid,set()); admin=bool(os.environ.get('CHAT_ADMIN_KEY')) and secrets.compare_digest(str(d.get('key','')),os.environ['CHAT_ADMIN_KEY'])
  check_invites(rooms,visitors,now,sgs)
  if a=='chat_invite_pref':
   if type(d.get('enabled')) is not bool:raise ValueError('無效邀請設定')
@@ -83,8 +96,10 @@ def act(a,d,rooms,visitors,now,sgs=None):
   on=target not in blocked
   if on and len(blocked)>=200:raise ValueError('封鎖名單已滿')
   if social.valid(v) and profile.get('name'):social.set_block(uid,target,on)
-  if on:blocked.add(target)
-  else:blocked.remove(target)
+  if on:blocked.add(target);blocks[uid]=blocked
+  else:
+   blocked.remove(target)
+   if not blocked:blocks.pop(uid,None)
  elif a=='chat_mute':
   if not admin:raise ValueError('需要管理員金鑰')
   muted[target]=now+600

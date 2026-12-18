@@ -239,7 +239,7 @@ frame.onload=()=>{
   if(!window.docked14||!room||key(room)!==id)return '房間已變更，訊息沒有送出';
   return await chatAction('chat_send',{scope:'room',target:'',text})?'':$('chatError').textContent||'訊息未送出，請稍後重試'
  },whisper:u=>chatOpen('private',u),
- ring:a=>frameColors[Number(/f([0-7])$/.exec(a||'')?.[1]||0)],
+ ring:a=>PWAvatar377a.info(a).ring,
  invite:async u=>{
   if(!window.betaCanInvite())return '請確認房間仍有空位並開放加入';
   return await chatAction('chat_invite',{target:u.id,scope:'private'})?'':$('chatError').textContent||'邀請失敗，請稍後再試'
@@ -276,5 +276,5 @@ frame.onload=()=>{
  }
 };
 if(session&&!busy)api('state');
-frame.src='/lobby.html?v=3.7.6';
+frame.src='/lobby.html?v=3.7.7a';
 })();

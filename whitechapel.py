@@ -34,20 +34,28 @@ def save_career(r):
   career.record('whitechapel',roster,['win' if (q['role']=='jack')==jack_win else 'loss' for q in roster],match=r['_careerMatch'],roles=[q['role'] for q in roster])
   r['_careerSaved']=True
  except Exception as exc:print('[WC career]',type(exc).__name__,flush=True)
+def prune377(now,party_rooms=None):
+ for c,r in list(R.items()):
+  if c.startswith('PW'):
+   # Parent room controls its lifetime; never prune a live integrated game
+   # on the basis of a legacy engine timestamp.
+   if party_rooms is not None and (c[2:] not in party_rooms or party_rooms[c[2:]].get('game')!='whitechapel'):R.pop(c,None)
+  elif now-r['last']>7200:R.pop(c,None)
+
 def act(d):
  a=d['action'][3:]; now=time.time()
- for c in list(R):
-  if now-R[c]['last']>7200:del R[c]
+ prune377(now)
  if a=='list':
   return {'rooms':[dict(code=c,name=r['name'],count=len(r['members']),capacity=r['capacity'],mode=r['mode'],locked=r['privacy']=='password') for c,r in R.items() if not r['g'] and r['privacy']!='private']}
  if a=='create':
   c=secrets.token_hex(3).upper(); t=secrets.token_urlsafe(24);R[c]={'members':{t:str(d.get('name','傑克'))[:20]},'g':None,'p':[],'last':now,'host':t,'name':str(d.get('roomName') or '白教堂血案同樂房')[:40],'capacity':max(2,min(6,int(d.get('capacity',6)))),'privacy':d.get('privacy') if d.get('privacy') in ('public','private','password') else 'public','password':hashlib.sha256(str(d.get('password','')).encode()).hexdigest(),'mode':'one' if d.get('gameMode')=='one' else 'four','assignment':d.get('assignment') if d.get('assignment') in ('random','host','free') else 'random','ready':{t:True},'choice':{},'chat':[],'order':None};return {'code':c,'token':t}
- c=str(d.get('code','')).upper();r=R[c];r['last']=now; m=r['members'];t=d.get('token')
+ c=str(d.get('code','')).upper();r=R[c];m=r['members'];t=d.get('token')
  if a=='join':
   if r['g'] or len(m)>=r['capacity']:raise ValueError('房間已開始或已滿')
   if r['privacy']=='password' and not secrets.compare_digest(r['password'],hashlib.sha256(str(d.get('password','')).encode()).hexdigest()):raise ValueError('密碼錯誤')
-  t=secrets.token_urlsafe(24);r['ready'][t]=False;m[t]=str(d.get('name','警探'))[:20];return {'code':c,'token':t}
+  t=secrets.token_urlsafe(24);r['ready'][t]=False;m[t]=str(d.get('name','警探'))[:20];r['last']=now;return {'code':c,'token':t}
  if t not in m:raise ValueError('無效玩家憑證')
+ r['last']=now
  if a=='chat':
   msg=str(d.get('message','')).strip()[:300]
   if msg:r['chat'].append({'name':m[t],'message':msg});r['chat']=r['chat'][-60:]

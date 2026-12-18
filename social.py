@@ -1,3 +1,4 @@
+import avatars377a
 """Guest-scoped social graph. Visitor credentials never appear in social responses."""
 import hashlib,re,secrets,time
 from contextlib import closing
@@ -23,7 +24,7 @@ def connect():
 def register(v,p,now):
  if not valid(v) or not p.get('name'):return
  # Limit disk writes from the 3-second lobby heartbeat; save edits immediately.
- name=p['name']; avatar=p['avatar']; last=p.get('_social_saved')
+ name=p['name']; avatar=avatars377a.normalize(p['avatar']); last=p.get('_social_saved')
  if last and last[:2]==(name,avatar) and now-last[2]<60:return
  with closing(connect()) as c,c:
   c.execute('INSERT INTO social_profiles VALUES (?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name,avatar=excluded.avatar,seen=excluded.seen',(p['public_id'],v,name,avatar,int(now)))
@@ -63,7 +64,7 @@ def recent(c,v,me,now,blocks):
  WHERE a.visitor=? AND a.ts>=?
  AND NOT EXISTS(SELECT 1 FROM social_blocks sb WHERE (sb.owner=? AND sb.target=p.id) OR (sb.target=? AND sb.owner=p.id))
  ) SELECT id,name,avatar,game,ts,total FROM peers WHERE rn=1 ORDER BY ts DESC,id LIMIT 30"""
- return [dict(id=i,name=n,avatar=a,game='mine' if g=='mine_ai' else g,ts=t,count=x) for i,n,a,g,t,x in c.execute(query,(v,now-RECENT_TTL,me,me)) if not is_blocked(c,me,i,blocks)]
+ return [dict(id=i,name=n,avatar=avatars377a.normalize(a),game='mine' if g=='mine_ai' else g,ts=t,count=x) for i,n,a,g,t,x in c.execute(query,(v,now-RECENT_TTL,me,me)) if not is_blocked(c,me,i,blocks)]
 def view(c,v,me,now,blocks,include_recent):
  friends=[];incoming=[];outgoing=[]
  query="""SELECT p.id,p.name,p.avatar,l.sender,l.state,l.created,l.updated
@@ -71,7 +72,7 @@ def view(c,v,me,now,blocks,include_recent):
  WHERE (l.lo=? OR l.hi=?) AND l.state IN ('accepted','pending') ORDER BY l.updated DESC,p.id"""
  for i,n,a,s,state,created,updated in c.execute(query,(me,me,me)):
   if is_blocked(c,me,i,blocks):continue
-  item=dict(id=i,name=n,avatar=a,created=created)
+  item=dict(id=i,name=n,avatar=avatars377a.normalize(a),created=created)
   if state=='accepted':friends.append(item)
   else:
    item['expires']=created+REQUEST_TTL
