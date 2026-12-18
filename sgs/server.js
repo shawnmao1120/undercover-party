@@ -166,7 +166,7 @@ function presence(){
  return Array.from(rooms.values(),r=>{
   if(!chatIds.has(r))chatIds.set(r,crypto.randomUUID());
   return {code:r.code,game:'sgs',name:r.name,capacity:r.capacity,count:r.players.length,
-   password:r.private,phase:r.winner?'end':r.started?'playing':'lobby',chat_id:chatIds.get(r),
+   room_id117:r.roomId117??=crypto.randomBytes(12).toString('hex'),password:r.private,phase:r.winner?'end':r.started?'playing':'lobby',chat_id:chatIds.get(r),
    players:r.players.filter(p=>!p.bot&&p.visitor&&p.secret).map(p=>({
     visitor:p.visitor,name:p.name,avatar:p.avatar,alive:p.alive!==false,
     proof:crypto.createHash('sha256').update(p.secret).digest('hex')
