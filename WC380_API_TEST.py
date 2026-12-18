@@ -24,7 +24,7 @@ def rejects(route,action,**data):
 try:
     html=get('/whitechapel.html')
     script=re.search(r'src="(/whitechapel\.js\?v=[^"]+)"',html).group(1)
-    assert 'wc-api1' in script
+    assert 'wc-api3' in script
     js=get(script)
     route=re.search(r"PW112\.post\('([^']+)',\{action:'wc_'\+a",js).group(1)
     assert route=='/api',route
@@ -59,6 +59,43 @@ try:
             assert parent['wcCode']==key and parent['phase']=='playing'
             frame=post(route,'wc_state',code=key,token=t,i=0,mode='walk')
             assert frame['g']['phase']=='setup'
+        # Advance through the existing fictional game setup, without logging private or board locations.
+        def advance_public_phase(state,token,phase,limit):
+            for _ in range(limit):
+                if state['g']['phase']!=phase:break
+                assert state['legal']
+                state=post(route,'wc_click',code=key,token=token,id=state['legal'][0],i=0,mode='walk')
+            assert state['g']['phase']!=phase
+            return state
+        jack_token=tokens[secret_idx]
+        police_token=next(t for i,t in enumerate(tokens) if i!=secret_idx)
+        state=post(route,'wc_state',code=key,token=jack_token,i=0,mode='walk')
+        assert not state['g']['crime']
+        state=advance_public_phase(state,jack_token,'setup',3)
+        for t in tokens:
+            assert not post(route,'wc_state',code=key,token=t,i=0,mode='walk')['g']['crime']
+        state=post(route,'wc_state',code=key,token=police_token,i=0,mode='walk')
+        advance_public_phase(state,police_token,'deploy',5)
+        state=post(route,'wc_state',code=key,token=jack_token,i=0,mode='walk')
+        state=advance_public_phase(state,jack_token,'crime',1)
+        assert state['g']['crime'] is not None
+        for i,t in enumerate(tokens):
+            view=post(route,'wc_state',code=key,token=t,i=0,mode='walk')
+            assert view['g']['crime']==state['g']['crime']
+            if i!=secret_idx:assert 'jack' not in view['g'] and 'hide' not in view['g']
+        print('PASS public marker state synchronized for every role; private state remains hidden:',n,'players')
+        options=[x for x in state['legal'] if x!=state['g']['hide']]
+        assert options
+        old_position=state['g']['jack']
+        state=post(route,'wc_click',code=key,token=jack_token,id=options[0],i=0,mode='walk')
+        assert state['g']['phase']=='move' and state['g']['jack']!=old_position
+        for i,t in enumerate(tokens):
+            view=post(route,'wc_state',code=key,token=t,i=0,mode='walk')
+            assert view['g']['phase']=='move'
+            if i==secret_idx:assert view['role']==0 and view['g']['jack']==state['g']['jack']
+            else:assert view['role']!=0 and 'jack' not in view['g'] and 'trail' not in view['g']
+        print('PASS own location remains available to the authorized role during the other side’s turn only:',n,'players')
+
         post('/api','restart_game',code=code,token=tokens[0])
         state=post('/api','state',code=code,token=tokens[0])
         assert state['phase']=='lobby' and not state['wcCode']

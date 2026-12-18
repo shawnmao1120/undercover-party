@@ -29,7 +29,7 @@
  function labels(d){
   const g=d.g,ph=g.phase,names={setup:'設定階段',deploy:'部署階段',crime:'準備階段',jack:'移動階段',move:'移動階段',action:'調查階段',nightEnd:'本夜結束',end:'遊戲結束'},pending=(d.owned||[]).filter(i=>!g.done.includes(i)),own=!!d.turnInfo?.active&&(!['move','action'].includes(ph)||pending.length>0);
   summary.textContent='身分：'+(d.role===0?'傑克':'警探')+' · 第 '+g.night+' 夜 · 第 '+g.turn+' 回合 · '+(names[ph]||'')+' · '+(ph==='end'?'遊戲結束':own?'輪到你':'等待其他玩家');
-  summary.classList.toggle('wc134Active',own&&ph!=='end');return {ph,own,pending}
+  const crime=wcPublicCrimeId(g);if(crime)summary.textContent+=' · 案發點 '+crime;const ownPosition=wcPrivateJackId({...g,wcOnlineRole:d.role});if(ownPosition)summary.textContent+=' · 我的位置 '+ownPosition;summary.classList.toggle('wc134Active',own&&ph!=='end');return {ph,own,pending}
  }
  function renderRole(d){
   const key=JSON.stringify([d.role,d.g,d.owned,$('wc134Guide')?.textContent,$('status').textContent]);if(key===selectionSig)return;selectionSig=key;role.replaceChildren();const h=document.createElement('h2');h.textContent='我的身分：'+(d.role===0?'傑克':'警方');role.append(h);
