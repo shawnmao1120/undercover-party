@@ -263,7 +263,8 @@
  }
  function soundMotion169(e,created=false){
   if(e.combat){if(!created)sgs166CombatAudio(e.combat);return}
-  if(e.variant==='lightning'&&e.kind==='attack'){sgs171PlayCue('thunder-hit',!created);return}
+  if(e.variant==='lightning'&&e.kind==='attack'){if(!created)sgs171PlayCue('thunder-hit',true);return}
+  if(e.life?.kind==='damage'){if(!created)sgs173DamageFallback();return}
   if(e.heroSkill||e.direction||e.anchor==='center'){
    const name=e.heroSkill?.name||e.direction?.name||e.label;
    if(Object.hasOwn(sgs171Tricks,name))sgs171CardSound(name,!created);
@@ -285,8 +286,8 @@
   const amount=e.kind==='attack'&&/^−\d+$/.test(e.label||'')?Number(e.label.slice(1)):null;
   let canvas=e.heroSkill?sgs164Play(e.heroSkill,()=>positionMotion(entry),true):centered&&e.direction?sgs161PlayDirection(e.direction,()=>positionMotion(entry),true):null;
   if(e.heroSkill&&!canvas){finishMotion(entry,false);return false}
-  if(!canvas&&!centered&&e.life){canvas=sgs167PlayLife(e.life,()=>positionMotion(entry),true);if(!canvas){finishMotion(entry,false);return false}}
-  if(!canvas&&!centered&&e.variant==='lightning'&&e.kind==='attack')canvas=sgs162aThunder(e.id,amount,()=>positionMotion(entry),true);
+  if(!canvas&&!centered&&e.life){canvas=sgs167PlayLife(e.life,()=>positionMotion(entry),true,true);if(!canvas){finishMotion(entry,false);return false}}
+  if(!canvas&&!centered&&e.variant==='lightning'&&e.kind==='attack'){canvas=sgs162aThunder(e.id,amount,()=>positionMotion(entry),true,true);if(!canvas){finishMotion(entry,false);return false}}
   if(!canvas&&!centered&&e.combat&&fxQuality===2){
    canvas=sgs163PlayWeapon(e.combat,()=>positionMotion(entry),true,true);
    if(!canvas){finishMotion(entry,false);return false}

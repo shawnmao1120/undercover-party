@@ -1281,7 +1281,61 @@ function sgs162PlayGroup(event,valid,compact=false){
 
 /* SGS11A162A: original, target-anchored thunder strike.
  * Only invoked by a confirmed public lightning damage event. */
-function sgs162aThunder(id,amount,valid,compact=false){
+/* A1.7.2 — one normalized contact point for presentation only.
+   All outcomes are already confirmed by the public state; never delay health or inputs. */
+const sgs173Times=Object.freeze({
+ melee:Object.freeze({launch:.12,contact:.49}),
+ ranged:Object.freeze({launch:.12,contact:.55}),
+ lightning:Object.freeze({launch:0,contact:.20}),
+ damage:Object.freeze({launch:0,contact:.42})
+});
+function sgs173WeaponTiming(e){return sgs170aMelee(e)?sgs173Times.melee:sgs173Times.ranged}
+function sgs173Clamp(t){return Math.max(0,Math.min(1,t))}
+function sgs173Flight(t,timing){return sgs173Clamp((t-timing.launch)/(timing.contact-timing.launch))}
+function sgs173ArtTime(t,contact){
+ return t<contact?0:.51+.49*sgs173Clamp((t-contact)/(1-contact));
+}
+function sgs173Arrival(t,contact){return t<contact?0:sgs173Clamp(1-(t-contact)/.34)}
+// Render the contact keyframe once even when rAF crosses it in a single step.
+// The underlying bounded clock still drops severely stale animations.
+function sgs173ContactClock(duration,contact){
+ const base=sgs169Clock(duration);let seen=false;
+ return {step(now){const raw=base.step(now);if(raw>=1)return 1;if(!seen&&raw>=contact){seen=true;return contact}return raw}};
+}
+function sgs173Mark(c,t,contact,amountDrawn=false){
+ const reached=t>=contact;
+ c.dataset.contactThreshold=String(contact);
+ c.dataset.impactVisible=reached?'true':'false';
+ c.dataset.damageVisible=amountDrawn?'true':'false';
+ if(reached&&!c.dataset.contactFrame){
+  c.dataset.contactFrame=t.toFixed(3);c.dataset.contactAt=String(performance.now());
+ }
+}
+// rAF starts the cue only at the same drawn contact frame. PCM thunder has
+// 120ms recorded/synthesized lead-in; seek to the actual burst, without changing its buffer.
+function sgs173ImpactPlayback(kind,enabled=true,offset=0){
+ if(!enabled)return null;
+ sgs173WarmCue(kind);const owner={};let fired=false;
+ return {
+  tick(t,contact,c){
+   if(fired||t<contact)return;fired=true;
+   const played=sgs166Cue(kind,0,owner,offset);
+   if(c){c.dataset.contactAudio=played?'played':'unavailable';c.dataset.contactAudioFrame=t.toFixed(3);c.dataset.contactAudioOffset=String(offset)}
+  },
+  cancel(){sgs166Stop(owner)}
+ };
+}
+function sgs173WarmCue(kind){
+ if(!sgs172CanSound())return;
+ try{sgs166Buffer(kind)}catch(e){console.warn('Battle audio prewarm:',e)}
+}
+function sgs173DamageFallback(){
+ const now=audio?.currentTime;if(!Number.isFinite(now))return;
+ const delay=Math.max(0,sgs166FallbackTail-now);if(delay>1.2)return;
+ if(sgs166Cue('hit',delay))sgs166FallbackTail=now+delay+sgs166Dur.hit+.045;
+}
+
+function sgs162aThunder(id,amount,valid,compact=false,withSound=false){
  if(!id||!Number.isFinite(amount)||amount<=0||!sgs16Allowed()||!valid())return null;
  const get=()=>sgs161Geometry({source:id,target:id});
  if(!get())return null;
@@ -1289,9 +1343,10 @@ function sgs162aThunder(id,amount,valid,compact=false){
  Object.assign(c.dataset,{effect:'閃電',targetId:id,damage:String(amount),motif:'thunder-impact',layout:compact?'mobile':'desktop'});
  c.setAttribute('aria-hidden','true');Object.assign(c.style,{position:'fixed',pointerEvents:'none',zIndex:'27',display:'block',margin:'0',padding:'0',border:'0',background:'transparent'});document.body.append(c);
  const ctx=c.getContext('2d');if(!ctx){c.remove();return null}
- const duration=sgs169Duration(1670,850,c),clock=sgs169Clock(duration),start=performance.now(),clamp=x=>Math.max(0,Math.min(1,x));
- let raf=0,key='',stopped=false;let done;const finished=new Promise(r=>done=r);
- c.finishedThunder=finished;c.cancelCinema35=()=>{if(stopped)return;stopped=true;cancelAnimationFrame(raf);c.remove();done()};
+ const duration=sgs169Duration(1670,850,c),clock=sgs173ContactClock(duration,sgs173Times.lightning.contact),start=performance.now(),clamp=x=>Math.max(0,Math.min(1,x));
+ let raf=0,key='',stopped=false,completed=false;let done;const finished=new Promise(r=>done=r);
+ const contact=sgs173Times.lightning.contact,playback=sgs173ImpactPlayback('thunder-hit',withSound,.120);
+ c.finishedThunder=finished;c.cancelCinema35=()=>{if(stopped)return;stopped=true;cancelAnimationFrame(raf);if(!completed)playback?.cancel();c.remove();done()};
  const rnd=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
  function stroke(points,color,w,a){
   if(a<=0||points.length<2)return;
@@ -1319,9 +1374,9 @@ function sgs162aThunder(id,amount,valid,compact=false){
    const {box,target:b}=g,w=box.width,h=box.height,k=[box.left,box.top,w,h].join(',');
    if(k!==key){key=k;const d=Math.min(devicePixelRatio||1,compact?1.3:1.5,Math.sqrt(600000/(w*h)));c.width=Math.max(1,Math.floor(w*d));c.height=Math.max(1,Math.floor(h*d));Object.assign(c.style,{left:box.left+'px',top:box.top+'px',width:w+'px',height:h+'px'})}
    ctx.setTransform(c.width/w,0,0,c.height/h,0,0);ctx.clearRect(0,0,w,h);ctx.globalCompositeOperation='source-over';
-   const t=clock.step(now);if(t>=1){c.cancelCinema35();return}const x=b.x,y=b.y,r=sgs168LocalSize(b,box,Math.max(compact?26:39,Math.min(compact?50:86,b.size*.90)));
+   const t=clock.step(now);if(t>=1){completed=true;c.cancelCinema35();return}const x=b.x,y=b.y,r=sgs168LocalSize(b,box,Math.max(compact?26:39,Math.min(compact?50:86,b.size*.90)));
    // Charge, continuous strike envelope, and lingering ionized arcs. No full-screen flashing.
-   const charge=clamp(t/.12)*clamp((.36-t)/.19),hit=clamp((t-.14)/.075)*clamp((.74-t)/.32),after=clamp((t-.25)/.13)*clamp((1-t)/.45);
+   const charge=t<contact?clamp(t/.10)*clamp((contact-t)/.045):0,hit=t<contact?0:clamp((.74-t)/.40),after=clamp((t-.25)/.13)*clamp((1-t)/.45);
    const origin=sgs168ThunderOrigin(g,x,y,r,compact),sx=origin.x,sy=origin.y;
    glow(x,Math.max(4,sy),r*1.65,charge*.75);
    ring(x,y,r*(.55+t*.5),charge,1);glow(x,y,r*1.5,charge*.32);
@@ -1339,8 +1394,9 @@ function sgs162aThunder(id,amount,valid,compact=false){
    // Stroke extends outside the target panel; the real HUD is still readable.
    const sr=b.r;ctx.globalAlpha=clamp(hit*.9+after*.5);ctx.strokeStyle='#a9d9ff';ctx.lineWidth=compact?3:5;ctx.strokeRect(sr.left-box.left-2,sr.top-box.top-2,sr.width+4,sr.height+4);
    ctx.globalAlpha=1;
-   if(hit+after>.15&&t>.25)sgs167Number(ctx,g,sgs167Anchor(g,compact),amount,Math.min(.96,.45+t*.48),false,compact);
+   const damageDrawn=t>=contact&&sgs167Number(ctx,g,sgs167Anchor(g,compact),amount,sgs173ArtTime(t,contact),false,compact);
    sgs168Protect(ctx,g,[b.seat]);
+   sgs173Mark(c,t,contact,damageDrawn);playback?.tick(t,contact,c);
    c.dataset.layer='battlefield-content-mask';
    ctx.globalAlpha=1;c.dataset.progress=t.toFixed(3);c.dataset.targetPoint=[x.toFixed(1),y.toFixed(1)].join(',');c.dataset.boltOrigin=[sx.toFixed(1),sy.toFixed(1)].join(',');raf=requestAnimationFrame(frame);
   }catch(e){c.cancelCinema35()}
@@ -1468,24 +1524,27 @@ function sgs167Protect(ctx,g){
  sgs168Protect(ctx,g,[g.target?.seat,g.source?.seat]);
 }
 function sgs167Number(ctx,g,anchor,amount,t,positive=false,compact=false){
- if(!amount)return;const a=sgs167Art(ctx).fade(t,.45,.51,.83,.98);if(a<=0)return;
+ if(!amount)return false;const a=sgs167Art(ctx).fade(t,.45,.51,.83,.98);if(a<=0)return false;
  const q=anchor.portrait,{box}=g,px=q?q.left-box.left:anchor.x-anchor.r*.7,py=q?q.top-box.top:anchor.y-anchor.r*.8;
  const x=q?px+q.width*.5:anchor.x,y=q?py+q.height*.24:py;
- ctx.save();ctx.globalAlpha=a;ctx.font='900 '+Math.max(compact?15:20,Math.min(compact?27:39,anchor.r*.82))+'px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=compact?3:4;ctx.strokeStyle=positive?'#153b28':'#5b1c15';const label=(positive?'+':'−')+amount;ctx.strokeText(label,x,y);ctx.fillStyle=positive?'#c5ffce':'#fff4d9';ctx.fillText(label,x,y);ctx.restore();
+ ctx.save();ctx.globalAlpha=a;ctx.font='900 '+Math.max(compact?15:20,Math.min(compact?27:39,anchor.r*.82))+'px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=compact?3:4;ctx.strokeStyle=positive?'#153b28':'#5b1c15';const label=(positive?'+':'−')+amount;ctx.strokeText(label,x,y);ctx.fillStyle=positive?'#c5ffce':'#fff4d9';ctx.fillText(label,x,y);ctx.restore();return true;
 }
-function sgs167PlayLife(event,valid,compact=false){
+function sgs167PlayLife(event,valid,compact=false,withSound=false){
  if(!sgs16Allowed()||!valid()||!event?.target)return null;
  const get=()=>{const g=sgs161Geometry({source:event.target,target:event.target});if(g&&event.source&&event.source!==event.target){const s=sgs161Geometry({source:event.source,target:event.target});if(s)g.source=s.source;else g.source=null}else if(g)g.source=null;return g};
  if(!get())return null;
  const c=document.createElement('canvas');c.className='sgs167LifeCanvas';Object.assign(c.dataset,{targetId:event.target,effect:event.kind,layout:compact?'mobile':'desktop',damage:event.amount||'',sourceId:event.source||''});c.setAttribute('aria-hidden','true');Object.assign(c.style,{position:'fixed',display:'block',pointerEvents:'none',zIndex:'26',border:'0',margin:'0',padding:'0',background:'transparent'});document.body.append(c);
  const ctx=c.getContext('2d');if(!ctx){c.remove();return null}
- const art=sgs167Art(ctx),start=performance.now(),dur=sgs169Duration(event.kind==='death'?1550:event.kind==='damage'?(event.amount>=2?1750:1430):event.kind==='revive'?1480:1300,event.kind==='death'?950:780,c),clock=sgs169Clock(dur);let raf=0,key='',stopped=false,done;
- c.finishedLife=new Promise(r=>done=r);c.cancelCinema35=()=>{if(stopped)return;stopped=true;cancelAnimationFrame(raf);c.remove();done()};
+ const art=sgs167Art(ctx),start=performance.now(),dur=sgs169Duration(event.kind==='death'?1550:event.kind==='damage'?(event.amount>=2?1750:1430):event.kind==='revive'?1480:1300,event.kind==='death'?950:780,c),clock=event.kind==='damage'?sgs173ContactClock(dur,sgs173Times.damage.contact):sgs169Clock(dur);let raf=0,key='',stopped=false,done,completed=false;
+ const damage=event.kind==='damage',contact=sgs173Times.damage.contact,playback=damage?sgs173ImpactPlayback('hit',withSound):null;
+ c.finishedLife=new Promise(r=>done=r);c.cancelCinema35=()=>{if(stopped)return;stopped=true;cancelAnimationFrame(raf);if(!completed)playback?.cancel();c.remove();done()};
  function frame(now){try{if(stopped||!c.isConnected||!valid()||!sgs16Allowed() ){c.cancelCinema35();return}const g=get();if(!g){c.cancelCinema35();return}
  const {box}=g,w=box.width,h=box.height,k=[box.left,box.top,w,h].join(',');if(k!==key){key=k;const d=Math.min(devicePixelRatio||1,compact?1.3:1.5,Math.sqrt(600000/(w*h)));c.width=Math.max(1,Math.floor(w*d));c.height=Math.max(1,Math.floor(h*d));Object.assign(c.style,{left:box.left+'px',top:box.top+'px',width:w+'px',height:h+'px'})}
- ctx.setTransform(c.width/w,0,0,c.height/h,0,0);ctx.clearRect(0,0,w,h);const t=clock.step(now);if(t>=1){c.cancelCinema35();return}const anchor=sgs167Anchor(g,compact),{x,y,r}=anchor;
- if(event.kind==='damage')art.damage(x,y,r,t,event.amount>=2,compact);else art.life(x,y,r,t,event.kind,g.source,compact);
- sgs167Number(ctx,g,anchor,event.kind==='damage'||event.kind==='rescue'||event.kind==='heal'?event.amount:0,t,event.kind!=='damage',compact);sgs167Protect(ctx,g);c.dataset.layer='battlefield-content-mask';
+ ctx.setTransform(c.width/w,0,0,c.height/h,0,0);ctx.clearRect(0,0,w,h);const t=clock.step(now);if(t>=1){completed=true;c.cancelCinema35();return}const anchor=sgs167Anchor(g,compact),{x,y,r}=anchor;
+ const local=damage?sgs173ArtTime(t,contact):t;
+ if(damage){if(t>=contact)art.damage(x,y,r,local,event.amount>=2,compact)}else art.life(x,y,r,t,event.kind,g.source,compact);
+ const drawn=sgs167Number(ctx,g,anchor,damage||event.kind==='rescue'||event.kind==='heal'?event.amount:0,local,!damage,compact);sgs167Protect(ctx,g);c.dataset.layer='battlefield-content-mask';
+ if(damage){sgs173Mark(c,t,contact,drawn);playback?.tick(t,contact,c)}
  c.dataset.progress=t.toFixed(3);c.dataset.targetPoint=[x.toFixed(1),y.toFixed(1)].join(',');raf=requestAnimationFrame(frame)}catch(err){c.cancelCinema35()}}
  raf=requestAnimationFrame(frame);return c;
 }
@@ -1566,8 +1625,8 @@ function sgs163PlayWeapon(e,valid,compact=false,withSound=false){
  c.className='sgs163WeaponCanvas';Object.assign(c.dataset,{effect:p.name,motif:p.motif,result:e.result,sourceId:e.source,targetId:e.target,combatSeq:String(e.seq??''),damage:hit?String(amount):'',layout:compact?'mobile':'desktop'});
  c.setAttribute('aria-hidden','true');Object.assign(c.style,{position:'fixed',pointerEvents:'none',zIndex:'26',display:'block',margin:'0',padding:'0',border:'0',background:'transparent'});document.body.append(c);
  const ctx=c.getContext('2d');if(!ctx){c.remove();return null}
- const clamp=x=>Math.max(0,Math.min(1,x)),start=performance.now(),dur=sgs169Duration(hit?Math.max(p.duration,amount>=2?1840:1500):sgs170aMelee(e)?Math.max(p.duration,1330):p.duration,sgs170aMelee(e)?1100:880,c),clock=sgs169Clock(dur);
- let raf=0,stopped=false,key='',pathKey='',bend=0,done,completed=false;const playback=withSound?sgs166Playback(e):null;
+ const clamp=x=>Math.max(0,Math.min(1,x)),start=performance.now(),dur=sgs169Duration(hit?Math.max(p.duration,amount>=2?1840:1500):sgs170aMelee(e)?Math.max(p.duration,1330):p.duration,sgs170aMelee(e)?1100:880,c),clock=sgs173ContactClock(dur,sgs173WeaponTiming(e).contact);
+ let raf=0,stopped=false,key='',pathKey='',bend=0,done,completed=false;const timing=sgs173WeaponTiming(e),contact=timing.contact,playback=withSound?sgs166Playback(e,timing):null;
  c.finishedWeapon=new Promise(r=>done=r);c.cancelCinema35=()=>{if(stopped)return;stopped=true;cancelAnimationFrame(raf);if(!completed)playback?.cancel();c.remove();done()};
  const rnd=n=>{let x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
  function stroke(ps,color,width,a){if(ps.length<2||a<=0)return;ctx.globalAlpha=clamp(a);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ps.forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));ctx.stroke()}
@@ -1600,7 +1659,7 @@ function sgs163PlayWeapon(e,valid,compact=false,withSound=false){
     }
    }
    const route=(u,offset=0)=>{const z=4*u*(1-u)*bend+offset;return {x:a.x+dx*u+nx*z,y:a.y+dy*u+ny*z}};
-   playback?.tick(t);const charge=clamp(t/.10)*clamp((.35-t)/.19),flight=clamp((t-.12)/.10)*clamp((.72-t)/.21),u=clamp((t-.12)/(sgs170aMelee(e)?.37:.43)),impact=clamp((t-.49)/.09)*clamp((1-t)/.37);
+   const charge=clamp(t/.10)*clamp((.35-t)/.19),flight=clamp((t-timing.launch)/.10)*clamp((contact+.23-t)/.21),u=sgs173Flight(t,timing),impact=sgs173Arrival(t,contact);c.dataset.projectileProgress=u.toFixed(3);
    const head=route(u,dodge?Math.pow(u,5)*r*.95:0);
    if(charge>0){halo(a.x,a.y,r*1.35,charge*.75);arc(a.x,a.y,r*(.6+t*.3),t*5,Math.PI*1.65,charge,.65)}
    sgs170aDrawLunge(ctx,g,e,route,t,r,compact,c,p);
@@ -1637,7 +1696,7 @@ function sgs163PlayWeapon(e,valid,compact=false,withSound=false){
     halo(head.x,head.y,r*.7,flight*.76,p.accent);
    }
    if(impact>0){
-    const v=clamp((t-.49)/.51),x=b.x,y=b.y,defCol=guard?'#7ce9ff':'#92eaff';
+    const v=clamp((t-contact)/(1-contact)),x=b.x,y=b.y,defCol=guard?'#7ce9ff':'#92eaff';
     if(dodge){
      arc(x,y,r*(.65+v*.65),Math.atan2(dy,dx)+Math.PI*.25,Math.PI*1.32,impact,.65,defCol);
      glow([{x:x-nx*r*.82-dx/len*r*.38,y:y-ny*r*.82-dy/len*r*.38},{x:x+nx*r*.8,y:y+ny*r*.8}],impact*.79,.65,defCol);
@@ -1655,14 +1714,16 @@ function sgs163PlayWeapon(e,valid,compact=false,withSound=false){
    }
    // Draw the real impact before masking. Both flight and result now share
    // the same content-only protection; avoid two masks and broken trails.
-   if(hit&&t>=.49){
-    const anchor=sgs167Anchor(g,compact),tt=.40+(t-.49)*.60/.51;
+   let damageDrawn=false;
+   if(hit&&t>=contact){
+    const anchor=sgs167Anchor(g,compact),tt=sgs173ArtTime(t,contact);
     impactArt167.damage(anchor.x,anchor.y,anchor.r,tt,amount>=2,compact);
-    sgs167Number(ctx,g,anchor,amount,tt,false,compact);
+    damageDrawn=sgs167Number(ctx,g,anchor,amount,tt,false,compact);
     c.dataset.impactStyle=amount>=2?'cross-scar':'single-scar';
    }
-   sgs169SeatPulse(ctx,g,a,[b],t,compact,hit?'#ffad72':dodge||guard?'#b6eaff':'#ffe3a0');
+   sgs169SeatPulse(ctx,g,a,[b],t,compact,hit?'#ffad72':dodge||guard?'#b6eaff':'#ffe3a0',contact);
    sgs168Protect(ctx,g,[a.seat,b.seat]);
+   sgs173Mark(c,t,contact,damageDrawn);playback?.tick(t,c);
    c.dataset.layer='battlefield-content-mask';
    ctx.globalAlpha=1;c.dataset.progress=t.toFixed(3);c.dataset.sourcePoint=[a.x.toFixed(1),a.y.toFixed(1)].join(',');c.dataset.targetPoint=[b.x.toFixed(1),b.y.toFixed(1)].join(',');raf=requestAnimationFrame(frame);
   }catch(err){c.cancelCinema35()}
@@ -1721,7 +1782,7 @@ function sgs169Clock(duration){
 }
 // Subtle source and arrival brackets, outside the real text mask; neutral
 // cast color communicates direction, not confirmed hit/heal or new game state.
-function sgs169SeatPulse(ctx,g,source,targets,t,compact,color='#ffe3a0'){
+function sgs169SeatPulse(ctx,g,source,targets,t,compact,color='#ffe3a0',contact=null){
  const {box}=g;
  const paint=(q,alpha,ink)=>{
   if(!q?.seat||alpha<=0)return;
@@ -1736,7 +1797,7 @@ function sgs169SeatPulse(ctx,g,source,targets,t,compact,color='#ffe3a0'){
  };
  const pulse=(lo,hi)=>t>lo&&t<hi?Math.sin(Math.PI*(t-lo)/(hi-lo)):0;
  if(source&&targets.some(q=>q.seat!==source.seat))paint(source,pulse(0,.37)*.86,'#ffe3a0');
- for(const q of targets)if(q.seat!==source?.seat)paint(q,pulse(.37,.91)*.72,color);
+ for(const q of targets)if(q.seat!==source?.seat)paint(q,(contact===null?pulse(.37,.91):sgs173Arrival(t,contact))*.72,color);
 }
 
 /* Desktop playback lane; state and inputs never await it. */
@@ -1802,8 +1863,8 @@ function battleEffects(v){
  const now=performance.now(),records=sgs164Notices(sgs162CastNotices(lines,v,old.groupCastSeq||0),v,old.skillSeq164||0).reverse();
  noticeQueue.push(...records.map(x=>({...x,at:now,priority:x.heroSkill||x.direction||trickEvent25(x.line)||battleKind(x.line)==='skill'?2:0})));for(const e of newCombat)queueCombat26(e);
  if(!window.PWSgs135?.compact())for(const e of life)queueCombatTask12(()=>{
-  const c=sgs167PlayLife(e,()=>!window.PWSgs135?.compact()&&previousBattle?.started&&!previousBattle.winner&&previousBattle.code===v.code&&previousBattle.matchId===v.matchId);
-  return c?.finishedLife;
+  const c=sgs167PlayLife(e,()=>!window.PWSgs135?.compact()&&previousBattle?.started&&!previousBattle.winner&&previousBattle.code===v.code&&previousBattle.matchId===v.matchId,false,true);
+  if(!c&&e.kind==='damage')sgs173DamageFallback();return c?.finishedLife;
  },['death','danger','rescue','revive','damage'].includes(e.kind)?3:2);
  sgs165Trim();nextNotice();
 }
@@ -1975,8 +2036,8 @@ function fx32Combat(e){
  if(e.result==='lightning'){
   if(window.PWSgs135?.compact())return; // mobile owns the single confirmed-result cue
   const before=previousBattle;
-  const c=sgs162aThunder(e.target,e.amount,()=>!window.PWSgs135?.compact()&&previousBattle?.started&&previousBattle?.code===before?.code&&previousBattle?.matchId===before?.matchId);
-  sgs171PlayCue('thunder-hit',!c);if(c)return c.finishedThunder;
+  const c=sgs162aThunder(e.target,e.amount,()=>!window.PWSgs135?.compact()&&previousBattle?.started&&previousBattle?.code===before?.code&&previousBattle?.matchId===before?.matchId,false,true);
+  if(c)return c.finishedThunder;sgs171PlayCue('thunder-hit',true);
  }
 }
 combat26=fx32Combat;trickEffect25=(name,direction)=>{ 
@@ -2273,17 +2334,23 @@ function sgs166Stop(owner=null){
  if(owner===null){sgs172Stop();sgs166Sources.clear();sgs166FallbackTail=0}
  else for(const item of [...sgs166Sources])if(item.owner===owner)sgs172Cancel(item.group);
 }
-function sgs166Cue(kind,delay=0,owner=null){
+function sgs166Buffer(kind){
+ let cache=sgs166Cache.get(audio);if(!cache){cache=new Map();sgs166Cache.set(audio,cache)}
+ if(!cache.has(kind)){const pcm=Object.hasOwn(sgs171Dur,kind)?sgs171PCM(kind,24000):sgs166PCM(kind,24000),b=audio.createBuffer(1,pcm.length,24000);b.getChannelData(0).set(pcm);cache.set(kind,b)}
+ return cache.get(kind)
+}
+function sgs166Cue(kind,delay=0,owner=null,offset=0){
  if(!(Object.hasOwn(sgs166Dur,kind)||Object.hasOwn(sgs171Dur,kind))||!sgs172CanSound()||sgs166Sources.size>=12)return false;
  let group=null;
  try{
-  const duration=sgs171Dur[kind]||sgs166Dur[kind];
-  group=sgs172Begin(kind,sgs172Rank(kind),duration,delay);if(!group)return false;
-  let cache=sgs166Cache.get(audio);if(!cache){cache=new Map();sgs166Cache.set(audio,cache)}
-  if(!cache.has(kind)){const pcm=Object.hasOwn(sgs171Dur,kind)?sgs171PCM(kind,24000):sgs166PCM(kind,24000),b=audio.createBuffer(1,pcm.length,24000);b.getChannelData(0).set(pcm);cache.set(kind,b)}
-  const node=audio.createBufferSource(),trim=audio.createGain(),item={node,owner,group};node.buffer=cache.get(kind);trim.gain.value=.66;node.connect(trim);trim.connect(group.mix);
+  const duration=sgs171Dur[kind]||sgs166Dur[kind],skip=Math.max(0,Math.min(duration-.01,Number(offset)||0));
+  group=sgs172Begin(kind,sgs172Rank(kind),duration-skip,delay);if(!group)return false;
+  const node=audio.createBufferSource(),trim=audio.createGain(),item={node,owner,group};node.buffer=sgs166Buffer(kind);
+  const at=audio.currentTime+Math.max(0,delay);trim.gain.value=.66;
+  if(skip>0){trim.gain.setValueAtTime(0,at);trim.gain.linearRampToValueAtTime(.66,at+.003)}
+  node.connect(trim);trim.connect(group.mix);
   if(!sgs172Track(group,node,[trim],()=>sgs166Sources.delete(item)))return false;
-  sgs166Sources.add(item);node.start(audio.currentTime+Math.max(0,delay));return true;
+  sgs166Sources.add(item);node.start(at,skip);return true;
  }catch(e){sgs172Cancel(group);console.warn('Battle audio:',e);return false}
  finally{sgs172Seal(group)}
 }
@@ -2312,13 +2379,14 @@ function sgs166CombatAudio(e){
  sgs166Cue(sgs166Launch(e),delay,owner);sgs166Cue(e.result,delay+.32,owner);
  sgs166FallbackTail=now+delay+.78;
 }
-function sgs166Playback(e){
+function sgs166Playback(e,timing=sgs173WeaponTiming(e)){
  if(!sgs166Claim(e))return null;
+ if(e.result!=='shieldBreak')sgs173WarmCue(sgs166Launch(e));sgs173WarmCue(e.result);
  const owner={};let launch=false,impact=false;
  return {
-  tick(t){
-   if(!launch&&t>=.12){launch=true;if(t<.49&&e.result!=='shieldBreak')sgs166Cue(sgs166Launch(e),0,owner)}
-   if(!impact&&t>=.49){impact=true;sgs166Cue(e.result,0,owner)}
+  tick(t,c){
+   if(!launch&&t>=timing.launch){launch=true;if(t<timing.contact&&e.result!=='shieldBreak')sgs166Cue(sgs166Launch(e),0,owner)}
+   if(!impact&&t>=timing.contact){impact=true;const played=sgs166Cue(e.result,0,owner);if(c){c.dataset.contactAudio=played?'played':'unavailable';c.dataset.contactAudioFrame=t.toFixed(3);c.dataset.contactAudioOffset='0'}}
   },
   cancel(){sgs166Stop(owner)}
  };
@@ -2498,7 +2566,7 @@ function pw17Sync(v){
  pw17Init();document.body.classList.add('pw17');
  if(pw17Toolbar.parentNode!==pw17Bar){pw17Bar.append(pw17Toolbar);for(const [item] of pw17Prefs)$('pw17Controls').append(item)}
  const me=v.players.find(q=>q.id===v.me),acting=v.players.find(q=>q.id===(v.pending?.actor||v.turn));
- $('pw17Name').textContent='三國殺 V1.1 A1.7.1 · '+(v.name||v.code);
+ $('pw17Name').textContent='三國殺 V1.1 A1.7.2 · '+(v.name||v.code);
  $('pw17Meta').textContent='房號 '+v.code+' · '+(v.host===v.me?'房主':'玩家')+' · '+v.players.length+'/'+v.capacity+' 人 · '+(me?.role||'等待選將')+(acting?' · '+acting.name+' 操作中':'');
  $('pw17Name').title=$('pw17Name').textContent;$('pw17Meta').title=$('pw17Meta').textContent;
  const seconds=v.deadline?Math.max(0,Math.ceil((v.deadline-v.serverNow)/1000)):null;
@@ -2533,7 +2601,7 @@ PW112.watch(sgsChat112,()=>{if(pw17ChatMode&&pw17Tab==='chat')pw17Chat('chat_pol
 function pw112SgsPaint(){const el=$('pw17Conn');if(!el)return;const info=sgsNet112.info();el.dataset.failed=String(!['online','restored'].includes(info.kind));if(el.textContent!=='● '+info.label)el.textContent='● '+info.label;el.title=info.detail;el.dataset.kind=info.kind;el.setAttribute('aria-label',info.label+(info.detail?'：'+info.detail:''))}
 function pw17Failure(e){pw112SgsPaint()}
 setInterval(()=>{if(session)pw112SgsPaint()},500);
-</script><link rel="stylesheet" href="/sgs/mobile135.css?v=sgs-1.1-a171"><style>/* V1.1 Alpha 1 — readable presentation only. */
+</script><link rel="stylesheet" href="/sgs/mobile135.css?v=sgs-1.1-a172"><style>/* V1.1 Alpha 1 — readable presentation only. */
 body.battle #status:has(.sgs11Track){display:flex;align-items:center;justify-content:center;gap:12px;padding:5px 9px;min-width:0}
 .sgs11Track{display:flex;align-items:center;gap:3px;flex:0 0 auto}
 .sgs11Step{background:#173348;color:#abc6d9;border:1px solid #3b596c;border-radius:5px;padding:4px 9px;font-size:13px;line-height:1.3;white-space:nowrap}
@@ -2621,7 +2689,7 @@ body.sgs135.pw17.battle #handPanel>small#sgs13HandLabel:not([hidden]){display:bl
 body.sgs135.pw17.battle #sgs13HandLabel .sgs13DesktopHelp{display:none}
 body.sgs135.pw17.battle #players.sgs1381Ring li[data-sgs13-reason] .sgs1381Dist{font-size:11px!important;color:#ffbaaa!important}
 body.battle #sgs13HandLabel[hidden]{display:none!important}
-</style><script src="/sgs/mobile135.js?v=sgs-1.1-a171"></script><style id="sgs11a14SkillStyle">
+</style><script src="/sgs/mobile135.js?v=sgs-1.1-a172"></script><style id="sgs11a14SkillStyle">
 #actions .sgs14Skill{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;white-space:normal;text-align:center;padding:6px 10px;min-width:94px;max-width:240px;border-color:#c5aa68;background:#2b302b;color:#ffe6ab}
 #actions .sgs14Skill strong{font-size:14px;line-height:1.2;color:inherit}
 #actions .sgs14Skill small{font-size:11px;line-height:1.2;color:inherit;opacity:.95;white-space:normal}
