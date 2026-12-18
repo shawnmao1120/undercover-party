@@ -28,7 +28,7 @@
  }
  function labels(d){
   const g=d.g,ph=g.phase,names={setup:'設定階段',deploy:'部署階段',crime:'準備階段',jack:'移動階段',move:'移動階段',action:'調查階段',nightEnd:'本夜結束',end:'遊戲結束'},pending=(d.owned||[]).filter(i=>!g.done.includes(i)),own=!!d.turnInfo?.active&&(!['move','action'].includes(ph)||pending.length>0);
-  summary.textContent='第 '+g.night+' 夜 · 第 '+g.turn+' 回合 · '+(names[ph]||'')+' · '+(ph==='end'?'遊戲結束':own?'輪到你':'等待其他玩家');
+  summary.textContent='身分：'+(d.role===0?'傑克':'警探')+' · 第 '+g.night+' 夜 · 第 '+g.turn+' 回合 · '+(names[ph]||'')+' · '+(ph==='end'?'遊戲結束':own?'輪到你':'等待其他玩家');
   summary.classList.toggle('wc134Active',own&&ph!=='end');return {ph,own,pending}
  }
  function renderRole(d){
@@ -39,7 +39,7 @@
   const attr=document.createElement('small');attr.textContent=footer.querySelector('small')?.textContent||'';role.append(attr);
  }
  function refresh(){
-  if(!enabled||!latest?.g){chooser.disabled=true;return}
+  if(!enabled||!latest?.g){chooser.disabled=true;if(enabled){summary.textContent='正在同步遊戲身分，請稍候…';summary.classList.remove('wc134Active');$('who').closest('label').hidden=true;for(const k of ['walk','coach','alley','search','arrest','pass','nextNight'])$(k).hidden=true}return}
   const d=latest,{ph,own,pending}=labels(d),police=['move','action'].includes(ph);
   for(const opt of $('who').options){opt.dataset.original ||= opt.textContent;const n=+opt.value;opt.disabled=!d.owned?.includes(n)||d.g.done.includes(n);opt.textContent='警探 '+opt.dataset.original+(d.g.done.includes(n)?'（已完成）':'')}
   // Select an actually owned unfinished piece when entering a new turn.
