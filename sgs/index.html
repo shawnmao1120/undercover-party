@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>三國殺 V1.1 Alpha 1.6.3</title><style>html[data-sgs-loading],html[data-sgs-loading] body{background:#032742!important;overflow:hidden!important}
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>三國殺 V1.1 Alpha 1.6.3a</title><style>html[data-sgs-loading],html[data-sgs-loading] body{background:#032742!important;overflow:hidden!important}
 html[data-sgs-loading] body>:not(#sgsBoot){opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 #sgsBoot{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;overflow:auto;background:radial-gradient(ellipse at 50% -15%,#118eae 0%,#054b71 42%,#021932 95%);color:white;text-align:center;font:16px system-ui,sans-serif;transition:opacity .22s .11s}
 #sgsBoot.fade>div{opacity:0;transition:opacity .11s}#sgsBoot.fade{opacity:0;pointer-events:none}
@@ -146,7 +146,7 @@ body.battle #players li .portraitHit31{position:absolute;pointer-events:none;z-i
 @media(max-height:650px){body.battle #players .seatInfo{font-size:9px}body.battle #players li{padding:2px;gap:1px}}
 
 .battle-hit,.battle-death{animation:none!important;translate:none!important}.battle-hit .heroPortrait,.battle-death .heroPortrait{translate:none!important}.deathOverlay,.deathOverlay.death29{animation:none!important}.battle-heal{animation:none!important}
-</style><main><div id="battleNotice" role="status" hidden></div><button id="homeButton" onclick="returnHome()">⌂ 返回大廳</button><h1>三國殺 · 多人房間</h1><small>V1.1 Alpha 1.6.3｜多人戰場介面測試</small><div id="toolbar"><button id="autoPlay21" hidden>電腦代打</button><button id="effects" aria-pressed="true">特效：電影</button><button id="sound" aria-pressed="true">音效：開</button><label>音效音量 <input id="volume" aria-label="音效音量" type="range" min="0" max="100" value="80"><output id="volumeText">80%</output></label><button id="bgmToggle" aria-pressed="true">音樂：開</button><label>音樂音量 <input id="bgmVolume" aria-label="背景音樂音量" type="range" min="0" max="100" value="20"><output id="bgmText">20%</output></label><button id="fullscreen">全螢幕</button><button id="battleLeave" hidden>離開房間</button></div><section id="entry"><p><input id="name" placeholder="暱稱" maxlength="24"><select id="capacity" aria-label="遊玩人數"><option value="4">4 人</option><option value="5">5 人</option><option value="6">6 人</option><option value="7">7 人</option><option value="8">8 人</option></select><button id="create">建立房間</button></p><input id="code" placeholder="房間代碼" maxlength="6"><button id="join">加入房間</button></section><section id="lobby" hidden><h2 id="heading"></h2><div id="roomTools"><button id="copyCode">複製房號</button><button id="leave">離開房間</button></div><p id="readyCount"></p><ul id="players"></ul><div id="roomControls"><button id="ready">立即準備</button><span id="sizes"></span><button id="start">等待玩家加入</button></div></section><section id="game" hidden><p id="timer" aria-live="off"></p><div id="clockTrack" role="progressbar" aria-label="剩餘操作時間" aria-valuemin="0" aria-valuemax="100"><div id="clockFill"></div></div><h2 id="identity"></h2><h3>我的手牌</h3><div id="resolution" aria-live="polite">等待卡牌結算</div><div id="handPanel"><div id="offers"></div><small id="sgs13HandLabel"><span class="sgs13DesktopHelp">你的手牌 · 右鍵放大查看　</span><span id="sgs13HandHint" role="status" aria-live="polite"></span></small><div id="target33" hidden></div><div id="discard33" hidden role="status"></div><div id="hand"></div><div id="actions"></div></div><pre id="logs" style="white-space:pre-wrap"></pre></section><p id="status" role="status"></p><a href="practice.html">單機練習</a></main><dialog id="choiceDialog" class="artPreview" oncancel="event.preventDefault()"><h2>選擇卡牌</h2></dialog><div id="resultFx" hidden role="dialog" aria-label="對局結算"><div><div class="warSparks" aria-hidden="true"><i style="--x:0%;--t:3s;--d:-0s"></i><i style="--x:37%;--t:4s;--d:-1s"></i><i style="--x:74%;--t:5s;--d:-2s"></i><i style="--x:11%;--t:6s;--d:-3s"></i><i style="--x:48%;--t:7s;--d:-4s"></i><i style="--x:85%;--t:3s;--d:-5s"></i><i style="--x:22%;--t:4s;--d:-6s"></i><i style="--x:59%;--t:5s;--d:-0s"></i><i style="--x:96%;--t:6s;--d:-1s"></i><i style="--x:33%;--t:7s;--d:-2s"></i><i style="--x:70%;--t:3s;--d:-3s"></i><i style="--x:7%;--t:4s;--d:-4s"></i><i style="--x:44%;--t:5s;--d:-5s"></i><i style="--x:81%;--t:6s;--d:-6s"></i><i style="--x:18%;--t:7s;--d:-0s"></i><i style="--x:55%;--t:3s;--d:-1s"></i><i style="--x:92%;--t:4s;--d:-2s"></i><i style="--x:29%;--t:5s;--d:-3s"></i><i style="--x:66%;--t:6s;--d:-4s"></i><i style="--x:3%;--t:7s;--d:-5s"></i><i style="--x:40%;--t:3s;--d:-6s"></i><i style="--x:77%;--t:4s;--d:-0s"></i><i style="--x:14%;--t:5s;--d:-1s"></i><i style="--x:51%;--t:6s;--d:-2s"></i><i style="--x:88%;--t:7s;--d:-3s"></i><i style="--x:25%;--t:3s;--d:-4s"></i><i style="--x:62%;--t:4s;--d:-5s"></i><i style="--x:99%;--t:5s;--d:-6s"></i></div><div class="warBanner" aria-hidden="true"><span>漢</span><span>三國・戰報</span><span>戰</span></div><div class="warSeal" aria-hidden="true"></div><h2></h2><p></p><div class="warActions"><button id="resultReturn" type="button">返回房間並重新準備</button><button type="button" onclick="this.closest('#resultFx').hidden=true">查看對局／聊天</button><button id="resultLeave" type="button">返回大廳</button></div></div></div><style id="rc13cStyle">
+</style><main><div id="battleNotice" role="status" hidden></div><button id="homeButton" onclick="returnHome()">⌂ 返回大廳</button><h1>三國殺 · 多人房間</h1><small>V1.1 Alpha 1.6.3a｜多人戰場介面測試</small><div id="toolbar"><button id="autoPlay21" hidden>電腦代打</button><button id="effects" aria-pressed="true">特效：電影</button><button id="sound" aria-pressed="true">音效：開</button><label>音效音量 <input id="volume" aria-label="音效音量" type="range" min="0" max="100" value="80"><output id="volumeText">80%</output></label><button id="bgmToggle" aria-pressed="true">音樂：開</button><label>音樂音量 <input id="bgmVolume" aria-label="背景音樂音量" type="range" min="0" max="100" value="20"><output id="bgmText">20%</output></label><button id="fullscreen">全螢幕</button><button id="battleLeave" hidden>離開房間</button></div><section id="entry"><p><input id="name" placeholder="暱稱" maxlength="24"><select id="capacity" aria-label="遊玩人數"><option value="4">4 人</option><option value="5">5 人</option><option value="6">6 人</option><option value="7">7 人</option><option value="8">8 人</option></select><button id="create">建立房間</button></p><input id="code" placeholder="房間代碼" maxlength="6"><button id="join">加入房間</button></section><section id="lobby" hidden><h2 id="heading"></h2><div id="roomTools"><button id="copyCode">複製房號</button><button id="leave">離開房間</button></div><p id="readyCount"></p><ul id="players"></ul><div id="roomControls"><button id="ready">立即準備</button><span id="sizes"></span><button id="start">等待玩家加入</button></div></section><section id="game" hidden><p id="timer" aria-live="off"></p><div id="clockTrack" role="progressbar" aria-label="剩餘操作時間" aria-valuemin="0" aria-valuemax="100"><div id="clockFill"></div></div><h2 id="identity"></h2><h3>我的手牌</h3><div id="resolution" aria-live="polite">等待卡牌結算</div><div id="handPanel"><div id="offers"></div><small id="sgs13HandLabel"><span class="sgs13DesktopHelp">你的手牌 · 右鍵放大查看　</span><span id="sgs13HandHint" role="status" aria-live="polite"></span></small><div id="target33" hidden></div><div id="discard33" hidden role="status"></div><div id="hand"></div><div id="actions"></div></div><pre id="logs" style="white-space:pre-wrap"></pre></section><p id="status" role="status"></p><a href="practice.html">單機練習</a></main><dialog id="choiceDialog" class="artPreview" oncancel="event.preventDefault()"><h2>選擇卡牌</h2></dialog><div id="resultFx" hidden role="dialog" aria-label="對局結算"><div><div class="warSparks" aria-hidden="true"><i style="--x:0%;--t:3s;--d:-0s"></i><i style="--x:37%;--t:4s;--d:-1s"></i><i style="--x:74%;--t:5s;--d:-2s"></i><i style="--x:11%;--t:6s;--d:-3s"></i><i style="--x:48%;--t:7s;--d:-4s"></i><i style="--x:85%;--t:3s;--d:-5s"></i><i style="--x:22%;--t:4s;--d:-6s"></i><i style="--x:59%;--t:5s;--d:-0s"></i><i style="--x:96%;--t:6s;--d:-1s"></i><i style="--x:33%;--t:7s;--d:-2s"></i><i style="--x:70%;--t:3s;--d:-3s"></i><i style="--x:7%;--t:4s;--d:-4s"></i><i style="--x:44%;--t:5s;--d:-5s"></i><i style="--x:81%;--t:6s;--d:-6s"></i><i style="--x:18%;--t:7s;--d:-0s"></i><i style="--x:55%;--t:3s;--d:-1s"></i><i style="--x:92%;--t:4s;--d:-2s"></i><i style="--x:29%;--t:5s;--d:-3s"></i><i style="--x:66%;--t:6s;--d:-4s"></i><i style="--x:3%;--t:7s;--d:-5s"></i><i style="--x:40%;--t:3s;--d:-6s"></i><i style="--x:77%;--t:4s;--d:-0s"></i><i style="--x:14%;--t:5s;--d:-1s"></i><i style="--x:51%;--t:6s;--d:-2s"></i><i style="--x:88%;--t:7s;--d:-3s"></i><i style="--x:25%;--t:3s;--d:-4s"></i><i style="--x:62%;--t:4s;--d:-5s"></i><i style="--x:99%;--t:5s;--d:-6s"></i></div><div class="warBanner" aria-hidden="true"><span>漢</span><span>三國・戰報</span><span>戰</span></div><div class="warSeal" aria-hidden="true"></div><h2></h2><p></p><div class="warActions"><button id="resultReturn" type="button">返回房間並重新準備</button><button type="button" onclick="this.closest('#resultFx').hidden=true">查看對局／聊天</button><button id="resultLeave" type="button">返回大廳</button></div></div></div><style id="rc13cStyle">
 body.battle #tableCenter .pileRow{gap:clamp(18px,2vw,32px);align-items:start}
 body.battle #tableCenter .pile{width:clamp(78px,6.6vw,112px);height:auto;min-height:0;background:none!important;border:0;box-shadow:none;overflow:visible;display:flex;gap:2px;padding:0;filter:none}
 body.battle #tableCenter .pile::before{content:"";display:block;width:100%;aspect-ratio:5/7;background-size:contain;background-repeat:no-repeat;background-position:center;border-radius:5px;box-shadow:2px 2px #b29a6a,4px 4px #44372a,6px 6px #a18a60,8px 8px #30271e,0 9px 15px #0009}
@@ -552,31 +552,50 @@ const sgs16TrickProfiles=Object.freeze({
 function sgs16Allowed(){
  return effectsEnabled&&fxQuality===2&&!document.hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
-function sgs16PlayTrick(name,host,valid,compact=false){
- const profile=sgs16TrickProfiles[name];
- if(!profile||!host?.isConnected||!sgs16Allowed()||!valid())return null;
- const canvas=document.createElement('canvas');
- canvas.className='sgs16TrickCanvas'+(compact?' sgs1391Cinema':'');
- canvas.dataset.effect=name;canvas.dataset.motif=profile[0];
- canvas.setAttribute('aria-hidden','true');
- const ctx=canvas.getContext('2d');if(!ctx)return null;
- host.append(canvas);
- const item={type:profile[0],color:profile[1],pos:'center'};
- const mode=compact?'simple':'cinema';
- const colors={gold:[255,196,92],flame:[255,78,38],jade:[71,238,156],ice:[167,224,255],violet:[180,112,255],rose:[255,120,177],crimson:[224,66,91],bronze:[221,154,77]};
- const mainCol=()=>colors[item.color]||colors.gold;
- const pale=()=>mainCol().map(v=>Math.round(v*.45+255*.55));
- const darkCol=()=>mainCol().map(v=>Math.round(v*.73));
- const TAU=Math.PI*2,rnd=n=>{let v=Math.sin(n*127.1+311.7)*43758.5453123;return v-Math.floor(v)};
- const clamp=v=>Math.max(0,Math.min(1,v)),smooth=v=>{v=clamp(v);return v*v*(3-2*v)};
- const envelope=(p,a,b,c,d)=>smooth((p-a)/(b-a))*(1-smooth((p-c)/(d-c)));
+/* SGS11A163a: original gallery shapes and palettes, fitted to live public cast geometry.
+   Procedural presentation only; never represents confirmed damage, card gain or healing. */
+const sgs163aGallery=Object.freeze({
+ '過河拆橋':['shatter','bronze',1650],
+ '順手牽羊':['transfer','gold',1650],
+ '決鬥':['duel','flame',1650],
+ '無中生有':['cards','gold',1650],
+ '南蠻入侵':['wave','crimson',1650],
+ '萬箭齊發':['volley','gold',1650],
+ '桃園結義':['heal','rose',2000],
+ '樂不思蜀':['bind','rose',2000],
+ '閃電':['lightning','violet',1650],
+ '五穀豐登':['harvest','gold',2000],
+ '借刀殺人':['swap','flame',1650],
+ '無懈可擊':['counter','violet',1650]
+});
+function sgs163aPlay(name,event,valid,compact=false){
+ const profile=sgs163aGallery[name];if(!profile||!sgs16Allowed()||!valid())return null;
+ const geometry=()=>{
+  const board=$('players');if(!board?.isConnected)return null;
+  const r=board.getBoundingClientRect(),box={left:Math.max(0,r.left),top:Math.max(0,r.top),right:Math.min(innerWidth,r.right),bottom:Math.min(innerHeight,r.bottom)};
+  box.width=box.right-box.left;box.height=box.bottom-box.top;if(box.width<70||box.height<70)return null;
+  const seats=[...board.querySelectorAll('[id^="seat-"]')],paths=[];
+  if(event){for(const id of event.group?event.targets:[event.target]){const g=sgs161Geometry({source:event.source,target:id});if(g)paths.push({id,g})}if(!paths.length)return null}
+  return {box,seats,board,paths,source:paths[0]?.g.source};
+ };
+ if(!geometry())return null;
+ const c=document.createElement('canvas');
+ c.className='sgs163aGalleryCanvas '+(event?'sgs161DirectionCanvas'+(event.group?' sgs162GroupCanvas':''):'sgs16TrickCanvas');
+ Object.assign(c.dataset,{effect:name,motif:profile[0],palette:profile[1],layout:compact?'mobile':'desktop',style:'original-gallery'});
+ if(event){c.dataset.sourceId=event.source;if(event.group){c.dataset.targetIds=event.targets.join(',');c.dataset.castSeq=String(event.seq)}else c.dataset.targetId=event.target}
+ c.setAttribute('aria-hidden','true');Object.assign(c.style,{position:'fixed',display:'block',pointerEvents:'none',zIndex:'24',margin:'0',padding:'0',border:'0',background:'transparent'});document.body.append(c);
+ const ctx=c.getContext('2d');if(!ctx){c.remove();return null}
+ const item={type:profile[0],color:profile[1],pos:'center'},mode='cinema';
+ const colors={gold:[255,196,92],flame:[255,78,38],jade:[71,238,156],teal:[62,224,221],blue:[80,167,255],ice:[167,224,255],violet:[180,112,255],rose:[255,120,177],crimson:[224,66,91],bronze:[221,154,77],silver:[209,229,242],lunar:[181,191,255]};
+ const mainCol=()=>colors[item.color]||colors.gold,pale=()=>mainCol().map(v=>Math.round(v*.45+255*.55)),darkCol=()=>mainCol().map(v=>Math.round(v*.73));
+ const TAU=Math.PI*2,rnd=n=>{let v=Math.sin(n*127.1+311.7)*43758.5453123;return v-Math.floor(v)},clamp=v=>Math.max(0,Math.min(1,v)),smooth=v=>{v=clamp(v);return v*v*(3-2*v)},envelope=(p,a,b,c,d)=>smooth((p-a)/(b-a))*(1-smooth((p-c)/(d-c)));
  let w=0,h=0;
-function rgba(c,a){return 'rgba('+c.join(',')+','+clamp(a)+')'}
+ function rgba(c,a){return 'rgba('+c.join(',')+','+clamp(a)+')'}
 function line(points,col,width,alpha=1,glow=0){
         if(points.length<2||alpha<=0)return;
         ctx.save();ctx.beginPath();ctx.moveTo(...points[0]);for(let i=1;i<points.length;i++)ctx.lineTo(...points[i]);
         ctx.strokeStyle=rgba(col,alpha);ctx.lineWidth=width;ctx.lineJoin='round';ctx.lineCap='round';
-        if(glow){ctx.shadowColor=rgba(col,Math.min(1,alpha+.2));ctx.shadowBlur=glow}
+        if(glow){ctx.shadowColor=rgba(col,Math.min(1,alpha+.2));ctx.shadowBlur=compact?Math.min(7,glow):item.type==='heal'&&event?.group?Math.min(9,glow):glow}
         ctx.stroke();ctx.restore();
       }
 function halo(x,y,r,color,a){
@@ -598,7 +617,7 @@ function spark(x,y,vx,vy,life,c,n){
         if(mode==='cinema')halo(x2,y2,5+rnd(n+1)*7,c,alpha*.5);
       }
 function burst(x,y,life,color,s,seed=0){
-        let count=mode==='cinema'?32:12;
+        let count=compact?22:47;
         if(life<0||life>1)return;
         for(let i=0;i<count;i++){let a=rnd(i+seed)*TAU,dist=s*(.25+rnd(i+seed+80)*1.15);spark(x,y,Math.cos(a)*dist,Math.sin(a)*dist,life,color,i+seed)}
       }
@@ -620,13 +639,23 @@ function lightning(x,y,s,p){
         let e=(p-.31)/.62;ring(x,y+s*.35,s*(.24+clamp(e)*.95),violet,e>=0&&e<=1?(1-e)*.8:0,2,0,.26,1);
         burst(x,y,e,lilac,s*1.03,230);star(x,y,s*.22,white,envelope(p,.25,.35,.49,.6));
       }
-function heal(x,y,s,p){
+function heal(x,y,s,p,small=false){
         const mint=mainCol(),gold=item.color==="rose"?colors.jade:colors.gold,white=pale();const a=envelope(p,.01,.26,.69,1);
         halo(x,y,s*1.37,mint,a*.86);
         for(let i=0;i<3;i++){const q=(p*1.36+i/3)%1;ring(x,y+s*.46-q*s*.91,s*(.51+q*.27),i%2?gold:mint,a*Math.sin(Math.PI*q),2,p*1.8,.31,1)}
-        const count=mode==='cinema'?26:12;
+        const count=small?(compact?5:9):(compact?15:35);
         for(let i=0;i<count;i++){const t=(p*(.75+rnd(i+91)*.38)+rnd(i+300))%1,ang=rnd(i+12)*TAU+t*1.25,r=s*(.36+rnd(i+55)*.32);const xx=x+Math.cos(ang)*r,yy=y+s*.52-t*s*1.4+Math.sin(ang)*r*.19;halo(xx,yy,5,mint,a*Math.sin(Math.PI*t));star(xx,yy,2+rnd(i+90)*2,gold,a*Math.sin(Math.PI*t)*.78)}
         star(x,y-s*.15,s*.22,white,a*.6);
+      }
+function seal(x,y,s,p){
+        const gold=mainCol(),white=pale(),amber=darkCol();const a=envelope(p,.02,.32,.75,1),r=s*(.48+.54*smooth(p/.42));
+        halo(x,y,r*1.6,gold,a*.8);ctx.save();ctx.translate(x,y);ctx.rotate(p*.9);
+        ring(0,0,r,gold,a,2,0,1,1);ring(0,0,r*.84,amber,a*.9,1.4,0,1,1);ring(0,0,r*.73,gold,a*.76,1.3,0,1,12);
+        for(let k=0;k<2;k++){let pts=[];for(let i=0;i<=4;i++){let t=i*TAU/4+k*Math.PI/4;pts.push([Math.cos(t)*r*.64,Math.sin(t)*r*.64]);}line(pts,k?amber:gold,1.5,a*.86,7)}
+        for(let i=0;i<16;i++){let t=TAU*i/16;ctx.save();ctx.rotate(t);line([[r*.90,-r*.015],[r*.98,-r*.015]],[255,224,155],1.5,a*.9);line([[r*.885,-r*.025],[r*.855,0],[r*.885,r*.025]],gold,1.3,a*.85);ctx.restore()}
+        ctx.restore();ring(x,y,r*.47,white,a*.87,2.2,-p*.8,1,4);
+        let e=(p-.46)/.53;burst(x,y,e,gold,s*1.2,450);
+        star(x,y,r*.26,white,a*.95);
       }
 function volley(cx,cy,s,p){
         const gold=mainCol(),warm=pale();
@@ -655,13 +684,13 @@ function arcRibbon(x,y,r,rot,p,wide=.15){
 }
 function flyingCard(x,y,s,rotation,c,a){
  if(a<=0)return;ctx.save();ctx.translate(x,y);ctx.rotate(rotation);ctx.globalAlpha=clamp(a);ctx.fillStyle=rgba(c,.22);ctx.strokeStyle=rgba(pale(),.9);ctx.lineWidth=1.6;ctx.shadowColor=rgba(c,.8);ctx.shadowBlur=mode==='cinema'?12:3;
- ctx.beginPath();if(ctx.roundRect)ctx.roundRect(-s*.31,-s*.44,s*.62,s*.88,3);else ctx.rect(-s*.31,-s*.44,s*.62,s*.88);ctx.fill();ctx.stroke();ctx.shadowBlur=0;
+ ctx.beginPath();ctx.roundRect(-s*.31,-s*.44,s*.62,s*.88,3);ctx.fill();ctx.stroke();ctx.shadowBlur=0;
  line(poly(0,0,s*.19,4,0),pale(),1.3,.9);line([[-s*.18,0],[s*.18,0]],c,1,.8);ctx.restore();
 }
 function shatter(x,y,s,p){
  let c=mainCol(),a=envelope(p,.03,.22,.61,.95),q=clamp((p-.30)/.65);
  halo(x,y,s*1.3,c,a*.7);arcRibbon(x,y,s*.9,-.9,p,.22);
- for(let i=0;i<(mode==='cinema'?19:9);i++){
+ for(let i=0;i<(compact?12:19);i++){
   let theta=TAU*rnd(i+50),rad=s*(.17+rnd(i+17)*.38),move=q*s*(.35+rnd(i+1)*.95);
   let xx=x+Math.cos(theta)*(rad+move),yy=y+Math.sin(theta)*(rad+move)+q*q*s*.18;
   let sz=s*(.06+rnd(i+107)*.12)*(1-.35*q);const alpha=a*(1-.65*q);
@@ -721,101 +750,99 @@ function swap(x1,y,x2,s,p){
  line(pts,j?colors.ice:c,2,a*.75,10);let xx=lo+(hi-lo)*q,yy=y+dir*Math.sin(q*Math.PI)*s*.72;flyingCard(xx,yy,s*.45,dir*q*1.2,j?colors.ice:c,a);star(xx,yy,s*.08,pale(),a)}
  star((x1+x2)/2,y,s*.22,pale(),envelope(p,.34,.47,.60,.70))
 }
- // All twelve are cast visuals in the central area. The existing engine still
- // handles actual damage, dodge, death and delayed judgment at the hero seat.
- function harvest(x,y,s,p){
-  const a=envelope(p,.01,.25,.74,.99),q=smooth(p/.35);
-  for(let j=0;j<7;j++){
-   const bx=x+(j-3)*s*.22,by=y+s*.60,hh=s*(.65+.14*Math.cos(j*1.7))*q;
-   line([[bx,by],[bx+(j-3)*s*.035,by-hh]],colors.jade,1.5,a*.9,3);
-   for(let k=0;k<5;k++)for(const side of [-1,1]){
-    const yy=by-hh+k*s*.052,xx=bx+(j-3)*s*.035+side*s*.035;
-    ctx.save();ctx.translate(xx,yy);ctx.rotate(side*.62);ctx.beginPath();ctx.ellipse(0,0,s*.026,s*.060,0,0,TAU);
-    ctx.fillStyle=rgba(k%2?mainCol():pale(),a*.86);ctx.fill();ctx.restore();
+
+ // The gallery is a stage with two demonstration markers; rotate its original
+ // transfer choreography into the actual source/target coordinate system.
+ function pair(fn,a,b,s,t){const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy);if(len<1)return;ctx.save();ctx.translate(a.x,a.y);ctx.rotate(Math.atan2(dy,dx));fn(0,0,len,s,t);ctx.restore()}
+ function returnCards(a,b,s,t){pair((x,y,L,s,p)=>transfer(x,y,L,y,s,p),a,b,s,t)}
+ function swapCards(a,b,s,t){pair(swap,a,b,s,t)}
+ function trace(a,b,t,s,i=0,delay=.06){
+  if(a===b||Math.hypot(b.x-a.x,b.y-a.y)<1)return;
+  const u=smooth((t-delay)/.48),fade=envelope(t,delay,delay+.10,.67,.94);
+  if(fade<=0)return;
+  const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1,nx=-dy/len,ny=dx/len,bend=Math.min(s*.58,len*.18)*(i%2?-1:1);
+  const point=q=>[a.x+dx*q+nx*bend*Math.sin(Math.PI*q),a.y+dy*q+ny*bend*Math.sin(Math.PI*q)];
+  const pts=Array.from({length:21},(_,j)=>point(u*j/20));
+  line(pts,mainCol(),compact?3:5,fade*.48,compact?4:12);line(pts,pale(),compact?1.2:2,fade*.8,5);
+  const [x,y]=point(u);star(x,y,s*.09,pale(),fade*.85);
+ }
+ // Original arrowhead, luminous shaft and staggered flight, with launch and
+ // arrival positions changed from demo markers to actual public cast seats.
+ function castArrows(a,paths,s,t){
+  const gold=mainCol(),warm=pale(),n=compact?2:3;
+  paths.forEach(({g},i)=>{
+   const b=g.target,dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1,nx=-dy/len,ny=dx/len;
+   for(let j=0;j<n;j++){
+    const delay=.07+j*.105+(i%3)*.025,pa=(t-delay)/.52;if(pa<0||pa>1)continue;
+    const offset=(j-(n-1)/2)*s*.22,sx=a.x+nx*offset*.28,sy=a.y+ny*offset*.28,tx=b.x+nx*offset*.32,ty=b.y+ny*offset*.32,q=smooth(pa),x=sx+(tx-sx)*q,y=sy+(ty-sy)*q,L=s*(.40+rnd(i*11+j+10)*.30),ux=dx/len,uy=dy/len;
+    line([[x-ux*L,y-uy*L],[x,y]],gold,compact?4:6,.68,12);
+    line([[x-ux*L*.62,y-uy*L*.62],[x,y]],warm,compact?1.6:2.4,.96,6);
+    const head=compact?9:14;line([[x-ux*head-uy*head*.45,y-uy*head+ux*head*.45],[x,y],[x-ux*head+uy*head*.45,y-uy*head-ux*head*.45]],warm,2,.95,5);
+    if(pa>.80)star(tx,ty,s*.10,warm,(1-pa)*5);
    }
-  }
-  cards(x,y-s*.16,s*.86,p,true);
+  });
  }
- function petals(x,y,s,p){
-  heal(x,y,s,p);
-  const a=envelope(p,.05,.25,.72,.98);
-  for(let j=0;j<(compact?14:25);j++){
-   const q=(p*.85+rnd(j+44))%1,theta=rnd(j+190)*TAU,rr=s*(.2+q*.85);
-   ctx.save();ctx.translate(x+Math.cos(theta)*rr,y+Math.sin(theta)*rr*.67-q*s*.36);ctx.rotate(theta+q*2);
-   ctx.beginPath();ctx.ellipse(0,0,s*.046,s*.082,0,0,TAU);ctx.fillStyle=rgba(j%4?mainCol():pale(),a*Math.sin(Math.PI*q)*.8);ctx.fill();ctx.restore();
-  }
+ function placement(x,y,s,t){
+  // A cast of the delayed card is NOT a lightning hit. Keep violet charge and
+  // branch styling from the preview, but leave the confirmed strike to A1.6.2a.
+  const a=envelope(t,.02,.24,.70,.98);halo(x,y,s*1.25,mainCol(),a);
+  ring(x,y,s*.74,mainCol(),a,3,t*2,1,6);ring(x,y,s*.48,pale(),a,1.7,-t*2,1,4);
+  for(let i=0;i<6;i++){const z=i*TAU/6+t*3,rr=s*(.83+.07*Math.sin(t*19+i));line([[x+Math.cos(z)*rr,y+Math.sin(z)*rr],[x+Math.cos(z+.18)*rr*.73,y+Math.sin(z+.18)*rr*.73],[x+Math.cos(z+.4)*rr*.96,y+Math.sin(z+.4)*rr*.96]],pale(),2.3,a*.87,10)}
+  star(x,y,s*.18,pale(),a*.8);
  }
- function paint(p){
-  const x=w*.5,y=h*.50,s=Math.min(w*.34,h*.44);
-  ctx.clearRect(0,0,w,h);ctx.save();
-  ctx.globalCompositeOperation='screen';
-  switch(item.type){
-   case 'shatter':{
-    const a=envelope(p,.01,.15,.46,.82),q=smooth((p-.28)/.55);
-    for(const side of [-1,1])line([[x+side*s*.9,y+s*.26+q*s*.2],[x+side*s*.37,y-s*.1],[x+side*s*.045+side*q*s*.38,y+s*.09+q*s*.50]],mainCol(),5,a,8);
-    shatter(x,y,s*.82,p);break}
-   case 'transfer':transfer(x+s*.88,y,x-s*.88,y,s*.72,p);break;
-   case 'duel':duel(x,y,s,p);break;
-   case 'cards':cards(x,y,s,p);break;
-   case 'wave':wave(x,y,s,p);break;
-   case 'volley':volley(x,y,s,p);break;
-   case 'heal':petals(x,y,s,p);break;
-   case 'bind':bind(x,y,s,p);break;
-   case 'lightning':lightning(x,y,s,p);break;
-   case 'harvest':harvest(x,y,s,p);break;
-   case 'swap':swap(x-s*.85,y,x+s*.85,s*.76,p);arcRibbon(x,y,s*.68,-.65,p,.16);break;
-   case 'counter':counter(x,y,s*.89,p);break;
-  }
-  ctx.restore();
- }
- let raf=0,closed=false,last=-Infinity,ww=0,hh=0;
- const start=performance.now(),duration=profile[2];
- const finish=()=>{if(closed)return;closed=true;cancelAnimationFrame(raf);canvas.remove()};
- canvas.cancelCinema35=finish;
+ let raf=0,key='',closed=false,last=-Infinity;const started=performance.now(),duration=profile[2];
+ c.cancelCinema35=()=>{if(closed)return;closed=true;cancelAnimationFrame(raf);c.remove()};
  function frame(now){
-  if(closed)return;
-  if(!canvas.isConnected||!sgs16Allowed()||!valid()||now-start>=duration){finish();return}
-  // Cap the small canvas backing bitmap and remeasure on every frame, so
-  // orientation changes and hand reflow never leave a stale screen position.
-  const r=host.getBoundingClientRect();
-  if(r.width<16||r.height<16){finish();return}
-  const scale=Math.min(compact?1.25:1.6,devicePixelRatio||1,Math.sqrt(230000/(r.width*r.height)));
-  const cw=Math.max(1,Math.round(r.width*scale)),ch=Math.max(1,Math.round(r.height*scale));
-  if(cw!==ww||ch!==hh){ww=cw;hh=ch;canvas.width=cw;canvas.height=ch;
-   h=240;w=240*cw/ch;ctx.setTransform(cw/w,0,0,ch/h,0,0)}
-  if(now-last>=(compact?30:16)){last=now;paint(clamp((now-start)/duration))}
-  raf=requestAnimationFrame(frame);
+  try{
+   if(closed||!c.isConnected||!valid()||!sgs16Allowed()||now-started>=duration){c.cancelCinema35();return}
+   if(now-last<(compact?28:16)){raf=requestAnimationFrame(frame);return}last=now;
+   const g=geometry();if(!g){c.cancelCinema35();return}
+   const {box,source:a,paths}=g;w=box.width;h=box.height;const k=[box.left,box.top,w,h].join(',');
+   if(k!==key){key=k;const d=Math.min(devicePixelRatio||1,compact?1.25:1.5,Math.sqrt(600000/(w*h)));c.width=Math.max(1,Math.floor(w*d));c.height=Math.max(1,Math.floor(h*d));Object.assign(c.style,{left:box.left+'px',top:box.top+'px',width:w+'px',height:h+'px'})}
+   ctx.setTransform(c.width/w,0,0,c.height/h,0,0);ctx.clearRect(0,0,w,h);ctx.globalAlpha=1;ctx.globalCompositeOperation='screen';
+   const t=clamp((now-started)/duration),s=Math.min(w*.18,h*.245),x=w*.5,y=h*.49,active=new Map(),points={};
+   if(a){active.set(event.source,a);c.dataset.sourcePoint=[a.x.toFixed(1),a.y.toFixed(1)].join(',')}
+   for(const {id,g} of paths){active.set(id,g.target);points[id]=[+g.target.x.toFixed(1),+g.target.y.toFixed(1)]}
+   if(event?.group)c.dataset.targetPoints=JSON.stringify(points);
+   else if(event)c.dataset.targetPoint=points[event.target]?.map(n=>n.toFixed(1)).join(',')||'';
+   const b=paths[0]?.g.target,at=(q)=>Math.max(compact?25:38,Math.min(s*.93,q.size*1.22));
+   // The exact gallery silhouettes, colors and temporal envelopes are retained.
+   // Log-only casts with ambiguous names safely stay central; never guess targets.
+   if(item.type==='shatter'){if(b){trace(a,b,t,s);const u=clamp((t-.20)/.80);shatter(b.x,b.y,at(b),u)}else shatter(x,y,s,t)}
+   else if(item.type==='transfer'){if(b){trace(a,b,t,s,0,0);returnCards(b,a,Math.min(s,Math.hypot(b.x-a.x,b.y-a.y)*.38),t)}else transfer(w*.77,y,w*.23,y,s,t)}
+   else if(item.type==='duel'){if(b)trace(a,b,t,s);duel(x,y,s,t)}
+   else if(item.type==='cards'){cards(x,y,s,t,false);if(a){const center={x,y};trace(center,a,t,s,0,.24)}}
+   else if(item.type==='wave'){wave(x,y,s*1.30,t);if(a)paths.forEach(({g},i)=>{trace(a,g.target,t,s,i,.07);const pr=clamp((t-.3)/.7);ring(g.target.x,g.target.y,at(g.target)*(.22+pr*.8),mainCol(),envelope(pr,0,.2,.55,.99),2,0,.66,1)})}
+   else if(item.type==='volley'){if(a)castArrows(a,paths,s,t);else volley(x,y,s,t)}
+   else if(item.type==='heal'){if(a){heal(x,y,s*.83,t);paths.forEach(({g},i)=>{trace(a,g.target,t,s,i,.08);heal(g.target.x,g.target.y,at(g.target)*.74,t,true)})}else {heal(w*.23,y,s*.83,t);heal(w*.77,y,s*.83,t);heal(x,y,s*.83,t)}}
+   else if(item.type==='bind'){if(b){trace(a,b,t,s);bind(b.x,b.y,at(b)*1.05,clamp((t-.14)/.86))}else bind(x,y,s,t)}
+   else if(item.type==='lightning'){placement(b?b.x:x,b?b.y:y,b?at(b):s,t)}
+   else if(item.type==='harvest'){cards(x,y,s,t,true);if(a)paths.forEach(({g},i)=>{trace(a,g.target,t,s,i,.14);const r=at(g.target);halo(g.target.x,g.target.y,r,mainCol(),envelope(t,.12,.38,.70,.96)*.66)})}
+   else if(item.type==='swap'){if(b)swapCards(a,b,s,t);else swap(w*.23,y,w*.77,s,t)}
+   else if(item.type==='counter')counter(x,y,s*1.18,t);
+
+   // Preserve actual player labels, controls and center resolution text. Only
+   // participants' portraits and the free battlefield can carry animation.
+   ctx.globalCompositeOperation='destination-out';ctx.globalAlpha=1;ctx.fillStyle='#000';
+   const erase=(l,t,r,b)=>{if(r>l&&b>t)ctx.fillRect(l-box.left,t-box.top,r-l,b-t)};
+   for(const seat of g.seats){const r=seat.getBoundingClientRect(),info=[...active.values()].find(q=>q.seat===seat),p=info?.portrait;if(!p){erase(r.left,r.top,r.right,r.bottom);continue}erase(r.left,r.top,r.right,p.top);erase(r.left,p.top+p.height,r.right,r.bottom);erase(r.left,p.top,p.left,p.top+p.height);erase(p.left+p.width,p.top,r.right,p.top+p.height)}
+   for(const n of g.board.querySelectorAll('#resolution,.pileRow')){if(n.id==='resolution'){for(const ch of n.childNodes){const z=document.createRange();z.selectNode(ch);for(const q of z.getClientRects())erase(q.left-4,q.top-4,q.right+4,q.bottom+4)}}else{const q=n.getBoundingClientRect();erase(q.left-3,q.top-3,q.right+3,q.bottom+3)}}
+   ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;c.dataset.progress=t.toFixed(3);raf=requestAnimationFrame(frame);
+  }catch(e){console.warn('SGS gallery cast',e);c.cancelCinema35()}
  }
- raf=requestAnimationFrame(frame);
- return canvas;
+ raf=requestAnimationFrame(frame);return c;
 }
+
+function sgs16PlayTrick(name,host,valid,compact=false){return host?.isConnected?sgs163aPlay(name,null,valid,compact):null}
 let sgs16DesktopFx=null;
 function sgs16ClearDesktop(){
  const entry=sgs16DesktopFx;if(!entry)return;
  sgs16DesktopFx=null;entry.observer?.disconnect();entry.canvas?.cancelCinema35?.();entry.host.remove();entry.center.classList.remove('sgs16DesktopPlaying');
 }
 function sgs16DesktopTrick(name){
- sgs16ClearDesktop();
- const center=$('tableCenter'),resolution=$('resolution'),board=$('players');
- if(!center||!resolution||!board||resolution.parentElement!==center||!sgs16Allowed()||previousBattle?.winner)return;
- const host=document.createElement('div');
- host.className='sgs16DesktopHost';host.setAttribute('aria-hidden','true');center.append(host);
- const entry={center,host,canvas:null,observer:null};sgs16DesktopFx=entry;
- const valid=()=>{
-  if(sgs16DesktopFx!==entry||window.PWSgs135?.compact()||!host.isConnected||previousBattle?.winner||resolution.parentElement!==center)return false;
-  const a=resolution.getBoundingClientRect(),b=center.getBoundingClientRect(),c=board.getBoundingClientRect();
-  if(a.width<25||a.height<20||a.left<c.left-2||a.right>c.right+2||a.top<c.top-2||a.bottom>c.bottom+2)return false;
-  // Match the resolution panel, not the viewport or a player's portrait.
-  const k=[a.left-b.left,a.top-b.top,a.width,a.height].join(',');
-  if(entry.rect!==k){entry.rect=k;Object.assign(host.style,{left:(a.left-b.left)+'px',top:(a.top-b.top)+'px',width:a.width+'px',height:a.height+'px'})}
-  return true;
- };
- center.classList.add('sgs16DesktopPlaying');
- const canvas=sgs16PlayTrick(name,host,valid);
- if(!canvas){sgs16ClearDesktop();return}
- entry.canvas=canvas;
- entry.observer=new MutationObserver(()=>{if(!canvas.isConnected&&sgs16DesktopFx===entry)sgs16ClearDesktop()});
- entry.observer.observe(host,{childList:true});
+ sgs16ClearDesktop();sgs161ClearDesktop();
+ const b=previousBattle;
+ sgs161DesktopCanvas=sgs163aPlay(name,null,()=>!window.PWSgs135?.compact()&&previousBattle?.started&&!previousBattle.winner&&previousBattle.code===b?.code&&previousBattle.matchId===b?.matchId);
 }
  /* SGS11A16_TRICK_FX_END */
 /* SGS11A161_DIRECTION_FX: original procedural, cosmetic-only cast trails.
@@ -826,7 +853,9 @@ const sgs161Profiles=Object.freeze({
  '順手牽羊':{color:'#3cffdc',motif:'tether',duration:1650},
  '樂不思蜀':{color:'#c88aff',motif:'seal',duration:1720},
  '無中生有':{color:'#ffcf55',motif:'creation',duration:1680},
- '閃電':{color:'#a5c0ff',motif:'storm-seal',duration:1830}
+ '閃電':{color:'#a5c0ff',motif:'storm-seal',duration:1830},
+ '決鬥':{color:'#ff4e26',motif:'duel',duration:1650},
+ '借刀殺人':{color:'#ff4e26',motif:'swap',duration:1650}
 });
 function sgs161Direction(line,players){
  if(typeof line!=='string'||!Array.isArray(players))return null;
@@ -892,212 +921,8 @@ function sgs161Geometry(event){
  return {box,source,target,seats,board};
 }
 function sgs161PlayDirection(event,valid,compact=false){
- if(event?.group)return sgs162PlayGroup(event,valid,compact);
- const profile=event&&sgs161Profiles[event.name];
- if(!profile||!sgs16Allowed()||!valid()||!sgs161Geometry(event))return null;
- const canvas=document.createElement('canvas');
- canvas.className='sgs161DirectionCanvas';
- Object.assign(canvas.dataset,{effect:event.name,sourceId:event.source,targetId:event.target,motif:profile.motif,layout:compact?'mobile':'desktop',intensity:'enhanced'});
- canvas.setAttribute('aria-hidden','true');
- Object.assign(canvas.style,{position:'fixed',pointerEvents:'none',zIndex:'24',display:'block',margin:'0',padding:'0',border:'0',background:'transparent'});
- document.body.append(canvas);
- const ctx=canvas.getContext('2d');
- if(!ctx){canvas.remove();return null}
- let raf=0,stopped=false,start=performance.now(),key='',pathKey='',cachedBend=null;
- canvas.cancelCinema35=()=>{if(stopped)return;stopped=true;cancelAnimationFrame(raf);canvas.remove()};
- const {color,motif,duration}=profile,self=event.source===event.target;
- function line(points,ink,width,alpha=1){
-  if(points.length<2)return;
-  ctx.globalAlpha=alpha;ctx.strokeStyle=ink;ctx.lineWidth=width;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();
-  points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.stroke();
- }
- function ring(x,y,r,alpha,sides=0,rot=0){
-  ctx.globalAlpha=alpha;ctx.strokeStyle=color;ctx.lineWidth=compact?2.5:3.4;ctx.beginPath();
-  if(sides){for(let i=0;i<=sides;i++){let a=rot+i*Math.PI*2/sides;ctx[i?'lineTo':'moveTo'](x+Math.cos(a)*r,y+Math.sin(a)*r)}}
-  else ctx.arc(x,y,r,0,Math.PI*2);
-  ctx.lineWidth=compact?8:12;ctx.globalAlpha=alpha*.21;ctx.stroke();
-  ctx.lineWidth=compact?4.0:5.5;ctx.globalAlpha=alpha*.82;ctx.stroke();
-  ctx.strokeStyle='#fff9de';ctx.lineWidth=compact?1.5:2.1;ctx.globalAlpha=alpha;ctx.stroke();
- }
- function spark(x,y,r,alpha){
-  line([{x:x-r,y},{x:x+r,y}], color,compact?4:6,alpha*.65);
-  line([{x,y:y-r},{x,y:y+r}],color,compact?4:6,alpha*.72);
-  line([{x:x-r*.8,y},{x:x+r*.8,y}], '#fffdf3',compact?1.8:2.8,alpha);
-  line([{x,y:y-r*.8},{x,y:y+r*.8}],'#fffdf3',compact?1.8:2.8,alpha);
- }
- // Layered glow strokes use no image sprites or costly per-pixel blur filter.
- function glowLine(points,alpha,scale=1){
-  line(points,color,(compact?22:36)*scale,alpha*.16);
-  line(points,color,(compact?13:22)*scale,alpha*.48);
-  line(points,color,(compact?6.8:11)*scale,alpha*.94);
-  line(points,'#fff9e8',(compact?2.8:4.2)*scale,alpha);
- }
- function halo(x,y,r,alpha){
-  if(alpha<=0)return;
-  const grad=ctx.createRadialGradient(x,y,0,x,y,r);
-  grad.addColorStop(0,'#fff9e8');grad.addColorStop(.28,color);
-  grad.addColorStop(1,'transparent');
-  ctx.globalAlpha=alpha;ctx.fillStyle=grad;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
- }
- function seatOutline(info,box,alpha){
-  if(alpha<=0)return;
-  const q=info.r,x=q.left-box.left-2.7,y=q.top-box.top-2.7,w=q.width+5.4,h=q.height+5.4;
-  ctx.beginPath();
-  if(typeof ctx.roundRect==='function')ctx.roundRect(x,y,w,h,8);
-  else ctx.rect(x,y,w,h);
-  ctx.strokeStyle=color;ctx.strokeLinejoin='round';
-  ctx.lineWidth=compact?9:13;ctx.globalAlpha=alpha*.28;ctx.stroke();
-  ctx.lineWidth=compact?4.6:6.3;ctx.globalAlpha=alpha*.9;ctx.stroke();
-  ctx.strokeStyle='#fff9e8';ctx.lineWidth=compact?1.6:2.1;ctx.globalAlpha=alpha;ctx.stroke();
- }
- function card(x,y,s,angle,alpha){
-  ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.globalAlpha=alpha;ctx.fillStyle='#7e571d';ctx.strokeStyle='#fff4ca';ctx.lineWidth=compact?2:3;
-  ctx.fillRect(-s*.32,-s*.5,s*.64,s);ctx.strokeRect(-s*.32,-s*.5,s*.64,s);
-  ring(0,0,s*.18,alpha,4,Math.PI/4);ctx.restore();
- }
- function frame(now){
-  try{
-   if(stopped||!canvas.isConnected||!sgs16Allowed()||!valid()||now-start>=duration){canvas.cancelCinema35();return}
-   const g=sgs161Geometry(event);
-   if(!g){canvas.cancelCinema35();return}
-   const {box,source:a,target:b}=g,w=box.width,h=box.height;
-   const k=[box.left,box.top,w,h].join(',');
-   // A single bounded canvas across the board; no full-screen HD textures.
-   if(k!==key){
-    key=k;const dpr=Math.min(devicePixelRatio||1,compact?1.35:1.5,Math.sqrt(600000/(w*h)));
-    canvas.width=Math.max(1,Math.floor(w*dpr));canvas.height=Math.max(1,Math.floor(h*dpr));
-    Object.assign(canvas.style,{left:box.left+'px',top:box.top+'px',width:w+'px',height:h+'px'});
-   }
-   ctx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);ctx.clearRect(0,0,w,h);ctx.globalCompositeOperation='source-over';
-   const t=(now-start)/duration,fade=Math.min(1,t*12,(1-t)*6),
-     r=Math.max(compact?17:28,Math.min(compact?35:67,b.size*.65)),
-     ra=Math.max(compact?15:24,Math.min(compact?28:50,a.size*.58));
-   canvas.dataset.progress=t.toFixed(3);
-   // Accent the source seat and build a visible launch flare before the flight.
-   const castAlpha=fade*Math.max(0,1-t*1.4);
-   seatOutline(a,box,castAlpha*.95);
-   halo(a.x,a.y,ra*1.5,castAlpha*.34);
-   ring(a.x,a.y,ra*(.72+t*.7),castAlpha,6,t*2.5);
-   if(t<.30){const u=t/.30;ring(a.x,a.y,ra*(.6+u*.85),castAlpha*(1-u*.55),0);}
-
-   if(!self){
-    const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1;
-    // Evaluate several curved paths when seat positions/layout change, favoring
-    // free board space instead of sending a projectile behind a central panel.
-    const obstacles=[...g.seats,...g.board.querySelectorAll('#resolution,.pileRow')].map(el=>{
-     const q=el.getBoundingClientRect();return {x:q.left-box.left,y:q.top-box.top,r:q.right-box.left,b:q.bottom-box.top,center:el.id==='resolution'};
-    });
-    const pk=[w,h,a.x,a.y,b.x,b.y,...obstacles.flatMap(o=>[o.x,o.y,o.r,o.b])].map(n=>Math.round(n)).join(',');
-    if(pk!==pathKey||!cachedBend){
-     pathKey=pk;let best=-Infinity;
-     const cap=Math.min(compact?186:340,Math.max(70,len*.86));
-     const mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2};
-     for(const f of [.22,-.22,.46,-.46,.72,-.72,1,-1,0]){
-      const offset=cap*f,c={x:mid.x-dy/len*offset,y:mid.y+dx/len*offset};
-      let score=-Math.abs(offset)/cap*1.2;
-      for(let j=1;j<30;j++){
-       const u=j/30,v=1-u,x=v*v*a.x+2*v*u*c.x+u*u*b.x,y=v*v*a.y+2*v*u*c.y+u*u*b.y;
-       if(x<6||x>w-6||y<6||y>h-6){score-=5;continue}
-       const obs=obstacles.filter(o=>x>o.x-5&&x<o.r+5&&y>o.y-5&&y<o.b+5);
-       if(!obs.length)score+=2;
-       else score-=obs.some(o=>!o.center)?1.8:.85;
-      }
-      if(score>best){best=score;cachedBend=c}
-     }
-    }
-    const bend=cachedBend;
-    const pt=u=>({x:(1-u)*(1-u)*a.x+2*u*(1-u)*bend.x+u*u*b.x,y:(1-u)*(1-u)*a.y+2*u*(1-u)*bend.y+u*u*b.y});
-    const head=Math.min(1,Math.max(0,(t-.09)/.48)),tail=Math.max(0,head-.40);
-    if(t<.88&&head>0){
-     const count=compact?18:30;
-     const points=Array.from({length:count},(_,i)=>pt(tail+(head-tail)*i/(count-1)));
-     const trace=Array.from({length:count},(_,i)=>pt(head*i/(count-1)));
-     const alpha=fade*Math.min(1,(.88-t)*6);
-     glowLine(trace,alpha*.63,.65);
-     glowLine(points,alpha,1);
-     // Luminous flying head, with a clear forward-pointing tip.
-     const q=pt(head),prev=pt(Math.max(0,head-.035)),ang=Math.atan2(q.y-prev.y,q.x-prev.x),sz=compact?9:16;
-     halo(q.x,q.y,sz*2.3,alpha*.77);
-     const wings=[{x:q.x-Math.cos(ang-.55)*sz*1.65,y:q.y-Math.sin(ang-.55)*sz*1.65},q,{x:q.x-Math.cos(ang+.55)*sz*1.65,y:q.y-Math.sin(ang+.55)*sz*1.65}];
-     glowLine(wings,alpha,.72);
-     spark(q.x,q.y,sz*.68,alpha);
-     for(let i=0;i<(compact?9:16);i++){
-      let p=pt(Math.max(0,head-i*.026)),jitter=compact?10:17;
-      spark(p.x+Math.sin(i*4+t*18)*jitter,p.y+Math.cos(i*4+t*18)*jitter,compact?3.2:5,alpha*(1-i/(compact?10:17)));
-     }
-    }
-   }
-   const arrival=self?.10:.49,u=Math.max(0,(t-arrival)/(1-arrival));
-   if(t>arrival){
-    const alpha=fade*Math.min(1,u*8),burst=alpha*Math.max(0,1-u*.78);
-    seatOutline(b,box,alpha);
-    halo(b.x,b.y,r*1.8,burst*.46);
-    // Bold expanding cast ring, kept separate from actual damage or success.
-    ring(b.x,b.y,r*(.55+u*.92),burst,0);
-    ring(b.x,b.y,r*(.36+u*.65),burst*.82,8,u*1.6);
-    for(let i=0;i<(compact?7:12);i++){
-     const n=compact?7:12,ang=i*Math.PI*2/n+.26,near=r*(.32+u*.68),far=near+r*(.18+(1-u)*.23);
-     glowLine([{x:b.x+Math.cos(ang)*near,y:b.y+Math.sin(ang)*near},{x:b.x+Math.cos(ang)*far,y:b.y+Math.sin(ang)*far}],burst*.8,.48);
-    }
-    if(motif==='fracture'){
-     // Two bronze bridge-shaped fragments and crossing fracture traces.
-     for(let side of [-1,1]){
-      ctx.save();ctx.translate(b.x+side*r*u*.6,b.y);ctx.rotate(side*u*.7);
-      glowLine([{x:side*r*.12,y:-r*.56},{x:side*r*.67,y:-r*.56},{x:side*r*.67,y:r*.24},{x:side*r*.12,y:r*.24}],alpha,.65);
-      glowLine([{x:side*r*.5,y:r*.24},{x:side*r*.5,y:r*.7}],alpha,.48);ctx.restore();
-     }
-     for(let i=0;i<8;i++){let ang=i*Math.PI/4+u*.5;spark(b.x+Math.cos(ang)*r*u,b.y+Math.sin(ang)*r*u,compact?4:7,alpha)}
-    }else if(motif==='tether'){
-     ring(b.x,b.y,r*(1.05-u*.2),alpha,6,-u*2);ring(b.x,b.y,r*.65,alpha*.85,4,u*2);
-     // Lasso curls, not a transferred card: resolution remains authoritative.
-     for(let i=0;i<3;i++){const ang=i*2.094+u*5;spark(b.x+Math.cos(ang)*r*.9,b.y+Math.sin(ang)*r*.9,4,alpha)}
-    }else if(motif==='seal'||motif==='storm-seal'){
-     ring(b.x,b.y,r,alpha,6,u*.55);ring(b.x,b.y,r*.72,alpha*.7,0);ring(b.x,b.y,r*.47,alpha,4,Math.PI/4);
-     if(motif==='storm-seal'){
-      const x=b.x,y=b.y;
-      halo(x,y,r*1.8,alpha*.32);ring(x,y,r*(.86+.22*u),alpha,10,u*2);
-      glowLine([{x:x+r*.24,y:y-r*.82},{x:x-r*.33,y:y-r*.1},{x:x+r*.20,y:y-r*.1},{x:x-r*.22,y:y+r*.80}],alpha,1.28);
-      for(let i=0;i<(compact?5:8);i++){const a=i*2*Math.PI/(compact?5:8)+u*4,rr=r*(.75+.14*Math.sin(u*9+i));glowLine([{x:x+Math.cos(a)*rr,y:y+Math.sin(a)*rr},{x:x+Math.cos(a+.15)*rr*.71,y:y+Math.sin(a+.15)*rr*.71},{x:x+Math.cos(a+.32)*rr*.95,y:y+Math.sin(a+.32)*rr*.95}],alpha*.86,.58)}
-     }
-     else for(let i=0;i<4;i++){const ang=i*Math.PI/2;spark(b.x+Math.cos(ang)*r*.94,b.y+Math.sin(ang)*r*.94,4,alpha)}
-    }else{
-     ring(b.x,b.y,r*(.6+u*.55),alpha,8,u*1.7);
-     for(let i=0;i<3;i++){const ang=i*2.094+u*3.8;card(b.x+Math.cos(ang)*r*.62,b.y+Math.sin(ang)*r*.62,r*.65,ang,alpha*.9)}
-    }
-   }
-   // Keep all unrelated seats, seat labels, pile and resolution text entirely unobscured.
-   ctx.globalCompositeOperation='destination-out';ctx.globalAlpha=1;ctx.fillStyle='#000';
-   const erase=(l,t,rr,bb)=>{if(rr>l&&bb>t)ctx.fillRect(l-box.left,t-box.top,rr-l,bb-t)};
-   for(const seat of g.seats){
-    const sr=seat.getBoundingClientRect(),info=seat===a.seat?a:seat===b.seat?b:null,p=info?.portrait;
-    if(!info)erase(sr.left,sr.top,sr.right,sr.bottom);
-    else if(!p)erase(sr.left+2,sr.top+2,sr.right-2,sr.bottom-2);
-    else{
-     erase(sr.left,sr.top,sr.right,p.top);erase(sr.left,p.top+p.height,sr.right,sr.bottom);
-     erase(sr.left,p.top,p.left,p.top+p.height);erase(p.left+p.width,p.top,sr.right,p.top+p.height);
-    }
-   }
-   for(const node of g.board.querySelectorAll('#resolution,.pileRow')){
-    if(node.id==='resolution'){
-     // Protect the actual card and text, not empty panel space.
-     for(const child of node.childNodes){
-      const range=document.createRange();range.selectNode(child);
-      for(const q of range.getClientRects())erase(q.left-4,q.top-4,q.right+4,q.bottom+4);
-     }
-    }else{
-     const q=node.getBoundingClientRect();erase(q.left-3,q.top-3,q.right+3,q.bottom+3);
-    }
-   }
-   ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
-   // Coordinates are derived anew each frame; useful to diagnose anchor regressions.
-   canvas.dataset.sourcePoint=[a.x.toFixed(1),a.y.toFixed(1)].join(',');
-   canvas.dataset.targetPoint=[b.x.toFixed(1),b.y.toFixed(1)].join(',');
-   raf=requestAnimationFrame(frame);
-  }catch(err){canvas.cancelCinema35();}
- }
- raf=requestAnimationFrame(frame);return canvas;
+ return event?.group?sgs162PlayGroup(event,valid,compact):sgs163aPlay(event?.name,event,valid,compact);
 }
-
 
 /* SGS11A162: original cosmetic multi-target cast choreography.
  * Targets are recorded at cast time by the server; never inferred from hands,
@@ -1128,136 +953,7 @@ function sgs162CastNotices(lines,v,oldSeq){
  return records;
 }
 function sgs162PlayGroup(event,valid,compact=false){
- const p=sgs162Profiles[event?.name];
- if(!p||!sgs16Allowed()||!valid())return null;
- const board=$('players');
- if(!board||!event.targets?.length)return null;
- // Reuse trusted live seat/portrait geometry for each exact target ID.
- const geometry=()=>{
-  const paths=event.targets.map((id,i)=>({id,i,g:sgs161Geometry({source:event.source,target:id})}));
-  const visible=paths.filter(x=>x.g);
-  if(!visible.length)return null;
-  return {paths:visible,box:visible[0].g.box,source:visible[0].g.source,seats:visible[0].g.seats,board:visible[0].g.board};
- };
- if(!geometry())return null;
- const canvas=document.createElement('canvas');
- canvas.className='sgs161DirectionCanvas sgs162GroupCanvas';
- Object.assign(canvas.dataset,{effect:event.name,sourceId:event.source,targetIds:event.targets.join(','),castSeq:String(event.seq),motif:p.motif,layout:compact?'mobile':'desktop',intensity:'enhanced'});
- canvas.setAttribute('aria-hidden','true');
- Object.assign(canvas.style,{position:'fixed',pointerEvents:'none',zIndex:'24',display:'block',margin:'0',padding:'0',border:'0',background:'transparent'});
- document.body.append(canvas);
- const ctx=canvas.getContext('2d');
- if(!ctx){canvas.remove();return null}
- let raf=0,stopped=false,start=performance.now(),key='';
- canvas.cancelCinema35=()=>{if(stopped)return;stopped=true;cancelAnimationFrame(raf);canvas.remove()};
- const color=p.color,clamp=(x)=>Math.max(0,Math.min(1,x)),mix=(a,b,t)=>a+(b-a)*t;
- function stroke(points,ink,width,alpha){
-  if(points.length<2||alpha<=0)return;ctx.globalAlpha=clamp(alpha);ctx.strokeStyle=ink;ctx.lineWidth=width;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();points.forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));ctx.stroke();
- }
- function glow(points,a,w=1){
-  stroke(points,color,(compact?13:21)*w,a*.21);stroke(points,color,(compact?6:10)*w,a*.85);stroke(points,'#fff8df',(compact?1.6:2.8)*w,a);
- }
- function ring(x,y,r,a,sides=0,rot=0){
-  if(a<=0||r<=0)return;ctx.beginPath();if(sides){for(let i=0;i<=sides;i++){const t=rot+i*2*Math.PI/sides;ctx[i?'lineTo':'moveTo'](x+Math.cos(t)*r,y+Math.sin(t)*r)}}else ctx.arc(x,y,r,0,Math.PI*2);
-  ctx.strokeStyle=color;ctx.lineWidth=compact?7:11;ctx.globalAlpha=clamp(a*.25);ctx.stroke();ctx.lineWidth=compact?2.5:4;ctx.globalAlpha=clamp(a);ctx.stroke();ctx.strokeStyle='#fff8df';ctx.lineWidth=1.2;ctx.globalAlpha=clamp(a*.85);ctx.stroke();
- }
- function halo(x,y,r,a){
-  if(a<=0||r<=0)return;const gr=ctx.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'#fff8df');gr.addColorStop(.24,color);gr.addColorStop(1,'transparent');ctx.globalAlpha=clamp(a);ctx.fillStyle=gr;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
- }
- function outline(o,box,a){
-  if(a<=0)return;const r=o.r;ctx.globalAlpha=clamp(a*.85);ctx.strokeStyle=color;ctx.lineWidth=compact?3:5;ctx.strokeRect(r.left-box.left-2,r.top-box.top-2,r.width+4,r.height+4);
- }
- function spark(x,y,r,a){glow([{x:x-r,y},{x:x+r,y}],a,.6);glow([{x,y:y-r},{x,y:y+r}],a,.6)}
- function point(a,b,u,bend){
-  const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,k=Math.sin(u*Math.PI)*bend;
-  return {x:mix(a.x,b.x,u)-dy/d*k,y:mix(a.y,b.y,u)+dx/d*k};
- }
- function arrow(a,b,t,bend,alpha,scale){
-  const head=point(a,b,t,bend),back=point(a,b,Math.max(0,t-.075),bend),angle=Math.atan2(head.y-back.y,head.x-back.x),l=(compact?18:31)*scale;
-  const trail=Array.from({length:7},(_,i)=>point(a,b,Math.max(0,t-(6-i)*.032),bend));
-  glow(trail,alpha,.65*scale);
-  const at=(x,y)=>({x:head.x+x*Math.cos(angle)-y*Math.sin(angle),y:head.y+x*Math.sin(angle)+y*Math.cos(angle)});
-  glow([at(-l,0),head],alpha,scale);
-  glow([at(-l*.35,-l*.24),head,at(-l*.35,l*.24)],alpha,scale);
-  halo(head.x,head.y,l*.48,alpha*.58);
- }
- function jewel(x,y,s,angle,a){
-  ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.globalAlpha=clamp(a);ctx.fillStyle=color;ctx.strokeStyle='#fff7d4';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(0,-s);ctx.lineTo(s*.65,0);ctx.lineTo(0,s);ctx.lineTo(-s*.65,0);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();
- }
- function frame(now){
-  try{
-   if(stopped||!canvas.isConnected||!sgs16Allowed()||!valid()||now-start>=p.duration){canvas.cancelCinema35();return}
-   const g=geometry();if(!g){canvas.cancelCinema35();return}
-   const {box,source:a}=g,w=box.width,h=box.height,k=[box.left,box.top,w,h].join(',');
-   if(k!==key){key=k;const dpr=Math.min(devicePixelRatio||1,compact?1.2:1.5,Math.sqrt(600000/(w*h)));canvas.width=Math.max(1,Math.floor(w*dpr));canvas.height=Math.max(1,Math.floor(h*dpr));Object.assign(canvas.style,{left:box.left+'px',top:box.top+'px',width:w+'px',height:h+'px'})}
-   ctx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);ctx.clearRect(0,0,w,h);ctx.globalCompositeOperation='source-over';
-   const t=(now-start)/p.duration,fade=clamp(t*12)*clamp((1-t)*6),ra=Math.max(18,Math.min(compact?32:54,a.size*.63));
-   const launch=fade*clamp(1-t*1.8);outline(a,box,launch);halo(a.x,a.y,ra*1.7,launch*.66);ring(a.x,a.y,ra*(.65+t*1.6),launch,8,t*2);ring(a.x,a.y,ra*(.4+t),launch,0);
-   const active=new Map([[event.source,a]]),points={};
-   for(const {id,i,g:geo} of g.paths){
-    const b=geo.target;active.set(id,b);points[id]=[+b.x.toFixed(1),+b.y.toFixed(1)];
-    const self=id===event.source,r=Math.max(compact?18:26,Math.min(compact?33:61,b.size*.6)),delay=.10+(i%4)*.036,travel=.43,arr=self?.12:delay+travel-.02,u=clamp((t-arr)/(1-arr)),impact=t>=arr?fade*clamp(u*8):0;
-    if(!self){
-     const len=Math.hypot(b.x-a.x,b.y-a.y),bend=Math.min(compact?32:64,len*.2)*(i%2===0?1:-1);
-     if(p.motif==='arrow-fan'){
-      // Stagger individual arrows within a fan to every target.
-      const n=compact?3:5;
-      for(let j=0;j<n;j++){
-       const f=(t-delay-j*.032)/travel;
-       if(f>0&&f<1)arrow(a,b,f,bend+(j-(n-1)/2)*(compact?10:18),fade,.82);
-      }
-     }else if(p.motif==='ember-wave'){
-      const f=(t-delay)/travel;
-      if(f>0&&f<1){
-       const path=Array.from({length:12},(_,j)=>point(a,b,Math.max(0,f-(11-j)*.038),bend));
-       glow(path,fade,1.5);const q=point(a,b,f,bend);halo(q.x,q.y,r*.95,fade*.45);
-       for(let j=0;j<(compact?3:6);j++){const d=j*2.399+f*8;const s=(compact?9:18)*(j+1)/(compact?3:6);spark(q.x+Math.cos(d)*s,q.y+Math.sin(d)*s,compact?3:5,fade*.7)}
-      }
-     }else{
-      const n=compact?2:3;
-      for(let j=0;j<n;j++){
-       const f=(t-delay-j*.06)/travel;if(f<=0||f>=1)continue;
-       const q=point(a,b,f,bend+j*12),path=Array.from({length:10},(_,k)=>point(a,b,Math.max(0,f-(9-k)*.028),bend+j*12));
-       glow(path,fade,.72);halo(q.x,q.y,r*.6,fade*.7);
-       if(p.motif==='gold-distribution')jewel(q.x,q.y,compact?8:12,f*5,fade);else ring(q.x,q.y,compact?8:13,fade,5,f*4);
-      }
-     }
-    }
-    if(impact>0){
-     outline(b,box,impact);halo(b.x,b.y,r*1.9,impact*.48*(1-u*.5));ring(b.x,b.y,r*(.6+u*.95),impact,0);
-     if(p.motif==='arrow-fan'){
-      // Arrival means aimed at, not confirmed damage.
-      for(let j=0;j<(compact?4:7);j++){const d=j*2.399+u,rr=r*(.45+u*.8);spark(b.x+Math.cos(d)*rr,b.y+Math.sin(d)*rr,compact?4:6,impact*(1-u*.65))}
-     }else if(p.motif==='ember-wave'){
-      ring(b.x,b.y,r*(.45+u*.7),impact*.9,6,u*1.5);
-      for(let j=0;j<5;j++){const d=j*2*Math.PI/5,rr=r*(.5+u*.7);glow([{x:b.x+Math.cos(d)*rr*.55,y:b.y+Math.sin(d)*rr*.55},{x:b.x+Math.cos(d)*rr,y:b.y+Math.sin(d)*rr}],impact,.9)}
-     }else if(p.motif==='gold-distribution'){
-      ring(b.x,b.y,r*.72,impact,8,u);for(let j=0;j<3;j++){const d=j*2.094+u*3;jewel(b.x+Math.cos(d)*r*.6,b.y+Math.sin(d)*r*.6,compact?6:10,d,impact)}
-     }else{
-      // A blossoming cast mark; never a healing number or claimed recovery.
-      for(let j=0;j<5;j++){const d=j*2*Math.PI/5;ring(b.x+Math.cos(d)*r*.55,b.y+Math.sin(d)*r*.55,r*.4,impact*.85)}
-     }
-    }
-   }
-   // Protect all cards, player labels, status, piles, and central resolution text.
-   ctx.globalCompositeOperation='destination-out';ctx.globalAlpha=1;ctx.fillStyle='#000';
-   const erase=(l,t,r,b)=>{if(r>l&&b>t)ctx.fillRect(l-box.left,t-box.top,r-l,b-t)};
-   for(const seat of g.seats){
-    const r=seat.getBoundingClientRect(),id=seat.id.slice(5),v=active.get(id),q=v?.portrait;
-    if(!v)erase(r.left,r.top,r.right,r.bottom);
-    else if(!q)erase(r.left+2,r.top+2,r.right-2,r.bottom-2);
-    else{erase(r.left,r.top,r.right,q.top);erase(r.left,q.top+q.height,r.right,r.bottom);erase(r.left,q.top,q.left,q.top+q.height);erase(q.left+q.width,q.top,r.right,q.top+q.height)}
-   }
-   for(const node of g.board.querySelectorAll('#resolution,.pileRow')){
-    if(node.id==='resolution'){for(const child of node.childNodes){const rng=document.createRange();rng.selectNode(child);for(const r of rng.getClientRects())erase(r.left-4,r.top-4,r.right+4,r.bottom+4)}}
-    else{const r=node.getBoundingClientRect();erase(r.left-3,r.top-3,r.right+3,r.bottom+3)}
-   }
-   ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
-   canvas.dataset.progress=t.toFixed(3);canvas.dataset.sourcePoint=[a.x.toFixed(1),a.y.toFixed(1)].join(',');canvas.dataset.targetPoints=JSON.stringify(points);
-   raf=requestAnimationFrame(frame);
-  }catch(e){canvas.cancelCinema35()}
- }
- raf=requestAnimationFrame(frame);return canvas;
+ return sgs163aPlay(event?.name,event,valid,compact);
 }
 
 /* SGS11A162A: original, target-anchored thunder strike.
@@ -1470,7 +1166,7 @@ function sgs163PlayWeapon(e,valid,compact=false){
 
 function trickEffect25(name){const [ink,duration,art,tones]=trickArt25[name];if(soundEnabled){soundPatterns.trick25=tones;playSound('trick25')}if(window.PWSgs135?.compact()||!effectsEnabled||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const el=document.createElement('div');el.className='trickFx25'+(fxQuality===2?' lux26':'');el.style.setProperty('--ink',ink);el.style.setProperty('--duration',duration+'ms');el.innerHTML='<svg viewBox="0 0 600 300" aria-hidden="true"><g class="motion" style="--dx:80px;--dy:-45px;--ex:-35px">'+art+'</g></svg><strong>'+name+'</strong>';if(fxQuality===2){let svg=el.querySelector('svg');for(let i=0;i<36;i++){let c=document.createElementNS(svg.namespaceURI,'circle');c.setAttribute('cx',300);c.setAttribute('cy',150);c.setAttribute('r',2+Math.random()*4);c.setAttribute('fill',ink);svg.append(c);let t=i*Math.PI/18;c.animate([{transform:'translate(0,0)',opacity:1},{transform:`translate(${Math.cos(t)*280}px,${Math.sin(t)*145}px)`,opacity:0}],{duration,fill:'forwards'})}}document.body.append(el);setTimeout(()=>el.remove(),duration+50)}
 
-function nextNotice(){if(noticePlaying)return;noticeQueue=noticeQueue.filter(item=>performance.now()-item.at<=6500);if(!noticeQueue.length)return;const notice=noticeQueue.shift(),line=notice.line,kind=battleKind(line),el=$('battleNotice');noticePlaying=true;const trick=notice.direction?.name||trickEvent25(line);const skill37=Object.keys(profiles37).find(n=>line.includes('發動'+n)||line.includes('發動 '+n)||line.includes(' '+n+' 判定')||n==='仁王盾'&&line.includes('仁王盾抵消')||n==='閉月'&&line.endsWith(' 閉月'));if(skill37&&fxQuality===2&&effectsEnabled){fx32(skill37)}else if(/發動\s*(反間|護駕|激將|救援)/.test(line)){let name=line.match(/發動\s*(反間|護駕|激將|救援)/)[1];soundPatterns.skill45=({反間:[[440,.12],[330,.16],[660,.2]],護駕:[[330,.12],[495,.15],[660,.2]],激將:[[220,.1],[440,.1],[880,.2]],救援:[[523,.12],[659,.12],[784,.2]]})[name];playSound('skill45');if(!window.PWSgs135?.compact()&&effectsEnabled&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let layer=document.createElement('div');layer.className='skill45';layer.dataset.skill=name;layer.textContent=name;document.body.append(layer);setTimeout(()=>layer.remove(),1100)}}else if(line.includes('發動觀星')){playSound('guanxing');if(!window.PWSgs135?.compact()&&effectsEnabled){let layer=document.createElement('div');layer.className='star27';for(let i=0;i< (fxQuality===2?24:8);i++){let star=document.createElement('i');star.textContent='✦';star.style.left=(20+Math.random()*60)+'%';star.style.top=(20+Math.random()*60)+'%';layer.append(star)}document.body.append(layer);setTimeout(()=>layer.remove(),1450)}}else if(trick)trickEffect25(trick,notice.direction);else if(kind!=='victory'&&kind!=='attack'&&kind!=='dodge')playSound(kind);showResolution(line,notice.direction);if(effectsEnabled&&!window.PWSgs135?.compact()&&!trick){el.className='';el.textContent=line;el.hidden=false;void el.offsetWidth;el.className='battle-card '+kind}noticeTimer=setTimeout(()=>{el.hidden=true;noticePlaying=false;nextNotice()},window.PWSgs135?.compact()?600:(trick?Math.max(1400,sgs16TrickProfiles[trick]?.[2]||trickArt25[trick][1],notice.direction?(sgs161Profiles[trick]?.duration||sgs162Profiles[trick]?.duration||0):0):1400))}
+function nextNotice(){if(noticePlaying)return;noticeQueue=noticeQueue.filter(item=>performance.now()-item.at<=6500);if(!noticeQueue.length)return;const notice=noticeQueue.shift(),line=notice.line,kind=battleKind(line),el=$('battleNotice');noticePlaying=true;const trick=notice.direction?.name||trickEvent25(line);const skill37=Object.keys(profiles37).find(n=>line.includes('發動'+n)||line.includes('發動 '+n)||line.includes(' '+n+' 判定')||n==='仁王盾'&&line.includes('仁王盾抵消')||n==='閉月'&&line.endsWith(' 閉月'));if(skill37&&fxQuality===2&&effectsEnabled){fx32(skill37)}else if(/發動\s*(反間|護駕|激將|救援)/.test(line)){let name=line.match(/發動\s*(反間|護駕|激將|救援)/)[1];soundPatterns.skill45=({反間:[[440,.12],[330,.16],[660,.2]],護駕:[[330,.12],[495,.15],[660,.2]],激將:[[220,.1],[440,.1],[880,.2]],救援:[[523,.12],[659,.12],[784,.2]]})[name];playSound('skill45');if(!window.PWSgs135?.compact()&&effectsEnabled&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let layer=document.createElement('div');layer.className='skill45';layer.dataset.skill=name;layer.textContent=name;document.body.append(layer);setTimeout(()=>layer.remove(),1100)}}else if(line.includes('發動觀星')){playSound('guanxing');if(!window.PWSgs135?.compact()&&effectsEnabled){let layer=document.createElement('div');layer.className='star27';for(let i=0;i< (fxQuality===2?24:8);i++){let star=document.createElement('i');star.textContent='✦';star.style.left=(20+Math.random()*60)+'%';star.style.top=(20+Math.random()*60)+'%';layer.append(star)}document.body.append(layer);setTimeout(()=>layer.remove(),1450)}}else if(trick)trickEffect25(trick,notice.direction);else if(kind!=='victory'&&kind!=='attack'&&kind!=='dodge')playSound(kind);showResolution(line,notice.direction);if(effectsEnabled&&!window.PWSgs135?.compact()&&!trick){el.className='';el.textContent=line;el.hidden=false;void el.offsetWidth;el.className='battle-card '+kind}noticeTimer=setTimeout(()=>{el.hidden=true;noticePlaying=false;nextNotice()},window.PWSgs135?.compact()?600:(trick?Math.max(1400,sgs163aGallery[trick]?.[2]||sgs16TrickProfiles[trick]?.[2]||trickArt25[trick][1],notice.direction?(sgs161Profiles[trick]?.duration||sgs162Profiles[trick]?.duration||0):0):1400))}
 let resultKey=null;
 function syncResult(v){const f=$('resultFx');if(!v.started||!v.winner){resultKey=null;f.hidden=true;return}const outcome=v.result?.find(p=>p.id===v.me);if(!outcome||typeof outcome.won!=='boolean')return;$('resultReturn').disabled=false;$('resultReturn').textContent='立即返回房間（'+Math.max(0,Math.ceil((v.resultUntil-v.serverNow)/1000))+'秒）';const key=v.matchId+':'+v.winner;if(resultKey===key)return;resultKey=key;const win=outcome.won;f.className=(win?'win':'lose')+(effectsEnabled?'':' noFx');f.querySelector('.warSeal').textContent=win?'大獲全勝':'兵敗沙場';f.querySelector('h2').textContent=v.winner+' 獲勝';f.querySelector('p').textContent=(v.players.filter(p=>v.result.some(q=>q.id===p.id&&q.won)).map(p=>p.name).join('、'))+'｜'+(win?'你獲勝了':'你落敗了')+'｜你的身分：'+(v.players.find(p=>p.id===v.me)?.role||'未知');f.hidden=false;if(effectsEnabled&&fxQuality===2&&!matchMedia('(prefers-reduced-motion: reduce)').matches)fx32(win?'大獲全勝':'兵敗沙場');else if(soundEnabled)playSound(win?'victory':'defeat');}
 
@@ -1887,7 +1583,7 @@ function pw17Sync(v){
  pw17Init();document.body.classList.add('pw17');
  if(pw17Toolbar.parentNode!==pw17Bar){pw17Bar.append(pw17Toolbar);for(const [item] of pw17Prefs)$('pw17Controls').append(item)}
  const me=v.players.find(q=>q.id===v.me),acting=v.players.find(q=>q.id===(v.pending?.actor||v.turn));
- $('pw17Name').textContent='三國殺 V1.1 A1.6.3 · '+(v.name||v.code);
+ $('pw17Name').textContent='三國殺 V1.1 A1.6.3a · '+(v.name||v.code);
  $('pw17Meta').textContent='房號 '+v.code+' · '+(v.host===v.me?'房主':'玩家')+' · '+v.players.length+'/'+v.capacity+' 人 · '+(me?.role||'等待選將')+(acting?' · '+acting.name+' 操作中':'');
  $('pw17Name').title=$('pw17Name').textContent;$('pw17Meta').title=$('pw17Meta').textContent;
  const seconds=v.deadline?Math.max(0,Math.ceil((v.deadline-v.serverNow)/1000)):null;
@@ -1922,7 +1618,7 @@ PW112.watch(sgsChat112,()=>{if(pw17ChatMode&&pw17Tab==='chat')pw17Chat('chat_pol
 function pw112SgsPaint(){const el=$('pw17Conn');if(!el)return;const info=sgsNet112.info();el.dataset.failed=String(!['online','restored'].includes(info.kind));if(el.textContent!=='● '+info.label)el.textContent='● '+info.label;el.title=info.detail;el.dataset.kind=info.kind;el.setAttribute('aria-label',info.label+(info.detail?'：'+info.detail:''))}
 function pw17Failure(e){pw112SgsPaint()}
 setInterval(()=>{if(session)pw112SgsPaint()},500);
-</script><link rel="stylesheet" href="/sgs/mobile135.css?v=sgs-1.1-a163"><style>/* V1.1 Alpha 1 — readable presentation only. */
+</script><link rel="stylesheet" href="/sgs/mobile135.css?v=sgs-1.1-a163a"><style>/* V1.1 Alpha 1 — readable presentation only. */
 body.battle #status:has(.sgs11Track){display:flex;align-items:center;justify-content:center;gap:12px;padding:5px 9px;min-width:0}
 .sgs11Track{display:flex;align-items:center;gap:3px;flex:0 0 auto}
 .sgs11Step{background:#173348;color:#abc6d9;border:1px solid #3b596c;border-radius:5px;padding:4px 9px;font-size:13px;line-height:1.3;white-space:nowrap}
@@ -2010,7 +1706,7 @@ body.sgs135.pw17.battle #handPanel>small#sgs13HandLabel:not([hidden]){display:bl
 body.sgs135.pw17.battle #sgs13HandLabel .sgs13DesktopHelp{display:none}
 body.sgs135.pw17.battle #players.sgs1381Ring li[data-sgs13-reason] .sgs1381Dist{font-size:11px!important;color:#ffbaaa!important}
 body.battle #sgs13HandLabel[hidden]{display:none!important}
-</style><script src="/sgs/mobile135.js?v=sgs-1.1-a163"></script><style id="sgs11a14SkillStyle">
+</style><script src="/sgs/mobile135.js?v=sgs-1.1-a163a"></script><style id="sgs11a14SkillStyle">
 #actions .sgs14Skill{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;white-space:normal;text-align:center;padding:6px 10px;min-width:94px;max-width:240px;border-color:#c5aa68;background:#2b302b;color:#ffe6ab}
 #actions .sgs14Skill strong{font-size:14px;line-height:1.2;color:inherit}
 #actions .sgs14Skill small{font-size:11px;line-height:1.2;color:inherit;opacity:.95;white-space:normal}

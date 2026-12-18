@@ -280,7 +280,7 @@
    if(!canvas){finishMotion(entry,false);return false}
   }
   if(!canvas){
-   if(centered)center.classList.add('sgsRc12CenterPlaying');
+   if(centered&&!sgs16TrickProfiles[fxName])center.classList.add('sgsRc12CenterPlaying');
    canvas=centered&&sgs16TrickProfiles[fxName]
     ?sgs16PlayTrick(fxName,host,()=>positionMotion(entry),true)
     :cinema34(fxName,null,amount,{host,anchored:true,centered,label:e.label||fxName,valid:()=>positionMotion(entry)});
