@@ -610,6 +610,31 @@ const sgs164Profiles=Object.freeze({
  "閉月":["moon","lunar",2000,"貂蟬","self"]
 });
 
+// A1.7.0: original geometric skill signatures. Pure presentation: no new
+// hero/card artwork, game mechanics, client requests or hidden information.
+const sgs170Signatures=Object.freeze({
+ '奸雄':['scepter',3,'#e9b8ff'],'護駕':['bastion',3,'#b0e6ff'],
+ '仁德':['lotus',5,'#fff0b1'],'激將':['standard',3,'#ffd698'],
+ '制衡':['balance',2,'#fff2b6'],'武聖':['blade',1,'#ceffe3'],
+ '咆哮':['roar',4,'#ffb391'],'龍膽':['spear',1,'#d8faff'],
+ '觀星':['constellation',7,'#dbeaff'],'空城':['bastion',6,'#e0faff'],
+ '反饋':['spiral',2,'#d6bbff'],'鬼才':['oracle',4,'#f1ceff'],
+ '裸衣':['flamecrest',4,'#ffdc94'],'英姿':['fan',3,'#fff0b1'],
+ '反間':['oracle',2,'#ffc6df'],'集智':['constellation',5,'#fff3b5'],
+ '奇才':['oracle',8,'#9bfdf4'],'克己':['bastion',4,'#b1ffca'],
+ '剛烈':['blade',2,'#ffe0b7'],'突襲':['spear',3,'#a8e3ff'],
+ '天妒':['thundercrest',3,'#ebebff'],'遺計':['fan',4,'#c0eaff'],
+ '傾國':['ribboncrest',2,'#ffd1eb'],'洛神':['lotus',7,'#eee3ff'],
+ '馬術':['standard',2,'#ffe3a1'],'鐵騎':['spear',2,'#fff1c3'],
+ '奇襲':['blade',3,'#a3fff1'],'苦肉':['flamecrest',2,'#ffba93'],
+ '國色':['ribboncrest',3,'#ffd1e3'],'流離':['spiral',3,'#b5fff5'],
+ '謙遜':['lotus',4,'#c9ffe0'],'連營':['fan',5,'#baffde'],
+ '結姻':['lotus',6,'#ffd2de'],'梟姬':['standard',4,'#ffe0a1'],
+ '急救':['pulse',2,'#ccffdf'],'青囊':['pulse',3,'#bcfff3'],
+ '無雙':['blade',4,'#ffc3a0'],'離間':['balance',3,'#f9cbff'],
+ '閉月':['mooncrest',1,'#e2e5ff']
+});
+
 // Public server events are authoritative; legacy public logs only supply a
 // uniquely identified sender and (for 流離) explicitly named destination.
 function sgs164Seq(v){return v.skillFx164?.at(-1)?.seq||0}
@@ -657,6 +682,7 @@ function sgs163aPlay(name,event,valid,compact=false){
  const c=document.createElement('canvas');
  c.className='sgs163aGalleryCanvas '+(event?.heroSkill?'sgs164HeroCanvas ':'')+(event?'sgs161DirectionCanvas'+(event.group?' sgs162GroupCanvas':''):'sgs16TrickCanvas');
  Object.assign(c.dataset,{effect:name,motif:profile[0],palette:profile[1],layout:compact?'mobile':'desktop',style:'original-gallery'});
+ if(event?.heroSkill&&sgs170Signatures[name]){const [family,variant]=sgs170Signatures[name];c.dataset.signature=family+'-'+variant;c.dataset.style='signature-170'}
  if(event){c.dataset.sourceId=event.source;if(event.group){c.dataset.targetIds=event.targets.join(',');c.dataset.castSeq=String(event.seq)}else c.dataset.targetId=event.target}
  c.setAttribute('aria-hidden','true');Object.assign(c.style,{position:'fixed',display:'block',pointerEvents:'none',zIndex:'24',margin:'0',padding:'0',border:'0',background:'transparent'});document.body.append(c);
  const ctx=c.getContext('2d');if(!ctx){c.remove();return null}
@@ -916,6 +942,98 @@ function moon(x,y,s,p){let c=mainCol(),a=envelope(p,0,.22,.79,1);halo(x,y,s*1.2,
   star(x,y,s*.18,pale(),a*.8);
  }
 
+ // All shapes are procedural, distinct from the previous spell/card motifs.
+ // Signature announces activation, not a confirmed damage/heal result.
+ function drawSignature(q,s,t,signature,geometryBox){
+  const [family,n,accent]=signature,fade=envelope(t,0,.15,.38,.65);
+  if(fade<=.005)return;
+  const ink=accent.slice(1).match(/../g).map(v=>parseInt(v,16)),base=mainCol();
+  const build=smooth(t/.24),r=s*(.64+.31*build),x=q.x,y=q.y;
+  halo(x,y,r*1.45,base,fade*.66);
+  ring(x,y,r*1.04,ink,fade*.88,compact?1.7:2.6,t*1.7,1,Math.max(3,n+2));
+  ring(x,y,r*.89,base,fade*.65,1.4,-t,1,1);
+  ctx.save();ctx.translate(x,y);ctx.scale(r,r);
+  const lw=compact?.037:.026;
+  function stroke(pts,m=1,alpha=1,fill=false){
+   ctx.save();ctx.beginPath();ctx.moveTo(...pts[0]);pts.slice(1).forEach(p=>ctx.lineTo(...p));
+   if(fill){ctx.closePath();ctx.fillStyle=rgba(base,fade*.28*alpha);ctx.fill()}
+   ctx.strokeStyle=rgba(base,fade*alpha*.83);ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=lw*m*2.8;ctx.stroke();
+   ctx.strokeStyle=rgba(ink,fade*alpha);ctx.lineWidth=lw*m;ctx.stroke();ctx.restore();
+  }
+  function curve(pts,m=1,alpha=1,close=false){
+   ctx.save();ctx.beginPath();ctx.moveTo(...pts[0]);for(let i=1;i<pts.length;i++)ctx.quadraticCurveTo(...pts[i]);
+   if(close){ctx.closePath();ctx.fillStyle=rgba(base,.23*fade*alpha);ctx.fill()}
+   ctx.lineWidth=lw*m*2.9;ctx.strokeStyle=rgba(base,.8*fade*alpha);ctx.lineJoin='round';ctx.lineCap='round';ctx.stroke();
+   ctx.lineWidth=lw*m;ctx.strokeStyle=rgba(ink,fade*alpha);ctx.stroke();ctx.restore();
+  }
+  function rotate(a,fn){ctx.save();ctx.rotate(a);fn();ctx.restore()}
+  function dots(count,radius,phase=0){
+   ctx.fillStyle=rgba(ink,fade);for(let i=0;i<count;i++){const a=i*TAU/count+phase;ctx.beginPath();ctx.arc(Math.cos(a)*radius,Math.sin(a)*radius,.032,0,TAU);ctx.fill()}
+  }
+  switch(family){
+   case 'scepter':
+    stroke([[-.57,-.11],[-.67,-.58],[-.23,-.32],[0,-.78],[.23,-.32],[.67,-.58],[.57,-.11],[.37,.15],[-.37,.15],[-.57,-.11]],1.25,1,true);
+    stroke([[-.22,.28],[0,.72],[.22,.28],[0,.12],[-.22,.28]],1.1,1,true);dots(n,.84);break;
+   case 'bastion':{
+    const pts=[];for(let i=0;i<=n+2;i++){let a=-Math.PI/2+i*TAU/(n+2);pts.push([Math.cos(a)*.68,Math.sin(a)*.72])}
+    stroke(pts,1.6,1,true);stroke([[-.32,-.28],[0,-.45],[.32,-.28],[.29,.19],[0,.49],[-.29,.19],[-.32,-.28]],1,1,true);
+    for(let i=0;i<n;i++)rotate(i*TAU/n,()=>stroke([[-.16,-.75],[0,-.54],[.16,-.75]],.85,.9));break;}
+   case 'lotus':
+    for(let i=0;i<n;i++)rotate(i*TAU/n+t*.28,()=>curve([[0,.08],[-.51,-.23,0,-.76],[.51,-.23,0,.08]],1.25,1,true));
+    stroke([[0,-.15],[.15,0],[0,.15],[-.15,0],[0,-.15]],1.4,1,true);break;
+   case 'standard':
+    for(let i=0;i<n;i++){
+     const off=(i-(n-1)/2)*.28;stroke([[off,.62],[off,-.69],[off+.30,-.51],[off+.04,-.32]],1.15,1,true);
+    }stroke([[-.65,.53],[.65,.53]],1.45);break;
+   case 'balance':
+    stroke([[-.66,-.38],[.66,-.38]],1.7);stroke([[0,-.67],[0,.62],[-.35,.62],[.35,.62]],1.4);
+    for(let i=0;i<n;i++){const xx=(i-(n-1)/2)*.56;stroke([[xx,-.38],[xx-.2,.19],[xx+.2,.19],[xx,-.38]],.96,1,true);curve([[xx-.23,.19],[xx,.48,xx+.23,.19]],1.2)}break;
+   case 'blade':
+    for(let i=0;i<n;i++)rotate(-.58+(i-(n-1)/2)*.63+t*.32,()=>curve([[-.65,.65],[-.48,-.20,.68,-.78],[.32,.13,-.65,.65]],1.65,1,true));
+    dots(n+2,.85,.32);break;
+   case 'roar':
+    for(let i=0;i<n;i++){let k=.23+i*.155;stroke([[-k,-k*.5],[-k*.58,0],[-k,k*.5]],1.4);stroke([[k,-k*.5],[k*.58,0],[k,k*.5]],1.4)}
+    stroke([[0,-.18],[.18,0],[0,.18],[-.18,0],[0,-.18]],1.6,1,true);break;
+   case 'spear':
+    for(let i=0;i<n;i++){const off=(i-(n-1)/2)*.28;rotate(-.42,()=>{stroke([[off,.70],[off,-.37]],1.55);stroke([[off-.16,-.33],[off,-.78],[off+.16,-.33],[off,-.43],[off-.16,-.33]],1.4,1,true)})}break;
+   case 'constellation':{
+    const nodes=Array.from({length:n},(_,i)=>{const a=i*TAU/n-.8+t*.5;return [Math.cos(a)*.67,Math.sin(a)*.67]});
+    const step=n===7?3:2;stroke(Array.from({length:n+1},(_,i)=>nodes[i*step%n]),1.1);
+    for(const [xx,yy] of nodes){stroke([[xx-.09,yy],[xx+.09,yy]],1.25);stroke([[xx,yy-.09],[xx,yy+.09]],1.25)}dots(n,.81,-.45);break;}
+   case 'spiral':
+    for(let k=0;k<n;k++)rotate(k*TAU/n+t*1.4,()=>{const ps=[];for(let j=0;j<=26;j++){let a=j/26*TAU*.68,d=.12+j/26*.63;ps.push([Math.cos(a)*d,Math.sin(a)*d])}stroke(ps,1.22,1);const [xx,yy]=ps.at(-1);stroke([[xx-.12,yy-.07],[xx,yy],[xx-.025,yy+.14]],1.15)});break;
+   case 'oracle':
+    for(let i=0;i<n;i++)rotate(i*TAU/n+t*.4,()=>stroke([[0,-.76],[.16,-.55],[0,-.34],[-.16,-.55],[0,-.76]],1.12,1,true));
+    stroke([[-.44,0],[0,-.24],[.44,0],[0,.24],[-.44,0]],1.35,1,true);dots(1,.0);break;
+   case 'flamecrest':
+    for(let i=0;i<n;i++)rotate((i-(n-1)/2)*.32,()=>curve([[-.28,.50],[-.6,.06,-.12,-.24],[-.25,-.45,.14,-.78],[.10,-.29,.47,-.04],[.52,.40,-.28,.50]],1.22,1,true));break;
+   case 'fan':
+    for(let i=0;i<n;i++)rotate((i-(n-1)/2)*.33,()=>stroke([[-.22,.48],[-.22,-.59],[.22,-.59],[.22,.48],[-.22,.48]],1,1,true));
+    stroke([[-.31,.66],[0,.53],[.31,.66]],1.3);break;
+   case 'thundercrest':
+    for(let i=0;i<n;i++)rotate(i*TAU/n+t*.42,()=>stroke([[0,-.77],[-.24,-.18],[.04,-.23],[-.13,.42],[.28,-.30],[.03,-.26],[0,-.77]],1.4,1,true));break;
+   case 'ribboncrest':
+    for(let i=0;i<n;i++)rotate(i*TAU/n+t*.7,()=>curve([[-.64,.32],[-.78,-.76,.02,-.5],[.67,-.37,.49,.19],[.33,.54,-.35,.13]],1.5));dots(n+1,.75,t);break;
+   case 'pulse':
+    for(let i=0;i<n;i++)rotate(i*TAU/n,()=>stroke([[-.55,.10],[-.20,.10],[-.04,-.38],[.16,.33],[.27,.10],[.55,.10]],1.5));
+    dots(n*2,.73,t);break;
+   case 'mooncrest':
+    curve([[.36,-.72],[-.70,-.74,-.74,.05],[-.62,.82,.36,.72],[-.24,.42,-.24,0],[-.24,-.39,.36,-.72]],1.4,1,true);
+    stroke([[.46,-.35],[.55,-.13],[.77,-.04],[.55,.05],[.46,.27],[.37,.05],[.15,-.04],[.37,-.13],[.46,-.35]],1.1,1,true);break;
+  }
+  ctx.restore();
+  // A brief bright edge accent stays on the activating player's own panel,
+  // even where a compact layout has no portrait image.
+  const rct=q.r,left=rct.left-geometryBox.left+2,top=rct.top-geometryBox.top+2,width=rct.width-4,height=rct.height-4;
+  if(width>16&&height>16){
+   const leg=Math.min(width*.22,height*.29,compact?16:26),a=fade*.93;
+   for(const [xx,yy,dx,dy] of [[left,top,1,1],[left+width,top,-1,1],[left,top+height,1,-1],[left+width,top+height,-1,-1]]){
+    const pts=[[xx+dx*leg,yy],[xx,yy],[xx,yy+dy*leg]];
+    line(pts,base,compact?4:6,a*.55,compact?3:8);line(pts,ink,compact?1.8:2.7,a,0);
+   }
+  }
+ }
+
  // Keep the approved original motifs on their real actors/targets.
  // The animation indicates activation, never an unconfirmed hit or heal.
  function drawHero(a,paths,t,at){
@@ -977,7 +1095,19 @@ function moon(x,y,s,p){let c=mainCol(),a=envelope(p,0,.22,.79,1);halo(x,y,s*1.2,
    const b=paths[0]?.g.target,at=q=>sgs168LocalSize(q,box,Math.max(compact?25:38,Math.min(s*.98,q.size*1.28)));
    // The exact gallery silhouettes, colors and temporal envelopes are retained.
    // Log-only casts with ambiguous names safely stay central; never guess targets.
-   if(event?.heroSkill){if(a)drawHero(a,paths,t,q=>sgs168LocalSize(q,box,Math.max(compact?29:42,Math.min(s*1.15,q.size*1.42))))}
+   if(event?.heroSkill){if(a){
+    const heroSize=q=>sgs168LocalSize(q,box,Math.max(compact?29:42,Math.min(s*1.15,q.size*1.42)));
+    const signature=sgs170Signatures[name];
+    if(signature){
+      // Source build-up, then the existing real-ID motif. Keep the original
+      // duration and adapt the whole animation with A1.6.9's clock.
+      const q=clamp((t-.16)/.84);
+      drawHero(a,paths,q,heroSize);
+      drawSignature(a,heroSize(a),t,signature,box);
+      c.dataset.skillPhase=t<.16?'invoke':t<.66?'release':'fade';
+      c.dataset.signaturePoint=[a.x.toFixed(1),a.y.toFixed(1)].join(',');
+    }else drawHero(a,paths,t,heroSize);
+   }}
    else if(item.type==='shatter'){if(b){trace(a,b,t,s);const u=clamp((t-.20)/.80);shatter(b.x,b.y,at(b),u)}else shatter(x,y,s,t)}
    else if(item.type==='transfer'){if(b){trace(a,b,t,s,0,0);returnCards(b,a,Math.min(s,Math.hypot(b.x-a.x,b.y-a.y)*.38),t)}else transfer(w*.77,y,w*.23,y,s,t)}
    else if(item.type==='duel'){if(b)trace(a,b,t,s);duel(x,y,s,t)}
@@ -1349,6 +1479,59 @@ function sgs167StateEvents(old,v,newCombat,lines){
  return result;
 }
 
+/* A1.7.0a — restore a cosmetic melee portrait lunge in the existing canvas.
+   Use the live source image (already loaded), never move DOM seats/cards.
+   The attack result/audio still comes only from the public combat event. */
+function sgs170aMelee(e){
+ return !!e&&e.source!==e.target&&['hit','dodge','block'].includes(e.result)&&!['麒麟弓','諸葛連弩'].includes(e.weapon);
+}
+function sgs170aTravel(t,reach){
+ const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+ if(t<.12)return {u:0,alpha:smooth((t-.045)/.075),phase:'windup'};
+ if(t<.47)return {u:reach*smooth((t-.12)/.35),alpha:1,phase:'lunge'};
+ if(t<.59)return {u:reach,alpha:1,phase:'strike'};
+ if(t<.94){const q=smooth((t-.59)/.35);return {u:reach*(1-q),alpha:1-q*.38,phase:'return'}}
+ return {u:0,alpha:.62*(1-smooth((t-.94)/.06)),phase:'settle'};
+}
+function sgs170aDrawLunge(ctx,g,e,route,t,r,compact,c,p){
+ if(!sgs170aMelee(e))return;
+ const {box,source:a,target:b}=g,len=Math.hypot(b.x-a.x,b.y-a.y);
+ if(len<14)return; // same/overlapping seat: existing slash and impact suffice
+ // Only a visual echo of the source portrait moves. A hidden/missing image
+ // on a compact layout is replaced with a glowing abstract blade silhouette.
+ const im=portrait29(a.seat),hasImage=!!(a.portrait&&im?.complete&&im.naturalWidth&&im.naturalHeight);
+ const scale=hasImage?Math.min((compact?48:102)/a.portrait.width,(compact?70:138)/a.portrait.height,compact?.90:1.04):1;
+ const iw=hasImage?a.portrait.width*scale:Math.min(compact?26:44,r),ih=hasImage?a.portrait.height*scale:iw*1.20;
+ const gap=Math.min(len*.24,Math.max(9,Math.min(iw*.53+Math.min(r*.22,13),len*.23)));
+ const travel=sgs170aTravel(t,1-gap/len),pt=route(travel.u);
+ c.dataset.meleePhase=travel.phase;c.dataset.lungePoint=[pt.x.toFixed(1),pt.y.toFixed(1)].join(',');c.dataset.lungeProgress=travel.u.toFixed(3);
+ c.dataset.lungeKind=hasImage?'portrait':'blade';
+ if(travel.alpha<=.01)return;
+ // Keep the entire projection inside the live board. The center still
+ // follows the exact actual source-to-target route through any reflow.
+ const sx=Math.max(iw/2,Math.min(box.width-iw/2,pt.x)),sy=Math.max(ih/2,Math.min(box.height-ih/2,pt.y));
+ ctx.save();ctx.globalCompositeOperation='source-over';
+ const a0=travel.alpha;
+ // A short colored edge and wake make the portrait legible in motion.
+ const gr=ctx.createRadialGradient(sx,sy,0,sx,sy,Math.max(iw,ih)*.86);
+ gr.addColorStop(0,p.accent+'9a');gr.addColorStop(.45,p.color+'66');gr.addColorStop(1,'transparent');
+ ctx.globalAlpha=a0*.66;ctx.fillStyle=gr;ctx.fillRect(sx-Math.max(iw,ih),sy-Math.max(iw,ih),Math.max(iw,ih)*2,Math.max(iw,ih)*2);
+ if(hasImage){
+  // On desktop, use one soft afterimage during travel; mobile draws one.
+  if(!compact&&(travel.phase==='lunge'||travel.phase==='return')){
+   const prev=route(Math.max(0,Math.min(1,travel.u+(travel.phase==='return'?.095:-.095))));
+   ctx.globalAlpha=a0*.23;ctx.drawImage(im,prev.x-iw*.45,prev.y-ih*.45,iw*.90,ih*.90);
+  }
+  ctx.globalAlpha=a0*.93;ctx.drawImage(im,sx-iw/2,sy-ih/2,iw,ih);
+  ctx.globalAlpha=a0*.95;ctx.strokeStyle=p.accent;ctx.lineWidth=compact?1.6:2.8;ctx.lineJoin='round';
+  ctx.strokeRect(sx-iw/2,sy-ih/2,iw,ih);
+ }else{
+  ctx.globalAlpha=a0;ctx.translate(sx,sy);ctx.rotate(Math.atan2(b.y-a.y,b.x-a.x));ctx.strokeStyle=p.accent;ctx.fillStyle=p.color;
+  ctx.lineWidth=compact?2:3;ctx.beginPath();ctx.moveTo(-iw*.69,-iw*.30);ctx.lineTo(iw*.72,0);ctx.lineTo(-iw*.69,iw*.30);ctx.lineTo(-iw*.37,0);ctx.closePath();ctx.fill();ctx.stroke();
+ }
+ ctx.restore();
+}
+
 function sgs163WeaponProfile(name){return Object.hasOwn(sgs163Weapons,name)?sgs163Weapons[name]:sgs163Weapons['殺']}
 function sgs163PlayWeapon(e,valid,compact=false,withSound=false){
  if(!e||!e.source||!e.target||!['hit','dodge','block','shieldBreak'].includes(e.result)||!sgs16Allowed()||!valid())return null;
@@ -1359,7 +1542,7 @@ function sgs163PlayWeapon(e,valid,compact=false,withSound=false){
  c.className='sgs163WeaponCanvas';Object.assign(c.dataset,{effect:p.name,motif:p.motif,result:e.result,sourceId:e.source,targetId:e.target,combatSeq:String(e.seq??''),damage:hit?String(amount):'',layout:compact?'mobile':'desktop'});
  c.setAttribute('aria-hidden','true');Object.assign(c.style,{position:'fixed',pointerEvents:'none',zIndex:'26',display:'block',margin:'0',padding:'0',border:'0',background:'transparent'});document.body.append(c);
  const ctx=c.getContext('2d');if(!ctx){c.remove();return null}
- const clamp=x=>Math.max(0,Math.min(1,x)),start=performance.now(),dur=sgs169Duration(hit?Math.max(p.duration,amount>=2?1840:1500):p.duration,880,c),clock=sgs169Clock(dur);
+ const clamp=x=>Math.max(0,Math.min(1,x)),start=performance.now(),dur=sgs169Duration(hit?Math.max(p.duration,amount>=2?1840:1500):sgs170aMelee(e)?Math.max(p.duration,1330):p.duration,sgs170aMelee(e)?1100:880,c),clock=sgs169Clock(dur);
  let raf=0,stopped=false,key='',pathKey='',bend=0,done,completed=false;const playback=withSound?sgs166Playback(e):null;
  c.finishedWeapon=new Promise(r=>done=r);c.cancelCinema35=()=>{if(stopped)return;stopped=true;cancelAnimationFrame(raf);if(!completed)playback?.cancel();c.remove();done()};
  const rnd=n=>{let x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
@@ -1393,9 +1576,10 @@ function sgs163PlayWeapon(e,valid,compact=false,withSound=false){
     }
    }
    const route=(u,offset=0)=>{const z=4*u*(1-u)*bend+offset;return {x:a.x+dx*u+nx*z,y:a.y+dy*u+ny*z}};
-   playback?.tick(t);const charge=clamp(t/.10)*clamp((.35-t)/.19),flight=clamp((t-.12)/.10)*clamp((.72-t)/.21),u=clamp((t-.12)/.43),impact=clamp((t-.49)/.09)*clamp((1-t)/.37);
+   playback?.tick(t);const charge=clamp(t/.10)*clamp((.35-t)/.19),flight=clamp((t-.12)/.10)*clamp((.72-t)/.21),u=clamp((t-.12)/(sgs170aMelee(e)?.37:.43)),impact=clamp((t-.49)/.09)*clamp((1-t)/.37);
    const head=route(u,dodge?Math.pow(u,5)*r*.95:0);
    if(charge>0){halo(a.x,a.y,r*1.35,charge*.75);arc(a.x,a.y,r*(.6+t*.3),t*5,Math.PI*1.65,charge,.65)}
+   sgs170aDrawLunge(ctx,g,e,route,t,r,compact,c,p);
    if(flight>0){
     const tail=Math.max(0,u-(p.motif==='crossbow-bolt'?.42:.52));
     const trail=(offset=0,wave=0)=>Array.from({length:19},(_,i)=>{let z=tail+(u-tail)*i/18;return route(z,offset*Math.sin(Math.PI*i/18)+Math.sin(i*.55+z*5)*wave*Math.sin(Math.PI*i/18)+(dodge?Math.pow(z,5)*r*.95:0))});
@@ -2102,7 +2286,7 @@ function pw17Sync(v){
  pw17Init();document.body.classList.add('pw17');
  if(pw17Toolbar.parentNode!==pw17Bar){pw17Bar.append(pw17Toolbar);for(const [item] of pw17Prefs)$('pw17Controls').append(item)}
  const me=v.players.find(q=>q.id===v.me),acting=v.players.find(q=>q.id===(v.pending?.actor||v.turn));
- $('pw17Name').textContent='三國殺 V1.1 A1.6.9 · '+(v.name||v.code);
+ $('pw17Name').textContent='三國殺 V1.1 A1.7.0a · '+(v.name||v.code);
  $('pw17Meta').textContent='房號 '+v.code+' · '+(v.host===v.me?'房主':'玩家')+' · '+v.players.length+'/'+v.capacity+' 人 · '+(me?.role||'等待選將')+(acting?' · '+acting.name+' 操作中':'');
  $('pw17Name').title=$('pw17Name').textContent;$('pw17Meta').title=$('pw17Meta').textContent;
  const seconds=v.deadline?Math.max(0,Math.ceil((v.deadline-v.serverNow)/1000)):null;
@@ -2137,7 +2321,7 @@ PW112.watch(sgsChat112,()=>{if(pw17ChatMode&&pw17Tab==='chat')pw17Chat('chat_pol
 function pw112SgsPaint(){const el=$('pw17Conn');if(!el)return;const info=sgsNet112.info();el.dataset.failed=String(!['online','restored'].includes(info.kind));if(el.textContent!=='● '+info.label)el.textContent='● '+info.label;el.title=info.detail;el.dataset.kind=info.kind;el.setAttribute('aria-label',info.label+(info.detail?'：'+info.detail:''))}
 function pw17Failure(e){pw112SgsPaint()}
 setInterval(()=>{if(session)pw112SgsPaint()},500);
-</script><link rel="stylesheet" href="/sgs/mobile135.css?v=sgs-1.1-a169"><style>/* V1.1 Alpha 1 — readable presentation only. */
+</script><link rel="stylesheet" href="/sgs/mobile135.css?v=sgs-1.1-a170a"><style>/* V1.1 Alpha 1 — readable presentation only. */
 body.battle #status:has(.sgs11Track){display:flex;align-items:center;justify-content:center;gap:12px;padding:5px 9px;min-width:0}
 .sgs11Track{display:flex;align-items:center;gap:3px;flex:0 0 auto}
 .sgs11Step{background:#173348;color:#abc6d9;border:1px solid #3b596c;border-radius:5px;padding:4px 9px;font-size:13px;line-height:1.3;white-space:nowrap}
@@ -2225,7 +2409,7 @@ body.sgs135.pw17.battle #handPanel>small#sgs13HandLabel:not([hidden]){display:bl
 body.sgs135.pw17.battle #sgs13HandLabel .sgs13DesktopHelp{display:none}
 body.sgs135.pw17.battle #players.sgs1381Ring li[data-sgs13-reason] .sgs1381Dist{font-size:11px!important;color:#ffbaaa!important}
 body.battle #sgs13HandLabel[hidden]{display:none!important}
-</style><script src="/sgs/mobile135.js?v=sgs-1.1-a169"></script><style id="sgs11a14SkillStyle">
+</style><script src="/sgs/mobile135.js?v=sgs-1.1-a170a"></script><style id="sgs11a14SkillStyle">
 #actions .sgs14Skill{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;white-space:normal;text-align:center;padding:6px 10px;min-width:94px;max-width:240px;border-color:#c5aa68;background:#2b302b;color:#ffe6ab}
 #actions .sgs14Skill strong{font-size:14px;line-height:1.2;color:inherit}
 #actions .sgs14Skill small{font-size:11px;line-height:1.2;color:inherit;opacity:.95;white-space:normal}
