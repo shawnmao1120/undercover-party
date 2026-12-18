@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>三國殺 V1.1 Alpha 1.6.1b</title><style>html[data-sgs-loading],html[data-sgs-loading] body{background:#032742!important;overflow:hidden!important}
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>三國殺 V1.1 Alpha 1.6.2</title><style>html[data-sgs-loading],html[data-sgs-loading] body{background:#032742!important;overflow:hidden!important}
 html[data-sgs-loading] body>:not(#sgsBoot){opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 #sgsBoot{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;overflow:auto;background:radial-gradient(ellipse at 50% -15%,#118eae 0%,#054b71 42%,#021932 95%);color:white;text-align:center;font:16px system-ui,sans-serif;transition:opacity .22s .11s}
 #sgsBoot.fade>div{opacity:0;transition:opacity .11s}#sgsBoot.fade{opacity:0;pointer-events:none}
@@ -146,7 +146,7 @@ body.battle #players li .portraitHit31{position:absolute;pointer-events:none;z-i
 @media(max-height:650px){body.battle #players .seatInfo{font-size:9px}body.battle #players li{padding:2px;gap:1px}}
 
 .battle-hit,.battle-death{animation:none!important;translate:none!important}.battle-hit .heroPortrait,.battle-death .heroPortrait{translate:none!important}.deathOverlay,.deathOverlay.death29{animation:none!important}.battle-heal{animation:none!important}
-</style><main><div id="battleNotice" role="status" hidden></div><button id="homeButton" onclick="returnHome()">⌂ 返回大廳</button><h1>三國殺 · 多人房間</h1><small>V1.1 Alpha 1.6.1b｜多人戰場介面測試</small><div id="toolbar"><button id="autoPlay21" hidden>電腦代打</button><button id="effects" aria-pressed="true">特效：電影</button><button id="sound" aria-pressed="true">音效：開</button><label>音效音量 <input id="volume" aria-label="音效音量" type="range" min="0" max="100" value="80"><output id="volumeText">80%</output></label><button id="bgmToggle" aria-pressed="true">音樂：開</button><label>音樂音量 <input id="bgmVolume" aria-label="背景音樂音量" type="range" min="0" max="100" value="20"><output id="bgmText">20%</output></label><button id="fullscreen">全螢幕</button><button id="battleLeave" hidden>離開房間</button></div><section id="entry"><p><input id="name" placeholder="暱稱" maxlength="24"><select id="capacity" aria-label="遊玩人數"><option value="4">4 人</option><option value="5">5 人</option><option value="6">6 人</option><option value="7">7 人</option><option value="8">8 人</option></select><button id="create">建立房間</button></p><input id="code" placeholder="房間代碼" maxlength="6"><button id="join">加入房間</button></section><section id="lobby" hidden><h2 id="heading"></h2><div id="roomTools"><button id="copyCode">複製房號</button><button id="leave">離開房間</button></div><p id="readyCount"></p><ul id="players"></ul><div id="roomControls"><button id="ready">立即準備</button><span id="sizes"></span><button id="start">等待玩家加入</button></div></section><section id="game" hidden><p id="timer" aria-live="off"></p><div id="clockTrack" role="progressbar" aria-label="剩餘操作時間" aria-valuemin="0" aria-valuemax="100"><div id="clockFill"></div></div><h2 id="identity"></h2><h3>我的手牌</h3><div id="resolution" aria-live="polite">等待卡牌結算</div><div id="handPanel"><div id="offers"></div><small id="sgs13HandLabel"><span class="sgs13DesktopHelp">你的手牌 · 右鍵放大查看　</span><span id="sgs13HandHint" role="status" aria-live="polite"></span></small><div id="target33" hidden></div><div id="discard33" hidden role="status"></div><div id="hand"></div><div id="actions"></div></div><pre id="logs" style="white-space:pre-wrap"></pre></section><p id="status" role="status"></p><a href="practice.html">單機練習</a></main><dialog id="choiceDialog" class="artPreview" oncancel="event.preventDefault()"><h2>選擇卡牌</h2></dialog><div id="resultFx" hidden role="dialog" aria-label="對局結算"><div><div class="warSparks" aria-hidden="true"><i style="--x:0%;--t:3s;--d:-0s"></i><i style="--x:37%;--t:4s;--d:-1s"></i><i style="--x:74%;--t:5s;--d:-2s"></i><i style="--x:11%;--t:6s;--d:-3s"></i><i style="--x:48%;--t:7s;--d:-4s"></i><i style="--x:85%;--t:3s;--d:-5s"></i><i style="--x:22%;--t:4s;--d:-6s"></i><i style="--x:59%;--t:5s;--d:-0s"></i><i style="--x:96%;--t:6s;--d:-1s"></i><i style="--x:33%;--t:7s;--d:-2s"></i><i style="--x:70%;--t:3s;--d:-3s"></i><i style="--x:7%;--t:4s;--d:-4s"></i><i style="--x:44%;--t:5s;--d:-5s"></i><i style="--x:81%;--t:6s;--d:-6s"></i><i style="--x:18%;--t:7s;--d:-0s"></i><i style="--x:55%;--t:3s;--d:-1s"></i><i style="--x:92%;--t:4s;--d:-2s"></i><i style="--x:29%;--t:5s;--d:-3s"></i><i style="--x:66%;--t:6s;--d:-4s"></i><i style="--x:3%;--t:7s;--d:-5s"></i><i style="--x:40%;--t:3s;--d:-6s"></i><i style="--x:77%;--t:4s;--d:-0s"></i><i style="--x:14%;--t:5s;--d:-1s"></i><i style="--x:51%;--t:6s;--d:-2s"></i><i style="--x:88%;--t:7s;--d:-3s"></i><i style="--x:25%;--t:3s;--d:-4s"></i><i style="--x:62%;--t:4s;--d:-5s"></i><i style="--x:99%;--t:5s;--d:-6s"></i></div><div class="warBanner" aria-hidden="true"><span>漢</span><span>三國・戰報</span><span>戰</span></div><div class="warSeal" aria-hidden="true"></div><h2></h2><p></p><div class="warActions"><button id="resultReturn" type="button">返回房間並重新準備</button><button type="button" onclick="this.closest('#resultFx').hidden=true">查看對局／聊天</button><button id="resultLeave" type="button">返回大廳</button></div></div></div><style id="rc13cStyle">
+</style><main><div id="battleNotice" role="status" hidden></div><button id="homeButton" onclick="returnHome()">⌂ 返回大廳</button><h1>三國殺 · 多人房間</h1><small>V1.1 Alpha 1.6.2｜多人戰場介面測試</small><div id="toolbar"><button id="autoPlay21" hidden>電腦代打</button><button id="effects" aria-pressed="true">特效：電影</button><button id="sound" aria-pressed="true">音效：開</button><label>音效音量 <input id="volume" aria-label="音效音量" type="range" min="0" max="100" value="80"><output id="volumeText">80%</output></label><button id="bgmToggle" aria-pressed="true">音樂：開</button><label>音樂音量 <input id="bgmVolume" aria-label="背景音樂音量" type="range" min="0" max="100" value="20"><output id="bgmText">20%</output></label><button id="fullscreen">全螢幕</button><button id="battleLeave" hidden>離開房間</button></div><section id="entry"><p><input id="name" placeholder="暱稱" maxlength="24"><select id="capacity" aria-label="遊玩人數"><option value="4">4 人</option><option value="5">5 人</option><option value="6">6 人</option><option value="7">7 人</option><option value="8">8 人</option></select><button id="create">建立房間</button></p><input id="code" placeholder="房間代碼" maxlength="6"><button id="join">加入房間</button></section><section id="lobby" hidden><h2 id="heading"></h2><div id="roomTools"><button id="copyCode">複製房號</button><button id="leave">離開房間</button></div><p id="readyCount"></p><ul id="players"></ul><div id="roomControls"><button id="ready">立即準備</button><span id="sizes"></span><button id="start">等待玩家加入</button></div></section><section id="game" hidden><p id="timer" aria-live="off"></p><div id="clockTrack" role="progressbar" aria-label="剩餘操作時間" aria-valuemin="0" aria-valuemax="100"><div id="clockFill"></div></div><h2 id="identity"></h2><h3>我的手牌</h3><div id="resolution" aria-live="polite">等待卡牌結算</div><div id="handPanel"><div id="offers"></div><small id="sgs13HandLabel"><span class="sgs13DesktopHelp">你的手牌 · 右鍵放大查看　</span><span id="sgs13HandHint" role="status" aria-live="polite"></span></small><div id="target33" hidden></div><div id="discard33" hidden role="status"></div><div id="hand"></div><div id="actions"></div></div><pre id="logs" style="white-space:pre-wrap"></pre></section><p id="status" role="status"></p><a href="practice.html">單機練習</a></main><dialog id="choiceDialog" class="artPreview" oncancel="event.preventDefault()"><h2>選擇卡牌</h2></dialog><div id="resultFx" hidden role="dialog" aria-label="對局結算"><div><div class="warSparks" aria-hidden="true"><i style="--x:0%;--t:3s;--d:-0s"></i><i style="--x:37%;--t:4s;--d:-1s"></i><i style="--x:74%;--t:5s;--d:-2s"></i><i style="--x:11%;--t:6s;--d:-3s"></i><i style="--x:48%;--t:7s;--d:-4s"></i><i style="--x:85%;--t:3s;--d:-5s"></i><i style="--x:22%;--t:4s;--d:-6s"></i><i style="--x:59%;--t:5s;--d:-0s"></i><i style="--x:96%;--t:6s;--d:-1s"></i><i style="--x:33%;--t:7s;--d:-2s"></i><i style="--x:70%;--t:3s;--d:-3s"></i><i style="--x:7%;--t:4s;--d:-4s"></i><i style="--x:44%;--t:5s;--d:-5s"></i><i style="--x:81%;--t:6s;--d:-6s"></i><i style="--x:18%;--t:7s;--d:-0s"></i><i style="--x:55%;--t:3s;--d:-1s"></i><i style="--x:92%;--t:4s;--d:-2s"></i><i style="--x:29%;--t:5s;--d:-3s"></i><i style="--x:66%;--t:6s;--d:-4s"></i><i style="--x:3%;--t:7s;--d:-5s"></i><i style="--x:40%;--t:3s;--d:-6s"></i><i style="--x:77%;--t:4s;--d:-0s"></i><i style="--x:14%;--t:5s;--d:-1s"></i><i style="--x:51%;--t:6s;--d:-2s"></i><i style="--x:88%;--t:7s;--d:-3s"></i><i style="--x:25%;--t:3s;--d:-4s"></i><i style="--x:62%;--t:4s;--d:-5s"></i><i style="--x:99%;--t:5s;--d:-6s"></i></div><div class="warBanner" aria-hidden="true"><span>漢</span><span>三國・戰報</span><span>戰</span></div><div class="warSeal" aria-hidden="true"></div><h2></h2><p></p><div class="warActions"><button id="resultReturn" type="button">返回房間並重新準備</button><button type="button" onclick="this.closest('#resultFx').hidden=true">查看對局／聊天</button><button id="resultLeave" type="button">返回大廳</button></div></div></div><style id="rc13cStyle">
 body.battle #tableCenter .pileRow{gap:clamp(18px,2vw,32px);align-items:start}
 body.battle #tableCenter .pile{width:clamp(78px,6.6vw,112px);height:auto;min-height:0;background:none!important;border:0;box-shadow:none;overflow:visible;display:flex;gap:2px;padding:0;filter:none}
 body.battle #tableCenter .pile::before{content:"";display:block;width:100%;aspect-ratio:5/7;background-size:contain;background-repeat:no-repeat;background-position:center;border-radius:5px;box-shadow:2px 2px #b29a6a,4px 4px #44372a,6px 6px #a18a60,8px 8px #30271e,0 9px 15px #0009}
@@ -892,6 +892,7 @@ function sgs161Geometry(event){
  return {box,source,target,seats,board};
 }
 function sgs161PlayDirection(event,valid,compact=false){
+ if(event?.group)return sgs162PlayGroup(event,valid,compact);
  const profile=event&&sgs161Profiles[event.name];
  if(!profile||!sgs16Allowed()||!valid()||!sgs161Geometry(event))return null;
  const canvas=document.createElement('canvas');
@@ -1093,9 +1094,170 @@ function sgs161PlayDirection(event,valid,compact=false){
 }
 
 
+/* SGS11A162: original cosmetic multi-target cast choreography.
+ * Targets are recorded at cast time by the server; never inferred from hands,
+ * current HP, names or effect outcome. One bounded canvas for all targets. */
+const sgs162Profiles=Object.freeze({
+ '萬箭齊發':{color:'#ffce71',motif:'arrow-fan',duration:1900,include:false},
+ '南蠻入侵':{color:'#ff8c53',motif:'ember-wave',duration:1880,include:false},
+ '五穀豐登':{color:'#ffe096',motif:'gold-distribution',duration:1800,include:true},
+ '桃園結義':{color:'#83ffc5',motif:'jade-bloom',duration:1840,include:true}
+});
+function sgs162Seq(v){return v.groupCastFx?.at(-1)?.seq||0}
+function sgs162CastNotices(lines,v,oldSeq){
+ // Newest-first input; pair a fresh public cast with one matching log entry.
+ const ids=new Set(v.players.map(p=>p.id)),casts=(v.groupCastFx||[]).filter(e=>{
+  const p=sgs162Profiles[e.name];
+  return p&&Number.isInteger(e.seq)&&e.seq>oldSeq&&ids.has(e.source)&&
+   Array.isArray(e.targets)&&e.targets.length>0&&e.targets.length<=8&&
+   new Set(e.targets).size===e.targets.length&&e.targets.every(id=>ids.has(id))&&
+   (p.include?e.targets.includes(e.source):!e.targets.includes(e.source))&&
+   typeof e.line==='string';
+ }).slice(-8).reverse();
+ const records=lines.map(line=>{
+  const i=casts.findIndex(e=>e.line===line);
+  return {line,direction:i<0?sgs161Direction(line,v.players):{...casts.splice(i,1)[0],group:true}};
+ });
+ // A cast can survive a burst of more than 30 logs; still show it once.
+ for(const e of casts.reverse())records.unshift({line:e.line,direction:{...e,group:true}});
+ return records;
+}
+function sgs162PlayGroup(event,valid,compact=false){
+ const p=sgs162Profiles[event?.name];
+ if(!p||!sgs16Allowed()||!valid())return null;
+ const board=$('players');
+ if(!board||!event.targets?.length)return null;
+ // Reuse trusted live seat/portrait geometry for each exact target ID.
+ const geometry=()=>{
+  const paths=event.targets.map((id,i)=>({id,i,g:sgs161Geometry({source:event.source,target:id})}));
+  const visible=paths.filter(x=>x.g);
+  if(!visible.length)return null;
+  return {paths:visible,box:visible[0].g.box,source:visible[0].g.source,seats:visible[0].g.seats,board:visible[0].g.board};
+ };
+ if(!geometry())return null;
+ const canvas=document.createElement('canvas');
+ canvas.className='sgs161DirectionCanvas sgs162GroupCanvas';
+ Object.assign(canvas.dataset,{effect:event.name,sourceId:event.source,targetIds:event.targets.join(','),castSeq:String(event.seq),motif:p.motif,layout:compact?'mobile':'desktop',intensity:'enhanced'});
+ canvas.setAttribute('aria-hidden','true');
+ Object.assign(canvas.style,{position:'fixed',pointerEvents:'none',zIndex:'24',display:'block',margin:'0',padding:'0',border:'0',background:'transparent'});
+ document.body.append(canvas);
+ const ctx=canvas.getContext('2d');
+ if(!ctx){canvas.remove();return null}
+ let raf=0,stopped=false,start=performance.now(),key='';
+ canvas.cancelCinema35=()=>{if(stopped)return;stopped=true;cancelAnimationFrame(raf);canvas.remove()};
+ const color=p.color,clamp=(x)=>Math.max(0,Math.min(1,x)),mix=(a,b,t)=>a+(b-a)*t;
+ function stroke(points,ink,width,alpha){
+  if(points.length<2||alpha<=0)return;ctx.globalAlpha=clamp(alpha);ctx.strokeStyle=ink;ctx.lineWidth=width;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();points.forEach((q,i)=>i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y));ctx.stroke();
+ }
+ function glow(points,a,w=1){
+  stroke(points,color,(compact?13:21)*w,a*.21);stroke(points,color,(compact?6:10)*w,a*.85);stroke(points,'#fff8df',(compact?1.6:2.8)*w,a);
+ }
+ function ring(x,y,r,a,sides=0,rot=0){
+  if(a<=0||r<=0)return;ctx.beginPath();if(sides){for(let i=0;i<=sides;i++){const t=rot+i*2*Math.PI/sides;ctx[i?'lineTo':'moveTo'](x+Math.cos(t)*r,y+Math.sin(t)*r)}}else ctx.arc(x,y,r,0,Math.PI*2);
+  ctx.strokeStyle=color;ctx.lineWidth=compact?7:11;ctx.globalAlpha=clamp(a*.25);ctx.stroke();ctx.lineWidth=compact?2.5:4;ctx.globalAlpha=clamp(a);ctx.stroke();ctx.strokeStyle='#fff8df';ctx.lineWidth=1.2;ctx.globalAlpha=clamp(a*.85);ctx.stroke();
+ }
+ function halo(x,y,r,a){
+  if(a<=0||r<=0)return;const gr=ctx.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'#fff8df');gr.addColorStop(.24,color);gr.addColorStop(1,'transparent');ctx.globalAlpha=clamp(a);ctx.fillStyle=gr;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+ }
+ function outline(o,box,a){
+  if(a<=0)return;const r=o.r;ctx.globalAlpha=clamp(a*.85);ctx.strokeStyle=color;ctx.lineWidth=compact?3:5;ctx.strokeRect(r.left-box.left-2,r.top-box.top-2,r.width+4,r.height+4);
+ }
+ function spark(x,y,r,a){glow([{x:x-r,y},{x:x+r,y}],a,.6);glow([{x,y:y-r},{x,y:y+r}],a,.6)}
+ function point(a,b,u,bend){
+  const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,k=Math.sin(u*Math.PI)*bend;
+  return {x:mix(a.x,b.x,u)-dy/d*k,y:mix(a.y,b.y,u)+dx/d*k};
+ }
+ function arrow(a,b,t,bend,alpha,scale){
+  const head=point(a,b,t,bend),back=point(a,b,Math.max(0,t-.075),bend),angle=Math.atan2(head.y-back.y,head.x-back.x),l=(compact?18:31)*scale;
+  const trail=Array.from({length:7},(_,i)=>point(a,b,Math.max(0,t-(6-i)*.032),bend));
+  glow(trail,alpha,.65*scale);
+  const at=(x,y)=>({x:head.x+x*Math.cos(angle)-y*Math.sin(angle),y:head.y+x*Math.sin(angle)+y*Math.cos(angle)});
+  glow([at(-l,0),head],alpha,scale);
+  glow([at(-l*.35,-l*.24),head,at(-l*.35,l*.24)],alpha,scale);
+  halo(head.x,head.y,l*.48,alpha*.58);
+ }
+ function jewel(x,y,s,angle,a){
+  ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.globalAlpha=clamp(a);ctx.fillStyle=color;ctx.strokeStyle='#fff7d4';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(0,-s);ctx.lineTo(s*.65,0);ctx.lineTo(0,s);ctx.lineTo(-s*.65,0);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();
+ }
+ function frame(now){
+  try{
+   if(stopped||!canvas.isConnected||!sgs16Allowed()||!valid()||now-start>=p.duration){canvas.cancelCinema35();return}
+   const g=geometry();if(!g){canvas.cancelCinema35();return}
+   const {box,source:a}=g,w=box.width,h=box.height,k=[box.left,box.top,w,h].join(',');
+   if(k!==key){key=k;const dpr=Math.min(devicePixelRatio||1,compact?1.2:1.5,Math.sqrt(600000/(w*h)));canvas.width=Math.max(1,Math.floor(w*dpr));canvas.height=Math.max(1,Math.floor(h*dpr));Object.assign(canvas.style,{left:box.left+'px',top:box.top+'px',width:w+'px',height:h+'px'})}
+   ctx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);ctx.clearRect(0,0,w,h);ctx.globalCompositeOperation='source-over';
+   const t=(now-start)/p.duration,fade=clamp(t*12)*clamp((1-t)*6),ra=Math.max(18,Math.min(compact?32:54,a.size*.63));
+   const launch=fade*clamp(1-t*1.8);outline(a,box,launch);halo(a.x,a.y,ra*1.7,launch*.66);ring(a.x,a.y,ra*(.65+t*1.6),launch,8,t*2);ring(a.x,a.y,ra*(.4+t),launch,0);
+   const active=new Map([[event.source,a]]),points={};
+   for(const {id,i,g:geo} of g.paths){
+    const b=geo.target;active.set(id,b);points[id]=[+b.x.toFixed(1),+b.y.toFixed(1)];
+    const self=id===event.source,r=Math.max(compact?18:26,Math.min(compact?33:61,b.size*.6)),delay=.10+(i%4)*.036,travel=.43,arr=self?.12:delay+travel-.02,u=clamp((t-arr)/(1-arr)),impact=t>=arr?fade*clamp(u*8):0;
+    if(!self){
+     const len=Math.hypot(b.x-a.x,b.y-a.y),bend=Math.min(compact?32:64,len*.2)*(i%2===0?1:-1);
+     if(p.motif==='arrow-fan'){
+      // Stagger individual arrows within a fan to every target.
+      const n=compact?3:5;
+      for(let j=0;j<n;j++){
+       const f=(t-delay-j*.032)/travel;
+       if(f>0&&f<1)arrow(a,b,f,bend+(j-(n-1)/2)*(compact?10:18),fade,.82);
+      }
+     }else if(p.motif==='ember-wave'){
+      const f=(t-delay)/travel;
+      if(f>0&&f<1){
+       const path=Array.from({length:12},(_,j)=>point(a,b,Math.max(0,f-(11-j)*.038),bend));
+       glow(path,fade,1.5);const q=point(a,b,f,bend);halo(q.x,q.y,r*.95,fade*.45);
+       for(let j=0;j<(compact?3:6);j++){const d=j*2.399+f*8;const s=(compact?9:18)*(j+1)/(compact?3:6);spark(q.x+Math.cos(d)*s,q.y+Math.sin(d)*s,compact?3:5,fade*.7)}
+      }
+     }else{
+      const n=compact?2:3;
+      for(let j=0;j<n;j++){
+       const f=(t-delay-j*.06)/travel;if(f<=0||f>=1)continue;
+       const q=point(a,b,f,bend+j*12),path=Array.from({length:10},(_,k)=>point(a,b,Math.max(0,f-(9-k)*.028),bend+j*12));
+       glow(path,fade,.72);halo(q.x,q.y,r*.6,fade*.7);
+       if(p.motif==='gold-distribution')jewel(q.x,q.y,compact?8:12,f*5,fade);else ring(q.x,q.y,compact?8:13,fade,5,f*4);
+      }
+     }
+    }
+    if(impact>0){
+     outline(b,box,impact);halo(b.x,b.y,r*1.9,impact*.48*(1-u*.5));ring(b.x,b.y,r*(.6+u*.95),impact,0);
+     if(p.motif==='arrow-fan'){
+      // Arrival means aimed at, not confirmed damage.
+      for(let j=0;j<(compact?4:7);j++){const d=j*2.399+u,rr=r*(.45+u*.8);spark(b.x+Math.cos(d)*rr,b.y+Math.sin(d)*rr,compact?4:6,impact*(1-u*.65))}
+     }else if(p.motif==='ember-wave'){
+      ring(b.x,b.y,r*(.45+u*.7),impact*.9,6,u*1.5);
+      for(let j=0;j<5;j++){const d=j*2*Math.PI/5,rr=r*(.5+u*.7);glow([{x:b.x+Math.cos(d)*rr*.55,y:b.y+Math.sin(d)*rr*.55},{x:b.x+Math.cos(d)*rr,y:b.y+Math.sin(d)*rr}],impact,.9)}
+     }else if(p.motif==='gold-distribution'){
+      ring(b.x,b.y,r*.72,impact,8,u);for(let j=0;j<3;j++){const d=j*2.094+u*3;jewel(b.x+Math.cos(d)*r*.6,b.y+Math.sin(d)*r*.6,compact?6:10,d,impact)}
+     }else{
+      // A blossoming cast mark; never a healing number or claimed recovery.
+      for(let j=0;j<5;j++){const d=j*2*Math.PI/5;ring(b.x+Math.cos(d)*r*.55,b.y+Math.sin(d)*r*.55,r*.4,impact*.85)}
+     }
+    }
+   }
+   // Protect all cards, player labels, status, piles, and central resolution text.
+   ctx.globalCompositeOperation='destination-out';ctx.globalAlpha=1;ctx.fillStyle='#000';
+   const erase=(l,t,r,b)=>{if(r>l&&b>t)ctx.fillRect(l-box.left,t-box.top,r-l,b-t)};
+   for(const seat of g.seats){
+    const r=seat.getBoundingClientRect(),id=seat.id.slice(5),v=active.get(id),q=v?.portrait;
+    if(!v)erase(r.left,r.top,r.right,r.bottom);
+    else if(!q)erase(r.left+2,r.top+2,r.right-2,r.bottom-2);
+    else{erase(r.left,r.top,r.right,q.top);erase(r.left,q.top+q.height,r.right,r.bottom);erase(r.left,q.top,q.left,q.top+q.height);erase(q.left+q.width,q.top,r.right,q.top+q.height)}
+   }
+   for(const node of g.board.querySelectorAll('#resolution,.pileRow')){
+    if(node.id==='resolution'){for(const child of node.childNodes){const rng=document.createRange();rng.selectNode(child);for(const r of rng.getClientRects())erase(r.left-4,r.top-4,r.right+4,r.bottom+4)}}
+    else{const r=node.getBoundingClientRect();erase(r.left-3,r.top-3,r.right+3,r.bottom+3)}
+   }
+   ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
+   canvas.dataset.progress=t.toFixed(3);canvas.dataset.sourcePoint=[a.x.toFixed(1),a.y.toFixed(1)].join(',');canvas.dataset.targetPoints=JSON.stringify(points);
+   raf=requestAnimationFrame(frame);
+  }catch(e){canvas.cancelCinema35()}
+ }
+ raf=requestAnimationFrame(frame);return canvas;
+}
+
 function trickEffect25(name){const [ink,duration,art,tones]=trickArt25[name];if(soundEnabled){soundPatterns.trick25=tones;playSound('trick25')}if(window.PWSgs135?.compact()||!effectsEnabled||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const el=document.createElement('div');el.className='trickFx25'+(fxQuality===2?' lux26':'');el.style.setProperty('--ink',ink);el.style.setProperty('--duration',duration+'ms');el.innerHTML='<svg viewBox="0 0 600 300" aria-hidden="true"><g class="motion" style="--dx:80px;--dy:-45px;--ex:-35px">'+art+'</g></svg><strong>'+name+'</strong>';if(fxQuality===2){let svg=el.querySelector('svg');for(let i=0;i<36;i++){let c=document.createElementNS(svg.namespaceURI,'circle');c.setAttribute('cx',300);c.setAttribute('cy',150);c.setAttribute('r',2+Math.random()*4);c.setAttribute('fill',ink);svg.append(c);let t=i*Math.PI/18;c.animate([{transform:'translate(0,0)',opacity:1},{transform:`translate(${Math.cos(t)*280}px,${Math.sin(t)*145}px)`,opacity:0}],{duration,fill:'forwards'})}}document.body.append(el);setTimeout(()=>el.remove(),duration+50)}
 
-function nextNotice(){if(noticePlaying)return;noticeQueue=noticeQueue.filter(item=>performance.now()-item.at<=6500);if(!noticeQueue.length)return;const notice=noticeQueue.shift(),line=notice.line,kind=battleKind(line),el=$('battleNotice');noticePlaying=true;const trick=notice.direction?.name||trickEvent25(line);const skill37=Object.keys(profiles37).find(n=>line.includes('發動'+n)||line.includes('發動 '+n)||line.includes(' '+n+' 判定')||n==='仁王盾'&&line.includes('仁王盾抵消')||n==='閉月'&&line.endsWith(' 閉月'));if(skill37&&fxQuality===2&&effectsEnabled){fx32(skill37)}else if(/發動\s*(反間|護駕|激將|救援)/.test(line)){let name=line.match(/發動\s*(反間|護駕|激將|救援)/)[1];soundPatterns.skill45=({反間:[[440,.12],[330,.16],[660,.2]],護駕:[[330,.12],[495,.15],[660,.2]],激將:[[220,.1],[440,.1],[880,.2]],救援:[[523,.12],[659,.12],[784,.2]]})[name];playSound('skill45');if(!window.PWSgs135?.compact()&&effectsEnabled&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let layer=document.createElement('div');layer.className='skill45';layer.dataset.skill=name;layer.textContent=name;document.body.append(layer);setTimeout(()=>layer.remove(),1100)}}else if(line.includes('發動觀星')){playSound('guanxing');if(!window.PWSgs135?.compact()&&effectsEnabled){let layer=document.createElement('div');layer.className='star27';for(let i=0;i< (fxQuality===2?24:8);i++){let star=document.createElement('i');star.textContent='✦';star.style.left=(20+Math.random()*60)+'%';star.style.top=(20+Math.random()*60)+'%';layer.append(star)}document.body.append(layer);setTimeout(()=>layer.remove(),1450)}}else if(trick)trickEffect25(trick,notice.direction);else if(kind!=='victory'&&kind!=='attack'&&kind!=='dodge')playSound(kind);showResolution(line,notice.direction);if(effectsEnabled&&!window.PWSgs135?.compact()&&!trick){el.className='';el.textContent=line;el.hidden=false;void el.offsetWidth;el.className='battle-card '+kind}noticeTimer=setTimeout(()=>{el.hidden=true;noticePlaying=false;nextNotice()},window.PWSgs135?.compact()?600:(trick?Math.max(1400,sgs16TrickProfiles[trick]?.[2]||trickArt25[trick][1],notice.direction?sgs161Profiles[trick]?.duration||0:0):1400))}
+function nextNotice(){if(noticePlaying)return;noticeQueue=noticeQueue.filter(item=>performance.now()-item.at<=6500);if(!noticeQueue.length)return;const notice=noticeQueue.shift(),line=notice.line,kind=battleKind(line),el=$('battleNotice');noticePlaying=true;const trick=notice.direction?.name||trickEvent25(line);const skill37=Object.keys(profiles37).find(n=>line.includes('發動'+n)||line.includes('發動 '+n)||line.includes(' '+n+' 判定')||n==='仁王盾'&&line.includes('仁王盾抵消')||n==='閉月'&&line.endsWith(' 閉月'));if(skill37&&fxQuality===2&&effectsEnabled){fx32(skill37)}else if(/發動\s*(反間|護駕|激將|救援)/.test(line)){let name=line.match(/發動\s*(反間|護駕|激將|救援)/)[1];soundPatterns.skill45=({反間:[[440,.12],[330,.16],[660,.2]],護駕:[[330,.12],[495,.15],[660,.2]],激將:[[220,.1],[440,.1],[880,.2]],救援:[[523,.12],[659,.12],[784,.2]]})[name];playSound('skill45');if(!window.PWSgs135?.compact()&&effectsEnabled&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let layer=document.createElement('div');layer.className='skill45';layer.dataset.skill=name;layer.textContent=name;document.body.append(layer);setTimeout(()=>layer.remove(),1100)}}else if(line.includes('發動觀星')){playSound('guanxing');if(!window.PWSgs135?.compact()&&effectsEnabled){let layer=document.createElement('div');layer.className='star27';for(let i=0;i< (fxQuality===2?24:8);i++){let star=document.createElement('i');star.textContent='✦';star.style.left=(20+Math.random()*60)+'%';star.style.top=(20+Math.random()*60)+'%';layer.append(star)}document.body.append(layer);setTimeout(()=>layer.remove(),1450)}}else if(trick)trickEffect25(trick,notice.direction);else if(kind!=='victory'&&kind!=='attack'&&kind!=='dodge')playSound(kind);showResolution(line,notice.direction);if(effectsEnabled&&!window.PWSgs135?.compact()&&!trick){el.className='';el.textContent=line;el.hidden=false;void el.offsetWidth;el.className='battle-card '+kind}noticeTimer=setTimeout(()=>{el.hidden=true;noticePlaying=false;nextNotice()},window.PWSgs135?.compact()?600:(trick?Math.max(1400,sgs16TrickProfiles[trick]?.[2]||trickArt25[trick][1],notice.direction?(sgs161Profiles[trick]?.duration||sgs162Profiles[trick]?.duration||0):0):1400))}
 let resultKey=null;
 function syncResult(v){const f=$('resultFx');if(!v.started||!v.winner){resultKey=null;f.hidden=true;return}const outcome=v.result?.find(p=>p.id===v.me);if(!outcome||typeof outcome.won!=='boolean')return;$('resultReturn').disabled=false;$('resultReturn').textContent='立即返回房間（'+Math.max(0,Math.ceil((v.resultUntil-v.serverNow)/1000))+'秒）';const key=v.matchId+':'+v.winner;if(resultKey===key)return;resultKey=key;const win=outcome.won;f.className=(win?'win':'lose')+(effectsEnabled?'':' noFx');f.querySelector('.warSeal').textContent=win?'大獲全勝':'兵敗沙場';f.querySelector('h2').textContent=v.winner+' 獲勝';f.querySelector('p').textContent=(v.players.filter(p=>v.result.some(q=>q.id===p.id&&q.won)).map(p=>p.name).join('、'))+'｜'+(win?'你獲勝了':'你落敗了')+'｜你的身分：'+(v.players.find(p=>p.id===v.me)?.role||'未知');f.hidden=false;if(effectsEnabled&&fxQuality===2&&!matchMedia('(prefers-reduced-motion: reduce)').matches)fx32(win?'大獲全勝':'兵敗沙場');else if(soundEnabled)playSound(win?'victory':'defeat');}
 
@@ -1113,7 +1275,7 @@ function queueCombat26(e){queueCombatTask12(()=>combat26(e))}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clearNotices()});
 function combat26(e){if(e.result==='shieldBreak'){playSound('shieldBreak35');if(window.PWSgs135?.compact())return;const im=portrait29(document.getElementById('seat-'+e.target));if(!im||!effectsEnabled||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const b=portraitRect29(im),layer=document.createElement('div');layer.className='combat26';document.body.append(layer);for(let i=0;i<16;i++){let shard=document.createElement('i');let a=i*Math.PI/8;Object.assign(shard.style,{position:'fixed',left:b.left+b.width/2+'px',top:b.top+b.height/2+'px',width:'18px',height:'25px',background:'#a4eaff',clipPath:'polygon(50% 0,100% 100%,0 70%)',boxShadow:'0 0 12px #fff'});layer.append(shard);shard.animate([{transform:`translate(${Math.cos(a)*b.width*.35}px,${Math.sin(a)*b.height*.35}px)`,opacity:1},{transform:`translate(${Math.cos(a)*b.width}px,${Math.sin(a)*b.height}px) rotate(160deg)`,opacity:0}],{duration:480,fill:'forwards'})}return new Promise(r=>setTimeout(()=>{layer.remove();r()},500))}if(e.result==='lightning'){playSound('lightning');if(window.PWSgs135?.compact())return;lightningStrike(document.getElementById('seat-'+e.target),e.amount);return new Promise(r=>setTimeout(r,1150))}let a=document.getElementById('seat-'+e.source),b=document.getElementById('seat-'+e.target);if(!a||!b)return;const ranged=['麒麟弓','諸葛連弩'].includes(e.weapon),hit=e.result==='hit';if(soundEnabled&&Number($('volume').value)>0){if(ranged){soundPatterns.launch26=e.weapon==='麒麟弓'?[[180,.12],[420,.08]]:[[120,.06],[650,.06]];playSound('launch26')}else slashNoise(.15);const gen12=combatGeneration12;setTimeout(()=>{if(gen12!==combatGeneration12||document.hidden)return;if(hit){playSound('attack');if(audio?.state==='running'&&soundEnabled)warDrums('defeat')}else {playSound('dodge');playSound('shield34')}},420)}if(window.PWSgs135?.compact()||!effectsEnabled||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const ap=portrait29(a),bp=portrait29(b);if(!ap||!bp)return;const A=portraitRect29(ap),B=portraitRect29(bp),x=A.left+A.width/2,y=A.top+A.height/2,u=B.left+B.width/2,v=B.top+B.height/2,dx=u-x,dy=v-y,ang=Math.atan2(dy,dx)*180/Math.PI;let layer=document.createElement('div');layer.className='combat26';document.body.append(layer);let im=a.querySelector('.heroPortrait');if(im&&!ranged){let clone=im.cloneNode();Object.assign(clone.style,{left:A.left+'px',top:A.top+'px',width:A.width+'px',height:A.height+'px'});layer.append(clone);clone.animate([{transform:'translate(0,0)'},{transform:`translate(${-dx*.08}px,${-dy*.08}px)`,offset:.18},{transform:`translate(${dx*.94}px,${dy*.94}px) scale(1.2)`,offset:.43},{transform:`translate(${dx*.94}px,${dy*.94}px)`,offset:.55},{transform:'translate(0,0)'}],{duration:1050,easing:'ease-in-out'})}let svg=document.createElementNS('http://www.w3.org/2000/svg','svg');layer.append(svg);if(ranged){svg.innerHTML=`<g transform="translate(${x} ${y}) rotate(${ang})"><path d="M-15 -34 Q38 0 -15 34" fill="none" stroke="#e8bb65" stroke-width="5"/><path d="M-15 -34 L-30 0 -15 34" fill="none" stroke="#fff0b0" stroke-width="2"/></g><g id="arrow26" transform="translate(${x} ${y}) rotate(${ang})"><path d="M-55 0 H20 L10 -7 M20 0 L10 7" stroke="#ffca66" stroke-width="4" fill="none"/></g>`;svg.querySelector('#arrow26').animate([{translate:'0px 0px'},{translate:'0px 0px',offset:.28},{translate:`${dx}px ${dy}px`,offset:.7},{opacity:0,translate:`${dx}px ${dy}px`}],{duration:650,fill:'forwards'})}setTimeout(()=>{if(!layer.isConnected)return;if(hit)portraitHit31(e.target,ranged?'ranged':'slash',e.amount);let g=document.createElementNS(svg.namespaceURI,'g');g.setAttribute('transform',`translate(${u} ${v})`);svg.append(g);g.setAttribute('transform',`translate(${u} ${v}) scale(${Math.max(.15,B.width/150)} ${Math.max(.15,B.height/180)})`);let slash=e.weapon==='雌雄雙股劍'?'<path d="M-65 -70 Q0 0 65 70" stroke="#ff3030" stroke-width="12" fill="none"/>':'';g.innerHTML=hit?'':shield34(e.result,ang);if(hit&&fxQuality===2)for(let i=0;i<24;i++){let t=i*Math.PI/12,r=70+Math.random()*45;let l=document.createElementNS(svg.namespaceURI,'path');l.setAttribute('d',`M0 0 L${Math.cos(t)*r} ${Math.sin(t)*r}`);l.setAttribute('stroke','#ff633b');l.setAttribute('stroke-width','2');g.append(l)}g.animate([{opacity:1},{opacity:0}],{duration:550,fill:'forwards'});bp.animate(hit?[{translate:'0px 0px'},{translate:`${dx/Math.max(1,Math.hypot(dx,dy))*15}px ${dy/Math.max(1,Math.hypot(dx,dy))*15}px`,filter:'brightness(2)'},{translate:'0px 0px'}]:[{filter:'brightness(1.5)'},{filter:'none'}],{duration:300});let text=document.createElement('strong');text.textContent=hit?'−'+e.amount:e.result==='block'?'抵擋':'閃避';Object.assign(text.style,{left:u-25+'px',top:B.top-24+'px'});if(!hit)layer.append(text);text.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-45px)'}],{duration:650,fill:'forwards'})},430);return new Promise(resolve=>setTimeout(()=>{layer.remove();resolve()},1150))}
 
-function battleEffects(v){syncBgm34(!!v.started&&!v.winner&&!['lord','select','dealt'].includes(v.phase));syncResult(v);const old=previousBattle;previousBattle={code:v.code,matchId:v.matchId,started:v.started,logs:[...(v.logs||[])],players:v.players.map(p=>({id:p.id,hp:p.hp,alive:p.alive})),winner:v.winner,fxSeq:v.combatFx?.at(-1)?.seq||0};if(!old||old.code!==v.code||old.matchId!==v.matchId||!old.started||!v.started||document.hidden){clearNotices();return;}for(const e of v.combatFx||[])if(e.seq>(old.fxSeq||0))queueCombat26(e);for(const p of v.players){const before=old.players.find(q=>q.id===p.id),el=document.getElementById('seat-'+p.id);if(!before||!el)continue;let cls=before.alive!==false&&p.alive===false?'battle-death':p.hp<before.hp?'battle-hit':p.hp>before.hp?'battle-heal':'';if(before.hp<=0&&p.hp>0&&p.alive!==false&&effectsEnabled&&fxQuality===2){const im=portrait29(el);if(im)fx32('絕境逢生',portraitRect29(im));}if(cls&&effectsEnabled){if(cls==='battle-death'){const id=p.id;queueCombatTask12(()=>deathFx(document.getElementById('seat-'+id)),9000);}el.classList.add(cls);setTimeout(()=>el.classList.remove(cls),1100)}}const lines=freshLogs(old.logs,v.logs||[]).reverse().filter(x=>battleKind(x));if(v.winner&&!old.winner&&!lines.some(x=>battleKind(x)==='victory'))lines.push(v.winner+'勝利');{const now=performance.now();noticeQueue.push(...lines.map(line=>({line,at:now,direction:sgs161Direction(line,v.players)})));const maxNotices=6;noticeQueue=noticeQueue.filter(item=>now-item.at<=6500).slice(-maxNotices);nextNotice()}}
+function battleEffects(v){syncBgm34(!!v.started&&!v.winner&&!['lord','select','dealt'].includes(v.phase));syncResult(v);const old=previousBattle;previousBattle={code:v.code,matchId:v.matchId,started:v.started,logs:[...(v.logs||[])],players:v.players.map(p=>({id:p.id,hp:p.hp,alive:p.alive})),winner:v.winner,fxSeq:v.combatFx?.at(-1)?.seq||0,groupCastSeq:sgs162Seq(v)};if(!old||old.code!==v.code||old.matchId!==v.matchId||!old.started||!v.started||document.hidden){clearNotices();return;}for(const e of v.combatFx||[])if(e.seq>(old.fxSeq||0))queueCombat26(e);for(const p of v.players){const before=old.players.find(q=>q.id===p.id),el=document.getElementById('seat-'+p.id);if(!before||!el)continue;let cls=before.alive!==false&&p.alive===false?'battle-death':p.hp<before.hp?'battle-hit':p.hp>before.hp?'battle-heal':'';if(before.hp<=0&&p.hp>0&&p.alive!==false&&effectsEnabled&&fxQuality===2){const im=portrait29(el);if(im)fx32('絕境逢生',portraitRect29(im));}if(cls&&effectsEnabled){if(cls==='battle-death'){const id=p.id;queueCombatTask12(()=>deathFx(document.getElementById('seat-'+id)),9000);}el.classList.add(cls);setTimeout(()=>el.classList.remove(cls),1100)}}const lines=freshLogs(old.logs,v.logs||[]).filter(x=>battleKind(x));if(v.winner&&!old.winner&&!lines.some(x=>battleKind(x)==='victory'))lines.unshift(v.winner+'勝利');{const now=performance.now();const records=sgs162CastNotices(lines,v,old.groupCastSeq||0).reverse();noticeQueue.push(...records.map(x=>({...x,at:now})));const maxNotices=6;const fresh=noticeQueue.filter(item=>now-item.at<=6500);const casts=fresh.filter(x=>x.direction?.group).slice(-3);const rest=fresh.filter(x=>!x.direction?.group).slice(-(maxNotices-casts.length));noticeQueue=fresh.filter(x=>casts.includes(x)||rest.includes(x));if(casts.length)noticeQueue=[...casts,...noticeQueue.filter(x=>!casts.includes(x))];nextNotice()}}
 $('effects').onclick=()=>{fxQuality=fxQuality===0?2:0;effectsEnabled=fxQuality!==0;try{localStorage.setItem('sgs.effects21',String(fxQuality))}catch{};$('effects').textContent='特效：'+(fxQuality===0?'關閉':'電影版');$('effects').setAttribute('aria-pressed',String(effectsEnabled));if(!effectsEnabled){$('battleNotice').hidden=true;document.querySelectorAll('.battle-hit,.battle-heal,.battle-death').forEach(el=>el.classList.remove('battle-hit','battle-heal','battle-death'))}};
 function requestId(){return Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,"0")).join("")}
 function responseNeed(v){if(v.phase==='lordAssist')return v.pending.assistNeed;return {counter:'無懈可擊',group:v.pending?.cardName==='南蠻入侵'?'殺':'閃',borrow:'殺',duel:'殺',follow:'殺',dodge:'閃',rescue:'桃'}[v.phase]}
@@ -1502,7 +1664,7 @@ function pw17Sync(v){
  pw17Init();document.body.classList.add('pw17');
  if(pw17Toolbar.parentNode!==pw17Bar){pw17Bar.append(pw17Toolbar);for(const [item] of pw17Prefs)$('pw17Controls').append(item)}
  const me=v.players.find(q=>q.id===v.me),acting=v.players.find(q=>q.id===(v.pending?.actor||v.turn));
- $('pw17Name').textContent='三國殺 V1.1 A1.6.1b · '+(v.name||v.code);
+ $('pw17Name').textContent='三國殺 V1.1 A1.6.2 · '+(v.name||v.code);
  $('pw17Meta').textContent='房號 '+v.code+' · '+(v.host===v.me?'房主':'玩家')+' · '+v.players.length+'/'+v.capacity+' 人 · '+(me?.role||'等待選將')+(acting?' · '+acting.name+' 操作中':'');
  $('pw17Name').title=$('pw17Name').textContent;$('pw17Meta').title=$('pw17Meta').textContent;
  const seconds=v.deadline?Math.max(0,Math.ceil((v.deadline-v.serverNow)/1000)):null;
@@ -1537,7 +1699,7 @@ PW112.watch(sgsChat112,()=>{if(pw17ChatMode&&pw17Tab==='chat')pw17Chat('chat_pol
 function pw112SgsPaint(){const el=$('pw17Conn');if(!el)return;const info=sgsNet112.info();el.dataset.failed=String(!['online','restored'].includes(info.kind));if(el.textContent!=='● '+info.label)el.textContent='● '+info.label;el.title=info.detail;el.dataset.kind=info.kind;el.setAttribute('aria-label',info.label+(info.detail?'：'+info.detail:''))}
 function pw17Failure(e){pw112SgsPaint()}
 setInterval(()=>{if(session)pw112SgsPaint()},500);
-</script><link rel="stylesheet" href="/sgs/mobile135.css?v=sgs-1.1-a161b"><style>/* V1.1 Alpha 1 — readable presentation only. */
+</script><link rel="stylesheet" href="/sgs/mobile135.css?v=sgs-1.1-a162"><style>/* V1.1 Alpha 1 — readable presentation only. */
 body.battle #status:has(.sgs11Track){display:flex;align-items:center;justify-content:center;gap:12px;padding:5px 9px;min-width:0}
 .sgs11Track{display:flex;align-items:center;gap:3px;flex:0 0 auto}
 .sgs11Step{background:#173348;color:#abc6d9;border:1px solid #3b596c;border-radius:5px;padding:4px 9px;font-size:13px;line-height:1.3;white-space:nowrap}
@@ -1625,7 +1787,7 @@ body.sgs135.pw17.battle #handPanel>small#sgs13HandLabel:not([hidden]){display:bl
 body.sgs135.pw17.battle #sgs13HandLabel .sgs13DesktopHelp{display:none}
 body.sgs135.pw17.battle #players.sgs1381Ring li[data-sgs13-reason] .sgs1381Dist{font-size:11px!important;color:#ffbaaa!important}
 body.battle #sgs13HandLabel[hidden]{display:none!important}
-</style><script src="/sgs/mobile135.js?v=sgs-1.1-a161b"></script><style id="sgs11a14SkillStyle">
+</style><script src="/sgs/mobile135.js?v=sgs-1.1-a162"></script><style id="sgs11a14SkillStyle">
 #actions .sgs14Skill{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;white-space:normal;text-align:center;padding:6px 10px;min-width:94px;max-width:240px;border-color:#c5aa68;background:#2b302b;color:#ffe6ab}
 #actions .sgs14Skill strong{font-size:14px;line-height:1.2;color:inherit}
 #actions .sgs14Skill small{font-size:11px;line-height:1.2;color:inherit;opacity:.95;white-space:normal}

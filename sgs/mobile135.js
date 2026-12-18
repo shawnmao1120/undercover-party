@@ -340,7 +340,7 @@
   motionBatch=[];
   if(!v?.started){eventPrev=null;eventLast=null;eventBadges.clear();clearMotion();return}
   const key=JSON.stringify([v.code,v.matchId||'']);
-  const snap={key,logs:[...(v.logs||[])],seq:v.combatFx?.at(-1)?.seq||0,players:new Map(v.players.map(p=>[p.id,{id:p.id,name:p.name,hero:p.hero,hp:p.hp,alive:p.alive,equip:Object.fromEntries(Object.entries(p.equip||{}).filter(([,c])=>c?.name).map(([slot,c])=>[slot,{name:c.name,id:c.id}]))}]))};
+  const snap={key,logs:[...(v.logs||[])],seq:v.combatFx?.at(-1)?.seq||0,groupCastSeq:sgs162Seq(v),players:new Map(v.players.map(p=>[p.id,{id:p.id,name:p.name,hero:p.hero,hp:p.hp,alive:p.alive,equip:Object.fromEntries(Object.entries(p.equip||{}).filter(([,c])=>c?.name).map(([slot,c])=>[slot,{name:c.name,id:c.id}]))}]))};
   const old=eventPrev;eventPrev=snap;
   if(!old||old.key!==key||snap.seq<old.seq){
    eventLast=null;eventBadges.clear();clearMotion();
@@ -377,7 +377,7 @@
     }
    }
    const lines=typeof freshLogs==='function'?freshLogs(old.logs,snap.logs):[];
-   const logMotion=lines.map(line=>publicLogMotion(line,snap.players)).filter(Boolean);
+   const logMotion=sgs162CastNotices(lines,v,old.groupCastSeq||0).map(({line,direction})=>direction?.group?{kind:'card',anchor:'center',id:direction.source,source:direction.source,label:direction.name,text:line,weight:4,direction}:publicLogMotion(line,snap.players)).filter(Boolean);
    // Combat results and card-play logs may refer to the same action. Keep named
    // skills, but avoid playing a duplicate card animation for an actual hit/dodge.
    motionBatch=[...events,...logMotion.filter(e=>e.anchor==='center'||!events.some(q=>q.source===(e.source||e.id)&&q.id===e.id&&['attack','dodge'].includes(q.kind)&&e.kind==='card'))];
