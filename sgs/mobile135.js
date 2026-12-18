@@ -272,7 +272,9 @@
   if(!positionMotion(entry)){finishMotion(entry,false);return false}
   const fxName=e.fxName||({attack:e.variant==='lightning'?'閃電':e.variant==='break'?'破盾':'殺',dodge:'閃',heal:'桃',death:'英雄落幕'})[e.kind]||e.label||'戰鬥';
   const amount=e.kind==='attack'&&/^−\d+$/.test(e.label||'')?Number(e.label.slice(1)):null;
-  const canvas=cinema34(fxName,null,amount,{host,anchored:true,centered,label:e.label||fxName,valid:()=>positionMotion(entry)});
+  const canvas=centered&&sgs16TrickProfiles[fxName]
+   ?sgs16PlayTrick(fxName,host,()=>positionMotion(entry),true)
+   :cinema34(fxName,null,amount,{host,anchored:true,centered,label:e.label||fxName,valid:()=>positionMotion(entry)});
   if(!canvas){finishMotion(entry,false);return false}
   entry.canvas=canvas;canvas.dataset.eventKind=e.kind;canvas.dataset.targetId=centered?'tableCenter':e.id;
   entry.observer=new MutationObserver(()=>{if(!canvas.isConnected)finishMotion(entry)});
