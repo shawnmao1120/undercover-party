@@ -283,5 +283,5 @@ frame.onload=()=>{
  }
 };
 if(session&&!busy)api('state');
-frame.src='/lobby.html?v=3.8.0-rc2';
+frame.src='/lobby.html?v=3.8.0-rc2.1';
 })();

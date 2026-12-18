@@ -2,11 +2,25 @@
   "schema": 1,
   "announcements": [
     {
+      "id": "v380rc21-release",
+      "revision": 1,
+      "kind": "important",
+      "version": "V3.8.0 RC2.1",
+      "pinned": true,
+      "title": "V3.8.0 RC2.1 個人裝扮介面修正",
+      "summary": "頭像選單改為單一捲動區域。",
+      "body": [
+        "移除個人裝扮內的大頭貼獨立捲軸，與右側內容共用主捲軸。",
+        "切換頭像分類、外框及頭像時保留裝扮頁面的捲動位置。",
+        "保留 60 款頭像、8 款外框及原有名片裝飾與既有遊戲功能。"
+      ]
+    },
+    {
       "id": "v380rc2-release",
       "revision": 1,
       "kind": "important",
       "version": "V3.8.0 RC2",
-      "pinned": true,
+      "pinned": false,
       "title": "V3.8.0 RC2 連線競速修正",
       "summary": "大廳與嵌入遊戲共用版本判斷，阻擋過期回應。",
       "body": [
@@ -623,6 +637,15 @@
     }
   ],
   "releases": [
+    {
+      "version": "V3.8.0 RC2.1",
+      "title": "個人裝扮介面修正",
+      "changes": [
+        "移除個人裝扮內的大頭貼獨立捲軸，與右側內容共用主捲軸。",
+        "切換頭像分類、外框及頭像時保留裝扮頁面的捲動位置。",
+        "保留 60 款頭像、8 款外框及原有名片裝飾與既有遊戲功能。"
+      ]
+    },
     {
       "version": "V3.8.0 RC2",
       "title": "連線競速修正",

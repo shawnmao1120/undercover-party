@@ -17,7 +17,7 @@ class N {
  querySelector(tag){return this.children.find(n=>n.tag===tag)}
  dispatchEvent(){updateAvatarPicker()}
 }
-const elements={avatar:new N('select'),avatarSelected:new N('summary'),avatarOptions:new N('div'),avatarPicker:new N('details')};
+const elements={avatar:new N('select'),avatarSelected:new N('summary'),avatarOptions:new N('div'),avatarPicker:new N('details'),pcEdit:new N('section')};
 global.$=i=>elements[i];global.document={createElement:tag=>new N(tag),createTextNode:s=>s};let persisted={};global.localStorage={setItem:(k,v)=>persisted[k]=v,getItem:k=>persisted[k]||null};
 elements.avatar.value=A.DEFAULT;
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
@@ -25,15 +25,20 @@ const options=[...html.matchAll(/<option value="(pw\d+f\d+)">/g)].map(m=>m[1]);a
 assert(!html.includes('const avatarArt='));assert(!html.includes('function legacyAvatarNode'));
 const block=html.slice(html.indexOf('const frameColors=PWAvatar377a'),html.indexOf('let roster=[]',html.indexOf('const frameColors=PWAvatar377a')));
 vm.runInThisContext(block);
+elements.pcEdit.scrollTop=175;
 updateAvatarPicker();
+assert.equal(elements.pcEdit.scrollTop,175);
 const cats=()=>elements.avatarOptions.children[0].children,frames=()=>elements.avatarOptions.children[1].children,portraits=()=>elements.avatarOptions.children[2].children;
 assert.equal(cats().length,5);assert.equal(frames().length,8);assert.equal(portraits().length,20);
-for(let k=0;k<5;k++){cats()[k].onclick();assert.equal(portraits().length,k===0?20:10);portraits().at(-1).onclick();frames()[7].onclick();assert.equal(A.info(elements.avatar.value).frame,7);assert.equal(persisted.partyAvatar,elements.avatar.value);assert.equal(portraits().at(-1).attributes['aria-pressed'],'true')}
+for(let k=0;k<5;k++){elements.pcEdit.scrollTop=175+k;cats()[k].onclick();assert.equal(elements.pcEdit.scrollTop,175+k);assert.equal(portraits().length,k===0?20:10);portraits().at(-1).onclick();frames()[7].onclick();assert.equal(A.info(elements.avatar.value).frame,7);assert.equal(persisted.partyAvatar,elements.avatar.value);assert.equal(portraits().at(-1).attributes['aria-pressed'],'true');assert.equal(elements.pcEdit.scrollTop,175+k)}
 assert.equal(elements.avatar.value,'pw59f7');
+assert.match(html,/#profileDialog #pcEdit #avatarOptions\{[^}]*height:auto!important;max-height:none!important;overflow:visible!important/);
+assert.match(html,/#profileDialog #pcEdit\{overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable\}/);
+assert(!block.includes('root.scrollTop'));
 assert.equal(avatarNode('a119f7').querySelector('img').src,A.items[0].src);
 assert.equal(avatarNode('pw59f7').querySelector('img').src,A.items[59].src);
 const sgs=fs.readFileSync(path.join(root,'sgs','index.html'),'utf8');
 assert(!sgs.includes('const platformAvatars='));
 vm.runInThisContext(sgs.slice(sgs.indexOf('function seatAvatar(a)'),sgs.indexOf('const $=id=>',sgs.indexOf('function seatAvatar(a)'))));
 assert.equal(seatAvatar('pw59f7').src,A.items[59].src);assert.equal(seatAvatar('a0f0').src,A.items[0].src);
-console.log('PASS 60 portraits, 480 valid IDs, retired/invalid IDs, 5 picker groups, frame selection, local persistence and SGS rendering');
+console.log('PASS 60 portraits, 480 valid IDs, retired/invalid IDs, 5 picker groups, frame selection, local persistence SGS rendering, one scroll surface declaration and preserved outer scroll position');
