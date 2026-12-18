@@ -1,25 +1,13 @@
-A1.6.8 — local verification (Chromium, local Python + Node service)
-PASS: syntax of all inline JavaScript and mobile135.js.
-PASS: previous core.js, server.js, mobile135.js and mobile135.css byte-for-byte unchanged.
-PASS: real accepted network attack and HP reduction on 390x844 and desktop 1440x900.
-PASS: snapshot tests on both layouts for single/cross-scar impact, damage,
-      danger, rescue (known source), revive, death and disabled effects.
-PASS: 320x640 eight-seat renderer, hit/dodge/block and synchronized audio
-      (swing + result cue); reflow after hand removal keeps correct target.
-PASS: 39 existing hero effect profiles on 1440x900 and 390x844, target/source,
-      visible text and unrelated portrait masking, canvas bounds and pixel budget.
-PASS: actual server skill event on two clients; duplicate/invalid target checks,
-      hand reflow, tab cancellation, reduced motion, effects disabled.
-PASS: thunder placement/missed judgment do not create damage; confirmed damage
-      snapshot on two seats per layout, safe text and portrait masking,
-      strike aimed at correct seat, nonzero bright pixels, bounded canvas.
-PASS: thunder reflow, tab cleanup, no repeated polling animation, disabled/reduced motion.
-Notes: renderer tests inject public data or invoke procedural draw functions,
-not gameplay rule changes. Browser test screenshots are not bundled.
-No physical iPhone/Safari/Android device or live Render server has been tested.
-PASS: all 12 existing gallery trick profiles rendered in 1440x900 and 390x844,
-      correct source/target coordinates, central/seat text and unrelated portrait
-      transparency, visible pixels and bounded 600,000-pixel canvas.
-      Eight-seat multi-target recovery was retested after optimizing redundant
-      particle shadows and reducing per-target particle counts.
-PASS: a real four-player group-cast event viewed in two local clients (desktop and mobile).
+PARTY WORLD V3.8.0 | V1.1 Alpha 1.6.9
+2026-12-19 本機驗證紀錄
+
+PASS - index.html 內嵌 JavaScript 與 mobile135.js 語法檢查。
+PASS - 共用排程策略：容量、事件優先保留、過期處理、積壓速度、演出時間下限、恢復正常速度及掉幀進度限制。
+PASS - 電腦版：在本機房間注入公開事件測試資料（12 筆連續命中／閃避／格擋、群體施放及 14 筆次要事件）。12 筆全部依序播放，主要 canvas 同時最多一個，測試到最高 2.08 倍速，武器設計時長至少 880ms，12 筆結果音效正確。佇列清空恢復 1.00 倍，新場景可清除舊佇列。重複輪詢未重播。
+PASS - 手機版模擬 390x844：相同公開事件測試，12 筆依序播放、同時最多一個主要 canvas、音效匹配、恢復 1.00 倍與取消佇列測試均通過。高負載測試有一段動畫在結果音效及命中出現後提前略過收尾；屬防止過時效果堆積的設計取捨。
+PASS - 320px 寬、8 座位：命中／閃避／格擋各有相符聲音與可見像素，命中刀痕及座位定位正確，特效不攔截點擊；手牌移除後定位仍正確。
+PASS - 實際本機多人連線：兩個客戶端同一場合法攻擊由伺服器接受、同一公開結果，手機及電腦畫面皆正確指向受擊玩家、特效可見且不攔截操作，正常速度 1.00 倍。
+PASS - 手機切換其他分頁時取消舊演出，返回戰場未重播。
+
+在本次版本未重新逐一測試所有既有武將、錦囊、閃電與生命動畫；未使用實體 iPhone Safari 或遠端 Render 進行完整對局測試。
+core.js、server.js、mobile135.css 與 A1.6.8 完全相同。僅改 index.html、mobile135.js，未調整後端遊戲或 AI。

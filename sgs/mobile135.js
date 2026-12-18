@@ -261,6 +261,11 @@
   }
   return true;
  }
+ function soundMotion169(e,created=false){
+  if(e.combat){if(!created)sgs166CombatAudio(e.combat);return}
+  if(e.variant==='lightning'&&e.kind==='attack'){fx32Sound('閃電');return}
+  if(e.heroSkill||e.direction||e.anchor==='center')fx32Sound(e.heroSkill?.name||e.direction?.name||e.label);
+ }
  function startMotion(e){
   const centered=e.anchor==='center',center=centered?$('tableCenter'):null;
   if(centered&&!center)return false;
@@ -289,7 +294,7 @@
     :cinema34(fxName,null,amount,{host,anchored:true,centered,label:e.label||fxName,valid:()=>positionMotion(entry)});
   }
   if(!canvas){finishMotion(entry,false);return false}
-  entry.canvas=canvas;canvas.dataset.eventKind=e.kind;if(!canvas.classList.contains('sgs161DirectionCanvas'))canvas.dataset.targetId=centered?'tableCenter':e.id;
+  entry.canvas=canvas;soundMotion169(e,true);canvas.dataset.eventKind=e.kind;if(!canvas.classList.contains('sgs161DirectionCanvas'))canvas.dataset.targetId=centered?'tableCenter':e.id;
   entry.observer=new MutationObserver(()=>{if(!canvas.isConnected)finishMotion(entry)});
   entry.observer.observe(canvas.parentElement,{childList:true});return true;
  }
@@ -298,24 +303,19 @@
  // Minor visuals are expendable under load; actual combat and named effects are not coalesced.
  const importantMotion=e=>!!(e.life||e.heroSkill||e.anchor==='center'||e.combat||e.kind==='death'||e.variant==='lightning'||e.kind==='skill'||e.kind==='attack');
  function trimMotionQueue(){
-  const now=performance.now();
-  motionQueue=motionQueue.filter(e=>e.expires>now&&(!state?.winner||e.kind==='death'));
-  while(motionQueue.length>8){
-   let i=motionQueue.findIndex(e=>!importantMotion(e));if(i<0)i=motionQueue.findIndex(e=>e.kind!=='death');if(i<0)i=0;
-   motionQueue.splice(i,1);
-  }
+  motionQueue=sgs169Cull(motionQueue.filter(e=>!state?.winner||e.kind==='death'));
  }
  function enqueueMotion(e){
   if(!importantMotion(e)){
    // Only the newest low-impact action for a seat is necessary.
    motionQueue=motionQueue.filter(q=>importantMotion(q)||motionKey(q)!==motionKey(e));
   }
-  motionQueue.push({...e,expires:performance.now()+(e.kind==='death'?10000:importantMotion(e)?9000:3000)});
+  motionQueue.push({...e,at:performance.now(),priority:e.variant==='lightning'?3:sgs169Priority(e)});
  }
  function drainMotion(){
   if(!motionAllowed()){clearMotion();return}
   trimMotionQueue();
-  while(activeMotion.size<1&&motionQueue.length){const e=motionQueue.shift();if(!startMotion(e)&&e.combat)sgs166CombatAudio(e.combat)}
+  while(activeMotion.size<1&&motionQueue.length){const e=motionQueue.shift(),rate=sgs169Tempo(motionQueue,e);if(!sgs169WithPace(rate,()=>startMotion(e)))soundMotion169(e,false)}
  }
  function playMobileMotion(events){
   if(!events.length||!motionAllowed())return;
@@ -438,7 +438,7 @@
   // Only navigate when a new personal operation arrives, not on every clock tick.
   const key=JSON.stringify([v.phase,v.turn,v.pending?.actor,v.offers?.length,!!v.winner]);
   if(sync.last!==key&&tab!=='battle'&&(choosing||v.turn===v.me||v.pending?.actor===v.me)){select('battle')}
-  sync.last=key;paintRing();targets();paintMotionPreference();if(motionBatch.length){if(motionAllowed())playMobileMotion(motionBatch);else if(!v.winner)for(const e of motionBatch)if(e.combat)sgs166CombatAudio(e.combat)}motionBatch=[];
+  sync.last=key;paintRing();targets();paintMotionPreference();if(motionBatch.length){if(motionAllowed())playMobileMotion(motionBatch);else if(!v.winner)for(const e of motionBatch)soundMotion169(e,false)}motionBatch=[];
  }
  setInterval(()=>{paintClock();paintEvents();if(active)paintMotionPreference()},250);
  window.addEventListener('resize',()=>{if(state)sync(state);refreshMotion()});
