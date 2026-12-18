@@ -205,11 +205,12 @@
   const actor=matches[0],rest=line.slice(actor.name.length+1),ambiguous=matches[1]?.name===actor.name,actorId=ambiguous?null:actor.id;
   const judge=rest.match(/^(洛神|八卦陣|閃電|樂不思蜀) 判定 /);
   const skill=rest.match(/^發動\s*([^\s，。！：·]+)/)||rest.match(/^(閉月|天妒|鬼才|鐵騎|仁王盾)(?:\s|抵消|$)/);
-  // Match the desktop trick catalog: casting/placing a trick always uses the
-  // table center, even for a single-target trick or an ambiguous actor name.
+  // Use the central queue, with exact source/target IDs for supported casts.
+  // Ambiguous names and other trick families retain central visuals.
   // Judgment and actual damage remain independent, seat-specific events.
-  const trick=!judge&&!skill&&typeof trickEvent25==='function'?trickEvent25(rest):null;
-  if(trick)return {kind:'card',anchor:'center',id:actorId,source:actorId,label:trick,text:line,weight:4};
+  const direction=sgs161Direction(line,[...players.values()]);
+  const trick=direction?.name||(!judge&&!skill&&typeof trickEvent25==='function'?trickEvent25(rest):null);
+  if(trick)return {kind:'card',anchor:'center',id:actorId,source:actorId,label:trick,text:line,weight:4,direction};
   if(ambiguous)return null;
   if(judge)return {kind:judge[1]==='洛神'||judge[1]==='八卦陣'?'skill':'card',id:actorId,source:actorId,label:judge[1],text:line,weight:4};
   if(skill)return {kind:'skill',id:actorId,source:actorId,label:skill[1].slice(0,12),text:line,weight:4};
@@ -265,20 +266,24 @@
   const stage=document.createElement('div'),host=document.createElement('div');
   stage.className='sgsRc11FxStage'+(centered?' sgsRc12CenterFx':'');
   stage.dataset.targetId=centered?'tableCenter':e.id;stage.dataset.eventKind=e.kind;stage.setAttribute('aria-hidden','true');host.className='sgsRc11FxHost';stage.append(host);
-  if(centered){stage.dataset.anchor='center';center.classList.add('sgsRc12CenterPlaying');center.append(stage)}
+  if(centered){stage.dataset.anchor='center';center.append(stage)}
   else document.body.append(stage);
   const entry={event:e,stage,host,center,canvas:null,observer:null,rectKey:''};
   activeMotion.set(motionKey(e),entry);
   if(!positionMotion(entry)){finishMotion(entry,false);return false}
   const fxName=e.fxName||({attack:e.variant==='lightning'?'閃電':e.variant==='break'?'破盾':'殺',dodge:'閃',heal:'桃',death:'英雄落幕'})[e.kind]||e.label||'戰鬥';
   const amount=e.kind==='attack'&&/^−\d+$/.test(e.label||'')?Number(e.label.slice(1)):null;
-  const canvas=centered&&sgs16TrickProfiles[fxName]
-   ?sgs16PlayTrick(fxName,host,()=>positionMotion(entry),true)
-   :cinema34(fxName,null,amount,{host,anchored:true,centered,label:e.label||fxName,valid:()=>positionMotion(entry)});
+  let canvas=centered&&e.direction?sgs161PlayDirection(e.direction,()=>positionMotion(entry),true):null;
+  if(!canvas){
+   if(centered)center.classList.add('sgsRc12CenterPlaying');
+   canvas=centered&&sgs16TrickProfiles[fxName]
+    ?sgs16PlayTrick(fxName,host,()=>positionMotion(entry),true)
+    :cinema34(fxName,null,amount,{host,anchored:true,centered,label:e.label||fxName,valid:()=>positionMotion(entry)});
+  }
   if(!canvas){finishMotion(entry,false);return false}
-  entry.canvas=canvas;canvas.dataset.eventKind=e.kind;canvas.dataset.targetId=centered?'tableCenter':e.id;
+  entry.canvas=canvas;canvas.dataset.eventKind=e.kind;if(!canvas.classList.contains('sgs161DirectionCanvas'))canvas.dataset.targetId=centered?'tableCenter':e.id;
   entry.observer=new MutationObserver(()=>{if(!canvas.isConnected)finishMotion(entry)});
-  entry.observer.observe(host,{childList:true});return true;
+  entry.observer.observe(canvas.parentElement,{childList:true});return true;
  }
  const motionRank=e=>e.kind==='death'?100:e.weight+(e.anchor==='center'?.5:e.kind==='skill'?.25:0);
  function trimMotionQueue(){
