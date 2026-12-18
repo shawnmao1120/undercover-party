@@ -1,0 +1,41 @@
+/* Royal ocean achievement board; locked progress remains readable. */
+#profileDialog .pcAchOverview3710{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;border:1px solid #527b91;background:#102e44;padding:13px;border-radius:12px;margin-bottom:14px}
+#profileDialog .pcAchOverview3710 h4{margin:0;color:#ffe3a5}
+#profileDialog .pcAchOverview3710 p{margin:6px 0;color:#c6dbe8;font-size:14px}
+#profileDialog .pcAchTitle3710,#peerCard120 .pcAchTitle3710{display:inline-block;max-width:100%;overflow-wrap:anywhere;color:#ffdc90;background:#42371e;border:1px solid #c8a354;border-radius:7px;padding:4px 9px;font-size:14px;font-weight:700;line-height:1.35}
+#profileDialog .pcAchTitle3710[hidden],#peerCard120 .pcAchTitle3710[hidden]{display:none}
+#profileDialog .pcAchEquip3710{padding:13px;background:#102e44;border:1px solid #527b91;border-radius:12px;margin:12px 0}
+#profileDialog .pcAchEquipRow3710{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#profileDialog .pcAchEquipRow3710 label{display:grid;gap:5px;margin:0;color:#cde7f7;font-size:14px}
+#profileDialog .pcAchEquipRow3710 select{width:100%;min-width:0;box-sizing:border-box;font-size:16px;padding:10px;min-height:44px;background:#082338;color:#f4e6bf;border:1px solid #537c8f;border-radius:8px}
+#profileDialog .pcAchPreview3710{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:10px 0;color:#c8e0ec;font-size:14px}
+#profileDialog .pcAchActions3710{display:flex;gap:8px;flex-wrap:wrap}
+#profileDialog .pcAchActions3710 button,#profileDialog .pcAchTabs3710 button,#profileDialog .pcAchCard3710 button{min-height:44px}
+#profileDialog #pcAchSave3710:not(:disabled),#profileDialog .pcAchTabs3710 button[aria-pressed=true]{background:linear-gradient(#ffe9aa,#da9c32)!important;color:#142c3d!important;border-color:#ffe4a1;font-weight:bold}
+#profileDialog #pcAchStatus3710[data-kind=error]{color:#ffd0d2}
+#profileDialog #pcAchStatus3710[data-kind=ok]{color:#a9e7c4}
+#profileDialog .pcAchTabs3710{display:flex;gap:7px;margin:12px 0}#profileDialog .pcAchTabs3710 button{flex:1}
+#profileDialog .pcAchList3710{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#profileDialog .pcAchCard3710{--medal:#d7bd91;border:1px solid #54748a;border-radius:12px;padding:12px;background:#09283e;min-width:0;display:flex;flex-direction:column;gap:9px}
+#profileDialog .pcAchCard3710[data-tier=silver]{--medal:#c7e5ee}
+#profileDialog .pcAchCard3710[data-tier=gold]{--medal:#ffe08c}
+#profileDialog .pcAchCard3710[data-unlocked=true]{border-color:var(--medal);background:linear-gradient(145deg,#1f3a47,#0b293f)}
+#profileDialog .pcAchCard3710[data-unlocked=false] .pcAchIcon3710{color:#91a7b5;border-color:#647e90;background:#1c3140}
+#profileDialog .pcAchTop3710{display:flex;align-items:center;gap:8px}
+#profileDialog .pcAchIcon3710{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:2px solid var(--medal);color:var(--medal);background:#3a392a;font-size:21px;flex:none}
+#profileDialog .pcAchLabel3710{flex:1;min-width:0;display:grid;gap:4px}
+#profileDialog .pcAchLabel3710 strong{color:var(--medal);font-size:16px;overflow-wrap:anywhere}
+#profileDialog .pcAchLabel3710 small{font-size:12px;color:#bad2df}
+#profileDialog .pcAchTag3710{color:#b8cbd7;font-size:12px;white-space:nowrap}
+#profileDialog .pcAchCard3710[data-unlocked=true] .pcAchTag3710{color:#a4e8c2}
+#profileDialog .pcAchCard3710 p{font-size:14px;color:#dbeaf3;margin:0;line-height:1.45}
+#profileDialog .pcAchTrack3710{display:flex;align-items:center;gap:8px}
+#profileDialog progress{height:12px;width:100%;min-width:0;accent-color:#e3bd62;border:0;border-radius:7px;background:#29495b;overflow:hidden}
+#profileDialog progress::-webkit-progress-bar{background:#29495b;border-radius:7px}
+#profileDialog progress::-webkit-progress-value{background:#e3bd62;border-radius:7px}
+#profileDialog progress::-moz-progress-bar{background:#e3bd62;border-radius:7px}
+#profileDialog .pcAchFraction3710{font-size:13px;font-variant-numeric:tabular-nums;color:#e9d4a4;white-space:nowrap}
+#profileDialog .pcAchCard3710 button{margin-top:auto}
+#profileDialog:has(#pcAchievement3710:not([hidden])) .pcFooter{display:none!important}
+@media(max-width:659px){#profileDialog .pcTabs{grid-template-columns:repeat(4,minmax(0,1fr))}#profileDialog .pcTabs button{font-size:13px;padding:5px 2px;min-height:42px}#profileDialog .pcAchList3710,#profileDialog .pcAchEquipRow3710{grid-template-columns:1fr}#profileDialog .pcAchCard3710{padding:11px}#profileDialog .pcAchActions3710 button{flex:1}#profileDialog .pcAchOverview3710{padding:10px}}
+@media(max-width:600px){#profileDialog .pcCardPreview378 #pcAchCardTitle3710{grid-column:2;justify-self:start}#profileDialog .pcCardPreview378 #pcCardPreviewVisibility378{grid-column:2}#profileDialog .pcCardPreview378:has(#pcAchCardTitle3710:not([hidden])) #pcCardPreviewAvatar378{grid-row:2/5}}

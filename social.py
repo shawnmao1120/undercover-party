@@ -90,10 +90,20 @@ def act(action,d,visitors,now,blocks,active=False):
    if active:raise ValueError('請於遊戲結束後管理好友')
    target=d.get('target')
    if not isinstance(target,str) or not re.fullmatch('[0-9a-f]{24}',target) or target==me:raise ValueError('請選擇其他玩家')
-   q=c.execute('SELECT visitor FROM social_profiles WHERE id=?',(target,)).fetchone()
+   if action in ('social_find','social_request_id'):
+    # Exact shared public ID, no prefix/name enumeration. At most 12 attempts/minute per connected identity.
+    stamps=[t for t in p.get('_id_search379',[]) if now-t<60]
+    if len(stamps)>=12:raise ValueError('查詢太頻繁，請稍後再試')
+    p['_id_search379']=stamps+[now]
+   q=c.execute('SELECT visitor,name,avatar FROM social_profiles WHERE id=?',(target,)).fetchone()
    if not q or is_blocked(c,me,target,blocks):raise ValueError('目前無法聯絡此玩家')
    pair=tuple(sorted((me,target)));link=own_link(c,me,target)
-   if action=='social_request':
+   if action=='social_find':
+    import profile120
+    if not (link and link[1] in ('accepted','pending')) and not profile120.allowed(c,target,me,'friendRequests'):raise ValueError('目前無法聯絡此玩家')
+    relationship='friends' if link and link[1]=='accepted' else ('outgoing' if link[0]==me else 'incoming') if link and link[1]=='pending' and link[2]>now-REQUEST_TTL else ''
+    return dict(player=dict(id=target,name=q[1],avatar=avatars377a.normalize(q[2])),relationship=relationship)
+   if action in ('social_request','social_request_id'):
     import profile120
     if not profile120.allowed(c,target,me,'friendRequests'):raise ValueError('這位玩家暫不接受好友申請')
     if link and link[1]=='accepted':raise ValueError('已是好友')
@@ -101,7 +111,7 @@ def act(action,d,visitors,now,blocks,active=False):
     if link and now-link[3]<(86400 if link[1]=='declined' else 60):raise ValueError('請稍後再送出好友申請')
     expired(c,now,target)
     other=visitors.get(q[0])
-    if not (other and other.get('name')) and not has_played(c,v,q[0],now):raise ValueError('僅可申請在線玩家或近期一起遊玩的玩家')
+    if action=='social_request' and not (other and other.get('name')) and not has_played(c,v,q[0],now):raise ValueError('僅可申請在線玩家或近期一起遊玩的玩家')
     if links_count(c,me,'accepted')>=MAX_FRIENDS or links_count(c,target,'accepted')>=MAX_FRIENDS:raise ValueError('好友名單已滿')
     if links_count(c,me,'pending','out')>=MAX_PENDING or links_count(c,target,'pending','in')>=MAX_PENDING:raise ValueError('好友申請已達上限')
     c.execute('INSERT INTO social_links VALUES (?,?,?,?,?,?) ON CONFLICT(lo,hi) DO UPDATE SET sender=excluded.sender,state=excluded.state,created=excluded.created,updated=excluded.updated',(*pair,me,'pending',now,now))

@@ -1,4 +1,4 @@
-"""V3.7.7a local pre-deployment check. No publication or production database writes."""
+"""V3.8.0 RC2 local pre-deployment check. No publication or production database writes."""
 from pathlib import Path
 import argparse
 import gzip
@@ -17,11 +17,11 @@ import re
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT=Path(__file__).resolve().parent
-VERSION='V3.7.7a'
+VERSION='V3.8.0 RC2'
 GAMES={'sgs':4,'avalon':5,'whitechapel':2,'undercover':3,'soup':2,'cats':2,'mine':3,'ra':3,'timebomb':4,'gomoku':2,'go':2,'xiangqi':2,'chess':2,'reversi':2}
-PYTHON_FILES='server career avatars377a static125 sgs_bridge check_sgs ra_bridge ra_room timebomb_room whitechapel cardgames cardgames_legacy ranked chessnet avalon chat soup bots localbots social notice119 profile120 lifecycle121 storage121 mine_ai'.split()
+PYTHON_FILES='server request380 career avatars377a profile378 achievement3710 cosmetic3711 static125 sgs_bridge check_sgs ra_bridge ra_room timebomb_room whitechapel cardgames cardgames_legacy ranked chessnet avalon chat soup bots localbots social notice119 profile120 lifecycle121 storage121 mine_ai'.split()
 DATA_FILES='questions.json alleys.json clues.json edges.json nodes.json whitechapel_maps.json announcements122.json'.split()
-NODE_FILES='avatar377a_test.js sgs/bridge.js sgs/server.js sgs/core.js sgs/art.js ra_bridge.js ra_server.js ra.js'.split()
+NODE_FILES='net381_race_test.js net380_test.js cosmetic3711_test.js achievement3710_test.js social379_test.js profile378_test.js avatar377a_test.js sgs/bridge.js sgs/server.js sgs/core.js sgs/art.js ra_bridge.js ra_server.js ra.js'.split()
 
 def check(require_data=False):
     os.chdir(ROOT)
@@ -45,6 +45,12 @@ def check(require_data=False):
                 inline.write_text(script,encoding='utf-8')
                 subprocess.run([node,'--check',str(inline)],check=True,timeout=25)
     subprocess.run([node,str(ROOT/'avatar377a_test.js')],check=True,stdout=sys.stdout)
+    subprocess.run([node,str(ROOT/'profile378_test.js')],check=True,stdout=sys.stdout)
+    subprocess.run([node,str(ROOT/'social379_test.js')],check=True,stdout=sys.stdout)
+    subprocess.run([node,str(ROOT/'achievement3710_test.js')],check=True,stdout=sys.stdout)
+    subprocess.run([node,str(ROOT/'cosmetic3711_test.js')],check=True,stdout=sys.stdout)
+    subprocess.run([node,str(ROOT/'net380_test.js')],check=True,stdout=sys.stdout)
+    subprocess.run([node,str(ROOT/'net381_race_test.js')],check=True,stdout=sys.stdout)
     print('PASS static JavaScript and inline scripts',flush=True)
     print(f'PASS Python / Node / PORT / {len(files)} runtime files and JSON',flush=True)
     for label,raw in [('career',career.DB),('ranked',ranked.DB)]:
@@ -107,6 +113,7 @@ def smoke(stability=False,soak_seconds=0):
                 with get('/',headers={'Accept-Encoding':'gzip','If-None-Match':etag}):raise RuntimeError('ETag cache revalidation failed')
             except urllib.error.HTTPError as e:
                 if e.code!=304:raise
+            check_request380(server,base,post)
             # Content-addressed images use original bytes with immutable cache.
             import static125
             media_names=sorted(n for n in static125.PATHS if n.startswith('/pwmedia376/'))
@@ -140,14 +147,21 @@ def smoke(stability=False,soak_seconds=0):
                     if VERSION.encode() not in asset or b'V3.7.0 RC1.4' in asset:raise RuntimeError('Incorrect formal version in '+name)
             with get('/announcements122.json') as response:
                 bulletin=json.load(response)
-            if bulletin['announcements'][0]['id']!='v377a-release' or bulletin['announcements'][0]['version']!=VERSION or not bulletin['announcements'][0]['pinned'] or bulletin['releases'][0]['version']!=VERSION:raise RuntimeError('Incorrect official bulletin')
-            print('PASS official desktop/mobile version and release bulletin',flush=True)
+            if bulletin['announcements'][0]['id']!='v380rc2-release' or bulletin['announcements'][0]['version']!=VERSION or not bulletin['announcements'][0]['pinned'] or bulletin['releases'][0]['version']!=VERSION:raise RuntimeError('Incorrect official bulletin')
+            for name in ['/','/sgs/index.html','/ra.html','/whitechapel.html']:
+                with get(name) as response:
+                    assert b'/net139.js?v=3.8.0-rc2' in response.read(), name+' must reload the RC2 connection module'
+            print('PASS official desktop/mobile version, release bulletin, all 4 connection-module cache keys',flush=True)
             for name in ['/career.sqlite3','/ranked.sqlite3','/server.py','/sgs/server.js','/release_check.py','/RELEASE_README.txt']:
                 try:
                     with get(name):raise RuntimeError('Non-public file served: '+name)
                 except urllib.error.HTTPError as e:
                     if e.code!=404:raise
             check_avatars377a(server,post,get)
+            check_profile378(server,post)
+            check_social379(server,post)
+            check_achievement3710(server,post)
+            check_cosmetic3711(server,post)
             for g,n in GAMES.items():
                 route='/sgs/api' if g=='sgs' else '/api'
                 v=str(uuid.uuid4());rec=post(route,action='create',game=g,name='RC1 local check',visitor=v,roomName='RC1 local check',capacity=n,entryId=uuid.uuid4().hex,avatar='pw59f7')
@@ -239,6 +253,334 @@ def check_avatars377a(server,post,get):
         assert next(q for q in state['players'] if q['id']==state['me'])['avatar']=='pw0f0'
         post(route,action='close_room',actionContext123=state['actionContext123'],**auth)
     print('PASS legacy room avatar fallback in both Python and SGS Node engines',flush=True)
+
+def check_profile378(server,post):
+    import social,profile378
+    from contextlib import closing
+    def guest(n):
+        v=str(uuid.uuid4()); r=post('/api',action='list',visitor=v,name=n,avatar='pw8f3')
+        return v,next(q['id'] for q in r['roster'] if q['self'])
+    def req(v,action,**kw):return post('/api',action=action,visitor=v,**kw)
+    def reject(v,action,**kw):
+        try:req(v,action,**kw)
+        except urllib.error.HTTPError as e:
+            assert e.code==400 and json.load(e).get('error');return
+        raise AssertionError('Unexpected success: '+action)
+    def card(v,target):return req(v,'profile_card',target=target)
+    own,owner=guest('Card Owner'); friend,fid=guest('Card Friend'); stranger,sid=guest('Card Stranger')
+    assert req(own,'profile_card_settings')['card']==profile378.DEFAULT
+    assert card(friend,owner)['card'] is None and card(friend,owner)['stats'] is None
+    content=dict(bio='一起玩桌遊 🐢 <b>文字</b>',favorite='mine',visibility='private',revision=0)
+    for bad in [dict(content,bio='x'*81),dict(content,bio='bad\x00'),dict(content,favorite='invalid'),dict(content,visibility='everyone'),dict(content,revision=True),dict(content,extra='x')]:
+        reject(own,'profile_card_save',card=bad)
+    first=req(own,'profile_card_save',card=content)
+    assert first['status']=='saved' and first['card']['revision']==1 and first['publicId']==owner
+    assert req(own,'profile_card_save',card=content)==first # lost-response retry
+    assert card(friend,owner)['card'] is None
+    req(own,'social_request',target=fid);req(friend,'social_accept',target=owner)
+    assert card(friend,owner)['card'] is None
+    friends=dict(first['card'],visibility='friends')
+    saved=req(own,'profile_card_save',card=friends)['card']
+    assert saved['revision']==2 and card(friend,owner)['card']=={'bio':content['bio'],'favorite':'mine'}
+    assert card(stranger,owner)['card'] is None and card(friend,owner)['stats'] is None
+    conflict=req(own,'profile_card_save',card=dict(first['card'],bio='stale'))
+    assert conflict['status']=='conflict' and conflict['card']==saved
+    assert req(own,'profile_card_settings')['card']==saved
+    public=req(own,'profile_card_save',card=dict(saved,visibility='all'))['card']
+    assert card(stranger,owner)['card']=={'bio':content['bio'],'favorite':'mine'}
+    assert card(stranger,owner)['stats'] is None
+    prefs=req(own,'profile_get')['settings'];prefs['statsVisibility']='friends'
+    req(own,'profile_save',settings=prefs)
+    assert card(friend,owner)['stats'] is not None and card(stranger,owner)['stats'] is None
+    assert card(friend,owner)['card']=={'bio':content['bio'],'favorite':'mine'}
+    # Owner identity cannot be selected by passing a target: only caller's row changes.
+    other=req(stranger,'profile_card_save',target=owner,card=dict(content,bio='own only'))
+    assert other['publicId']==sid and req(own,'profile_card_settings')['card']==public
+    assert own not in json.dumps(card(stranger,owner),ensure_ascii=False)
+    # Persistence after loss of transient presence; same guest returns with same identity.
+    with server.lock:server.visitors.pop(own,None)
+    assert card(friend,owner)['card']['bio']==content['bio']
+    reject(stranger,'profile_card',target=owner)
+    r=req(own,'list',name='Card Owner',avatar='pw8f3')
+    assert next(q['id'] for q in r['roster'] if q['self'])==owner
+    assert req(own,'profile_card_settings')['card']==public
+    req(own,'chat_block',target=fid)
+    reject(friend,'profile_card',target=owner)
+    # Revert to private; even an online eligible player cannot see profile content.
+    rev=req(own,'profile_card_save',card=dict(public,visibility='private',bio='',favorite=''))['card']
+    assert rev['revision']==public['revision']+1 and card(stranger,owner)['card'] is None
+    with closing(social.connect()) as c:
+        assert profile378.read(c,owner)==rev
+        assert c.execute('SELECT name FROM social_profiles WHERE id=?',(owner,)).fetchone()[0]=='Card Owner'
+    print('PASS profile card: validation, private/friends/eligible visibility, existing career privacy, idempotency, conflict, offline persistence, owner isolation and block protection',flush=True)
+
+def check_social379(server,post):
+    import social,chat,sgs_bridge
+    from contextlib import closing
+    def guest(n):
+        v=str(uuid.uuid4());r=post('/api',action='list',visitor=v,name=n,avatar='pw8f3')
+        return v,next(q['id'] for q in r['roster'] if q['self'])
+    def req(v,action,**kw):return post('/api',action=action,visitor=v,**kw)
+    def reject(v,action,route='/api',**kw):
+        try:post(route,visitor=v,action=action,**kw)
+        except urllib.error.HTTPError as e:
+            assert e.code==400 and json.load(e).get('error');return
+        raise AssertionError('Unexpected success: '+action)
+    va,a=guest('ID Finder');vb,b=guest('ID Offline');vc,c=guest('ID Stranger');vd,d=guest('ID Restricted')
+    with server.lock:
+        server.visitors.pop(vb,None)
+    assert req(va,'social_find',target=b)==dict(player=dict(id=b,name='ID Offline',avatar='pw8f3'),relationship='')
+    reject(va,'social_find',target=b[:8]);reject(va,'social_find',target=a)
+    reject(va,'social_find',target='0'*24);reject(va,'social_request',target=b)
+    out=req(va,'social_request_id',target=b)
+    assert len(out['outgoing'])==1 and out['outgoing'][0]['id']==b and vb not in json.dumps(out)
+    reject(va,'social_request_id',target=b)
+    assert req(va,'social_find',target=b)['relationship']=='outgoing'
+    req(vb,'list',name='ID Offline',avatar='pw8f3')
+    assert req(vb,'social_find',target=a)['relationship']=='incoming'
+    req(vb,'social_accept',target=a)
+    assert req(va,'social_find',target=b)['relationship']=='friends'
+    assert req(vb,'social_list')['friends'][0]['id']==a
+    prefs=req(vd,'profile_get')['settings'];prefs['friendRequests']='none'
+    req(vd,'profile_save',settings=prefs)
+    with server.lock:server.visitors.pop(vd,None)
+    reject(vc,'social_find',target=d);reject(vc,'social_request_id',target=d)
+    req(vb,'chat_block',target=c)
+    reject(vc,'social_find',target=b);reject(vc,'social_request_id',target=b)
+    reject(vb,'social_find',target=c)
+    vr,rid=guest('ID Rate')
+    for _ in range(12):req(vr,'social_find',target=a)
+    reject(vr,'social_find',target=a)
+    print('PASS ID discovery: offline exact ID, bilateral requests, privacy, block, no credential disclosure, rate limit',flush=True)
+    # Test invitations through both room engines, including true join, stale generation and status changes.
+    for game in ('undercover','sgs'):
+        host,hid=guest('Invite Host '+game);peer,pid=guest('Invite Peer '+game);outsider,oid=guest('Invite outsider')
+        route='/sgs/api' if game=='sgs' else '/api';secret='secret' if game=='sgs' else 'token'
+        created=post(route,action='create',game=game,name='Invite Host',visitor=host,capacity=4,roomName='Invite test',entryId=uuid.uuid4().hex)
+        proof={secret:created[secret],'code':created['code']}
+        context=dict(proof,chatGame=game)
+        def send(target=pid):
+            with server.lock:
+                chat.rates.pop(hid,None)
+                for i in chat.invites.values():
+                    if i['sender']==hid and i['status']!='pending':i['created']-=20
+            response=req(host,'chat_invite',target=target,scope='private',**context)
+            invite=next(i for i in response['invites'] if i['status']=='pending' and i['target']==target)
+            assert len(invite['roomId117'])==24 and response['serverNow']<=invite['expires']
+            assert created[secret] not in json.dumps(response) and host not in json.dumps(invite) and peer not in json.dumps(invite)
+            return invite
+        i=send();ident=i['id'];reject(outsider,'chat_invite_check',inviteId=ident)
+        checked=req(peer,'chat_invite_check',inviteId=ident)
+        assert next(x for x in checked['invites'] if x['id']==ident)['roomId117']==i['roomId117']
+        reject(peer,'join',route=route,game=game,code=i['invite'],name='Invite Peer',roomId117='f'*24,joinMode117='seat')
+        joined=post(route,action='join',game=game,code=i['invite'],visitor=peer,name='Invite Peer',roomId117=i['roomId117'],joinMode117='seat',entryId=uuid.uuid4().hex)
+        assert next(x for x in req(peer,'chat_poll')['invites'] if x['id']==ident)['status']=='joined'
+        post(route,action='leave',visitor=peer,code=i['invite'],**{secret:joined[secret]})
+        # Decline/cancel protection from wrong participant and terminal state.
+        i=send();reject(outsider,'chat_invite_cancel',inviteId=i['id'])
+        req(peer,'chat_invite_decline',inviteId=i['id']);req(peer,'chat_invite_decline',inviteId=i['id']);reject(peer,'chat_invite_check',inviteId=i['id']);reject(host,'chat_invite_cancel',inviteId=i['id'],**context)
+        i=send();req(host,'chat_invite_cancel',inviteId=i['id'],**context);reject(peer,'chat_invite_check',inviteId=i['id'])
+        i=send()
+        with server.lock:chat.invites[i['id']]['expires']=time.time()-1
+        result=req(peer,'chat_poll')
+        assert next(x for x in result['invites'] if x['id']==i['id'])['status']=='expired'
+        assert not any(n['ref']==i['id'] and not n['read'] for n in req(peer,'notice_list')['items'])
+        reject(peer,'chat_invite_check',inviteId=i['id']);reject(peer,'chat_invite_decline',inviteId=i['id'])
+        i=send();prefs=req(peer,'profile_get')['settings'];prefs['roomInvites']='none';req(peer,'profile_save',settings=prefs)
+        reject(peer,'chat_invite_check',inviteId=i['id'])
+        assert next(x for x in req(peer,'chat_poll')['invites'] if x['id']==i['id'])['status']=='unavailable'
+        prefs['roomInvites']='all';req(peer,'profile_save',settings=prefs)
+        i=send()
+        post(route,action='close_room',visitor=host,**proof)
+        reject(peer,'chat_invite_check',inviteId=i['id'])
+        assert next(x for x in req(peer,'chat_poll')['invites'] if x['id']==i['id'])['status']=='invalid'
+        print('PASS invitation generation / join / cancellation / decline / expiration / privacy / closed room:',game,flush=True)
+
+def check_achievement3710(server,post):
+    import career,achievement3710 as ach
+    from contextlib import closing
+    def guest(n):
+        v=str(uuid.uuid4());r=post('/api',action='list',visitor=v,name=n,avatar='pw8f3')
+        return v,next(q['id'] for q in r['roster'] if q['self'])
+    def req(v,action,**kw):return post('/api',visitor=v,action=action,**kw)
+    def reject(v,action,**kw):
+        try:req(v,action,**kw)
+        except urllib.error.HTTPError as e:
+            assert e.code==400 and json.load(e).get('error');return
+        raise AssertionError('Unexpected success: '+action)
+    def load(v):return req(v,'profile_achievements')
+    def by_id(r):return {x['id']:x for x in r['achievements']}
+    def save(v,**settings):return req(v,'profile_title_save',settings=settings)
+    def peer(v,target):return req(v,'profile_card',target=target)
+    own,owner=guest('Achievement Owner');friend,fid=guest('Achievement Friend');stranger,sid=guest('Achievement Stranger')
+    empty=load(own)
+    assert empty['total']==15 and empty['unlocked']==0 and empty['settings']==ach.DEFAULT
+    assert all(a['progress']==0 and not a['unlocked'] for a in empty['achievements'])
+    reject(own,'profile_title_save',settings=dict(ach.DEFAULT,title='first'))
+    reject(own,'profile_title_save',settings=dict(ach.DEFAULT,title='invented'))
+    reject(own,'profile_title_save',settings=dict(ach.DEFAULT,revision=True))
+    reject(own,'profile_title_save',settings=dict(ach.DEFAULT,visibility='public'))
+    reject(own,'profile_title_save',settings=dict(ach.DEFAULT,progress=999))
+    # A truly completed HTTP game, including an attempted duplicate result after resignation.
+    x=req(own,'create',game='gomoku',name='Achievement Owner',roomName='Achievement test')
+    y=req(friend,'join',game='gomoku',code=x['code'],name='Achievement Friend')
+    xa=dict(code=x['code'],token=x['token']);ya=dict(code=x['code'],token=y['token'])
+    req(own,'ch_ready',**xa);req(friend,'ch_ready',**ya);req(own,'start',**xa)
+    reject(own,'profile_achievements')
+    req(friend,'ch_resign',**ya);reject(friend,'ch_resign',**ya)
+    first=load(own);lost=load(friend)
+    assert by_id(first)['first']['unlocked'] and by_id(first)['first_win']['unlocked']
+    assert by_id(lost)['first']['unlocked'] and not by_id(lost)['first_win']['unlocked']
+    assert by_id(first)['sailor']['progress']==1 and by_id(first)['tablemate']['progress']==1
+    # Historical fixtures through the normal deduplicated career recording entrypoints.
+    p={'visitor':own}
+    for g in ach.career.GAMES:
+        if g in ('gomoku','sgs'):continue
+        career.record(g,[p],['solved' if g=='soup' else 'win'],match='ach-historical-'+g,mode='mixed')
+    event=dict(match='ach-historical-sgs',mode='human',players=[dict(visitor=own,role='忠臣',outcome='win')])
+    career.record_sgs(event);career.record_sgs(event)
+    for i in range(4):career.record('soup',[p],['solved'],match='ach-soup-'+str(i),mode='mixed')
+    for i in range(8):career.record('undercover',[p],['loss'],match='ach-human-'+str(i),mode='human')
+    career.record('mine_ai',[p],['loss'],match='ach-mode-invalid',mode='human')
+    career.record('cats',[p],['win'],match='ach-bot',mode='mixed')
+    career.record('cats',[p],['win'],match='ach-bot',mode='mixed')
+    career.record('cats',[dict(p,bot=True),dict(p,spectator=True)],['win','win'],match='ach-excluded')
+    # Legacy records: verified game only; invalid game/outcome never contributes.
+    with closing(career.connect()) as c,c:
+        c.executemany('INSERT INTO results VALUES (?,?,?,?,?)',[
+          ('ach-legacy',own,'cats','loss',1700000000),('ach-unknown',own,'unknown','win',1700000000),
+          ('ach-bad-result',own,'soup','win',1700000000)])
+        counters=ach.counters(c,own)
+        assert counters['variety']==14 and counters['solved']==5 and counters['human']==10,counters
+        assert counters['games']==30,counters
+        # The Taiwan calendar changes when UTC hits 16:00, not UTC midnight.
+        c.executemany('INSERT INTO results VALUES (?,?,?,?,?)',[
+          ('ach-day-1',stranger,'gomoku','loss',86400*20000+57599),
+          ('ach-day-2',stranger,'gomoku','loss',86400*20000+57600),
+          ('ach-day-3',stranger,'gomoku','loss',86400*20000+57601)])
+        assert ach.counters(c,stranger)['days']==2
+    r=load(own);rows=by_id(r)
+    assert rows['all_games']['unlocked'] and rows['puzzle']['unlocked'] and rows['tablemate']['unlocked']
+    assert not rows['legend']['unlocked'] and rows['sailor']['unlocked']
+    assert by_id(load(stranger))['sailor']['progress']==3
+    # Only the equipped title is public if deliberately shared, never all progress.
+    assert peer(stranger,owner)['title'] is None
+    chosen=dict(title='all_games',visibility='private',revision=0)
+    saved=save(own,**chosen)
+    assert saved['status']=='saved' and saved['settings']['revision']==1
+    assert save(own,**chosen)==saved
+    assert peer(stranger,owner)['title'] is None
+    req(own,'social_request',target=fid);req(friend,'social_accept',target=owner)
+    r=save(own,title='puzzle',visibility='friends',revision=1)
+    assert peer(friend,owner)['title']=='海龜解謎者' and peer(stranger,owner)['title'] is None
+    assert peer(friend,owner)['stats'] is None and 'achievements' not in peer(friend,owner) and 'settings' not in peer(friend,owner)
+    conflict=save(own,title='first',visibility='all',revision=1)
+    assert conflict['status']=='conflict' and conflict['settings']==r['settings']
+    r=save(own,title='all_games',visibility='all',revision=2)
+    assert peer(stranger,owner)['title']=='王國全能旅人'
+    assert own not in json.dumps(peer(stranger,owner),ensure_ascii=False)
+    other=req(stranger,'profile_title_save',target=owner,settings=dict(title='first',visibility='all',revision=0))
+    assert other['publicId']==sid and load(own)['settings']==r['settings']
+    req(own,'chat_block',target=sid);reject(stranger,'profile_card',target=owner)
+    with server.lock:server.visitors.pop(own,None)
+    assert peer(friend,owner)['title']=='王國全能旅人'
+    req(own,'list',name='Achievement Owner',avatar='pw8f3')
+    assert load(own)['settings']==r['settings']
+    # Unequip and keep privacy; original profile / result rows remain intact.
+    r=save(own,title='',visibility='private',revision=3)
+    assert r['settings']['title']=='' and peer(friend,owner)['title'] is None
+    with closing(career.connect()) as c:
+        assert ach.counters(c,own)==counters
+        assert c.execute('SELECT title,visibility,revision FROM achievement_titles3710 WHERE owner=?',(owner,)).fetchone()==('', 'private',4)
+    print('PASS achievements: real completed game, retroactive deduplicated results, 14 normalized games, AI/mode distinction, Taipei calendar, locked title rejection, explicit visibility, block, owner isolation, idempotence, conflict and persistence',flush=True)
+
+def check_cosmetic3711(server,post):
+    import career,cosmetic3711 as cos
+    from contextlib import closing
+    def guest(n):
+        v=str(uuid.uuid4());r=post('/api',action='list',visitor=v,name=n,avatar='pw8f3')
+        return v,next(q['id'] for q in r['roster'] if q['self'])
+    def req(v,action,**kw):return post('/api',visitor=v,action=action,**kw)
+    def save(v,**kw):return req(v,'profile_cosmetics_save',settings=kw)
+    def load(v):return req(v,'profile_cosmetics')
+    def reject(v,action,**kw):
+        try:req(v,action,**kw)
+        except urllib.error.HTTPError as e:
+            assert e.code==400 and json.load(e).get('error');return
+        raise AssertionError('Unexpected success: '+action)
+    own,owner=guest('Cosmetics Owner');friend,fid=guest('Cosmetics Friend');stranger,sid=guest('Cosmetics Stranger')
+    def peer(v):return req(v,'profile_card',target=owner)
+    empty=load(own);assert empty['settings']==cos.DEFAULT and len(empty['themes'])==8 and sum(t['unlocked'] for t in empty['themes'])==3
+    for v in (dict(theme='voyage'),dict(badges=['first']),dict(badges=['first']*2),dict(badges=['first','puzzle','explorer','regular']),dict(badges=['invalid']),dict(badges=[{}]),dict(revision=True),dict(theme='invalid'),dict(visibility='public'),dict(progress=100)):
+        reject(own,'profile_cosmetics_save',settings=dict(cos.DEFAULT,**v))
+    free=dict(cos.DEFAULT,theme='pearl')
+    first=save(own,**free);assert first['status']=='saved' and first['settings']['revision']==1 and save(own,**free)==first
+    assert peer(friend)['cosmetics'] is None
+    p={'visitor':own,'id':owner,'name':'Cosmetics Owner'}
+    for g in career.GAMES:
+        if g!='mine_ai':career.record(g,[p],['solved' if g=='soup' else 'win'],match='cos-theme-'+g,mode='mixed')
+    for i in range(36):career.record('soup',[p],['solved'],match='cos-soup-'+str(i),mode='mixed')
+    r=load(own);assert all(t['unlocked'] for t in r['themes'])
+    chosen=dict(theme='legend',badges=['first','all_games','puzzle'],visibility='friends',revision=1)
+    saved=save(own,**chosen);assert saved['status']=='saved' and saved['settings']['revision']==2 and save(own,**chosen)==saved
+    assert peer(friend)['cosmetics'] is None
+    req(own,'social_request',target=fid);req(friend,'social_accept',target=owner)
+    c=peer(friend);assert c['cosmetics']['theme']=='legend' and [b['id'] for b in c['cosmetics']['badges']]==chosen['badges']
+    assert set(c['cosmetics'])=={'theme','badges'} and all(set(b)=={'id','label','tier'} for b in c['cosmetics']['badges'])
+    assert c['title'] is None and c['stats'] is None and c['card'] is None
+    assert peer(stranger)['cosmetics'] is None
+    assert save(own,**dict(chosen,theme='royal'))['status']=='conflict'
+    public=save(own,**dict(chosen,theme='royal',visibility='all',revision=2))
+    assert peer(stranger)['cosmetics']['theme']=='royal' and peer(stranger)['stats'] is None
+    other=req(stranger,'profile_cosmetics_save',target=owner,settings=dict(cos.DEFAULT,theme='coral'))
+    assert other['publicId']==sid and load(own)['settings']==public['settings']
+    req(own,'chat_block',target=sid);reject(stranger,'profile_card',target=owner)
+    with server.lock:server.visitors.pop(own,None)
+    assert peer(friend)['cosmetics']['theme']=='royal'
+    req(own,'list',name='Cosmetics Owner',avatar='pw8f3')
+    assert load(own)['settings']==public['settings']
+    with closing(career.connect()) as c,c:
+        c.execute('DELETE FROM results WHERE visitor=?',(own,))
+    assert peer(friend)['cosmetics']=={'theme':'ocean','badges':[]}
+    r=load(own);assert r['settings']['theme']=='ocean' and r['settings']['badges']==[]
+    assert save(own,**dict(r['settings'],visibility='private'))['status']=='saved'
+    assert peer(friend)['cosmetics'] is None
+    print('PASS cosmetics: free and earned themes, 3-badge limit, locked/forged rejection, peer privacy independent of title/card/stats, block, owner isolation, revision conflict, retry, reconnect persistence and revoked achievement fallback',flush=True)
+
+def check_request380(server,base,post):
+    import http.client,socket
+    from urllib.parse import urlsplit
+    def rejected(route,body,status=400):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(base+route,data=body),timeout=5):raise AssertionError('Invalid request accepted')
+        except urllib.error.HTTPError as e:
+            raw=e.read()
+            assert e.code==status and len(raw)==int(e.headers['Content-Length']) and e.headers['Cache-Control']=='no-store'
+            assert isinstance(json.loads(raw).get('error'),str)
+    before=(len(server.rooms),len(server.visitors),server.sgs_bridge.proc,server.ra_bridge.proc)
+    for route,op,limit in [('/api','action',65536),('/sgs/api','action',8192),('/ra-api','op',8192)]:
+        key=op.encode()
+        prefix=b'{"'+key+b'":"list","bad":'
+        for raw in (b'',b'null',b'[]',b'{}',b'{"'+key+b'":7}',b'{"'+key+b'":""}',
+                    b'{"'+key+b'":"list","'+key+b'":"create"}',
+                    prefix+b'NaN}',prefix+b'1e999}',prefix+b'"\\ud800"}',
+                    prefix+b'['*40+b'0'+b']'*40+b'}',prefix+b'"\xff"}',
+                    b' '* (limit+1)):
+            rejected(route,raw)
+        # Duplicate or absent length and unsupported transfer framing.
+        endpoint=urlsplit(base)
+        for headers in ('Content-Length: 2\r\nContent-Length: 2\r\n','Transfer-Encoding: chunked\r\nContent-Length: 2\r\n',''):
+            with socket.create_connection((endpoint.hostname,endpoint.port),timeout=5) as sock:
+                sock.sendall(('POST '+route+' HTTP/1.1\r\nHost: localhost\r\n'+headers+'Connection: close\r\n\r\n{}').encode())
+                r=http.client.HTTPResponse(sock);r.begin()
+                assert r.status==400 and json.loads(r.read())['error']
+    rejected('/unknown-api',b'{"action":"create"}',404)
+    assert before==(len(server.rooms),len(server.visitors),server.sgs_bridge.proc,server.ra_bridge.proc)
+    # Normal valid requests still reach all three engines.
+    assert isinstance(post('/api',action='list'),dict)
+    assert isinstance(post('/sgs/api',action='list'),dict)
+    assert isinstance(post('/ra-api',op='list'),dict)
+    print('PASS RC1 three API boundaries: malformed JSON, duplicate keys, UTF-8, nonfinite numbers, oversized/deep payloads, ambiguous framing and unknown routes; no state mutation or engine launch',flush=True)
 
 def check_private_rooms(post,base):
     def rejected(route,**data):
@@ -484,4 +826,4 @@ if __name__=='__main__':
         if args.smoke or args.stability:smoke(args.stability,args.soak_seconds)
     except Exception as e:
         import traceback;traceback.print_exc();print('FAIL',str(e),file=sys.stderr);sys.exit(1)
-    print('V3.7.7a local pre-deployment check passed; live Render and physical devices still require verification.',flush=True)
+    print('V3.8.0 RC2 local pre-deployment check passed; live Render and physical devices still require verification.',flush=True)

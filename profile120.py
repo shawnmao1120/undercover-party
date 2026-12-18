@@ -1,7 +1,7 @@
 import avatars377a
 """Guest profile privacy rules. No credential, private history, or room identifiers shared."""
 from contextlib import closing
-import social, notice119
+import social, notice119, profile378, achievement3710, cosmetic3711
 
 DEFAULT={'friendRequests':'all','privateMessages':'all','roomInvites':'all','statsVisibility':'private'}
 OPTIONS={'friendRequests':{'all','none'},'privateMessages':{'all','friends','none'},'roomInvites':{'all','friends','none'},'statsVisibility':{'private','friends','all'}}
@@ -44,7 +44,13 @@ def act(a,d,visitors,blocks,now,active=False):
  if active:raise ValueError('請於遊戲結束後管理個人資料')
  me=p['public_id'];social.register(v,p,now)
  with closing(social.connect()) as c,c:
+  if a=='profile_cosmetics':return cosmetic3711.snapshot(c,me,v)
+  if a=='profile_cosmetics_save':return cosmetic3711.save(c,me,v,d.get('settings'))
+  if a=='profile_achievements':return achievement3710.snapshot(c,me,v)
+  if a=='profile_title_save':return achievement3710.save(c,me,v,d.get('settings'))
   if a=='profile_get':return own(c,me)
+  if a=='profile_card_settings':return {'publicId':me,'card':profile378.read(c,me)}
+  if a=='profile_card_save':return profile378.save(c,me,d.get('card'))
   if a=='profile_save':
    settings=d.get('settings')
    if not isinstance(settings,dict) or set(settings)!=set(DEFAULT) or any(not isinstance(settings[k],str) or settings[k] not in OPTIONS[k] for k in DEFAULT):raise ValueError('無效隱私設定')
@@ -65,4 +71,4 @@ def act(a,d,visitors,blocks,now,active=False):
   live=visitors.get(peer)
   if not (live and live.get('name')) and not friend and not (link and link[1]=='pending' and now-link[2]<social.REQUEST_TTL) and not social.has_played(c,v,peer,now):raise ValueError('目前無法查看此玩家名片')
   prefs=read(c,target);share=prefs['statsVisibility']=='all' or prefs['statsVisibility']=='friends' and friend
-  return {'id':target,'name':name,'avatar':avatars377a.normalize(avatar),'friend':friend,'online':bool(live and live.get('name')),'stats':aggregate(c,peer) if share else None}
+  return {'id':target,'name':name,'avatar':avatars377a.normalize(avatar),'friend':friend,'online':bool(live and live.get('name')),'stats':aggregate(c,peer) if share else None,'card':profile378.shared(c,target,friend),'title':achievement3710.shared(c,target,peer,friend),'cosmetics':cosmetic3711.shared(c,target,peer,friend)}

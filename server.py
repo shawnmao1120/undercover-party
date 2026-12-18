@@ -1,6 +1,6 @@
 import avatars377a
 import sgs_bridge
-import career, static125
+import career, static125, request380
 import timebomb_room
 import ra_bridge, ra_room
 from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
@@ -23,7 +23,7 @@ def health121():
   if time.monotonic()<bridge.retry_at:return "recovering"
   if child is None:return "idle"
   return "running" if child.poll() is None else "recovering"
- return {"version":"V3.7.7a","core":"online","sgs":engine(sgs_bridge),"ra":engine(ra_bridge),"database":storage121.status(),"waitGrace":lifecycle121.WAIT_GRACE,"serverNow":int(time.time())}
+ return {"version":"V3.8.0 RC2","core":"online","sgs":engine(sgs_bridge),"ra":engine(ra_bridge),"database":storage121.status(),"waitGrace":lifecycle121.WAIT_GRACE,"serverNow":int(time.time())}
 # Live presence remains separate from recent departures (no chat access for offline entries).
 recent_offline115={}
 PRESENCE_TIMEOUT115=30
@@ -229,12 +229,19 @@ class H(SimpleHTTPRequestHandler):
   self.send_error(404)
  def do_POST(self):
   self.static_cache125=False;self.static_cache376="public, no-cache";self.public_list376=False
-  if self.path.split('?')[0]=='/sgs/api':
+  route=self.path.split('?')[0]
+  if route not in ('/api','/sgs/api','/ra-api'):
+   self.close_connection=True
+   self.send_json_rc13(404,json.dumps({'error':'未知的 API 路徑'},ensure_ascii=False).encode());return
+  try:
+   d=request380.read(self,65536 if route=='/api' else 8192,'op' if route=='/ra-api' else 'action')
+  except request380.BadRequest as exc:
+   self.close_connection=True
+   self.send_json_rc13(400,json.dumps({'error':str(exc)},ensure_ascii=False).encode());return
+  except (TimeoutError,ConnectionError):
+   self.close_connection=True;return
+  if route=='/sgs/api':
    try:
-    n=int(self.headers['Content-Length'])
-    if not 0<n<=8192: raise ValueError('Invalid request size')
-    d=json.loads(self.rfile.read(n))
-    if not isinstance(d,dict): raise ValueError('Invalid request')
     out=sgs_bridge.act(d);status=400 if 'error' in out else 200
     self.public_list376=d.get('action')=='list'
    except RuntimeError as exc: out={'error':str(exc)};status=503
@@ -244,22 +251,14 @@ class H(SimpleHTTPRequestHandler):
     print('[SGS] HTTP failure:',type(exc).__name__,flush=True)
     out={'error':'三國殺連線異常，請查看 Render Logs。'};status=500
    self.send_json_rc13(status,json.dumps(out,ensure_ascii=False).encode());return
-  if self.path.split('?')[0].startswith('/sgs/'):
-   self.send_error(404);return
-  if self.path.split('?')[0]=='/ra-api':
+  if route=='/ra-api':
    try:
-    n=int(self.headers['Content-Length'])
-    if not 0<n<=8192: raise ValueError('Invalid request size')
-    out=ra_bridge.act(json.loads(self.rfile.read(n))); status=400 if 'error' in out else 200
+    out=ra_bridge.act(d); status=400 if 'error' in out else 200
    except RuntimeError as e:out={'error':str(e)};status=503
    except (TimeoutError,ConnectionError):return
    except Exception as e:out={'error':str(e)};status=400
    self.send_json_rc13(status,json.dumps(out,ensure_ascii=False).encode());return
   try:
-   n=int(self.headers.get('Content-Length','0'))
-   if not 0<n<=65536:raise ValueError('請求大小不合法')
-   d=json.loads(self.rfile.read(n))
-   if not isinstance(d,dict) or not isinstance(d.get('action'),str):raise ValueError('請求格式不合法')
    a=d['action'];token=d.get('token');code=d.get('code')
    self.public_list376=a=='list'
    if code is not None and not isinstance(code,str):raise ValueError('無效房號')

@@ -2,13 +2,68 @@
 (function(){
  if(window.PW112)return;
  class TransportError extends Error{constructor(message){super(message);this.name='TransportError';this.transport=true}}
+ // RC2: share generation observations between the lobby and same-origin
+ // embedded games. A late response from a retired process must never undo
+ // a newer observation, nor turn a stale room error into a confirmed exit.
+ let scope=window;
+ try{while(scope.parent&&scope.parent!==scope&&scope.parent.location.origin===location.origin)scope=scope.parent}catch{}
+ // A browser VM without Window.parent still supports the immediate parent.
+ try{if(scope===window&&parent!==window&&parent.location.origin===location.origin)scope=parent}catch{}
+ const instance=scope.pw380InstanceState??={sequence:0,keys:Object.create(null),epochs:{core:0,sgs:0}};
+ const headers=[['core','X-Party-Instance'],['sgs','X-Party-Sgs-Instance']];
+ function record(key){
+  let r=instance.keys[key];
+  if(!r){
+   let id;try{id=sessionStorage.getItem('party121.instance.'+key)}catch{}
+   r=instance.keys[key]={id:id||'',latest:0,retired:new Set()};
+  }
+  return r;
+ }
+ function obsolete(){return new TransportError('舊伺服器回應已略過，正在同步最新狀態')}
+ function announce(key){
+  const now=Date.now();
+  for(const w of new Set([window,scope])){
+   (w.pw121Restarts??={})[key]=now;
+   try{w.pw121InstanceChanged?.(key)}catch{}
+  }
+ }
+ function observeInstance(res,stamp){
+  const seen=headers.map(([key,header])=>[key,res.headers.get(header)]).filter(([,id])=>!!id);
+  // Validate all headers first. Stale responses must not update either
+  // engine or trigger a restart notice before the other header is checked.
+  for(const [key,id] of seen){
+   const r=record(key);
+   if(id!==r.id&&(r.retired.has(id)||stamp<r.latest))throw obsolete();
+  }
+  const changed=[];
+  for(const [key,id] of seen){
+   const r=record(key),prior=r.id;
+   if(prior&&prior!==id){
+    r.retired.add(prior);
+    // Bound history in unusually long-lived pages. Earlier in-flight
+    // requests are still rejected by the monotonic request sequence.
+    while(r.retired.size>16)r.retired.delete(r.retired.values().next().value);
+    instance.epochs[key]++;changed.push(key);
+   }
+   r.id=id;r.latest=Math.max(r.latest,stamp);
+   try{sessionStorage.setItem('party121.instance.'+key,id)}catch{}
+  }
+  for(const key of changed)announce(key);
+  return seen;
+ }
+ function verifyInstance(seen){
+  // The headers may have been accepted before a slow response body arrived.
+  // Recheck before handing a success or application-level error to callers.
+  for(const [key,id] of seen)if(record(key).id!==id)throw obsolete();
+ }
  async function post(url,data,timeout=8000){
-  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),timeout);
+  const stamp=++instance.sequence,ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),timeout);
   try{
    const res=await fetch(url,{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:ctl.signal});
-   try{for(const [key,header] of [['core','X-Party-Instance'],['sgs','X-Party-Sgs-Instance']]){const id=res.headers.get(header);if(!id)continue;const store='party121.instance.'+key,prior=sessionStorage.getItem(store);sessionStorage.setItem(store,id);if(prior&&prior!==id){(window.pw121Restarts??={})[key]=Date.now();window.pw121InstanceChanged?.(key);try{if(parent!==window&&parent.location.origin===location.origin){(parent.pw121Restarts??={})[key]=Date.now();parent.pw121InstanceChanged?.(key)}}catch{}}}}catch{}
+   const seen=observeInstance(res,stamp);
    if(res.status>=500||res.status===429||res.status===408)throw new TransportError('伺服器暫時無法回應');
    let r;try{r=await res.json()}catch{throw new TransportError('伺服器回應不完整')}
+   verifyInstance(seen);
    if(!r||typeof r!=='object'||Array.isArray(r))throw new TransportError('伺服器回應格式異常');
    if(typeof r.error==='string'&&r.error){const error=Error(r.error);error.roomStatus121=r.roomStatus121;throw error;}
    if(!res.ok)throw new TransportError('伺服器暫時無法回應');
@@ -20,22 +75,32 @@
    throw e;
   }finally{clearTimeout(timer)}
  }
- function tracker(){
+ function tracker(kind='core'){
   let last=0,failures=0,next=0,uncertain=false,recoveredUntil=0,recoveredUncertain=false,epoch=0,pendingSync=false,paused=document.hidden;
+  let coreEpoch=instance.epochs.core,sgsEpoch=instance.epochs.sgs;
+  // A restart noticed in the lobby or another embedded game also fences
+  // room controls here. Use lazy checks rather than retaining iframe refs.
+  function syncGeneration(){
+   if(coreEpoch!==instance.epochs.core||kind==='sgs'&&sgsEpoch!==instance.epochs.sgs){
+    coreEpoch=instance.epochs.core;sgsEpoch=instance.epochs.sgs;
+    epoch++;pendingSync=true;next=0;
+   }
+  }
   return {
-   ok(stamp=epoch){if(stamp!==epoch)return false;if(paused||document.hidden){last=Date.now();failures=0;next=0;pendingSync=true;return true}const was=pendingSync||failures>0||uncertain||last>0&&Date.now()-last>5000;if(was){recoveredUncertain=uncertain;recoveredUntil=Date.now()+4500;}last=Date.now();failures=0;next=0;uncertain=false;pendingSync=false;return true},
-   stamp(){return epoch},current(stamp){return stamp===epoch},pendingSync(){return pendingSync},
-   requireSync(){epoch++;pendingSync=true;next=0},
-   suspend(){if(!paused){paused=true;epoch++;}pendingSync=true;next=0},
-   resume(){paused=false;epoch++;pendingSync=true;next=0},
-   fail(e,mutating=false){if(!e?.transport)return false;failures++;uncertain ||= mutating;next=Date.now()+Math.min(8000,500*Math.pow(2,Math.min(failures,4)));return true},
-   offline(){failures=Math.max(failures,1);epoch++;pendingSync=true;next=0},
+   ok(stamp){syncGeneration();if(stamp===undefined)stamp=epoch;if(stamp!==epoch)return false;if(paused||document.hidden){last=Date.now();failures=0;next=0;pendingSync=true;return true}const was=pendingSync||failures>0||uncertain||last>0&&Date.now()-last>5000;if(was){recoveredUncertain=uncertain;recoveredUntil=Date.now()+4500;}last=Date.now();failures=0;next=0;uncertain=false;pendingSync=false;return true},
+   stamp(){syncGeneration();return epoch},current(stamp){syncGeneration();return stamp===epoch},pendingSync(){syncGeneration();return pendingSync},
+   requireSync(){syncGeneration();epoch++;pendingSync=true;next=0},
+   suspend(){syncGeneration();if(!paused){paused=true;epoch++;}pendingSync=true;next=0},
+   resume(){syncGeneration();paused=false;epoch++;pendingSync=true;next=0},
+   fail(e,mutating=false){syncGeneration();if(!e?.transport)return false;failures++;uncertain ||= mutating;next=Date.now()+Math.min(8000,500*Math.pow(2,Math.min(failures,4)));return true},
+   offline(){syncGeneration();failures=Math.max(failures,1);epoch++;pendingSync=true;next=0},
    wake(){next=0},
-   reset(){epoch++;pendingSync=false;last=0;failures=0;next=0;uncertain=false;recoveredUntil=0;recoveredUncertain=false},
-   canPoll(){return navigator.onLine!==false&&Date.now()>=next},
-   healthy(){return !paused&&!document.hidden&&navigator.onLine!==false&&last>0&&!pendingSync&&!failures&&Date.now()-last<=5000},
+   reset(){syncGeneration();epoch++;pendingSync=false;last=0;failures=0;next=0;uncertain=false;recoveredUntil=0;recoveredUncertain=false},
+   canPoll(){syncGeneration();return navigator.onLine!==false&&Date.now()>=next},
+   healthy(){syncGeneration();return !paused&&!document.hidden&&navigator.onLine!==false&&last>0&&!pendingSync&&!failures&&Date.now()-last<=5000},
    lastTime(){return last},
    info(){
+    syncGeneration();
     if(navigator.onLine===false)return {kind:'offline',label:'網路已離線',detail:uncertain?'操作結果未確認；恢復後請先檢查房間狀態。':'網路恢復後將自動同步，保留目前房間。'};
     if(uncertain)return {kind:'retry',label:'操作結果未確認',detail:'正在同步房間，請勿重複操作。'};
     if(paused||document.hidden||pendingSync)return {kind:'sync',label:'正在確認最新狀態',detail:'連線恢復或切回前景，完成同步後才能繼續操作。'};

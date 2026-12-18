@@ -1,0 +1,33 @@
+/* Personal card: responsive, matching PARTY WORLD blue and gold. */
+#profileDialog .pcTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#profileDialog .pcTabs button{min-width:0;min-height:42px;white-space:normal;overflow-wrap:anywhere}
+@media(min-width:660px){#profileDialog .pcTabs{grid-template-columns:repeat(5,minmax(0,1fr))}}
+#profileDialog .pcHero{align-items:center}
+#profileDialog .pcHero #pcName{overflow-wrap:anywhere}
+#profileDialog .pcCardOverview378{padding:14px;margin:0 0 14px;background:linear-gradient(130deg,#153c54,#0c2e47);border:1px solid #5a8495;border-radius:12px}
+#profileDialog .pcCardOverview378 h4,#profileDialog .pcCardPreview378 h4,#peerCard120 h4{color:#f3d898;margin:0}
+#pcOverviewBio378,#pcCardPreviewBio378,#peerBio378{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;margin:8px 0}
+#profileDialog .pcCardMeta378{display:flex;flex-wrap:wrap;gap:8px;color:#abd6e5;font-size:13px}
+#profileDialog .pcCardMeta378 b{color:#f5dda5;font-weight:600}
+#profileDialog .pcCardCopyRow378{display:flex;align-items:center;gap:7px;margin-top:10px;min-width:0}
+#profileDialog .pcCardCopyRow378 input{min-width:0;flex:1;width:100%;font-family:ui-monospace,monospace;font-size:12px}
+#profileDialog .pcCardCopyRow378 button{flex:0 0 auto;min-height:42px}
+#profileDialog .pcCardLayout378{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,0.72fr);gap:14px}
+#profileDialog .pcCardFields378{display:grid;gap:12px;min-width:0;align-content:start}
+#profileDialog .pcCardFields378 label{display:grid;gap:5px;margin:0;color:#f2dda5;font-size:14px}
+#profileDialog .pcCardFields378 textarea,#profileDialog .pcCardFields378 select{font-size:16px;width:100%;box-sizing:border-box;min-width:0;background:#082538;color:#edf7ff;border:1px solid #6088a0;border-radius:8px;padding:10px}
+#profileDialog .pcCardFields378 textarea{resize:vertical;min-height:90px;max-height:190px}
+#profileDialog .pcCardLabel378{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+#pcCardCount378{color:#b8d3e0;font-size:12px}
+#profileDialog .pcCardPreview378{border:1px solid #b29b61;border-radius:14px;background:radial-gradient(ellipse at 50% 10%,#1b5671,#092a40 70%);padding:16px;min-width:0;text-align:center;align-self:start}
+#pcCardPreviewAvatar378{margin:12px auto}
+#pcCardPreviewAvatar378 .partyAvatar{--avatar-size:92px!important;width:var(--avatar-size)!important;height:var(--avatar-size)!important}
+#pcCardPreviewName378{overflow-wrap:anywhere}
+#profileDialog .pcCardActions378{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+#profileDialog .pcCardActions378 button{min-height:44px}
+#profileDialog #pcCardSave378:not(:disabled){background:linear-gradient(#ffe9aa,#da9c32)!important;color:#102a3e!important;font-weight:bold}
+#pcCardStatus378[data-kind=error]{color:#ffd2d4!important}#pcCardStatus378[data-kind=ok]{color:#a6ebca!important}
+#peerCard120 #peerCardExtra378{padding:13px;border:1px solid #42677d;border-radius:11px;background:#0c2b42;margin-top:12px}
+#peerCard120 #peerCardExtra378[hidden]{display:none}
+#peerCard120 #peerFavorite378{color:#f7d99a}
+@media(max-width:600px){#profileDialog .pcCardLayout378{grid-template-columns:minmax(0,1fr)}#profileDialog .pcCardPreview378{padding:12px;display:grid;grid-template-columns:70px minmax(0,1fr);text-align:left;column-gap:10px;align-items:center}#pcCardPreviewAvatar378{grid-row:2/4;margin:3px 0}#pcCardPreviewAvatar378 .partyAvatar{--avatar-size:64px!important}#profileDialog .pcCardPreview378 > h4,#profileDialog .pcCardPreview378 > p{grid-column:1/-1}#profileDialog .pcCardPreview378 #pcCardPreviewName378{grid-column:2}#profileDialog .pcCardActions378 button{flex:1 1 30%;min-width:0}#profileDialog .pcCardCopyRow378 input{font-size:12px}}

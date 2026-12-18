@@ -20,24 +20,24 @@ def busy_player(vid,rooms,sgs,now):
  return any(seats(r,vid,now) for r in (*rooms.values(),*sgs.values()))
 def set_status(i,status,now):
  i['status']=status;i['updated']=now
- if status in ('joined','declined','cancelled'):notice119.safe_mark(i['target'],i['sender'],'invite',i['id'])
+ if status!='pending' and all(k in i for k in ('target','sender','id')):notice119.safe_mark(i['target'],i['sender'],'invite',i['id'])
 def check_invites(rooms,visitors,now,sgs):
  # One DB connection per sweep (only when invitations are pending).
  pending=[i for i in invites.values() if i['status']=='pending']
  denied=set()
  if pending:
   with closing(social.connect()) as c:
-   denied={i['id'] for i in pending if not profile120.allowed(c,i['target'],i['sender'],'roomInvites')}
+   denied={i['id'] for i in pending if social.is_blocked(c,i['target'],i['sender'],blocks) or not profile120.allowed(c,i['target'],i['sender'],'roomInvites')}
  for ident,i in list(invites.items()):
   if i['status']!='pending':
    if now-i['updated']>INVITE_HISTORY:del invites[ident]
    continue
   rr=(sgs if i['game']=='sgs' else rooms).get(i['invite'])
   sv,sp=public_profile(visitors,i['sender']);tv,tp=public_profile(visitors,i['target'])
-  same=rr and rr.get('chat_id')==i['_channel']
+  same=rr and rr.get('chat_id')==i['_channel'] and rr.get('room_id117')==i.get('roomId117')
   if same and tv and seats(rr,tv,now):set_status(i,'joined',now)
   elif now>=i['expires']:set_status(i,'expired',now)
-  elif not same or not can_join(rr) or (sv and not seats(rr,sv,now)):set_status(i,'invalid',now)
+  elif not same or not can_join(rr) or not sv or not seats(rr,sv,now):set_status(i,'invalid',now)
   elif (tp and tp.get('inviteEnabled') is False) or i['sender'] in blocks.get(i['target'],()) or i['target'] in blocks.get(i['sender'],()) or ident in denied:set_status(i,'unavailable',now)
  # Limit memory without silently evicting unexpired invitations.
  if len(invites)>900:
@@ -89,8 +89,10 @@ def act(a,d,rooms,visitors,now,sgs=None):
   if a=='chat_invite_check':
    if active or busy_player(v,rooms,sgs,now):raise ValueError('請先離開目前房間')
    if i['status']!='pending':raise ValueError('邀請已失效，請重新確認')
-  elif i['status']=='pending':
-   set_status(i,'declined' if a=='chat_invite_decline' else 'cancelled',now)
+  else:
+   decision='declined' if a=='chat_invite_decline' else 'cancelled'
+   if i['status']=='pending':set_status(i,decision,now)
+   elif i['status']!=decision:raise ValueError('邀請已處理或失效，請重新同步')
  elif a=='chat_block':
   if not target or not re.fullmatch(r'[0-9a-f]{24}',target) or target==uid:raise ValueError('請選擇其他玩家')
   on=target not in blocked
@@ -131,8 +133,9 @@ def act(a,d,rooms,visitors,now,sgs=None):
     if any(i['sender']==uid and i['target']==target and i['_channel']==channel and i['status']=='pending' for i in invites.values()):raise ValueError('已送出邀請，請等待對方回覆')
     if sum(i['sender']==uid and i['status']=='pending' for i in invites.values())>=8 or sum(i['target']==target and i['status']=='pending' for i in invites.values())>=12 or len(invites)>=1000:raise ValueError('邀請數量已達上限，請稍後再試')
     if any(i['sender']==uid and i['target']==target and now-i['created']<15 for i in invites.values()):raise ValueError('請間隔 15 秒再邀請同一位玩家')
+    generation=room.setdefault('room_id117',secrets.token_hex(12))
     scope='private';invite=code;text='邀請你加入 '+room['name'];ident=secrets.token_hex(16)
-    invites[ident]=dict(id=ident,sender=uid,target=target,name=profile['name'],targetName=tp['name'],roomName=room['name'],game=room['game'],invite=code,created=now,expires=now+INVITE_TTL,updated=now,status='pending',_channel=channel)
+    invites[ident]=dict(id=ident,sender=uid,target=target,name=profile['name'],targetName=tp['name'],roomName=room['name'],game=room['game'],invite=code,created=now,expires=now+INVITE_TTL,updated=now,status='pending',roomId117=generation,_channel=channel)
   if not text:raise ValueError('請輸入訊息')
   rates[uid]=now;seq+=1;messages.append(dict(id=seq,sender=uid,name='系統公告' if scope=='announcement' else profile['name'],text=text,scope=scope,target=target,code=code if invite else None,invite=invite,inviteId=ident,game=room['game'] if invite else None,channel=channel if scope in ('room','dead') or invite else None))
   if scope=='private':
@@ -147,7 +150,9 @@ def act(a,d,rooms,visitors,now,sgs=None):
   if active and not dead:return False
   if active and m['scope']!='dead':return False
   if m['scope']=='global':return True
-  if m['scope']=='private':return uid in (m['sender'],m['target'])
+  if m['scope']=='private':
+   other=m['target'] if m['sender']==uid else m['sender']
+   return uid in (m['sender'],m['target']) and other not in blocked and uid not in blocks.get(other,())
   if m['scope']=='room':return bool(p and m.get('channel')==channel)
   return bool(dead and m.get('channel')==channel)
  def message_view(m):
@@ -157,6 +162,6 @@ def act(a,d,rooms,visitors,now,sgs=None):
    out['inviteStatus']=i['status'] if i else 'expired'
    if not i or i['status']!='pending':out['invite']=None
   return out
- own=[invite_view(i,uid) for i in invites.values() if uid in (i['sender'],i['target']) and (i['sender'] not in blocked)]
- own.sort(key=lambda i:i['created'],reverse=True)
- return dict(messages=[message_view(m) for m in messages if visible(m)],invites=[] if active else own[:60],self=uid,blocked=list(blocked),active=active,dead=dead,inviteEnabled=profile.get('inviteEnabled',True))
+ own=[invite_view(i,uid) for i in invites.values() if uid in (i['sender'],i['target']) and (i['target'] if i['sender']==uid else i['sender']) not in blocked and uid not in blocks.get(i['target'] if i['sender']==uid else i['sender'],())]
+ own.sort(key=lambda i:(i['status']=='pending',i['created']),reverse=True)
+ return dict(serverNow=now,messages=[message_view(m) for m in messages if visible(m)],invites=[] if active else own[:60],self=uid,blocked=list(blocked),active=active,dead=dead,inviteEnabled=profile.get('inviteEnabled',True))

@@ -38,6 +38,7 @@ function connection112(){
 }
 setInterval(connection112,500);
 function invites(){return chatData.invites||[]}
+window.pwInviteClock379=()=>chatData.serverNow;
 window.pwModernNotice119=true;
 let noticeData119=null,noticeLast119=0,noticeBusy119=false,noticeSeen119=null,noticeContext119=null;
 let noticeDnd119=false;try{noticeDnd119=localStorage.getItem('party119.dnd')==='true'}catch{}
@@ -114,6 +115,10 @@ async function friendRequest118(action='social_list',target,force=false){
   return e.transport&&!polling?'操作結果待確認，請等待好友列表同步':e.message||'好友操作失敗'
  }finally{friendBusy118=false}
 }
+async function friendFind379(target){
+ if(!ui||frame.hidden||!$('name').value.trim())throw Error('請先設定暱稱並回到大廳或等待房');
+ return PW112.post('/api',{action:'social_find',visitor,target})
+}
 window.pwPrivacyChanged120=()=>{friendRequest118('social_list',undefined,true);refreshRooms()};
 function friendPoll118(){if(ui&&!frame.hidden&&latest[0]!==null&&Date.now()-friendLast118>=4500)friendRequest118()}
 friendPollTimer118=PW112.backgroundPoll(friendPoll118,5000,15000);
@@ -128,9 +133,11 @@ window.betaAccept=async m=>{
  accepting114=true;
  try{
   if(!await chatAction('chat_invite_check',{inviteId:ident})){window.pwInvalid($('chatError').textContent||'邀請已失效');return false}
+  const checked=invites().find(i=>i.id===ident&&i.direction==='in'&&i.status==='pending');
+  if(!checked||!checked.roomId117||checked.roomId117!==invite.roomId117){window.pwInvalid('房間邀請已變更，請重新確認');return false}
   $('chatPanel').hidden=true;
-  frame.contentWindow.openHall(invite.game);
-  const ok=await enterLive(invite.game,String(invite.invite),'');
+  frame.contentWindow.openHall(checked.game);
+  const ok=await enterLive(checked.game,String(checked.invite),'',undefined,undefined,undefined,{roomId117:checked.roomId117,joinMode117:'seat'});
   if(ok){queueMicrotask(chatPoll);noticePoll119();return true}
   return false;
  }finally{accepting114=false}
@@ -232,7 +239,7 @@ frame.onload=()=>{
  if(!frame.contentDocument||typeof frame.contentWindow?.connectLobby!=='function'){window.loadError11?.();return}
  window.loadStage11?.(3,restoring?'正在同步房間資料…':'正在準備遊戲列表…');
  ui=frame.contentWindow.connectLobby({
- invites,accept:window.betaAccept,noticeAction:noticeRequest119,noticeRefresh:()=>noticeRequest119('notice_list',{},true),noticeSetPref:noticeSetPref119,noticeUnlock:noticeUnlock119,friendAction:friendRequest118,friendRefresh:()=>friendRequest118('social_list',undefined,true),canFriendInvite:()=>window.betaCanInvite(),inviteAllowed:()=>pwInviteAllowed114(),setInviteAllowed:pwSetInviteAllowed114,
+ invites,inviteClock:window.pwInviteClock379,accept:window.betaAccept,noticeAction:noticeRequest119,noticeRefresh:()=>noticeRequest119('notice_list',{},true),noticeSetPref:noticeSetPref119,noticeUnlock:noticeUnlock119,friendAction:friendRequest118,friendFind:friendFind379,friendRefresh:()=>friendRequest118('social_list',undefined,true),canFriendInvite:()=>window.betaCanInvite(),inviteAllowed:()=>pwInviteAllowed114(),setInviteAllowed:pwSetInviteAllowed114,
  inviteDecision:async (id,action)=>await chatAction(action==='cancel'?'chat_invite_cancel':'chat_invite_decline',{inviteId:id})?'':$('chatError').textContent||'目前無法更新邀請',
  otherChat:()=>chatOpen('global'),
  postRoom:async(id,text)=>{
@@ -276,5 +283,5 @@ frame.onload=()=>{
  }
 };
 if(session&&!busy)api('state');
-frame.src='/lobby.html?v=3.7.7a';
+frame.src='/lobby.html?v=3.8.0-rc2';
 })();

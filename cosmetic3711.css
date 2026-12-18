@@ -1,0 +1,38 @@
+/* Lightweight original card colors; no changes to gameplay or other dialogs. */
+[data-pwskin3711="ocean"]{--pwskin-bg:linear-gradient(130deg,#113f55,#092437);--pwskin-edge:#a3cbd8}
+[data-pwskin3711="pearl"]{--pwskin-bg:linear-gradient(130deg,#435363,#243047 62%,#405064);--pwskin-edge:#e0e7ec}
+[data-pwskin3711="coral"]{--pwskin-bg:linear-gradient(130deg,#683f46,#32243b 65%,#482d47);--pwskin-edge:#f8b2a3}
+[data-pwskin3711="voyage"]{--pwskin-bg:radial-gradient(ellipse at top left,#405987,#17294b 50%,#101d35);--pwskin-edge:#c3d2ff}
+[data-pwskin3711="jade"]{--pwskin-bg:linear-gradient(145deg,#185848,#0b302c 60%,#1b4543);--pwskin-edge:#87e4c3}
+[data-pwskin3711="mystic"]{--pwskin-bg:radial-gradient(ellipse at top right,#4e447e,#261c48 55%,#182440);--pwskin-edge:#d8c7ff}
+[data-pwskin3711="royal"]{--pwskin-bg:linear-gradient(135deg,#665321,#3b2e16 56%,#221c22);--pwskin-edge:#ffe29a}
+[data-pwskin3711="legend"]{--pwskin-bg:radial-gradient(ellipse at top right,#3d607c,#182e46 46%,#191936 72%,#332c4b);--pwskin-edge:#efdb9d}
+#profileDialog .pcCosSurface3711,#peerWho120[data-pwskin3711]{background:var(--pwskin-bg,#0c2a3e);border:1px solid var(--pwskin-edge,#b9a46d);color:#f4f7fb;border-radius:14px}
+#peerWho120[data-pwskin3711]{padding:12px;flex-wrap:wrap}
+#pcCosPeerBadges3711{flex:0 0 100%;width:100%}
+#pcCosPanel3711{margin-top:20px;border-top:1px solid #52657b;padding-top:18px;display:grid;gap:12px;min-width:0}
+#pcCosPanel3711 h3,#pcCosPanel3711 h4,#pcCosPanel3711 p{margin:0}
+#pcCosPanel3711 h4{font-size:17px;color:#f4dda7}
+.pcCosPreview3711{padding:14px;display:grid;grid-template-columns:68px minmax(0,1fr);align-items:center;gap:10px;min-width:0}
+#pcCosAvatar3711{width:64px;height:64px;display:grid;place-items:center}
+#pcCosAvatar3711>*,#pcCosAvatar3711 img{max-width:64px;max-height:64px}
+#pcCosName3711{overflow-wrap:anywhere}
+.pcCosBadges3711{display:flex;flex-wrap:wrap;gap:6px;grid-column:1/-1;margin:8px 0;min-width:0}
+.pcCosBadges3711[hidden]{display:none!important}
+.pcCosBadge3711{background:#182333;color:#ffe4b0;border:1px solid #ccaa6f;border-radius:999px;padding:5px 9px;font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+.pcCosBadge3711[data-tier="silver"]{color:#e1edf8;border-color:#adcae1}
+.pcCosBadge3711[data-tier="gold"]{color:#ffeaa1;border-color:#ecc053}
+.pcCosThemes3711,.pcCosBadgeChoices3711{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#profileDialog .pcCosTheme3711,#profileDialog .pcCosChoice3711{min-width:0;min-height:62px;display:grid;gap:3px;text-align:left;align-content:center;padding:9px 10px;color:#f5f8fc;white-space:normal;overflow-wrap:anywhere;border:1px solid #59758b;border-radius:9px}
+#profileDialog .pcCosTheme3711{background:var(--pwskin-bg);border-color:var(--pwskin-edge)}
+#profileDialog .pcCosChoice3711{background:#102c40}
+#profileDialog :is(.pcCosTheme3711,.pcCosChoice3711)[aria-pressed="true"]{outline:2px solid #ffdc81;outline-offset:-3px}
+#profileDialog :is(.pcCosTheme3711,.pcCosChoice3711):disabled{opacity:.62;cursor:not-allowed}
+#profileDialog .pcCosTheme3711 small,#profileDialog .pcCosChoice3711 small{color:#e2e9f0;font-size:12px;line-height:1.35}
+#pcCosVisibility3711{width:100%;min-height:44px}
+.pcCosActions3711{display:flex;flex-wrap:wrap;gap:8px}
+.pcCosActions3711 button{min-height:44px;flex:1}
+#pcCosStatus3711[data-kind="error"]{color:#ffc5bf}
+#pcCosStatus3711[data-kind="ok"]{color:#adf2d3}
+@media(max-width:600px){#pcCosPanel3711{gap:10px}#profileDialog .pcCosTheme3711,#profileDialog .pcCosChoice3711{font-size:15px;min-height:66px}#pcCosVisibility3711{font-size:16px}.pcCosActions3711 button{font-size:14px;white-space:normal}.pcCosBadge3711{font-size:13px}}
+@media(max-width:350px){.pcCosThemes3711,.pcCosBadgeChoices3711{grid-template-columns:1fr}}

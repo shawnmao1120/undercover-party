@@ -23,7 +23,7 @@
  const mh=document.createElement('header'),mt=document.createElement('h2');mt.id='mobileMoreTitle126';mt.textContent='更多功能';
  const close=button('mobileMoreClose126','關閉',null,()=>more.close());
  mh.append(mt,close);const menu=document.createElement('div');menu.className='mobileMenu126';more.append(mh,menu);
- const footer=document.createElement('footer');footer.textContent='V3.7.7a';more.append(footer);document.body.append(more);
+ const footer=document.createElement('footer');footer.textContent='V3.8.0 RC2';more.append(footer);document.body.append(more);
  let isPeople=false,gameScroll=0;
  function setPeople(on,restore=true){
   if(on===isPeople)return;
