@@ -670,7 +670,7 @@ function line(points,col,width,alpha=1,glow=0){
         if(points.length<2||alpha<=0)return;
         ctx.save();ctx.beginPath();ctx.moveTo(...points[0]);for(let i=1;i<points.length;i++)ctx.lineTo(...points[i]);
         ctx.strokeStyle=rgba(col,alpha);ctx.lineWidth=width;ctx.lineJoin='round';ctx.lineCap='round';
-        if(glow){ctx.shadowColor=rgba(col,Math.min(1,alpha+.2));ctx.shadowBlur=compact?Math.min(7,glow):item.type==='heal'&&event?.group?Math.min(9,glow):glow}
+        if(glow&&!(item.type==='heal'&&event?.group)){ctx.shadowColor=rgba(col,Math.min(1,alpha+.2));ctx.shadowBlur=compact?Math.min(7,glow):glow}
         ctx.stroke();ctx.restore();
       }
 function halo(x,y,r,color,a){
@@ -681,7 +681,7 @@ function halo(x,y,r,color,a){
       }
 function ring(x,y,r,c,a,width=1.5,rotation=0,squash=1,segments=1){
         if(r<=0||a<=0)return;
-        ctx.save();ctx.translate(x,y);ctx.rotate(rotation);ctx.scale(1,squash);ctx.strokeStyle=rgba(c,a);ctx.lineWidth=width;ctx.shadowColor=rgba(c,a);ctx.shadowBlur=mode==='cinema'?9:3;
+        ctx.save();ctx.translate(x,y);ctx.rotate(rotation);ctx.scale(1,squash);ctx.strokeStyle=rgba(c,a);ctx.lineWidth=width;ctx.shadowColor=rgba(c,a);ctx.shadowBlur=item.type==='heal'&&event?.group?0:mode==='cinema'?9:3;
         for(let i=0;i<segments;i++){const start=TAU*i/segments;ctx.beginPath();ctx.arc(0,0,r,start,start+TAU/segments*.86);ctx.stroke()}
         ctx.restore();
       }
@@ -718,7 +718,7 @@ function heal(x,y,s,p,small=false){
         const mint=mainCol(),gold=item.color==="rose"?colors.jade:colors.gold,white=pale();const a=envelope(p,.01,.26,.69,1);
         halo(x,y,s*1.37,mint,a*.86);
         for(let i=0;i<3;i++){const q=(p*1.36+i/3)%1;ring(x,y+s*.46-q*s*.91,s*(.51+q*.27),i%2?gold:mint,a*Math.sin(Math.PI*q),2,p*1.8,.31,1)}
-        const count=small?(compact?5:9):(compact?15:35);
+        const count=event?.group&&item.type==='heal'?(small?5:compact?14:22):small?(compact?5:9):(compact?15:35);
         for(let i=0;i<count;i++){const t=(p*(.75+rnd(i+91)*.38)+rnd(i+300))%1,ang=rnd(i+12)*TAU+t*1.25,r=s*(.36+rnd(i+55)*.32);const xx=x+Math.cos(ang)*r,yy=y+s*.52-t*s*1.4+Math.sin(ang)*r*.19;halo(xx,yy,5,mint,a*Math.sin(Math.PI*t));star(xx,yy,2+rnd(i+90)*2,gold,a*Math.sin(Math.PI*t)*.78)}
         star(x,y-s*.15,s*.22,white,a*.6);
       }
@@ -969,15 +969,15 @@ function moon(x,y,s,p){let c=mainCol(),a=envelope(p,0,.22,.79,1);halo(x,y,s*1.2,
    const {box,source:a,paths}=g;w=box.width;h=box.height;const k=[box.left,box.top,w,h].join(',');
    if(k!==key){key=k;const d=Math.min(devicePixelRatio||1,compact?1.25:1.5,Math.sqrt(600000/(w*h)));c.width=Math.max(1,Math.floor(w*d));c.height=Math.max(1,Math.floor(h*d));Object.assign(c.style,{left:box.left+'px',top:box.top+'px',width:w+'px',height:h+'px'})}
    ctx.setTransform(c.width/w,0,0,c.height/h,0,0);ctx.clearRect(0,0,w,h);ctx.globalAlpha=1;ctx.globalCompositeOperation='screen';
-   const t=clamp((now-started)/duration),s=Math.min(w*.18,h*.245),x=w*.5,y=h*.49,active=new Map(),points={};
+   const t=clamp((now-started)/duration),s=Math.min(w*.18,h*.245),{x,y}=sgs168Center(g),active=new Map(),points={};c.dataset.centerPoint=[x.toFixed(1),y.toFixed(1)].join(',');
    if(a){active.set(event.source,a);c.dataset.sourcePoint=[a.x.toFixed(1),a.y.toFixed(1)].join(',')}
    for(const {id,g} of paths){active.set(id,g.target);points[id]=[+g.target.x.toFixed(1),+g.target.y.toFixed(1)]}
    if(event?.group)c.dataset.targetPoints=JSON.stringify(points);
    else if(event)c.dataset.targetPoint=points[event.target]?.map(n=>n.toFixed(1)).join(',')||'';
-   const b=paths[0]?.g.target,at=(q)=>Math.max(compact?25:38,Math.min(s*.93,q.size*1.22));
+   const b=paths[0]?.g.target,at=q=>sgs168LocalSize(q,box,Math.max(compact?25:38,Math.min(s*.98,q.size*1.28)));
    // The exact gallery silhouettes, colors and temporal envelopes are retained.
    // Log-only casts with ambiguous names safely stay central; never guess targets.
-   if(event?.heroSkill){if(a)drawHero(a,paths,t,q=>Math.max(compact?29:42,Math.min(s*1.15,q.size*1.38)))}
+   if(event?.heroSkill){if(a)drawHero(a,paths,t,q=>sgs168LocalSize(q,box,Math.max(compact?29:42,Math.min(s*1.15,q.size*1.42))))}
    else if(item.type==='shatter'){if(b){trace(a,b,t,s);const u=clamp((t-.20)/.80);shatter(b.x,b.y,at(b),u)}else shatter(x,y,s,t)}
    else if(item.type==='transfer'){if(b){trace(a,b,t,s,0,0);returnCards(b,a,Math.min(s,Math.hypot(b.x-a.x,b.y-a.y)*.38),t)}else transfer(w*.77,y,w*.23,y,s,t)}
    else if(item.type==='duel'){if(b)trace(a,b,t,s);duel(x,y,s,t)}
@@ -991,12 +991,10 @@ function moon(x,y,s,p){let c=mainCol(),a=envelope(p,0,.22,.79,1);halo(x,y,s*1.2,
    else if(item.type==='swap'){if(b)swapCards(a,b,s,t);else swap(w*.23,y,w*.77,s,t)}
    else if(item.type==='counter')counter(x,y,s*1.18,t);
 
-   // Preserve actual player labels, controls and center resolution text. Only
-   // participants' portraits and the free battlefield can carry animation.
-   ctx.globalCompositeOperation='destination-out';ctx.globalAlpha=1;ctx.fillStyle='#000';
-   const erase=(l,t,r,b)=>{if(r>l&&b>t)ctx.fillRect(l-box.left,t-box.top,r-l,b-t)};
-   for(const seat of g.seats){const r=seat.getBoundingClientRect(),info=[...active.values()].find(q=>q.seat===seat),p=info?.portrait;if(!p){erase(r.left,r.top,r.right,r.bottom);continue}erase(r.left,r.top,r.right,p.top);erase(r.left,p.top+p.height,r.right,r.bottom);erase(r.left,p.top,p.left,p.top+p.height);erase(p.left+p.width,p.top,r.right,p.top+p.height)}
-   for(const n of g.board.querySelectorAll('#resolution,.pileRow')){if(n.id==='resolution'){for(const ch of n.childNodes){const z=document.createRange();z.selectNode(ch);for(const q of z.getClientRects())erase(q.left-4,q.top-4,q.right+4,q.bottom+4)}}else{const q=n.getBoundingClientRect();erase(q.left-3,q.top-3,q.right+3,q.bottom+3)}}
+   // Keep participants, their surrounding empty panel space, and travel trails.
+   // Do not erase whole cards, including tiny text-only seats.
+   sgs168Protect(ctx,g,[...active.values()].map(q=>q.seat));
+   c.dataset.layer='battlefield-content-mask';
    ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;c.dataset.progress=t.toFixed(3);raf=requestAnimationFrame(frame);
   }catch(e){console.warn('SGS gallery cast',e);c.cancelCinema35()}
  }
@@ -1166,10 +1164,10 @@ function sgs162aThunder(id,amount,valid,compact=false){
    const {box,target:b}=g,w=box.width,h=box.height,k=[box.left,box.top,w,h].join(',');
    if(k!==key){key=k;const d=Math.min(devicePixelRatio||1,compact?1.3:1.5,Math.sqrt(600000/(w*h)));c.width=Math.max(1,Math.floor(w*d));c.height=Math.max(1,Math.floor(h*d));Object.assign(c.style,{left:box.left+'px',top:box.top+'px',width:w+'px',height:h+'px'})}
    ctx.setTransform(c.width/w,0,0,c.height/h,0,0);ctx.clearRect(0,0,w,h);ctx.globalCompositeOperation='source-over';
-   const t=(now-start)/duration,r=Math.max(compact?22:34,Math.min(compact?40:76,b.size*.73)),x=b.x,y=b.y;
+   const t=(now-start)/duration,x=b.x,y=b.y,r=sgs168LocalSize(b,box,Math.max(compact?26:39,Math.min(compact?50:86,b.size*.90)));
    // Charge, continuous strike envelope, and lingering ionized arcs. No full-screen flashing.
    const charge=clamp(t/.12)*clamp((.36-t)/.19),hit=clamp((t-.14)/.075)*clamp((.74-t)/.32),after=clamp((t-.25)/.13)*clamp((1-t)/.45);
-   const sx=Math.max(5,Math.min(w-5,x-r*.46)),sy=Math.max(3,y-Math.max(r*2.8,compact?88:190));
+   const origin=sgs168ThunderOrigin(g,x,y,r,compact),sx=origin.x,sy=origin.y;
    glow(x,Math.max(4,sy),r*1.65,charge*.75);
    ring(x,y,r*(.55+t*.5),charge,1);glow(x,y,r*1.5,charge*.32);
    const main=zig({x:sx,y:sy},{x,y},9,r*1.3,53);
@@ -1183,25 +1181,12 @@ function sgs162aThunder(id,amount,valid,compact=false){
     const u=clamp((t-.25)/.75);ring(x,y,r*(.45+u*1.45),after,.7);ring(x,y,r*(.7+u*.75),after*.7,1);glow(x,y,r*1.7,after*.3);
     for(let i=0;i<(compact?9:17);i++){const d=i*2.399+u*.7,dist=r*(.34+u*(.85+rnd(i+400)*.45)),a={x:x+Math.cos(d)*dist,y:y+Math.sin(d)*dist},b={x:a.x+Math.cos(d)*r*.28,y:a.y+Math.sin(d)*r*.28};bolt(zig(a,b,3,r*.16,700+i*5),after*(1-u*.6),.3)}
    }
-   // Glow around target's seat only, preserving all text and non-target seats.
+   // Stroke extends outside the target panel; the real HUD is still readable.
    const sr=b.r;ctx.globalAlpha=clamp(hit*.9+after*.5);ctx.strokeStyle='#a9d9ff';ctx.lineWidth=compact?3:5;ctx.strokeRect(sr.left-box.left-2,sr.top-box.top-2,sr.width+4,sr.height+4);
-   ctx.globalCompositeOperation='destination-out';ctx.globalAlpha=1;ctx.fillStyle='#000';
-   const erase=(l,t,r,b)=>{if(r>l&&b>t)ctx.fillRect(l-box.left,t-box.top,r-l,b-t)};
-   for(const seat of g.seats){const r=seat.getBoundingClientRect(),q=seat===b.seat?b.portrait:null;
-    if(seat!==b.seat)erase(r.left,r.top,r.right,r.bottom);
-    else if(!q)erase(r.left+2,r.top+2,r.right-2,r.bottom-2);
-    else{erase(r.left,r.top,r.right,q.top);erase(r.left,q.top+q.height,r.right,r.bottom);erase(r.left,q.top,q.left,q.top+q.height);erase(q.left+q.width,q.top,r.right,q.top+q.height)}
-   }
-   for(const n of g.board.querySelectorAll('#resolution,.pileRow')){
-    if(n.id==='resolution'){for(const child of n.childNodes){const z=document.createRange();z.selectNode(child);for(const r of z.getClientRects())erase(r.left-4,r.top-4,r.right+4,r.bottom+4)}}
-    else{const r=n.getBoundingClientRect();erase(r.left-3,r.top-3,r.right+3,r.bottom+3)}
-   }
-   ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
-   // Actual damage number only in the target portrait, never across the player details.
-   if(b.portrait&&hit+after>.15&&t>.25){
-    const pr=b.portrait,px=pr.left-box.left+pr.width*.5,py=pr.top-box.top+pr.height*.72,size=Math.max(15,Math.min(compact?23:40,pr.width*.38));
-    ctx.font='900 '+size+'px system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.globalAlpha=clamp((hit+after)*.95);ctx.lineWidth=compact?3:5;ctx.strokeStyle='#241647';ctx.strokeText('−'+amount,px,py);ctx.fillStyle='#fff7fc';ctx.fillText('−'+amount,px,py);
-   }
+   ctx.globalAlpha=1;
+   if(hit+after>.15&&t>.25)sgs167Number(ctx,g,sgs167Anchor(g,compact),amount,Math.min(.96,.45+t*.48),false,compact);
+   sgs168Protect(ctx,g,[b.seat]);
+   c.dataset.layer='battlefield-content-mask';
    ctx.globalAlpha=1;c.dataset.progress=t.toFixed(3);c.dataset.targetPoint=[x.toFixed(1),y.toFixed(1)].join(',');c.dataset.boltOrigin=[sx.toFixed(1),sy.toFixed(1)].join(',');raf=requestAnimationFrame(frame);
   }catch(e){c.cancelCinema35()}
  }
@@ -1278,16 +1263,54 @@ function sgs167Anchor(g,compact){
  const roomX=Math.min(x,box.width-x),roomY=Math.min(y,box.height-y);
  return {x,y,r:Math.max(10,Math.min(preferred,(roomX-2)/1.34,(roomY-2)/1.32)),portrait:q};
 }
+/* A1.6.8 Shared battlefield mask. Only protect real visible UI content:
+   not the entire player panel. All rendering remains cosmetic and local. */
+function sgs168Protect(ctx,g,participants=[]){
+ const {box,seats,board}=g,active=new Set(participants.filter(Boolean)),range=document.createRange();
+ ctx.save();ctx.globalCompositeOperation='destination-out';ctx.globalAlpha=1;ctx.fillStyle='#000';ctx.shadowBlur=0;ctx.shadowColor='transparent';ctx.filter='none';
+ ctx.beginPath();
+ const protect=(q,pad=1)=>{if(q&&q.width>.1&&q.height>.1&&q.left+q.width+pad>box.left&&q.left-pad<box.right&&q.top+q.height+pad>box.top&&q.top-pad<box.bottom)ctx.rect(q.left-box.left-pad,q.top-box.top-pad,q.width+pad*2,q.height+pad*2)};
+ const text=node=>{
+  const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
+  let n;while(n=walker.nextNode()){if(!n.textContent.trim())continue;range.selectNodeContents(n);for(const q of range.getClientRects())protect(q,1.4)}
+ };
+ const controls='.hpbar,button,input,select,textarea,.equipTile img,.judgeTile img,.seatAvatar';
+ for(const seat of seats){
+  if(!active.has(seat)){const im=portrait29(seat);if(im&&!im.hidden&&getComputedStyle(im).visibility!=='hidden')protect(portraitRect29(im),1.5)}
+  text(seat);
+  for(const n of seat.querySelectorAll(controls))protect(n.getBoundingClientRect(),1.5)
+ }
+ const center=board.querySelector('#tableCenter');
+ if(center){text(center);for(const n of center.querySelectorAll('img,.pile,button,input,select'))protect(n.getBoundingClientRect(),2.5)}
+ // Also protect the live center if it's reparented by a responsive layout.
+ const res=board.querySelector('#resolution');if(res&&!center?.contains(res)){text(res);for(const n of res.querySelectorAll('img,button'))protect(n.getBoundingClientRect(),2.5)}
+ ctx.fill();ctx.restore();
+}
+function sgs168LocalSize(q,box,preferred){
+ // Preserve the anchor. Adapt size only near the actual battlefield edge;
+ // don't move an effect to a neighboring player's card just to fit it.
+ const room=Math.min(q.x,box.width-q.x,q.y,box.height-q.y);
+ return Math.max(11,Math.min(preferred,Math.max(11,(room-2)/1.12)));
+}
+function sgs168Center(g){
+ const {box,board}=g,q=(board.querySelector('#resolution')||board.querySelector('#tableCenter'))?.getBoundingClientRect();
+ if(!q||q.width<20||q.height<15||q.left<box.left-2||q.top<box.top-2||q.right>box.right+2||q.bottom>box.bottom+2)return {x:box.width*.5,y:box.height*.49};
+ return {x:Math.max(box.width*.22,Math.min(box.width*.78,q.left-box.left+q.width/2)),y:Math.max(box.height*.2,Math.min(box.height*.8,q.top-box.top+q.height/2))};
+}
+function sgs168ThunderOrigin(g,x,y,r,compact){
+ const w=g.box.width,h=g.box.height,span=Math.min(Math.max(r*2.8,compact?92:180),Math.max(w,h)*.72);
+ // At the top seats, aim from a diagonal in the free battlefield instead
+ // of reducing the main strike to a few pixels of vertical travel.
+ const candidates=[{x:x-r*.46,y:y-span},{x:x-r*.58-span*.63,y:y-span*.38},{x:x+r*.58+span*.63,y:y-span*.38},{x:x+(w*.5-x)*.66,y:Math.max(5,y-r*.45)}];
+ const others=g.seats.filter(s=>s!==g.target.seat).map(s=>{const im=portrait29(s);return im&&!im.hidden?portraitRect29(im):s.getBoundingClientRect()});
+ const inside=(p,q)=>p.x+g.box.left>=q.left-5&&p.x+g.box.left<=q.left+q.width+5&&p.y+g.box.top>=q.top-5&&p.y+g.box.top<=q.top+q.height+5;
+ let best=null,bestCost=-Infinity;
+ for(let i=0;i<candidates.length;i++){const v=candidates[i],p={x:Math.max(7,Math.min(w-7,v.x)),y:Math.max(5,Math.min(h-5,v.y))};let score=Math.min(span,Math.hypot(p.x-x,p.y-y))-i*span*.045;for(const q of others){if(inside(p,q))score-=span;for(let j=1;j<=4;j++){const u=j/5;if(inside({x:p.x+(x-p.x)*u,y:p.y+(y-p.y)*u},q))score-=span*.17}}if(score>bestCost){bestCost=score;best=p}}
+ return best||{x:Math.max(7,Math.min(w-7,x)),y:5};
+}
+
 function sgs167Protect(ctx,g){
- // Do not erase an entire player card. Protect text, HP and unrelated portraits
- // only; the target's empty panel area and border remain available to the FX.
- const {box,target,seats,board}=g;
- ctx.save();ctx.globalCompositeOperation='destination-out';ctx.globalAlpha=1;ctx.fillStyle='#000';
- const erase=q=>{if(q.width>0&&q.height>0)ctx.fillRect(q.left-box.left-1,q.top-box.top-1,q.width+2,q.height+2)};
- const text=node=>{const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);let n;while(n=walker.nextNode()){if(!n.textContent.trim())continue;const z=document.createRange();z.selectNodeContents(n);for(const q of z.getClientRects())erase(q)}};
- for(const seat of seats){if(seat!==target.seat){const im=portrait29(seat);if(im&&!im.hidden)erase(portraitRect29(im))}text(seat);for(const n of seat.querySelectorAll('.hpbar,button,.equipTile img,.judgeTile img'))erase(n.getBoundingClientRect())}
- const center=board.querySelector('#tableCenter');if(center){text(center);for(const n of center.querySelectorAll('img,.pile'))erase(n.getBoundingClientRect())}
- ctx.restore();
+ sgs168Protect(ctx,g,[g.target?.seat,g.source?.seat]);
 }
 function sgs167Number(ctx,g,anchor,amount,t,positive=false,compact=false){
  if(!amount)return;const a=sgs167Art(ctx).fade(t,.45,.51,.83,.98);if(a<=0)return;
@@ -1307,7 +1330,7 @@ function sgs167PlayLife(event,valid,compact=false){
  const {box}=g,w=box.width,h=box.height,k=[box.left,box.top,w,h].join(',');if(k!==key){key=k;const d=Math.min(devicePixelRatio||1,compact?1.3:1.5,Math.sqrt(600000/(w*h)));c.width=Math.max(1,Math.floor(w*d));c.height=Math.max(1,Math.floor(h*d));Object.assign(c.style,{left:box.left+'px',top:box.top+'px',width:w+'px',height:h+'px'})}
  ctx.setTransform(c.width/w,0,0,c.height/h,0,0);ctx.clearRect(0,0,w,h);const t=(now-start)/dur,anchor=sgs167Anchor(g,compact),{x,y,r}=anchor;
  if(event.kind==='damage')art.damage(x,y,r,t,event.amount>=2,compact);else art.life(x,y,r,t,event.kind,g.source,compact);
- sgs167Number(ctx,g,anchor,event.kind==='damage'||event.kind==='rescue'||event.kind==='heal'?event.amount:0,t,event.kind!=='damage',compact);sgs167Protect(ctx,g);
+ sgs167Number(ctx,g,anchor,event.kind==='damage'||event.kind==='rescue'||event.kind==='heal'?event.amount:0,t,event.kind!=='damage',compact);sgs167Protect(ctx,g);c.dataset.layer='battlefield-content-mask';
  c.dataset.progress=t.toFixed(3);c.dataset.targetPoint=[x.toFixed(1),y.toFixed(1)].join(',');raf=requestAnimationFrame(frame)}catch(err){c.cancelCinema35()}}
  raf=requestAnimationFrame(frame);return c;
 }
@@ -1421,23 +1444,16 @@ function sgs163PlayWeapon(e,valid,compact=false,withSound=false){
      spark(x,y,r*.44,impact,p.accent);
     }
    }
-   // Mask unrelated seats, all seat text and actual center resolution text/piles.
-   ctx.globalCompositeOperation='destination-out';ctx.globalAlpha=1;ctx.fillStyle='#000';
-   const erase=(l,t,r,b)=>{if(r>l&&b>t)ctx.fillRect(l-box.left,t-box.top,r-l,b-t)};
-   for(const seat of g.seats){const sr=seat.getBoundingClientRect(),q=seat===b.seat?b.portrait:seat===a.seat?a.portrait:null;
-    if(!q)erase(sr.left,sr.top,sr.right,sr.bottom);
-    else{erase(sr.left,sr.top,sr.right,q.top);erase(sr.left,q.top+q.height,sr.right,sr.bottom);erase(sr.left,q.top,q.left,q.top+q.height);erase(q.left+q.width,q.top,sr.right,q.top+q.height)}
-   }
-   for(const n of g.board.querySelectorAll('#resolution,.pileRow')){if(n.id==='resolution'){for(const child of n.childNodes){const z=document.createRange();z.selectNode(child);for(const q of z.getClientRects())erase(q.left-4,q.top-4,q.right+4,q.bottom+4)}}else{const q=n.getBoundingClientRect();erase(q.left-3,q.top-3,q.right+3,q.bottom+3)}}
-   ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
-   // Draw the confirmed hit on the detached board canvas AFTER the old
-   // flight mask. A blade can now pass beyond the victim portrait/seat.
+   // Draw the real impact before masking. Both flight and result now share
+   // the same content-only protection; avoid two masks and broken trails.
    if(hit&&t>=.49){
     const anchor=sgs167Anchor(g,compact),tt=.40+(t-.49)*.60/.51;
     impactArt167.damage(anchor.x,anchor.y,anchor.r,tt,amount>=2,compact);
     sgs167Number(ctx,g,anchor,amount,tt,false,compact);
-    sgs167Protect(ctx,g);c.dataset.impactStyle=amount>=2?'cross-scar':'single-scar';
+    c.dataset.impactStyle=amount>=2?'cross-scar':'single-scar';
    }
+   sgs168Protect(ctx,g,[a.seat,b.seat]);
+   c.dataset.layer='battlefield-content-mask';
    ctx.globalAlpha=1;c.dataset.progress=t.toFixed(3);c.dataset.sourcePoint=[a.x.toFixed(1),a.y.toFixed(1)].join(',');c.dataset.targetPoint=[b.x.toFixed(1),b.y.toFixed(1)].join(',');raf=requestAnimationFrame(frame);
   }catch(err){c.cancelCinema35()}
  }
@@ -2023,7 +2039,7 @@ function pw17Sync(v){
  pw17Init();document.body.classList.add('pw17');
  if(pw17Toolbar.parentNode!==pw17Bar){pw17Bar.append(pw17Toolbar);for(const [item] of pw17Prefs)$('pw17Controls').append(item)}
  const me=v.players.find(q=>q.id===v.me),acting=v.players.find(q=>q.id===(v.pending?.actor||v.turn));
- $('pw17Name').textContent='三國殺 V1.1 A1.6.7 · '+(v.name||v.code);
+ $('pw17Name').textContent='三國殺 V1.1 A1.6.8 · '+(v.name||v.code);
  $('pw17Meta').textContent='房號 '+v.code+' · '+(v.host===v.me?'房主':'玩家')+' · '+v.players.length+'/'+v.capacity+' 人 · '+(me?.role||'等待選將')+(acting?' · '+acting.name+' 操作中':'');
  $('pw17Name').title=$('pw17Name').textContent;$('pw17Meta').title=$('pw17Meta').textContent;
  const seconds=v.deadline?Math.max(0,Math.ceil((v.deadline-v.serverNow)/1000)):null;
@@ -2058,7 +2074,7 @@ PW112.watch(sgsChat112,()=>{if(pw17ChatMode&&pw17Tab==='chat')pw17Chat('chat_pol
 function pw112SgsPaint(){const el=$('pw17Conn');if(!el)return;const info=sgsNet112.info();el.dataset.failed=String(!['online','restored'].includes(info.kind));if(el.textContent!=='● '+info.label)el.textContent='● '+info.label;el.title=info.detail;el.dataset.kind=info.kind;el.setAttribute('aria-label',info.label+(info.detail?'：'+info.detail:''))}
 function pw17Failure(e){pw112SgsPaint()}
 setInterval(()=>{if(session)pw112SgsPaint()},500);
-</script><link rel="stylesheet" href="/sgs/mobile135.css?v=sgs-1.1-a167"><style>/* V1.1 Alpha 1 — readable presentation only. */
+</script><link rel="stylesheet" href="/sgs/mobile135.css?v=sgs-1.1-a168"><style>/* V1.1 Alpha 1 — readable presentation only. */
 body.battle #status:has(.sgs11Track){display:flex;align-items:center;justify-content:center;gap:12px;padding:5px 9px;min-width:0}
 .sgs11Track{display:flex;align-items:center;gap:3px;flex:0 0 auto}
 .sgs11Step{background:#173348;color:#abc6d9;border:1px solid #3b596c;border-radius:5px;padding:4px 9px;font-size:13px;line-height:1.3;white-space:nowrap}
@@ -2146,7 +2162,7 @@ body.sgs135.pw17.battle #handPanel>small#sgs13HandLabel:not([hidden]){display:bl
 body.sgs135.pw17.battle #sgs13HandLabel .sgs13DesktopHelp{display:none}
 body.sgs135.pw17.battle #players.sgs1381Ring li[data-sgs13-reason] .sgs1381Dist{font-size:11px!important;color:#ffbaaa!important}
 body.battle #sgs13HandLabel[hidden]{display:none!important}
-</style><script src="/sgs/mobile135.js?v=sgs-1.1-a167"></script><style id="sgs11a14SkillStyle">
+</style><script src="/sgs/mobile135.js?v=sgs-1.1-a168"></script><style id="sgs11a14SkillStyle">
 #actions .sgs14Skill{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;white-space:normal;text-align:center;padding:6px 10px;min-width:94px;max-width:240px;border-color:#c5aa68;background:#2b302b;color:#ffe6ab}
 #actions .sgs14Skill strong{font-size:14px;line-height:1.2;color:inherit}
 #actions .sgs14Skill small{font-size:11px;line-height:1.2;color:inherit;opacity:.95;white-space:normal}
