@@ -1,4 +1,4 @@
-"""Isolated real-process upgrade and rollback rehearsal (previous -> V3.8.0 RC2.2 -> previous).
+"""Isolated real-process upgrade and rollback rehearsal (previous -> V3.8.0 -> previous).
 Usage: python release_upgrade380.py /path/to/complete/previous/project
 This script creates disposable data only, and never uses production DB paths.
 """
@@ -88,7 +88,7 @@ def run(previous,previous_version):
                 command(ROOT,'storage121.py','--database',label,'verify',str(tmp/(label+'-before.sqlite3')))
             x=req(owner,'create',game='gomoku',name=names[owner],roomName='Restart fixture')
             auth=dict(code=x['code'],token=x['token'])
-        with launch(ROOT,'V3.8.0 RC2.2') as second:
+        with launch(ROOT,'V3.8.0') as second:
             assert second!=first
             reject(owner,'state',**auth)
             assert register()==ids
@@ -99,7 +99,7 @@ def run(previous,previous_version):
             assert after['profile_cosmetics']==baseline['profile_cosmetics']
             assert after['profile_card_settings']==baseline['profile_card_settings']
             assert after['profile_get']==baseline['profile_get']
-            print(f'PASS real {previous_version} -> V3.8.0 RC2.2 restart: identity, avatar, friends, block, privacy, career, card, title and earned cosmetics preserved; old room rejected; new completed game saved',flush=True)
+            print(f'PASS real {previous_version} -> V3.8.0 restart: identity, avatar, friends, block, privacy, career, card, title and earned cosmetics preserved; old room rejected; new completed game saved',flush=True)
         with launch(previous,previous_version) as third:
             assert third not in (first,second)
             assert register()==ids
@@ -111,7 +111,7 @@ def run(previous,previous_version):
                 assert new.execute('SELECT * FROM '+table).fetchall()==old.execute('SELECT * FROM '+table).fetchall()
         for label in ('career','ranked'):
             command(ROOT,'storage121.py','--database',label,'verify',str(tmp/(label+'.sqlite3')))
-        print(f'PASS real rollback rehearsal: {previous_version} reads new RC2 career result, preserves customization/friends/privacy and retired ranked data; both backups and DB integrity verified',flush=True)
+        print(f'PASS real rollback rehearsal: {previous_version} reads new V3.8.0 career result, preserves customization/friends/privacy and retired ranked data; both backups and DB integrity verified',flush=True)
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('previous');p.add_argument('--previous-version',choices=('V3.7.11','V3.8.0 RC1','V3.8.0 RC2','V3.8.0 RC2.1'),default='V3.8.0 RC2.1');args=p.parse_args();run(args.previous,args.previous_version)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('previous');p.add_argument('--previous-version',choices=('V3.7.11','V3.8.0 RC1','V3.8.0 RC2','V3.8.0 RC2.1','V3.8.0 RC2.2'),default='V3.8.0 RC2.2');args=p.parse_args();run(args.previous,args.previous_version)
