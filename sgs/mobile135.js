@@ -263,8 +263,12 @@
  }
  function soundMotion169(e,created=false){
   if(e.combat){if(!created)sgs166CombatAudio(e.combat);return}
-  if(e.variant==='lightning'&&e.kind==='attack'){fx32Sound('閃電');return}
-  if(e.heroSkill||e.direction||e.anchor==='center')fx32Sound(e.heroSkill?.name||e.direction?.name||e.label);
+  if(e.variant==='lightning'&&e.kind==='attack'){sgs171PlayCue('thunder-hit',!created);return}
+  if(e.heroSkill||e.direction||e.anchor==='center'){
+   const name=e.heroSkill?.name||e.direction?.name||e.label;
+   if(Object.hasOwn(sgs171Tricks,name))sgs171CardSound(name,!created);
+   else fx32Sound(name);
+  }
  }
  function startMotion(e){
   const centered=e.anchor==='center',center=centered?$('tableCenter'):null;
