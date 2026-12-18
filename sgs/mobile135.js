@@ -14,7 +14,7 @@
  function toggleMenu(on){menu=!!on;document.body.classList.toggle('sgs135Menu',menu);$('sgs135More')?.setAttribute('aria-expanded',String(menu))}
  function setInspect(on){inspect=!!on;const b=$('sgs135Inspect');if(b){b.textContent=inspect?'取消查看':'查看牌面';b.setAttribute('aria-pressed',String(inspect))}}
  function select(t){
-  tab=t;document.body.dataset.sgs135Tab=t;if(t!=='battle')clearMotion();
+  const wasBattle=tab==='battle';tab=t;document.body.dataset.sgs135Tab=t;if(t!=='battle'){clearMotion();if(wasBattle)sgs166Stop()}
   for(const name of ['battle','log','chat'])$('sgs135_'+name)?.setAttribute('aria-pressed',String(t===name));
   if(t!=='battle'){closeDetail();setInspect(false);pw17ShowTab(t)}
   toggleMenu(false);
