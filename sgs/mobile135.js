@@ -275,6 +275,10 @@
   const amount=e.kind==='attack'&&/^−\d+$/.test(e.label||'')?Number(e.label.slice(1)):null;
   let canvas=centered&&e.direction?sgs161PlayDirection(e.direction,()=>positionMotion(entry),true):null;
   if(!canvas&&!centered&&e.variant==='lightning'&&e.kind==='attack')canvas=sgs162aThunder(e.id,amount,()=>positionMotion(entry),true);
+  if(!canvas&&!centered&&e.combat&&fxQuality===2){
+   canvas=sgs163PlayWeapon(e.combat,()=>positionMotion(entry),true);
+   if(!canvas){finishMotion(entry,false);return false}
+  }
   if(!canvas){
    if(centered)center.classList.add('sgsRc12CenterPlaying');
    canvas=centered&&sgs16TrickProfiles[fxName]
@@ -347,8 +351,8 @@
    eventLast=null;eventBadges.clear();clearMotion();
   }else if(on){
    const events=[],handled=new Set(),now=performance.now();
-   const add=(kind,text,id,badge,weight,source=null,variant=null,label=badge,fxName=null)=>{
-    events.push({kind,text,weight,id,source,variant,label,fxName});if(id&&badge){const prev=eventBadges.get(id);if(!prev||prev.expires<=now||weight>=prev.weight)eventBadges.set(id,{kind,text:badge,weight,expires:now+3200})}
+   const add=(kind,text,id,badge,weight,source=null,variant=null,label=badge,fxName=null,combat=null)=>{
+    events.push({kind,text,weight,id,source,variant,label,fxName,combat});if(id&&badge){const prev=eventBadges.get(id);if(!prev||prev.expires<=now||weight>=prev.weight)eventBadges.set(id,{kind,text:badge,weight,expires:now+3200})}
    };
    const name=id=>{const p=snap.players.get(id);return p?.name||'玩家'};
    for(const e of v.combatFx||[]){
@@ -356,10 +360,10 @@
     const target=name(e.target),source=name(e.source);
     if(e.result==='hit'||e.result==='lightning'){
      const amount=Number(e.amount);if(!Number.isFinite(amount)||amount<=0)continue;
-     add('attack',e.result==='lightning'?target+' 受到閃電傷害 '+amount+' 點':target+' 受到 '+amount+' 點傷害（'+source+' 攻擊）',e.target,'傷害 −'+amount,5,e.source,e.result==='lightning'?'lightning':'attack','−'+amount,e.result==='lightning'?'閃電':profiles37[e.weapon]?e.weapon:'殺');handled.add(e.target);
-    }else if(e.result==='dodge')add('dodge',target+' 成功閃避'+(e.source?' '+source+' 的攻擊':''),e.target,'閃避',3,e.source,null,'閃避');
-    else if(e.result==='block')add('dodge',target+' 抵擋攻擊',e.target,'抵擋',3,e.source,null,'抵擋');
-    else if(e.result==='shieldBreak')add('attack',target+' 的防禦被突破',e.target,'破盾',4,e.source,'break','破盾');
+     add('attack',e.result==='lightning'?target+' 受到閃電傷害 '+amount+' 點':target+' 受到 '+amount+' 點傷害（'+source+' 攻擊）',e.target,'傷害 −'+amount,5,e.source,e.result==='lightning'?'lightning':'attack','−'+amount,e.result==='lightning'?'閃電':profiles37[e.weapon]?e.weapon:'殺',e.result==='lightning'?null:{...e,amount,breakBefore:(v.combatFx||[]).some(q=>q.seq===e.seq-1&&q.seq>old.seq&&q.result==='shieldBreak'&&q.source===e.source&&q.target===e.target)});handled.add(e.target);
+    }else if(e.result==='dodge')add('dodge',target+' 成功閃避'+(e.source?' '+source+' 的攻擊':''),e.target,'閃避',3,e.source,null,'閃避',null,e);
+    else if(e.result==='block')add('dodge',target+' 抵擋攻擊',e.target,'抵擋',3,e.source,null,'抵擋',null,e);
+    else if(e.result==='shieldBreak')add('attack',target+' 的防禦被突破',e.target,'破盾',4,e.source,'break','破盾',null,e);
    }
    for(const [id,p] of snap.players){
     const q=old.players.get(id);if(!q||!q.hero||!p.hero)continue;

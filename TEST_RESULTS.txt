@@ -1,3 +1,4 @@
+3 weapon checks passed
 2 lightning event checks passed
 PASS 12 group cast cases: 4/5/8 seats, same name, dead seat excluded, caster inclusion and immutable IDs, no private data
 PASS Yiji individual allocation, invalid/duplicate card rejection, legacy pass, keep-all, one-deadline recovery, multi-damage continuation, decline-before-draw
@@ -25,13 +26,37 @@ c equipment response, armor, multi-target, bow, crossbow and follow-up tests pas
 096d counter, rescue, harvest, lianying and room cleanup timeouts passed
 5 AI checks passed
 PASS duplicate, stale, invalid credential, offline, host migration, reconnect
-PASS confirmed strike {'id': '2c6e37cb1faa', 'layout': 'desktop', 'damage': '3', 'anchor': True, 'board': True, 'clearText': True, 'other': True, 'budget': 599040, 'bright': 28581, 'pointer': 'none'}
-PASS confirmed strike {'id': 'e67c83d90af0', 'layout': 'desktop', 'damage': '3', 'anchor': True, 'board': True, 'clearText': True, 'other': True, 'budget': 599040, 'bright': 18218, 'pointer': 'none'}
-PASS confirmed strike {'id': '2c6e37cb1faa', 'layout': 'mobile', 'damage': '3', 'anchor': True, 'board': True, 'clearText': True, 'other': True, 'budget': 145888, 'bright': 4601, 'pointer': 'none'}
-PASS confirmed strike {'id': 'e67c83d90af0', 'layout': 'mobile', 'damage': '3', 'anchor': True, 'board': True, 'clearText': True, 'other': True, 'budget': 145888, 'bright': 2775, 'pointer': 'none'}
-PASS confirmed strike {'id': '2c6e37cb1faa', 'layout': 'mobile', 'damage': '3', 'anchor': True, 'board': True, 'clearText': True, 'other': True, 'budget': 145888, 'bright': 5453, 'pointer': 'none'}
-PASS confirmed strike {'id': '2c6e37cb1faa', 'layout': 'mobile', 'damage': '3', 'anchor': True, 'board': True, 'clearText': True, 'other': True, 'budget': 210184, 'bright': 4559, 'pointer': 'none'}
-PASS no strike on placement or miss, no replay, hand reflow, tab cleanup, reduced motion, effects off
+PASS {'source': '5c97504f7432', 'target': '7d33c2eda196', 'name': '殺', 'motif': 'ember-crescent', 'damage': '1', 'result': 'hit', 'layout': 'mobile', 'anchors': True, 'board': True, 'clearText': True, 'other': True, 'budget': 127088, 'bright': 1809, 'pointer': 'none'}
+PASS real server basic attack
+PASS {'source': '0b7e957aa1ae', 'target': 'a907f1f26b7c', 'name': '殺', 'motif': 'ember-crescent', 'damage': '1', 'result': 'hit', 'layout': 'desktop', 'anchors': True, 'board': True, 'clearText': True, 'other': True, 'budget': 599040, 'bright': 6557, 'pointer': 'none'}
+PASS {'source': 'a907f1f26b7c', 'target': '0b7e957aa1ae', 'name': '雌雄雙股劍', 'motif': 'twin-swords', 'damage': '1', 'result': 'hit', 'layout': 'desktop', 'anchors': True, 'board': True, 'clearText': True, 'other': True, 'budget': 599040, 'bright': 7383, 'pointer': 'none'}
+PASS {'source': '0b7e957aa1ae', 'target': 'a907f1f26b7c', 'name': '貫石斧', 'motif': 'heavy-axe', 'damage': '1', 'result': 'hit', 'layout': 'desktop', 'anchors': True, 'board': True, 'clearText': True, 'other': True, 'budget': 599040, 'bright': 10520, 'pointer': 'none'}
+PASS {'source': 'a907f1f26b7c', 'target': '0b7e957aa1ae', 'name': '諸葛連弩', 'motif': 'crossbow-bolt', 'damage': '1', 'result': 'hit', 'layout': 'desktop', 'anchors': True, 'board': True, 'clearText': True, 'other': True, 'budget': 599040, 'bright': 5882, 'pointer': 'none'}
+PASS {'source': '0b7e957aa1ae', 'target': 'a907f1f26b7c', 'name': '青釭劍', 'motif': 'cobalt-blade', 'damage': '1', 'result': 'hit', 'layout': 'desktop', 'anchors': True, 'board': True, 'clearText': True, 'other': True, 'budget': 599040, 'bright': 7687, 'pointer': 'none'}
+PASS {'source': 'a907f1f26b7c', 'target': '0b7e957aa1ae', 'name': '青龍偃月刀', 'motif': 'jade-crescent', 'damage': '1', 'result': 'hit', 'layout': 'desktop', 'anchors': True, 'board': True, 'clearText': True, 'other': True, 'budget': 599040, 'bright': 11345, 'pointer': 'none'}
+PASS {'source': '0b7e957aa1ae', 'target': 'a907f1f26b7c', 'name': '丈八蛇矛', 'motif': 'serpent-spear', 'damage': '1', 'result': 'hit', 'layout': 'desktop', 'anchors': True, 'board': True, 'clearText': True, 'other': True, 'budget': 599040, 'bright': 6678, 'pointer': 'none'}
+PASS {'source': 'a907f1f26b7c', 'target': '0b7e957aa1ae', 'name': '方天畫戟', 'motif': 'trident-halberd', 'damage': '1', 'result': 'hit', 'layout': 'desktop', 'anchors': True, 'board': True, 'clearText': True, 'other': True, 'budget': 599040, 'bright': 6596, 'pointer': 'none'}
+PASS {'source': '0b7e957aa1ae', 'target': 'a907f1f26b7c', 'name': '麒麟弓', 'motif': 'gold-arrow', 'damage': '1', 'result': 'hit', 'layout': 'desktop', 'anchors': True, 'board': True, 'clearText': True, 'other': True, 'budget': 599040, 'bright': 2623, 'pointer': 'none'}
+PASS {'source': 'a907f1f26b7c', 'target': '0b7e957aa1ae', 'name': '貫石斧', 'motif': 'heavy-axe', 'damage': '', 'result': 'dodge', 'layout': 'desktop', 'anchors': True, 'board': True, 'clearText': True, 'other': True, 'budget': 599040, 'bright': 13395, 'pointer': 'none'}
+PASS {'source': 'a907f1f26b7c', 'target': '0b7e957aa1ae', 'name': '貫石斧', 'motif': 'heavy-axe', 'damage': '', 'result': 'block', 'layout': 'desktop', 'anchors': True, 'board': True, 'clearText': True, 'other': True, 'budget': 599040, 'bright': 13219, 'pointer': 'none'}
+PASS {'source': 'a907f1f26b7c', 'target': '0b7e957aa1ae', 'name': '貫石斧', 'motif': 'heavy-axe', 'damage': '', 'result': 'shieldBreak', 'layout': 'desktop', 'anchors': True, 'board': True, 'clearText': True, 'other': True, 'budget': 599040, 'bright': 13253, 'pointer': 'none'}
+PASS {'source': '0b7e957aa1ae', 'target': 'a907f1f26b7c', 'name': '殺', 'motif': 'ember-crescent', 'damage': '1', 'result': 'hit', 'layout': 'mobile', 'anchors': True, 'board': True, 'clearText': True, 'other': True, 'budget': 145888, 'bright': 3285, 'pointer': 'none'}
+PASS {'source': 'a907f1f26b7c', 'target': '0b7e957aa1ae', 'name': '雌雄雙股劍', 'motif': 'twin-swords', 'damage': '1', 'result': 'hit', 'layout': 'mobile', 'anchors': True, 'board': True, 'clearText': True, 'other': True, 'budget': 145888, 'bright': 4014, 'pointer': 'none'}
+PASS {'source': '0b7e957aa1ae', 'target': 'a907f1f26b7c', 'name': '貫石斧', 'motif': 'heavy-axe', 'damage': '1', 'result': 'hit', 'layout': 'mobile', 'anchors': True, 'board': True, 'clearText': True, 'other': True, 'budget': 145888, 'bright': 5482, 'pointer': 'none'}
+PASS {'source': 'a907f1f26b7c', 'target': '0b7e957aa1ae', 'name': '諸葛連弩', 'motif': 'crossbow-bolt', 'damage': '1', 'result': 'hit', 'layout': 'mobile', 'anchors': True, 'board': True, 'clearText': True, 'other': True, 'budget': 145888, 'bright': 2318, 'pointer': 'none'}
+PASS {'source': '0b7e957aa1ae', 'target': 'a907f1f26b7c', 'name': '青釭劍', 'motif': 'cobalt-blade', 'damage': '1', 'result': 'hit', 'layout': 'mobile', 'anchors': True, 'board': True, 'clearText': True, 'other': True, 'budget': 145888, 'bright': 2392, 'pointer': 'none'}
+PASS {'source': 'a907f1f26b7c', 'target': '0b7e957aa1ae', 'name': '青龍偃月刀', 'motif': 'jade-crescent', 'damage': '1', 'result': 'hit', 'layout': 'mobile', 'anchors': True, 'board': True, 'clearText': True, 'other': True, 'budget': 145888, 'bright': 5401, 'pointer': 'none'}
+PASS {'source': '0b7e957aa1ae', 'target': 'a907f1f26b7c', 'name': '丈八蛇矛', 'motif': 'serpent-spear', 'damage': '1', 'result': 'hit', 'layout': 'mobile', 'anchors': True, 'board': True, 'clearText': True, 'other': True, 'budget': 145888, 'bright': 2516, 'pointer': 'none'}
+PASS {'source': 'a907f1f26b7c', 'target': '0b7e957aa1ae', 'name': '方天畫戟', 'motif': 'trident-halberd', 'damage': '1', 'result': 'hit', 'layout': 'mobile', 'anchors': True, 'board': True, 'clearText': True, 'other': True, 'budget': 145888, 'bright': 3435, 'pointer': 'none'}
+PASS {'source': '0b7e957aa1ae', 'target': 'a907f1f26b7c', 'name': '麒麟弓', 'motif': 'gold-arrow', 'damage': '1', 'result': 'hit', 'layout': 'mobile', 'anchors': True, 'board': True, 'clearText': True, 'other': True, 'budget': 145888, 'bright': 2439, 'pointer': 'none'}
+PASS {'source': 'a907f1f26b7c', 'target': '0b7e957aa1ae', 'name': '貫石斧', 'motif': 'heavy-axe', 'damage': '', 'result': 'dodge', 'layout': 'mobile', 'anchors': True, 'board': True, 'clearText': True, 'other': True, 'budget': 145888, 'bright': 4030, 'pointer': 'none'}
+PASS {'source': 'a907f1f26b7c', 'target': '0b7e957aa1ae', 'name': '貫石斧', 'motif': 'heavy-axe', 'damage': '', 'result': 'block', 'layout': 'mobile', 'anchors': True, 'board': True, 'clearText': True, 'other': True, 'budget': 145888, 'bright': 4047, 'pointer': 'none'}
+PASS {'source': 'a907f1f26b7c', 'target': '0b7e957aa1ae', 'name': '貫石斧', 'motif': 'heavy-axe', 'damage': '', 'result': 'shieldBreak', 'layout': 'mobile', 'anchors': True, 'board': True, 'clearText': True, 'other': True, 'budget': 145888, 'bright': 4013, 'pointer': 'none'}
+PASS {'source': 'a907f1f26b7c', 'target': '0b7e957aa1ae', 'name': '麒麟弓', 'motif': 'gold-arrow', 'damage': '1', 'result': 'hit', 'layout': 'mobile', 'anchors': True, 'board': True, 'clearText': True, 'other': True, 'budget': 145888, 'bright': 1969, 'pointer': 'none'}
+PASS {'source': 'a907f1f26b7c', 'target': '0b7e957aa1ae', 'name': '麒麟弓', 'motif': 'gold-arrow', 'damage': '1', 'result': 'hit', 'layout': 'mobile', 'anchors': True, 'board': True, 'clearText': True, 'other': True, 'budget': 210184, 'bright': 3965, 'pointer': 'none'}
+PASS all motifs, outcomes, no replay, hand reflow, tab cleanup, reduced motion and effects off
 
-Syntax checks passed. Core, server and mobile CSS byte-identical to A1.6.2.
-Browser tests use public snapshot fixtures with actual server-schema damage events, not a live random lightning judgment.
+Syntax checks: all inline scripts, mobile135.js and standalone renderer passed.
+Core, server, mobile CSS byte-identical to A1.6.2a.
+Browser: real server basic attack plus public snapshot replay for weapon motifs.
+No live Render or iPhone Safari verification.
