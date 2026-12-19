@@ -316,7 +316,7 @@
    // Only the newest low-impact action for a seat is necessary.
    motionQueue=motionQueue.filter(q=>importantMotion(q)||motionKey(q)!==motionKey(e));
   }
-  motionQueue.push({...e,at:performance.now(),priority:e.variant==='lightning'?3:sgs169Priority(e)});
+  motionQueue.push({...e,at:performance.now(),priority:e.variant==='lightning'||sgs170aMelee(e.combat)?3:sgs169Priority(e)});
  }
  function drainMotion(){
   if(!motionAllowed()){clearMotion();return}

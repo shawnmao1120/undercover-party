@@ -1,4 +1,27 @@
-RC1.1 本機測試：實際本機 PARTY WORLD V3.8.0 建立 4、8 人房並選將，針對中央牌面使用受控事件顯示比較原樣式與新版。
+SGS V1.1 RC2a local regression, 2026-12-19
+PASS all current inline scripts and SGS JS syntax.
+PASS core.js, server.js, mobile135.css byte-identical to RC2.
+
+Melee: first four checks real server play/respond (False desktop; True compact/mobile viewport); next four controlled combat events on actual eight-player desktop layout; ranged and cancellation controlled.
+PASS rendered full portrait moves, dims source, hits contact, returns, no residual layer hit False travel 0.97 return 0.079 visible frames 10
+PASS rendered full portrait moves, dims source, hits contact, returns, no residual layer hit True travel 0.947 return 0 visible frames 8
+PASS rendered full portrait moves, dims source, hits contact, returns, no residual layer dodge False travel 0.97 return 0.079 visible frames 14
+PASS rendered full portrait moves, dims source, hits contact, returns, no residual layer dodge True travel 0.947 return 0.036 visible frames 8
+PASS rendered full portrait moves, dims source, hits contact, returns, no residual layer hit False travel 0.917 return 0.099 visible frames 15
+PASS rendered full portrait moves, dims source, hits contact, returns, no residual layer hit False travel 0.984 return 0.135 visible frames 8
+PASS rendered full portrait moves, dims source, hits contact, returns, no residual layer hit False travel 0.984 return 0.148 visible frames 6
+PASS rendered full portrait moves, dims source, hits contact, returns, no residual layer hit False travel 0.917 return 0.12 visible frames 16
+PASS ranged no portrait lunge 麒麟弓
+PASS ranged no portrait lunge 諸葛連弩
+PASS cancelling mid-lunge restores portrait, no orphan
+
+Scheduler/Rule regression:
+PASS shared chronology, compatible fallback, stale expiry, bounded priority FIFO and tempo
+PASS actual rule equivalence hit unique combat order 2
+PASS actual rule equivalence dodge unique combat order 3
+PASS late fade acceleration only after 78% progress under queue pressure
+
+Central card regression:
 4 2048 1020 old 65.25 83.046875 new 94.921875 130.515625 center 682.3125 201.703125 inside True overlap 0 compact False
 4 1440 900 old 56.484375 71.890625 new 82.171875 112.984375 center 408.9375 174.609375 inside True overlap 0 compact False
 4 1366 768 old 44.625 56.78125 new 64.90625 89.25 center 404.265625 137.921875 inside True overlap 0 compact False
@@ -12,4 +35,14 @@ RC1.1 本機測試：實際本機 PARTY WORLD V3.8.0 建立 4、8 人房並選�
 8 390 844 old 22 29 new 22 29 center 109.328125 66.453125 inside True overlap 0 compact True
 8 568 320 old 22 29 new 22 29 center 143.71875 42.828125 inside True overlap 0 compact True
 PASS 4/8-player responsive display; long text; hand and deck unchanged; no browser errors
-未執行真實 Render 或實體 iPhone 測試。
+
+Network recovery and controlled stress:
+PASS genuine transport failure, cancelled active FX/audio, server hit during outage, recovered authoritative HP without stale replay True
+PASS genuine transport failure, cancelled active FX/audio, server hit during outage, recovered authoritative HP without stale replay False
+PASS fresh ordered combat/skill/block after recovery True
+PASS controlled 40-event burst bounded queue, expires without overlapping canvas or orphaned audio True {'seen': 10, 'peak': 1, 'groups': 0, 'nodes': 0}
+PASS fresh ordered combat/skill/block after recovery False
+PASS controlled 40-event burst bounded queue, expires without overlapping canvas or orphaned audio False {'seen': 10, 'peak': 1, 'groups': 0, 'nodes': 0}
+PASS no browser page errors
+
+Not tested: real Render deployment or physical iPhone/Safari.
