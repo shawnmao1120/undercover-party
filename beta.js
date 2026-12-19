@@ -234,13 +234,38 @@ async function run(fn){
  }catch(e){betaError(e.message);return false}finally{pending=false;display()}
 }
 function entryFresh375(k){return pw112Lobby.healthy()&&(k!=='sgs'||sgListKnown121())}
-function enterLive(k,code,pw,name,priv,opt,guard117){ if(['ember','tide'].includes(k)){
+// Ember waits in the existing platform room dialog. Seat credentials remain
+// in same-tab sessionStorage, never in postMessage or the URL.
+let emberWait386=null;
+const emberWaitKey386='ek-wait386';
+function openEmberWait386(){
+ if(emberWait386)return true;
+ if(!ui?.emberWait386)return false;
+ try{sessionStorage.setItem(emberWaitKey386,'1')}catch{return false}
+ emberWait386=ui.emberWait386();
+ return !!emberWait386;
+}
+function closeEmberWait386(message=''){
+ try{sessionStorage.removeItem(emberWaitKey386)}catch{}
+ emberWait386=null;ui?.emberEnd386?.(message);refreshEmber(true);
+}
+window.addEventListener('message',e=>{
+ if(!emberWait386||e.origin!==location.origin||e.source!==emberWait386.contentWindow||e.data?.channel!=='pw-ember-wait386')return;
+ const {type,message}=e.data;
+ if(type==='ready')ui?.emberReady386?.();
+ else if(type==='started'){
+  try{sessionStorage.removeItem(emberWaitKey386)}catch{}
+  location.assign('/ember-keep/');
+ }else if(type==='left'||type==='error')closeEmberWait386(typeof message==='string'?message.slice(0,160):'');
+});
+function enterLive(k,code,pw,name,priv,opt,guard117){
+ if(emberWait386){ui?.error('請先離開目前的兇煞迴廊房間');return false} if(['ember','tide'].includes(k)){
   if(session||sgsSession||pw112Entry||pending){ui?.error('請先離開目前房間');return false}
   if(!$('name').value.trim()){ui?.error('請先設定暱稱');openProfile();return false}
   if(pw){ui?.error('私人房使用六位房號，不使用密碼。');return false}
   if(k==='tide'){const n=$('name').value.trim();if(!/^[\p{L}\p{N}_]{1,5}$/u.test(n)){ui?.error('推倒堤基暱稱限 1–5 字，請先調整平台暱稱');return false}try{sessionStorage.setItem('tide:preview:profile',JSON.stringify({name:n,avatar:$('avatar').value,create:!code?{...opt,listed:!priv}:null,join:code||null,listing:!!guard117}))}catch{ui?.error('請允許分頁儲存');return false}const u=new URL('/party-world/tide/',location.origin);u.searchParams.set('preview','1');if(!code)u.searchParams.set('create','1');else u.searchParams.set(guard117?'table':'room',code);location.assign(u.pathname+u.search);return true}
   try{sessionStorage.setItem('ek-platform45','1');sessionStorage.setItem('ek-launch44',JSON.stringify({name:$('name').value,avatar:$('avatar').value,code,create:!code?{...opt,listed:!priv}:null,watch:guard117?.joinMode117==='spectate',publicOnly:!!guard117}))}catch{ui?.error('請允許分頁儲存');return false}
-  location.assign('/ember-keep/');return true
+  return openEmberWait386()
  }
 
 
@@ -284,7 +309,7 @@ frame.onload=()=>{
  roomRules:()=>{if(room){currentRulesGame=room.game;openRules(true)}},
  practice:k=>{chooseLobby(k,false);$('tbPractice').click()},
  player:u=>{const matches=latest[0]?.filter(r=>String(r.code)===String(u.join)&&!r.private&&r.phase==='lobby'&&r.count<Math.min(chessNames[r.game]?2:99,r.capacity||12)&&(!u.game||r.game===u.game));if(matches?.length===1)enterLive(matches[0].game,String(u.join),'',undefined,undefined,undefined,{roomId117:matches[0].roomId117,joinMode117:'seat'});else window.pwInvalid('請從遊戲房列表加入')},
- entryStatus:()=>pw112Entry?'pending':session||sgsSession?'inRoom':'idle',roomListFresh:k=>k==='ember'?emberReady:k==='tide'?tideReady:entryFresh375(k),
+ entryStatus:()=>pw112Entry?'pending':session||sgsSession||emberWait386?'inRoom':'idle',roomListFresh:k=>k==='ember'?emberReady:k==='tide'?tideReady:entryFresh375(k),
  create:(k,n,p,w,o)=>enterLive(k,'',w,n,p,o),join:(k,c,p,g)=>enterLive(k,c,p,undefined,undefined,undefined,g),
 
  act:(id,a,d)=>{
@@ -302,14 +327,23 @@ frame.onload=()=>{
  })}
  });
  if(room)recordRecent116(room);publish();display();refreshRooms();friendPoll118();ui.noticePrefs(noticePrefs119());noticePoll119();
+ try{if(!session&&!sgsSession&&sessionStorage.getItem(emberWaitKey386)==='1')openEmberWait386()}catch{}
+ const emberInvite=new URL(location.href);
+ if(emberInvite.searchParams.has('emberJoin')){
+  const code=emberInvite.searchParams.get('emberJoin');emberInvite.searchParams.delete('emberJoin');
+  try{history.replaceState(history.state,'',emberInvite.href)}catch{}
+  if(!/^\d{6}$/.test(code||''))window.pwInvalid('房號格式不正確');
+  else if(session||sgsSession||pw112Entry||emberWait386)window.pw112Notice('請先離開目前的房間。');
+  else ui.emberInvite386?.(code);
+ }
  const share=window.PWShare128?.parse(location.href);
  if(share){
   const clean=new URL(location.href);for(const k of ['pwJoin','game','roomId'])clean.searchParams.delete(k);try{history.replaceState(history.state,'',clean.href)}catch{}
   if(share.invalid)window.pwInvalid('分享連結格式不正確。');
-  else if(session||sgsSession||pw112Entry)window.pw112Notice('你已有房間或正在確認入房結果；請先返回大廳，再開啟分享連結。');
+  else if(session||sgsSession||pw112Entry||emberWait386)window.pw112Notice('你已有房間或正在確認入房結果；請先返回大廳，再開啟分享連結。');
   else frame.contentWindow.pwOpenSharedRoom128?.(share);
  }
 };
 if(session&&!busy)api('state');
-frame.src='/lobby.html?v=3.8.0-final';
+frame.src='/lobby.html?v=3.8.1-ember-rc3';
 })();

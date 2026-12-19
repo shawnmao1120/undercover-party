@@ -214,6 +214,16 @@ html:has(dialog[open]){overflow:hidden}
  #hall #roomForm #confirmRoom{min-height:44px;margin-top:5px}
 }
 #hallConnection128[data-kind="sync"],#hallConnection128[data-kind="retry"],#hallConnection128[data-kind="offline"]{color:#ffcb92}
+
+#hall.emberWaiting386{width:min(1120px,95vw);height:min(850px,91dvh);max-height:91dvh;overflow:hidden;display:flex;flex-direction:column}
+#hall.emberWaiting386 .top{flex:none}
+#emberWait386{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}
+#emberFrame386{border:0;width:100%;height:100%;flex:1;min-height:0;background:#082b43;opacity:0}
+#emberFrame386.ready386{opacity:1}
+#emberLoading386{position:absolute;inset:0;display:grid;place-items:center;color:#ffe0a1;margin:0}
+#emberLoading386[hidden]{display:none}
+#hall.emberWaiting386 :is(#roomInviteCenter114,#roomFriends118,#roomNotice119,#roomBulletin122,#pw112RoomStatus,#roomRecovery121,#hallStatus){display:none!important}
+@media(max-width:760px){#hall.emberWaiting386{width:96vw;height:94dvh;max-height:94dvh}}
 </style><body><div class="ocean" aria-hidden="true" id="ocean"></div><div class="shell"><nav class="left panel"><div class="brand">♛ PARTY<br>WORLD<small>海龜桌遊王國</small></div><button data-view="全部">⌂　遊戲大廳</button><button data-view="全部">▦　遊戲分類</button><button id="quick">⚡　快速加入</button><button data-view="收藏">★　我的收藏</button><button data-view="最近">◷　最近遊玩</button><button id="profile">♙　個人中心</button><button id="settings">⚙　設定選項</button><button id="bulletinOpen122" type="button" aria-haspopup="dialog"><span class="bulletinNavLabel122">📣 平台公告</span><span id="bulletinBadge122" hidden></span></button><button id="health121" type="button">◉　連線狀態</button><button id="motion" aria-pressed="false">❋　暫停海底動畫</button><button id="sound7">♫　音效已關閉</button><footer>V3.8.0 · 海龜桌遊王國</footer></nav><main class="main"><div class="hero" role="img" aria-label="海龜吉祥物與海洋王國"></div><section class="panel"><div class="toolbar" id="filters"></div></section><section class="games" id="games"></section></main><aside class="right"><div class="panel profile">🐢　訪客玩家 <div class="muted">正在連線</div></div><section class="panel"><button id="noticeCenterButton119" type="button" aria-haspopup="dialog" class="noticeOpen119">🔔 通知中心<span id="noticeBadge119" hidden></span></button><h3>⚡ 快速加入</h3><div id="inviteInbox" hidden></div><div id="rooms" aria-label="房間狀態摘要" role="status"><div class="roomMini115"><strong id="openRoomCount115">—</strong><small>公開可入座</small></div><div class="roomMini115"><strong id="totalRoomCount115">—</strong><small>全部房間</small></div></div><button class="gold" id="allrooms" aria-haspopup="dialog">選擇房間</button></section><section class="panel"><h3>● 線上玩家</h3><p class="muted">尚未連接伺服器</p><div class="line">🐢 你 <span class="muted">本機預覽</span></div></section><section class="panel notice"><h3>📣 最新公告</h3><button id="bulletinPreview122" type="button" aria-haspopup="dialog"><strong id="bulletinPreviewTitle122">正在同步公告…</strong><span id="bulletinPreviewText122"></span></button></section></aside></div><dialog id="recentClear116" aria-labelledby="recentClearTitle116"><h2 id="recentClearTitle116">清除最近遊玩紀錄？</h2><p>這只會清除本瀏覽器的最近遊玩，不影響收藏與生涯戰績。</p><div><button type="button" id="recentClearNo116">取消</button><button type="button" id="recentClearYes116" class="gold">確認清除</button></div></dialog><dialog id="hall" aria-labelledby="hallTitle">
 <div class="top"><img id="hallArt" alt=""><div><h2 id="hallTitle"></h2><small id="hallInfo"></small><span id="hallConnection128" role="status" hidden></span></div><button id="dismiss" aria-label="關閉房間列表" autofocus>×</button></div>
 <div id="chooseRoom"><div class="roomSelect115"><label for="roomGame115">選擇遊戲</label><select id="roomGame115" aria-label="選擇遊戲房間"></select></div><div class="tools"><button data-scope="all">全部</button><button data-scope="open">公開可入座</button><button data-scope="private">私人房</button><button id="addRoom" type="button" class="gold">＋ 建立房間</button><input type="search" id="findRoom" aria-label="搜尋現有房間" placeholder="搜尋現有房間（非建立房名）"></div>
@@ -1400,6 +1410,26 @@ function paintConnection112(info){
  const t=info.label+(info.detail?' · '+info.detail:'');if(el.querySelector('span').textContent!==t)el.querySelector('span').textContent=t;
  const b=el.querySelector('button');b.hidden=info.kind==='restored';b.onclick=()=>bridge.refresh();
 }
+// Keep the real Ember waiting controls in this existing platform dialog.
+function emberWait386(){
+ switchMode('waiting');selected='ember';joinBusy117=true;
+ $('returnList').hidden=true;$('dismiss').hidden=true;
+ for(const id of ['roomInviteCenter114','roomFriends118','roomNotice119','roomBulletin122'])$(id).hidden=true;
+ $('hallArt').src=gameBy('ember').art;$('hallArt').hidden=false;
+ $('hallTitle').textContent='兇煞迴廊 · 等待玩家';$('hallInfo').textContent='開始遊戲後進入棋盤';
+ let wrap=document.createElement('section');wrap.id='emberWait386';wrap.setAttribute('aria-label','兇煞迴廊等待房間');
+ let loading=document.createElement('p');loading.id='emberLoading386';loading.textContent='正在連接房間，請稍候…';loading.setAttribute('role','status');
+ let f=document.createElement('iframe');f.id='emberFrame386';f.title='兇煞迴廊房主設定與玩家';f.src='/ember-keep/?pw-wait=1&v=rc3';
+ wrap.append(loading,f);$('inside7').after(wrap);hall.classList.add('emberWaiting386');
+ if(!hall.open)hall.showModal();return f;
+}
+function emberReady386(){
+ const f=$('emberFrame386');if(f){f.classList.add('ready386');$('emberLoading386').hidden=true;joinBusy117=false}
+}
+function emberInvite386(code){openHall('ember');form('code');$('numberRoom').value=code;info('請確認房號並加入房間。')}
+function emberEnd386(msg){
+ $('emberWait386')?.remove();hall.classList.remove('emberWaiting386');joinBusy117=false;showList();info(msg||'已離開房間。');
+}
 window.connectLobby=api=>{
  let profileSig125='',sideSig125='';
  function performance125(paused){document.body.classList.toggle('pw125-background',!!paused)}
@@ -1407,7 +1437,7 @@ window.connectLobby=api=>{
  bridge=api;$('health121').onclick=api.health;$('noticeCenterButton119').onclick=$('roomNotice119').onclick=openNotices119;document.addEventListener('pointerdown',()=>bridge.noticeUnlock?.(),{passive:true});$('roomInviteCenter114').onclick=()=>openInviteCenter114('out');$('roomFriends118').onclick=()=>openFriends118('friends');$('profile').onclick=api.profile;$('settings').onclick=api.settings;
  document.querySelector('.left footer').textContent='V3.8.1 Alpha 2';
 
- return {performance125,noticeUpdate:noticeUpdate119,noticePrefs:noticePrefsUpdate119,closeNotices:()=>{$('noticeDialog119')?.close();window.pwBulletin122?.close()},friendsUpdate:friendsUpdate118,wantsRecent:()=>$('friendCenter118')?.open&&friend118.tab==='recent',recentChanged:recentChanged116,connection:paintConnection112,closeOptions:()=>{editor15.close();$('shareRoom128')?.close();$('dissolveDialog')?.close('cancel');$('pw123CopyDialog')?.close()},closeFriends:()=>{$('friendRemove118')?.close();$('friendCenter118')?.close()},room:liveRoom,chat:updateChat14,inbox:inbox7,home(){editor15.close();$('shareRoom128')?.close();$('dissolveDialog')?.close('cancel');window.pwBulletin122?.close();$('noticeDialog119')?.close();$('friendCenter118')?.close();$('friendRemove118')?.close();reset14('');openRoom12=null;if(action==='waiting'){hall.close();showList()}},update(list,ok,person,users){
+ return {emberWait386,emberReady386,emberEnd386,emberInvite386,performance125,noticeUpdate:noticeUpdate119,noticePrefs:noticePrefsUpdate119,closeNotices:()=>{$('noticeDialog119')?.close();window.pwBulletin122?.close()},friendsUpdate:friendsUpdate118,wantsRecent:()=>$('friendCenter118')?.open&&friend118.tab==='recent',recentChanged:recentChanged116,connection:paintConnection112,closeOptions:()=>{editor15.close();$('shareRoom128')?.close();$('dissolveDialog')?.close('cancel');$('pw123CopyDialog')?.close()},closeFriends:()=>{$('friendRemove118')?.close();$('friendCenter118')?.close()},room:liveRoom,chat:updateChat14,inbox:inbox7,home(){editor15.close();$('shareRoom128')?.close();$('dissolveDialog')?.close('cancel');window.pwBulletin122?.close();$('noticeDialog119')?.close();$('friendCenter118')?.close();$('friendRemove118')?.close();reset14('');openRoom12=null;if(action==='waiting'){hall.close();showList()}},update(list,ok,person,users){
  rows=list;sgOK=ok;if(list!==null)lastRoomSync117=Date.now();people=users;
  const sideNext=JSON.stringify([list,ok]);if(sideNext!==sideSig125){sideSig125=sideNext;side()}
  if(hall.open&&!action)listRooms();
