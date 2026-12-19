@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>潮汐圖騰 • PARTY WORLD</title>
+<!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>推倒堤基 • PARTY WORLD</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#071c24;color:#fff4d6;font:600 16px system-ui,"Noto Sans TC",sans-serif}button{font:inherit;cursor:pointer;color:inherit;background:#102e36;border:1px solid #ffffff38;border-radius:12px;padding:10px 16px;touch-action:manipulation}button:hover:enabled{filter:brightness(1.19)}button:disabled{cursor:default}main{position:relative;min-height:100svh;display:flex;flex-direction:column;isolation:isolate;overflow:hidden}#sky{position:absolute;width:100%;height:100%;inset:0;z-index:-2}header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding:16px 4vw;background:linear-gradient(#061522de,transparent)}h1,h2,p{margin:0}h1{font-size:clamp(21px,2vw,34px);letter-spacing:3px;text-shadow:0 3px #271d31}small{font:bold 11px system-ui;letter-spacing:2px;color:#ffd280}header button{background:#071e29bb;font-size:14px;padding:9px 13px}.gold,b{color:#ffda82}.score{align-self:center;background:#112732e8;padding:11px 24px;border:1px solid #ffd78577;border-radius:40px;display:flex;gap:22px;align-items:center;font-size:15px}.score b{font-size:22px;margin-left:6px}.score span{border-inline:1px solid #ffffff33;padding:0 20px}
 #arena{flex:1;display:grid;align-content:center;padding:36px 0 14px;gap:18px}.board{width:min(94vw,1220px);margin:auto;display:grid;grid-template-columns:repeat(9,1fr);gap:.55vw;position:relative}.board:after{content:'';position:absolute;top:78%;left:-2%;width:104%;height:13%;background:linear-gradient(#ffcd87 4%,#a05a33 8%,#693426 35%,#351e22 40%,#502b23 74%,#201619 80%);clip-path:polygon(2% 0,98% 0,100% 38%,99% 100%,1% 100%,0 38%);z-index:-1}.piece{position:relative;background:none;border:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;text-shadow:0 2px 4px black}.piece svg{width:100%;display:block;filter:drop-shadow(0 5px 3px #1a10189c);transition:.22s}.piece:not(:disabled):hover svg,.piece.mark svg{transform:translateY(-9px);filter:drop-shadow(0 0 8px gold)}.rank{background:#142633da;border:1px solid #fdd39980;border-radius:30px;padding:4px 10px;color:#fff;font:bold 15px system-ui}.top{color:#482019;background:#ffda83;text-shadow:none}.tide{background:#006861;border-color:#7effeb;color:#acfff0}.name{background:#0c2633f5;padding:5px 12px;border-radius:18px;font-size:14px;white-space:nowrap}.target{color:#ffda85}.notice{text-align:center;margin:0 auto;padding:9px 18px;background:#061d2bd9;border-radius:20px;color:#fff3ca;font-size:15px}#log{text-align:center;font-size:14px;min-height:23px;color:#bfdfdc;text-shadow:0 2px 4px #000}
@@ -701,12 +701,22 @@ img.portrait{object-fit:cover;box-sizing:border-box;border:2px solid var(--rim);
  #lobby .shell{padding-bottom:max(16px,env(safe-area-inset-bottom))}
  #recoverPanel summary{min-height:44px;line-height:44px}
 }
+</style><style id="pwRoomStyle381">
+.pwRoom381{position:fixed;inset:0;z-index:220;background:radial-gradient(ellipse at 20% 0,#14536a,#082b43 48%,#071b31);color:#f4faff;overflow:auto;padding:clamp(12px,3vw,36px);font:15px/1.5 system-ui;text-align:left;box-sizing:border-box}
+.pwRoom381[hidden]{display:none!important}.pwWrap381{width:min(1150px,100%);margin:auto}.pwHead381{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #ffffff35;padding:0 0 16px;margin-bottom:16px}.pwHead381 h1{font-size:clamp(23px,4vw,34px);font-weight:800;color:#ffe0a1;margin:0}.pwHead381 small{color:#9bd4db}.pwGrid381{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(250px,1fr);gap:16px;align-items:start}.pwPanel381{min-width:0;background:#0d344e;border:1px solid #357d91;border-radius:16px;padding:16px;box-shadow:0 8px 20px #03152445}.pwPanel381 h2{margin:0 0 12px;font-size:19px;color:#ffe0a1}.pwRoom381 button{border:1px solid #508c9e;background:#164b65;color:#e9fcff;padding:9px 14px;border-radius:10px;font:inherit;cursor:pointer}.pwRoom381 button:disabled{opacity:.5;cursor:not-allowed}.pwRoom381 #start08,.pwRoom381 #begin,.pwRoom381 #ready09,.pwRoom381 #ready{background:linear-gradient(#ffdc8e,#e7ac4e);color:#163447!important;font-weight:800;border-color:#ffe7ad}.pwRoom381 input,.pwRoom381 select{font:inherit;background:#0b2940;color:#f7fbff;border:1px solid #397b91;border-radius:8px;padding:8px;max-width:100%}.pwRoom381 #pwChatLog381{height:min(42vh,350px);overflow:auto;overflow-wrap:anywhere;background:#08263a;padding:10px;border-radius:9px}.pwRoom381 #pwChatForm381{display:flex;gap:8px;margin-top:10px}.pwRoom381 #pwChatForm381 input{flex:1;min-width:0}.pwRoom381 #pwChatLog381 p{margin:5px 0}.pwRoom381 #pwChatLog381 b{color:#8ce0dd}
+@media(max-width:760px){.pwGrid381{grid-template-columns:1fr}.pwRoom381{padding:12px}.pwPanel381{padding:12px}.pwRoom381 #pwChatLog381{height:165px}.pwHead381{margin-bottom:10px}}
+/* override game-only viewport rules solely inside waiting room */
+.pwRoom381 #lobby09{display:block!important;position:static!important;width:100%!important;max-height:none!important;overflow:visible!important;box-sizing:border-box;background:transparent!important;border:0!important;padding:0!important}
+.pwRoom381 #net08{display:flex!important;position:static!important;flex-wrap:wrap;justify-content:flex-start!important;max-height:none!important;background:transparent!important;padding:10px 0!important;box-shadow:none!important;grid-area:auto!important}
+.pwRoom381 #chat17{position:static!important;width:100%!important;max-height:none!important;display:block!important;box-sizing:border-box;background:transparent!important;padding:0!important;box-shadow:none!important;border:0!important;grid-area:auto!important}
+.pwRoom381 #history17{height:min(35vh,320px);max-height:none!important;overflow:auto}.pwRoom381 #chat17 .head17 button,.pwRoom381 #talk17,.pwRoom381 #cup25{display:none!important}
+.pwRoom381 #waiting{display:block!important}.pwRoom381 #config{max-width:100%;margin:12px 0}.pwRoom381 #roster .person{background:#103e56;border:1px solid #3b7f90;border-radius:12px;padding:10px;min-width:0;overflow-wrap:anywhere}.pwRoom381 #roster{display:grid;gap:8px}.pwRoom381 #waiting>button[onclick="leaveNet()"]{display:none}.pwRoom381 #waiting>div.tools18 button.chatBtn{display:none}.pwRoom381 [hidden]{display:none!important}
 </style>
 <section id="cover" hidden>
  <div class="art">
   <div class="brand17">PARTY WORLD　 /　 海 島 系 列</div>
   <div id="idol"></div>
-  <h1>潮汐圖騰</h1><div class="en17">T I D E　 T O T E M S</div>
+  <h1>推倒堤基</h1><div class="en17">T I D E　 T O T E M S</div>
  </div>
  <div class="modes">
   <div class="eyebrow">◆　選擇玩法　◆</div>
@@ -742,8 +752,8 @@ img.portrait{object-fit:cover;box-sizing:border-box;border:2px solid var(--rim);
  <div class="transport"><button id="prev17">上一步</button><button id="play17" class="ok">播放</button><button id="next17">下一步</button></div>
  <div id="filmNote"></div>
 </dialog>
-<div id="launch18" hidden role="status"><small>潮汐圖騰　◆　準備開局</small><div id="crew14"></div><strong id="count18"></strong><span id="first18"></span><span id="mode14"></span></div><div id="offline" role="status" hidden><span id="netText"></span><button onclick="reconnect()">立即重試</button></div><div id="lobby"  hidden><div class="shell">
-<small>PARTY WORLD　 /　 V1.1 Final</small><h1>潮汐圖騰</h1>
+<div id="launch18" hidden role="status"><small>推倒堤基　◆　準備開局</small><div id="crew14"></div><strong id="count18"></strong><span id="first18"></span><span id="mode14"></span></div><div id="offline" role="status" hidden><span id="netText"></span><button onclick="reconnect()">立即重試</button></div><div id="lobby"  hidden><div class="shell">
+<small>PARTY WORLD　 /　 V1.1 Final</small><h1>推倒堤基</h1>
 <div id="entry"><div class="line"><h2>好友對戰</h2><button onclick="home()">主選單</button></div><label>你的暱稱<input id="nick" maxlength="5" placeholder="最多五個字"></label>
 <div id="profileRC"></div><div id="faceNet" class="picker"></div><div id="config"><h3 hidden id="rulesHeading">本桌規則</h3><label>總人數<select id="qty"><option value="2">2 人</option><option value="3">3 人</option><option selected value="4">4 人</option></select></label><label>勝利條件<select id="target"><option value="15">15 分</option><option selected value="20">20 分</option><option value="30">30 分</option><option value="-3">3 輪積分</option><option value="0">5 輪積分</option><option value="-7">7 輪積分</option></select></label><label>每人淘汰牌<select id="cutsNet"><option value="0">0 張（停用）</option><option value="1">1 張</option><option value="2" selected>2 張（預設）</option><option value="3">3 張</option><option value="4">4 張</option><option value="5">5 張</option></select></label><div class="total" id="totalNet"></div><label>先手方式<select id="firstNet"><option value="rotate">依座位輪流</option><option value="random">每輪隨機</option><option value="trailing">低分優先</option></select></label><label>AI 難度<select id="levelNet"><option value="0">簡單 · 隨機出牌</option><option value="1" selected>普通 · 優先得分</option><option value="2">困難 · 推測對手</option></select></label><label>每手限時<select id="seconds"><option value="0">不限時</option><option value="15">15 秒</option><option value="30">30 秒</option><option value="45">45 秒</option><option selected value="60">60 秒</option><option value="90">90 秒</option></select></label><label>開局以 AI 補滿空位<input type="checkbox" id="fill" checked></label><label>公開到快速加入清單<input type="checkbox" id="listedRC"></label></div>
 <button class="ok wide" id="create" onclick="enter('create')">建立房間</button><div class="join"><input id="code" autocapitalize="characters" spellcheck="false" maxlength="6" placeholder="六碼房號"><button id="join" onclick="enter('join')">加入房間</button></div>
@@ -775,7 +785,7 @@ img.portrait{object-fit:cover;box-sizing:border-box;border:2px solid var(--rim);
 <g transform="translate(1414 792) scale(-1 1)"><use href="#fern11"/><use href="#fern11" transform="rotate(-36) scale(1.3)"/><use href="#fern11" transform="rotate(26) scale(1.5)"/></g>
 <path class="birds" fill="none" stroke="#592f41" stroke-width="4" d="M496 193q14 -5 26 9q6 -16 26 -15M548 163q12 -4 21 6q9 -13 20 -12M891 261q12 -5 23 5q8 -14 19 -10"/>
 </svg>
-<header><div><small>PARTY WORLD　/　V1.1 Final</small><h1>潮汐圖騰</h1></div><div><button id="sound">♫ 聲音</button> <button id="auto" onclick="autoSwitch()">託管</button> <button id="help">玩法</button> <button id="chatGame" hidden class="chatBtn" onclick="openChat()">聊天</button> <button id="reset">開桌</button></div></header>
+<header><div><small>PARTY WORLD　/　V1.1 Final</small><h1>推倒堤基</h1></div><div><button id="sound">♫ 聲音</button> <button id="auto" onclick="autoSwitch()">託管</button> <button id="help">玩法</button> <button id="chatGame" hidden class="chatBtn" onclick="openChat()">聊天</button> <button id="reset">開桌</button></div></header>
 <div id="pop14" hidden aria-label="快捷表情"></div><div class="score" id="score"></div>
 <section id="arena"><div class="notice" id="tip"></div><div id="frame"><div id="ring"></div><div class="board" id="board"></div></div><div id="log" aria-live="polite"></div></section>
 <footer><div class="goal"><div id="crew"></div><div class="line">你的秘密圖騰<button id="hide">隱藏目標</button></div><div id="goals"></div><button id="route" onclick="records()"></button></div>
@@ -1890,6 +1900,17 @@ function cheer(item){
 }
 
 let readId=0
+let pwTideSpot381=null;
+function pwTideWait381(on){
+ if(!viaPortal)return;
+ let box=$('pwRoom381');
+ if(!box){document.body.insertAdjacentHTML('beforeend',"<div id=\"pwRoom381\" class=\"pwRoom381\" hidden><div class=\"pwWrap381\"><div class=\"pwHead381\"><div><small>PARTY WORLD · 多人連線</small><h1>推倒堤基 · 等待房間</h1></div><img style=\"width:108px;height:67px;object-fit:cover;border-radius:10px\" src=\"/pw-tide-cover.webp\" alt=\"\"></div><div class=\"pwGrid381\"><div class=\"pwPanel381\" id=\"pwRoomMain381\"><h2>玩家與房主設定</h2></div><div class=\"pwPanel381\" id=\"pwRoomChat381\"><h2>房間聊天</h2></div></div></div></div>");box=$('pwRoom381');$('pwRoomChat381').insertAdjacentHTML('beforeend','<div id="pwChatLog381" role="log" aria-live="polite"></div><form id="pwChatForm381"><input id="pwChatInput381" maxlength="80" aria-label="聊天訊息" placeholder="輸入訊息"><button>傳送</button></form>');$('pwChatForm381').onsubmit=e=>{e.preventDefault();let t=$('pwChatInput381').value.trim();if(!t||!room||locked&&locked!=='sync'||pending)return;$('words').value=t;$('composer').dispatchEvent(new Event('submit',{cancelable:true}));$('pwChatInput381').value=''}}
+ if(on&&!pwTideSpot381){pwTideSpot381=document.createComment('waiting');$('waiting').before(pwTideSpot381);$('pwRoomMain381').append($('waiting'))}
+ if(!on&&pwTideSpot381){pwTideSpot381.replaceWith($('waiting'));pwTideSpot381=null}
+ box.hidden=!on;
+}
+function pwChat381(){let log=$('pwChatLog381');if(!log||!room)return;let list=room.chat,last=list.at(-1)?.id||0;if(log.dataset.last===String(last))return;log.dataset.last=String(last);log.replaceChildren();for(const item of list){let p=document.createElement('p'),b=document.createElement('b');b.textContent=item.name+'：';p.append(b,document.createTextNode(item.text));log.append(p)}log.scrollTop=log.scrollHeight}
+
 function openChat(){
  if(!room)return
  $('talk').showModal()
@@ -1897,6 +1918,7 @@ function openChat(){
  $('words').focus()
 }
 function refreshChat(force=false){
+ pwChat381();
  const list=room.chat,lastId=list.at(-1)?.id||0,box=$('lines')
  if($('talk').open)readId=lastId
  document.querySelectorAll('.chatBtn').forEach(b=>b.classList.toggle('unread',lastId>readId))
@@ -1970,10 +1992,11 @@ function mine(){return room&&room.host===me}
 const portalParams=new URLSearchParams(location.search)
 const viaPortal=isWeb&&location.pathname==='/party-world/tide/'&&portalParams.get('preview')==='1'
 const frameRC=['#8995a8','#40bfff','#e6bc65','#b078df','#ff6945','#a3e9ff','#42d49a','#ed86c8']
-let lobbyFace=null,returningRC=false
+let lobbyFace=null,returningRC=false,pwLaunch381=null
 function enter(op,listing){send(op,{...config(),listing,avatar:lobbyFace??avatar,name:$('nick').value.trim(),code:$('code').value.trim().toUpperCase()})}
 function saveAuth(a){auth=a;try{if(a)sessionStorage[seatStorage]=JSON.stringify(a);else sessionStorage.removeItem(seatStorage)}catch{}}
 function landing(){
+ pwTideWait381(false);
  refreshQueued13=false;finishResume13()
  {dismissB2();if($('settingsB2').open)$('settingsB2').close()}
  lockB(false);rttB=latencyB=0;pending=null
@@ -2221,7 +2244,7 @@ function displayRoom(x){
   if($('modal').open&&$('modal').querySelector('h2')?.textContent==='房號 '+x.code)manage()
   else tell(x.viewing?'房主已開放觀戰':'房主已關閉觀戰')
  }
- signalSeats(old,x);refreshChat();showVotes()
+ pwTideWait381(!x.g);signalSeats(old,x);refreshChat();showVotes()
  if(!x.g&&old&&!old.g&&old.host===x.host&&x.me===old.me&&keys14.every(k=>old[k]===x[k])&&JSON.stringify(old.list)===JSON.stringify(x.list))return
  if(old?.g&&x.g&&old.g.rev===x.g.rev&&old.host===x.host&&JSON.stringify(old.list)===JSON.stringify(x.list)&&prevGame){
   clock(x);return
@@ -2716,7 +2739,7 @@ function init(){
   $('exitRC').hidden=false
   $('entry').insertAdjacentHTML('beforeend','<a id="returnRC" href="/">返回大廳</a>')
   try{
-   const profile=JSON.parse(sessionStorage.getItem('tide:preview:profile')||'null')
+   const profile=JSON.parse(sessionStorage.getItem('tide:preview:profile')||'null');sessionStorage.removeItem('tide:preview:profile');pwLaunch381=profile
    const name=profile?.name||localStorage.getItem('partyName')||''
    const face=profile?.avatar||localStorage.getItem('partyAvatar')
    const pwFace=/^pw([0-9]|[1-5][0-9])f([0-7])$/.exec(face||'')
@@ -2732,7 +2755,10 @@ function init(){
  landing()
  $('code').value=(new URLSearchParams(location.search).get('room')||'').slice(0,6)
  try{auth=JSON.parse(sessionStorage[seatStorage]||'null')}catch{}
- $('recoverCode').value=$('code').value;if(auth){$('entry').hidden=true;send('sync')}else if(viaPortal&&portalParams.has('table')){
+ $('recoverCode').value=$('code').value;if(auth){$('entry').hidden=true;send('sync')}else if(viaPortal&&pwLaunch381?.create&&$('nick').value){
+ const o=pwLaunch381.create;$('qty').value=String(o.capacity||4);$('seconds').value=String(o.seconds??60);$('levelNet').value=String(o.aiLevel??1);$('listedRC').checked=!!o.listed;$('fill').checked=!!o.fill;history.replaceState(null,'','?preview=1');enter('create')
+ }else if(viaPortal&&pwLaunch381?.join&&!pwLaunch381.listing&&$('nick').value){history.replaceState(null,'','?preview=1');enter('join')
+ }else if(viaPortal&&portalParams.has('table')){
   const id=portalParams.get('table')
   history.replaceState(null,'','?preview=1')
   if($('nick').value)enter('join',id)

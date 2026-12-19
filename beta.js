@@ -6,7 +6,7 @@ delete window.initialRoom11;
 const restoring=!!(session||sgsSession);
 window.loadStage11?.(2,restoring?'正在重新連接房間…':'正在載入新版大廳…');
 const key=r=>r.game+'#'+r.code;
-const games116=['sgs','avalon','whitechapel','undercover','soup','cats','mine','ra','timebomb','gomoku','go','xiangqi','chess','reversi','ember'];
+const games116=['sgs','avalon','whitechapel','undercover','soup','cats','mine','ra','timebomb','gomoku','go','xiangqi','chess','reversi','ember','tide'];
 const RECENT116='partyRecent116',ACTIVE116='partyRecentActive116';
 let recentActive116='';
 try{recentActive116=sessionStorage.getItem(ACTIVE116)||''}catch{}
@@ -152,6 +152,11 @@ function chatOpen(scope,u){
  if($('chatPanel').hidden)toggleChat();else{drawChat();chatPoll()}
  $('chatText').focus();window.noticeChatViewed119?.()
 }
+let tideRows=[],tideReady=false,tideBusy=false,tideLast=0
+async function refreshTide(force=false){
+ if(tideBusy||document.hidden||(!force&&Date.now()-tideLast<5500))return; tideBusy=true;tideLast=Date.now();
+ try{const r=await fetch("/party-world/tide/hub",{signal:AbortSignal.timeout(4500),cache:"no-cache"});const j=await r.json();if(!r.ok||!Array.isArray(j.tables))throw Error();tideRows=j.tables.map(x=>({game:"tide",code:x.id,name:x.host+" 的房間",host:x.host,private:false,count:x.count,capacity:x.size,seatCapacity:x.size,seatCount:x.count,phase:"lobby"}));tideReady=true}catch{tideRows=[];tideReady=false}finally{tideBusy=false;publish()}
+}
 let emberRows=[],emberReady=false,emberBusy=false,emberLast=0
 async function refreshEmber(force=false){
  if(emberBusy||document.hidden||(!force&&Date.now()-emberLast<5500))return
@@ -161,16 +166,16 @@ async function refreshEmber(force=false){
   const r=await fetch('/ember-keep/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op:'directory'}),signal:controller.signal})
   const j=await r.json()
   if(!r.ok||!Array.isArray(j.list))throw Error()
-  emberRows=j.list.map(x=>({game:'ember',code:String(x.code),name:'燼堡 · '+(x.individual?'個人賽':'雙隊輪控'),private:false,host:'燼堡房主',count:x.seats,capacity:x.capacity,seatCount:x.seats,seatCapacity:x.capacity,phase:x.started?'playing':'lobby',emberJoin:x.join,emberWatch:x.watch}))
+  emberRows=j.list.map(x=>({game:'ember',code:String(x.code),name:'兇煞迴廊 · '+(x.individual?'個人賽':'雙隊輪控'),private:false,host:'兇煞房主',count:x.seats,capacity:x.capacity,seatCount:x.seats,seatCapacity:x.capacity,phase:x.started?'playing':'lobby',emberJoin:x.join,emberWatch:x.watch}))
   emberReady=true
  }catch{emberRows=[];emberReady=false}
  finally{clearTimeout(timer);emberBusy=false;publish()}
 }
 function publish(){
  const [list,ok,users]=latest;
- ui?.update(list===null?null:[...list,...emberRows],ok,$('name').value||'設定暱稱',users);connection112()
+ ui?.update(list===null?null:[...list,...emberRows,...tideRows],ok,$('name').value||'設定暱稱',users);connection112()
 }
-window.betaList=(...args)=>{latest=args;publish();refreshEmber();if(!document.hidden){friendPoll118();noticePoll119()}};
+window.betaList=(...args)=>{latest=args;publish();refreshEmber();refreshTide();if(!document.hidden){friendPoll118();noticePoll119()}};
 document.addEventListener("visibilitychange",()=>{ui?.performance125?.(frame.hidden||document.hidden);if(!document.hidden){connection112();friendPoll118();noticePoll119()}});
 window.addEventListener("online",()=>{if(!document.hidden){connection112();friendPoll118();noticePoll119()}});
 window.addEventListener('offline',connection112);
@@ -229,11 +234,12 @@ async function run(fn){
  }catch(e){betaError(e.message);return false}finally{pending=false;display()}
 }
 function entryFresh375(k){return pw112Lobby.healthy()&&(k!=='sgs'||sgListKnown121())}
-function enterLive(k,code,pw,name,priv,opt,guard117){ if(k==='ember'){
+function enterLive(k,code,pw,name,priv,opt,guard117){ if(['ember','tide'].includes(k)){
   if(session||sgsSession||pw112Entry||pending){ui?.error('請先離開目前房間');return false}
   if(!$('name').value.trim()){ui?.error('請先設定暱稱');openProfile();return false}
-  if(pw){ui?.error('燼堡私人房使用六位房號，不使用密碼。');return false}
-  try{sessionStorage.setItem('ek-platform45','1');sessionStorage.setItem('ek-launch44',JSON.stringify({name:$('name').value,avatar:$('avatar').value,code,watch:guard117?.joinMode117==='spectate',publicOnly:!!guard117}))}catch{ui?.error('請允許分頁儲存');return false}
+  if(pw){ui?.error('私人房使用六位房號，不使用密碼。');return false}
+  if(k==='tide'){const n=$('name').value.trim();if(!/^[\p{L}\p{N}_]{1,5}$/u.test(n)){ui?.error('推倒堤基暱稱限 1–5 字，請先調整平台暱稱');return false}try{sessionStorage.setItem('tide:preview:profile',JSON.stringify({name:n,avatar:$('avatar').value,create:!code?{...opt,listed:!priv}:null,join:code||null,listing:!!guard117}))}catch{ui?.error('請允許分頁儲存');return false}const u=new URL('/party-world/tide/',location.origin);u.searchParams.set('preview','1');if(!code)u.searchParams.set('create','1');else u.searchParams.set(guard117?'table':'room',code);location.assign(u.pathname+u.search);return true}
+  try{sessionStorage.setItem('ek-platform45','1');sessionStorage.setItem('ek-launch44',JSON.stringify({name:$('name').value,avatar:$('avatar').value,code,create:!code?{...opt,listed:!priv}:null,watch:guard117?.joinMode117==='spectate',publicOnly:!!guard117}))}catch{ui?.error('請允許分頁儲存');return false}
   location.assign('/ember-keep/');return true
  }
 
@@ -273,12 +279,12 @@ frame.onload=()=>{
   if(!window.betaCanInvite())return '請確認房間仍有空位並開放加入';
   return await chatAction('chat_invite',{target:u.id,scope:'private'})?'':$('chatError').textContent||'邀請失敗，請稍後再試'
  },
- emberReady:()=>emberReady,health:()=>window.pwHealth121?.(),peerCard:u=>window.pwPeerCard120?.(u),refresh:()=>{window.pw112Retry();refreshEmber(true)},settings:()=>{openProfile();pcTab("settings")},profile:openProfile,avatar:a=>avatarNode(a).querySelector('img')?.src,face:()=>$('avatar').value,
+ emberReady:()=>emberReady,tideReady:()=>tideReady,health:()=>window.pwHealth121?.(),peerCard:u=>window.pwPeerCard120?.(u),refresh:()=>{window.pw112Retry();refreshEmber(true);refreshTide(true)},settings:()=>{openProfile();pcTab("settings")},profile:openProfile,avatar:a=>avatarNode(a).querySelector('img')?.src,face:()=>$('avatar').value,
  rules:k=>{chooseLobby(k,false);openRules(false)},
  roomRules:()=>{if(room){currentRulesGame=room.game;openRules(true)}},
  practice:k=>{chooseLobby(k,false);$('tbPractice').click()},
  player:u=>{const matches=latest[0]?.filter(r=>String(r.code)===String(u.join)&&!r.private&&r.phase==='lobby'&&r.count<Math.min(chessNames[r.game]?2:99,r.capacity||12)&&(!u.game||r.game===u.game));if(matches?.length===1)enterLive(matches[0].game,String(u.join),'',undefined,undefined,undefined,{roomId117:matches[0].roomId117,joinMode117:'seat'});else window.pwInvalid('請從遊戲房列表加入')},
- entryStatus:()=>pw112Entry?'pending':session||sgsSession?'inRoom':'idle',roomListFresh:k=>k==='ember'?emberReady:entryFresh375(k),
+ entryStatus:()=>pw112Entry?'pending':session||sgsSession?'inRoom':'idle',roomListFresh:k=>k==='ember'?emberReady:k==='tide'?tideReady:entryFresh375(k),
  create:(k,n,p,w,o)=>enterLive(k,'',w,n,p,o),join:(k,c,p,g)=>enterLive(k,c,p,undefined,undefined,undefined,g),
 
  act:(id,a,d)=>{
