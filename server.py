@@ -1,5 +1,6 @@
 import avatars377a
 import sgs_bridge
+import tide_bridge
 import career, static125, request380
 import timebomb_room
 import ra_bridge, ra_room
@@ -212,6 +213,7 @@ class H(SimpleHTTPRequestHandler):
  def do_GET(self):
   self.static_cache125=False;self.static_cache376="public, no-cache";self.public_list376=False
   route=self.path.split('?')[0]
+  if tide_bridge.proxy(self,route):return
   if route=='/healthz':
    self.health_response_rc1();return
   if static125.serve(self,route):return
@@ -230,6 +232,7 @@ class H(SimpleHTTPRequestHandler):
  def do_POST(self):
   self.static_cache125=False;self.static_cache376="public, no-cache";self.public_list376=False
   route=self.path.split('?')[0]
+  if tide_bridge.proxy(self,route):return
   if route not in ('/api','/sgs/api','/ra-api'):
    self.close_connection=True
    self.send_json_rc13(404,json.dumps({'error':'未知的 API 路徑'},ensure_ascii=False).encode());return

@@ -1,0 +1,20 @@
+{
+  "name": "tide-totems",
+  "version": "1.1.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "lobby": "node start_lobby.js",
+    "test": "node test-release.js",
+    "preview": "node preview.js",
+    "test:preview": "node test-preview.js",
+    "test:release": "node test-release.js",
+    "test:load": "node test-release.js --load",
+    "test:soak": "node test-release.js --soak",
+    "test:duration": "node test-duration.js",
+    "verify": "node verify.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

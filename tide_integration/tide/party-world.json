@@ -1,0 +1,13 @@
+{
+  "id": "tide-totems",
+  "name": "潮汐圖騰",
+  "version": "1.1.0",
+  "entry": "/party-world/tide/",
+  "status": "/party-world/tide/status",
+  "api": "/party-world/tide/api",
+  "minPlayers": 2,
+  "maxPlayers": 4,
+  "rooms": "/party-world/tide/rooms",
+  "faces": "/party-world/tide/faces/",
+  "hub": "/party-world/tide/hub"
+}
