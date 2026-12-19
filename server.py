@@ -1,6 +1,7 @@
 import avatars377a
 import sgs_bridge
 import tide_bridge
+import ember_bridge
 import career, static125, request380
 import timebomb_room
 import ra_bridge, ra_room
@@ -214,6 +215,8 @@ class H(SimpleHTTPRequestHandler):
   self.static_cache125=False;self.static_cache376="public, no-cache";self.public_list376=False
   route=self.path.split('?')[0]
   if tide_bridge.proxy(self,route):return
+  if route=='/ember-keep':
+   self.send_response(308);self.send_header('Location','/ember-keep/');self.send_header('Content-Length','0');self.end_headers();return
   if route=='/healthz':
    self.health_response_rc1();return
   if static125.serve(self,route):return
@@ -233,6 +236,16 @@ class H(SimpleHTTPRequestHandler):
   self.static_cache125=False;self.static_cache376="public, no-cache";self.public_list376=False
   route=self.path.split('?')[0]
   if tide_bridge.proxy(self,route):return
+  if route=='/ember-keep/api':
+   try:
+    if self.headers.get('Sec-Fetch-Site')=='cross-site':raise request380.BadRequest('來源無效')
+    d=request380.read(self,6000,'op')
+    out=ember_bridge.act(d);status=400 if 'error' in out else 200
+   except request380.BadRequest as exc:
+    self.close_connection=True;out={'error':str(exc)};status=400
+   except (TimeoutError,ConnectionError):self.close_connection=True;return
+   except RuntimeError as exc:out={'error':str(exc)};status=503
+   self.send_json_rc13(status,json.dumps(out,ensure_ascii=False).encode());return
   if route not in ('/api','/sgs/api','/ra-api'):
    self.close_connection=True
    self.send_json_rc13(404,json.dumps({'error':'未知的 API 路徑'},ensure_ascii=False).encode());return

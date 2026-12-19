@@ -11,6 +11,7 @@ PATHS={p:p.lstrip('/') for p in (
  '/career124.js','/mobile126.css','/mobile126.js','/mobile127.css','/mobile127.js','/sync128.css','/sync128.js','/net139.js','/game129.css','/game129.js','/avalon130.css','/chess131.css','/chess131.js','/card132.css','/card132.js','/board133.css','/board133.js','/ra133.css','/ra133.js','/wc134.js','/wc134.css','/wcshell134.js','/wcshell134.css','/sgs/index.html','/sgs/practice.html','/sgs/art.js','/sgs/mobile135.css','/sgs/mobile135.js'
 )}
 PATHS['/']='index.html';PATHS['/sgs/']='sgs/index.html'
+PATHS.update({'/ember-keep/':'ember-keep/index.html','/ember-keep/index.html':'ember-keep/index.html','/ember-keep/cover.webp':'ember-keep/cover.webp'})
 PATHS.update({f'/cardart/{n}.jpg':f'cardart/{n}.jpg' for n in ('bomb','defuse','attack','skip','peek','shuffle','cat','favor','break','repair','rock','map')})
 PATHS.update({"/pwmedia376/"+n:"pwmedia376/"+n for n in (
  '086859941791c29c04115f6016138acff876f3f27c5bb88ae8240b85e43b6692.jpg',
