@@ -117,7 +117,7 @@ def smoke(stability=False,soak_seconds=0):
             # Content-addressed images use original bytes with immutable cache.
             import static125
             media_names=sorted(n for n in static125.PATHS if n.startswith('/pwmedia376/'))
-            if len(media_names)!=28:raise RuntimeError('Missing V3.7.6 image assets')
+            if len(media_names)!=28+13:raise RuntimeError('Expected 28 existing assets plus 13 new cover images')
             for name in media_names:
                 with get(name) as response:
                     raw=response.read()
@@ -128,7 +128,7 @@ def smoke(stability=False,soak_seconds=0):
                 if 'immutable' not in response.headers.get('Cache-Control',''):raise RuntimeError('Art cache header failed')
             with get('/sgs/art.js?asset=incorrect','HEAD') as response:
                 if response.headers.get('Cache-Control')!='public, no-cache':raise RuntimeError('Unversioned art must revalidate')
-            print('PASS 28 content-addressed images and validated art cache',flush=True)
+            print('PASS 41 content-addressed images (28 existing + 13 new covers) and validated art cache',flush=True)
             # Generate a sufficiently large public roster and check negotiation.
             for i in range(6):post('/api',action='list',visitor=str(uuid.uuid4()),name='Local test visitor '+str(i))
             req=json.dumps({'action':'list'}).encode()

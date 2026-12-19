@@ -377,5 +377,5 @@ frame.onload=()=>{
  }
 };
 if(session&&!busy)api('state');
-frame.src='/lobby.html?v=3.8.1-unified-tide';
+frame.src='/lobby.html?v=3.8.1-unified-cover13';
 })();

@@ -45,7 +45,7 @@
  @media(max-width:560px){#moonEntry .top,#moonEntry .tools,#moonEntry .bottom{padding:12px}#moonEntry .top img{width:74px}#moonEntry form,#moonEntry .moonWaiting{margin:10px;padding:12px}#moonEntry form{grid-template-columns:1fr}#moonEntry .seatsGrid{grid-template-columns:1fr 1fr}#moonEntry .sgsLine b{width:100%}#moonEntry .rrow{margin-inline:10px}#moonEntry .moonopts{grid-template-columns:1fr 1fr}}
  @media(prefers-reduced-motion:reduce){#moonEntry[open]{animation:none}}
  `;document.head.append(css);
- const header=el('div',null,'top'),cover=el('img');cover.src=entry+'night.webp';cover.alt='';
+ const header=el('div',null,'top'),cover=el('img');cover.src='/pwmedia376/bc063cf5aa87bff3079eaaee591173215fd72fe3685e734e17321edc06f92c16.webp';cover.alt='';
  const headText=el('div'),heading=el('h2','狼人真言');heading.id='moonEntryTitle';const sub=el('small','4–10 人 · 語音推理');headText.append(heading,sub);header.append(cover,headText,btn('×',close,'quiet'));dialog.append(header);
  const body=el('div'),err=el('div',null,'moonError');err.setAttribute('role','status');dialog.append(body,err);
  function message(x=''){err.textContent=x}
@@ -214,7 +214,7 @@
   const grid=$('games'),old=$('moonGameCard');if(!shown){old?.remove();return}
   if(old){const star=old.querySelector('.star');star.textContent=local(favKey)==='1'?'★':'☆';star.setAttribute('aria-pressed',String(local(favKey)==='1'));return}
   if(grid.querySelector('.empty'))grid.replaceChildren();
-  const card=el('article',null,'game');card.id='moonGameCard';const img=el('img');img.src=entry+'night.webp';img.alt='狼人真言月夜村莊';img.loading='lazy';
+  const card=el('article',null,'game');card.id='moonGameCard';const img=el('img');img.src='/pwmedia376/bc063cf5aa87bff3079eaaee591173215fd72fe3685e734e17321edc06f92c16.webp';img.alt='狼人真言月夜村莊';img.loading='lazy';
   const action=btn('',open,'open');action.append(el('b',title),el('small','4–10 人｜語音推理'),el('span',line(),'gameAvailability116'));action.setAttribute('aria-haspopup','dialog');
   const star=btn(local(favKey)==='1'?'★':'☆',()=>{local(favKey,local(favKey)==='1'?'0':'1');librarySignature116='';render()},'star');star.setAttribute('aria-label','收藏 '+title);star.setAttribute('aria-pressed',String(local(favKey)==='1'));card.append(img,action,star);grid.append(card)
  };

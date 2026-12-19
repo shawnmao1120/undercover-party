@@ -2,7 +2,7 @@
 (()=>{
 'use strict'
 const key='nightwatch', label='無間警局', entry='/party-world/nightwatch/', seatKey='nw17:'+entry
-keys.push(key);data.push({name:label,cat:'推理',art:'/pw-nightwatch-cover.png',desc:'6 人｜秘密陣營推理'});capacities.push(6);aliases116[key]='nightwatch 無間 變節 探長 主謀';ranges7[key]=[1,6,6]
+keys.push(key);data.push({name:label,cat:'推理',art:'/pwmedia376/e43cbf8749532073d30009bb802c65f2c3ee7779d1f2436d911a521c59fcd50f.webp',desc:'6 人｜秘密陣營推理'});capacities.push(6);aliases116[key]='nightwatch 無間 變節 探長 主謀';ranges7[key]=[1,6,6]
 $('pickGame').add(new Option(label,key));$('roomGame115').add(new Option(label,key))
 const baseChess=chess117;chess117=r=>r.game!==key&&baseChess(r)
 const oldConfig=configure7
