@@ -703,6 +703,12 @@ img.portrait{object-fit:cover;box-sizing:border-box;border:2px solid var(--rim);
 }
 </style><style id="pwRoomStyle381">
 .pwRoom381{position:fixed;inset:0;z-index:220;background:radial-gradient(ellipse at 20% 0,#14536a,#082b43 48%,#071b31);color:#f4faff;overflow:auto;padding:clamp(12px,3vw,36px);font:15px/1.5 system-ui;text-align:left;box-sizing:border-box}
+html.embedded387 body{background:#082b43;overflow:hidden}
+html.embedded387 .pwRoom381{padding:12px;background:linear-gradient(145deg,#103b55,#092538);overflow:auto}
+html.embedded387 .pwHead381{display:none}
+html.embedded387 .pwWrap381{width:100%}
+html.embedded387 .pwGrid381{gap:10px}
+html.embedded387 .pwPanel381{padding:12px}
 .pwRoom381[hidden]{display:none!important}.pwWrap381{width:min(1150px,100%);margin:auto}.pwHead381{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #ffffff35;padding:0 0 16px;margin-bottom:16px}.pwHead381 h1{font-size:clamp(23px,4vw,34px);font-weight:800;color:#ffe0a1;margin:0}.pwHead381 small{color:#9bd4db}.pwGrid381{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(250px,1fr);gap:16px;align-items:start}.pwPanel381{min-width:0;background:#0d344e;border:1px solid #357d91;border-radius:16px;padding:16px;box-shadow:0 8px 20px #03152445}.pwPanel381 h2{margin:0 0 12px;font-size:19px;color:#ffe0a1}.pwRoom381 button{border:1px solid #508c9e;background:#164b65;color:#e9fcff;padding:9px 14px;border-radius:10px;font:inherit;cursor:pointer}.pwRoom381 button:disabled{opacity:.5;cursor:not-allowed}.pwRoom381 #start08,.pwRoom381 #begin,.pwRoom381 #ready09,.pwRoom381 #ready{background:linear-gradient(#ffdc8e,#e7ac4e);color:#163447!important;font-weight:800;border-color:#ffe7ad}.pwRoom381 input,.pwRoom381 select{font:inherit;background:#0b2940;color:#f7fbff;border:1px solid #397b91;border-radius:8px;padding:8px;max-width:100%}.pwRoom381 #pwChatLog381{height:min(42vh,350px);overflow:auto;overflow-wrap:anywhere;background:#08263a;padding:10px;border-radius:9px}.pwRoom381 #pwChatForm381{display:flex;gap:8px;margin-top:10px}.pwRoom381 #pwChatForm381 input{flex:1;min-width:0}.pwRoom381 #pwChatLog381 p{margin:5px 0}.pwRoom381 #pwChatLog381 b{color:#8ce0dd}
 @media(max-width:760px){.pwGrid381{grid-template-columns:1fr}.pwRoom381{padding:12px}.pwPanel381{padding:12px}.pwRoom381 #pwChatLog381{height:165px}.pwHead381{margin-bottom:10px}}
 /* override game-only viewport rules solely inside waiting room */
@@ -1991,6 +1997,11 @@ function config(){return {listed:$('listedRC').checked,first:$('firstNet').value
 function mine(){return room&&room.host===me}
 const portalParams=new URLSearchParams(location.search)
 const viaPortal=isWeb&&location.pathname==='/party-world/tide/'&&portalParams.get('preview')==='1'
+const embed387=viaPortal&&window.top!==window&&portalParams.get('pw-wait')==='1'
+if(embed387){document.documentElement.classList.add('embedded387');try{sessionStorage.setItem('tide:platform387','1')}catch{}}
+function unified387(){try{return viaPortal&&sessionStorage.getItem('tide:platform387')==='1'}catch{return false}}
+function notify387(type,message=''){if(embed387)window.top.postMessage({channel:'pw-tide-wait387',type,message},location.origin)}
+const entryUrl387=embed387?'?preview=1&pw-wait=1':'?preview=1'
 const frameRC=['#8995a8','#40bfff','#e6bc65','#b078df','#ff6945','#a3e9ff','#42d49a','#ed86c8']
 let lobbyFace=null,returningRC=false,pwLaunch381=null
 function enter(op,listing){send(op,{...config(),listing,avatar:lobbyFace??avatar,name:$('nick').value.trim(),code:$('code').value.trim().toUpperCase()})}
@@ -2018,7 +2029,7 @@ function solo(){
  onlineMode=false;$('lobby').hidden=true;$('modal').close();players.splice(0,4,'你','阿浪','小葵','星野');$('reset').textContent='開桌';seats=4;limit=20;start()
 }
 function invite(){
- let url=location.origin+location.pathname+'?room='+room.code+(viaPortal?'&preview=1':'')
+ let url=unified387()?location.origin+'/?tideJoin='+encodeURIComponent(room.code):location.origin+location.pathname+'?room='+room.code+(viaPortal?'&preview=1':'')
  if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>tell('邀請連結已複製')).catch(()=>prompt('複製邀請連結',url))
  else prompt('複製邀請連結',url)
 }
@@ -2053,7 +2064,7 @@ function networkError(){
  {dismissB2();if($('settingsB2').open)$('settingsB2').close()}
  lockB(false)
  hideLaunch()
- if(!auth){tell('無法連到房間伺服器');return}
+ if(!auth){tell('無法連到房間伺服器');if(embed387)notify387('error','無法連到房間伺服器，請稍後再試。');return}
  failures++;pending=null;retryAt=Date.now()+Math.min(8000,800*2**Math.min(4,failures-1))
  $('offline').hidden=false
  $('netText').textContent=(auth.actionB?'出牌確認中，請勿重出':'連線中斷')+' · 第 '+failures+' 次重連'
@@ -2156,15 +2167,21 @@ async function send(op,data={}){
   if(x.error){
    if(op==='play'){rememberB(null);pick=-1;render();nextPoll=0}
    if(op==='back'&&room?.g){nextPoll=0;retryReturnRC();return}
-   if(['房間已關閉','座位已失效'].includes(x.error)){saveAuth(null);landing()}
+   if(['房間已關閉','座位已失效'].includes(x.error)){
+    saveAuth(null);landing();if(embed387){notify387('left',x.error);return}
+   }
+   if(embed387&&!auth){notify387('error',x.error);return}
    tell(x.error);return
   }
-  if(x.leftRoom){saveAuth(null);landing();if(returningRC)location.replace('/');return}
+  if(x.leftRoom){saveAuth(null);landing();if(embed387)notify387('left');else if(returningRC)location.replace('/');return}
   if(x.same){clock(x);if(restoring&&room?.g)displayRoom(room);return}
   if(x.token){saveAuth({token:x.token,code:x.code,key:x.key});$('recoverKey').value='';$('recoverPanel').open=false}
+  if(embed387&&x.g){notify387('started');return}
+  if(!embed387&&unified387()&&room?.g&&!x.g){try{sessionStorage.setItem('tide-wait387','1');location.replace('/');return}catch{}}
   if(!restoring){if(!resumeRequest&&!document.hidden&&(x.ms==null||x.ms>5500))await catchUp(x)}
   else {prevGame=null;pick=-1}
   displayRoom(x)
+  if(embed387&&!x.g)notify387('ready')
   const noticeB=reportB(x)
   if(noticeB&&(restoring||op==='sync'||x.receipt?.late))tell(noticeB)
   else if(restoring||op==='recover')tell('已恢復座位，棋盤與手牌已同步')
@@ -2756,14 +2773,14 @@ function init(){
  $('code').value=(new URLSearchParams(location.search).get('room')||'').slice(0,6)
  try{auth=JSON.parse(sessionStorage[seatStorage]||'null')}catch{}
  $('recoverCode').value=$('code').value;if(auth){$('entry').hidden=true;send('sync')}else if(viaPortal&&pwLaunch381?.create&&$('nick').value){
- const o=pwLaunch381.create;$('qty').value=String(o.capacity||4);$('seconds').value=String(o.seconds??60);$('levelNet').value=String(o.aiLevel??1);$('listedRC').checked=!!o.listed;$('fill').checked=!!o.fill;history.replaceState(null,'','?preview=1');enter('create')
- }else if(viaPortal&&pwLaunch381?.join&&!pwLaunch381.listing&&$('nick').value){history.replaceState(null,'','?preview=1');enter('join')
+ const o=pwLaunch381.create;$('qty').value=String(o.capacity||4);$('seconds').value=String(o.seconds??60);$('levelNet').value=String(o.aiLevel??1);$('listedRC').checked=!!o.listed;$('fill').checked=!!o.fill;history.replaceState(null,'',entryUrl387);enter('create')
+ }else if(viaPortal&&pwLaunch381?.join&&!pwLaunch381.listing&&$('nick').value){history.replaceState(null,'',entryUrl387);enter('join')
  }else if(viaPortal&&portalParams.has('table')){
   const id=portalParams.get('table')
-  history.replaceState(null,'','?preview=1')
+  history.replaceState(null,'',entryUrl387)
   if($('nick').value)enter('join',id)
-  else tell('請返回大廳填寫暱稱再選擇房間')
- }else if(!$('code').value&&!(viaPortal&&portalParams.has('create')))home()
+  else {tell('請返回大廳填寫暱稱再選擇房間');if(embed387)notify387('error','請先設定平台暱稱。')}
+ }else if(embed387){notify387('error','尚未連入房間，請重新建立或加入。')}else if(!$('code').value&&!(viaPortal&&portalParams.has('create')))home()
  setInterval(()=>{
   if(auth&&!locked&&Date.now()>=Math.max(nextPoll,retryAt)){
    nextPoll=Date.now()+delay13()
