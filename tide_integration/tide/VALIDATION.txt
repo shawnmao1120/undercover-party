@@ -1,0 +1,83 @@
+潮汐圖騰 V1.1 Final（1.1.0） · 2026-12-19
+獨立環境，Node.js 24.24.0、Chromium 133。以下測試使用解壓後的遊戲程式。驗收後加上說明與校驗檔，打包時逐一核對遊戲程式相同。
+
+node verify.js               比對 SHA256SUMS.txt 與發布版本
+node test-release.js         16 組測試，包含 2,700 輪計分、房主移交、重連、觀戰與路由
+node test-release.js --load  32 桌 128 席，API 指令負載，不代表正式站容量
+node test-release.js --soak  兩分鐘實時連線，兩位模擬玩家每 6 秒核對狀態
+node test-duration.js        隔離的模擬時鐘，兩小時共 2,400 次同步
+
+另以瀏覽器實測開桌、公開入座、重新準備、AI 補位、回到前景、出牌回覆遺失、對手出牌期間離線及恢復。單機預覽確認、取消、逾時測試通過。對局選中圖騰後下列視窗尺寸均無頁面溢出。
+320×568、360×640、375×667、390×844、430×932、600×800、768×1024、820×1180、1024×1366、1024×768、1280×720、1366×768、1440×900、1920×1080、844×390、667×375、568×320、932×430、1180×820、1280×650
+
+限制
+未接上正式帳號，未執行正式平台或 Render 部署。未驗證實體 iPhone、Safari、Windows 批次檔、外部網路及長達兩小時的真實連線。RC3 回退使用隔離測試資料，不會操作玩家資料。
+
+本機測試輸出
+請以房主區域網路 IPv4 地址取代 localhost 供朋友連線
+潮汐圖騰 http://localhost:28112
+本機測試大廳 http://127.0.0.1:28113
+Room settings, stale ready, reactions and fill OK
+Ties, sudden death, scoring, push and cuts OK
+Hub counts, conditional GET and route isolation OK
+Preview routing, status and version OK
+Directory, private rooms, stale listings, concurrent last seat, avatars and routing OK
+Host return, stale commands, seat shifts, AI refill and restart OK
+{ checks: 900, finals: 300 }
+{
+  privacy: 3065,
+  leaderChanges: 237,
+  cutsMade: 790,
+  early: 110,
+  finalFour: 119
+}
+2700 rounds passed
+spectator access, public fields, private chat, revocation OK
+2 seats, 3 rounds OK
+seat order, privacy & sync OK
+Countdown, two restarts, seat isolation, key rotation and cleanup OK
+3 seats, 5 rounds OK
+4 seats, 7 rounds OK
+8 duplicate sends, private receipt, full sync, offline clock, key rotation OK
+away, substitute, host migration and restore OK
+auto & timeout OK
+16 suites passed
+
+請以房主區域網路 IPv4 地址取代 localhost 供朋友連線
+潮汐圖騰 http://localhost:28122
+{
+  rooms: 32,
+  seats: 128,
+  requests: 3136,
+  elapsedMs: 5341,
+  p95ms: 36,
+  htmlBytes: 204722,
+  compressed: 68982,
+  totalBytes: 1914976,
+  full: 520032,
+  slim: 273930
+}
+{ serverPeakMiB: 70.6, serverCpuSeconds: '2.087' }
+
+請以房主區域網路 IPv4 地址取代 localhost 供朋友連線
+潮汐圖騰 http://localhost:28102
+本機測試大廳 http://127.0.0.1:28103
+{ elapsedMs: 120521, checks: 40, plays: 4 }
+
+請以房主區域網路 IPv4 地址取代 localhost 供朋友連線
+Virtual 2 hours, 2400 syncs, one post-idle play and room cleanup OK
+
+host ['a109f2', True]
+back 棋盤已更新，請重新確認是否返回等候室
+back None
+desktop + mobile, profile, re-ready, AI, start, sync, return OK
+
+prefs, preview, cancel, confirm OK
+timeout OK
+viewports OK
+
+resume full sync + preview cleared + hidden goals OK
+lost receipt, exact single play, hidden goals OK
+network offline + missed opponent play + restore OK []
+
+RC3 checkpoint -> 1.1.0 -> original RC3 backup restored. Both seats, private goals, scores and next play OK

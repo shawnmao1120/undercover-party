@@ -1,0 +1,10 @@
+seats,mode,matches,rounds,opening_seat_win_percent,round_starter_top_share_percent
+2,rotate,500,2338,46.8,39.9
+2,random,500,2334,46.8,40.9
+2,trailing,500,2252,44.2,39.6
+3,rotate,500,3006,29.6,24.6
+3,random,500,3009,28.8,25.3
+3,trailing,500,2837,30.6,25.5
+4,rotate,500,2744,22.8,19.2
+4,random,500,2720,21.0,19.5
+4,trailing,500,2652,22.4,18.2
