@@ -1,0 +1,1231 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>狼人真言 · V1.1 RC3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f7efd7;font:16px/1.6 system-ui,sans-serif;background:#021523}body:before{content:'';position:fixed;inset:0;background:linear-gradient(90deg,transparent 40%,#01121b96),url(night.webp) 24% center/cover;z-index:-1}
+main{width:min(94%,1200px);margin:auto;min-height:100svh;display:flex;align-items:center;justify-content:flex-end;padding:64px 0}section{width:min(100%,450px);background:linear-gradient(158deg,#0a3039f5,#051923fa 65%);border:1px solid #d3bb795e;box-shadow:0 20px 70px #00101888,inset 0 0 0 5px #02172366;border-radius:24px;padding:32px;position:relative}header{display:flex;justify-content:space-between;align-items:center;position:absolute;top:14px;left:4%;right:4%;font:bold 13px Georgia;letter-spacing:3px;color:#fff6d6;text-shadow:0 2px 4px #000}
+h1,h2,h3{margin:0;font-family:Georgia,"Songti TC","PMingLiU",serif}h1{font-size:clamp(34px,4vw,52px);letter-spacing:.16em;padding-left:.16em;line-height:1.25;color:#ffdf98}h2{font-size:28px;letter-spacing:3px}h3{font-size:21px}small,p,label{color:#b5cdd0;font-size:14px}p{margin:10px 0}label{display:block;margin-top:14px}button,input,select{border:1px solid #52727a;border-radius:10px;min-height:46px;padding:11px 14px;color:#ecf8f3;font:bold 16px system-ui;background:#10343e;cursor:pointer;max-width:100%}button:hover{border-color:#ffce71;filter:brightness(1.12)}button:disabled{opacity:.45;cursor:default}input,select{display:block;width:100%;background:#021720ad;margin-top:6px;font-weight:400;outline-color:#edc77b}input::placeholder{color:#88a3a8}button.gold{color:#28251a;background:linear-gradient(#ffe3a4,#e9b965);border-color:#f8d897}button.full{display:block;width:100%;margin-top:14px}.center{text-align:center}.thin{letter-spacing:4px;font:12px Georgia;letter-spacing:4px;color:#edd198}.row,.actions{display:flex;gap:10px;align-items:center;justify-content:space-between}.row>*{min-width:0}.actions>*{flex:1}.actions{margin-top:12px}.quiet{font-size:14px;background:#05172177;min-height:36px;padding:6px 12px}.link{font-size:14px;border:0;background:none;color:#a3e4d7;min-height:36px;padding:6px}hr{border:0;border-top:1px solid #cdbd8738;margin:18px 0}.goldtext,b{color:#f7d38a}#error{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#712e32;color:white;border-radius:10px;padding:10px 18px;z-index:10}#error:empty{display:none}dialog{width:min(92%,425px);background:#092634;color:#f7efd7;border:1px solid #ad9564;border-radius:16px;padding:24px}dialog::backdrop{background:#011017ce}.tile{padding:9px 12px;border-radius:10px;background:#ffffff0a;margin:5px 0;overflow-wrap:anywhere}.tile small{color:#9ee4cd;flex-shrink:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0}.grid button{overflow-wrap:anywhere}#time{font:44px Georgia;color:#f9d286}.big{font-size:32px;color:#ffe0a2;font-weight:bold;margin:12px auto;text-align:center}.yes{background:#136953}.no{background:#813841}.card{text-align:center;border:1px solid #c1a06277;background:#00141d88;border-radius:12px;padding:15px;margin:14px 0}.dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}.dots span{font-size:13px;border-radius:6px;padding:3px 8px}.cres{height:43px;color:#f8d18a}.cres svg{height:100%}footer{text-align:center;color:#95b3b5;font-size:12px;margin-top:15px}.timer{color:#fa9487!important}.warn{color:#ffa68d}
+@media(max-width:760px){body:before{background:linear-gradient(transparent 15%,#031624 66%),url(night.webp) 20% top/auto 65vh no-repeat}main{justify-content:center;align-items:flex-start;padding:65px 0 16px}main.home{padding-top:31svh}section{padding:22px}header{top:10px}.home section{background:linear-gradient(#072731eb,#041822)}.home .cres{display:none}button{padding:11px 10px}h1{font-size:37px}}
+body:before{background:linear-gradient(90deg,#011018c7,#031421ad),url(night.webp) center/cover;filter:blur(4px);inset:-8px}
+body{overflow-x:hidden}header{z-index:2}main,main.home{display:grid;width:min(96%,1320px);grid-template-columns:minmax(0,1fr) clamp(320px,32vw,414px);gap:2vw;justify-items:center;align-items:center;padding:62px 0 25px}
+section{padding:24px;width:100%}h1{font-size:clamp(32px,3vw,46px)}.cres{display:none}
+#council{position:relative;width:min(100%,90svh);aspect-ratio:1;isolation:isolate;container-type:inline-size}
+#council:before{content:'';position:absolute;inset:5%;background:url(table.webp) center/contain;clip-path:circle(49.8%);z-index:-1}
+#council:after{content:'';position:absolute;inset:16%;background:radial-gradient(#f8ae3722 0%,transparent 55%);animation:flicker 2s ease-in-out infinite alternate;pointer-events:none;z-index:-1}
+@keyframes flicker{to{opacity:.23}}
+.seat{position:absolute;transform:translate(-50%,-50%);width:18.6%;background:none;border:0;padding:0;min-height:0;text-align:center;color:white;line-height:1.35;cursor:default;display:flex;flex-direction:column;align-items:center;font-size:clamp(11px,2cqw,16px)}
+.face{display:block;width:68%;aspect-ratio:1;border-radius:50%;background-image:url(faces.webp);background-size:500% 200%;border:clamp(2px,.44cqw,4px) solid #ceae76;box-shadow:0 0 0 3px #1f1712,0 4px 16px #000c;position:relative}
+.face i{position:absolute;left:-12%;top:0;background:#15232a;border:1px solid #c69c62;border-radius:50%;width:1.65em;height:1.65em;font:600 1em/1.55 Georgia;color:#ffe2a0}
+.me .face{border-color:#72f9db;box-shadow:0 0 0 2px #184b43,0 0 15px #62f8c49c}
+.seat .tag{border:1px solid #876a43;border-radius:9px;background:#081722fa;padding:2px 6px;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;position:relative;margin-top:-.28em}
+.me .tag{color:#9ffde7;border-color:#63bfaf}.seat strong{position:absolute;top:-1.45em;color:#2b1c0a;background:#ffdc89;border-radius:20px;padding:1px 7px;font-size:.9em;z-index:1;white-space:nowrap}
+.seat em{color:#fbe6b9;background:#06161cef;font:normal bold .92em/1.4 system-ui;border-radius:6px;white-space:nowrap;padding:1px 5px}
+.seat.open .face{background:#041b25df;border:2px dashed #bdaf85;display:grid;place-items:center;font-size:4cqw;color:#dcc386}
+.seat.selectable{cursor:pointer}.selectable .face{outline:2px solid #ffd17a;outline-offset:4px}.selectable:hover .face,.selectable:focus-visible .face{outline-color:white;filter:brightness(1.3)}
+.core{position:absolute;top:50%;left:50%;width:42%;transform:translate(-50%,-50%);text-align:center;line-height:1.3;color:#f6da9c;text-shadow:0 3px 9px #000;pointer-events:none}
+.core small{display:block;font-size:clamp(11px,2.45cqw,20px);color:#ffda91;letter-spacing:.12em}.core h2{font-size:clamp(18px,5cqw,42px);letter-spacing:.07em;line-height:1.28;margin:1.5cqw 0;color:#fff2cd}.core #time{display:block;font:5.5cqw/1.2 Georgia;color:#f8dd9a}.core span{display:block;font-size:clamp(11px,2.18cqw,17px);color:#cbebe5}.core .response{animation:pop .32s ease-out}.core .line{margin:1.7cqw auto;width:62%;height:1px;background:linear-gradient(90deg,transparent,#ecc178,transparent)}
+@keyframes pop{from{transform:scale(.68);opacity:.2}}
+#council.dense .face{width:57%}#council.dense .seat{width:17.5%}.seat:disabled{opacity:1}.tile.row>span,.row small{overflow-wrap:anywhere}.card{padding:10px}.card .big{margin:4px auto}.grid button{padding:10px 5px}.dots .tile{margin:0}.dots{margin-top:10px}.roomtitle{color:#f8cd80;font-family:Georgia,serif;letter-spacing:3px}.row small{max-width:58%}
+@media(max-width:850px){main,main.home{display:flex;flex-direction:column;align-items:center;padding:58px 0 22px;gap:10px}#council{width:min(100%,490px)}section{width:min(100%,500px);padding:17px 20px}.home h1{font-size:30px}.home .thin,.home .center p{display:none}.home .actions{margin-top:8px}.seat .tag{padding:1px 4px}.seat strong{top:-1em}.seat em{padding:0 3px}header{font-size:12px}.big{font-size:26px}button{min-height:42px}label{margin-top:7px}.grid{margin:8px 0;gap:7px}hr{margin:10px 0}#council.dense .seat{font-size:10px}.core h2{font-size:5cqw}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.camp{--tone:#92fce4;--base:#083d3b}.wolf{--tone:#ffaca0;--base:#501e28}
+.banner{display:flex;flex-direction:column;justify-content:center;align-items:flex-end;aspect-ratio:3.15;background:linear-gradient(90deg,transparent 24%,#05121b80 83%),url(camps.webp) center top/100% 203%;border:1px solid var(--tone);border-radius:12px;color:var(--tone);font:700 24px Georgia,"PMingLiU",serif;letter-spacing:2px;text-shadow:0 2px 5px black;padding:8px 14px;margin:12px 0;min-height:85px}
+.wolf.banner{background-position:center bottom}.banner span{font:14px system-ui;color:#fff0cc;letter-spacing:0;margin-top:5px}.trial{display:grid;grid-template-columns:1fr 1fr;gap:9px}.trial .banner{height:96px;width:100%;align-items:center;justify-content:end;font-size:17px;background-image:linear-gradient(transparent 30%,#02101df5),url(camps.webp);background-size:100% 100%,163% 209%;background-position:center,left top;margin:3px 0}.trial .wolf{background-position:center,left bottom}.trial .banner:hover{border-color:#fff;filter:brightness(1.25)}
+.camp.block{margin:9px 0;background:var(--base);border-radius:10px;padding:9px 12px}.block h3{font:700 16px system-ui;color:var(--tone)}.block .row{padding:4px 0;gap:6px;font-size:14px;overflow-wrap:anywhere}.block small{color:#f2ebdc;flex-shrink:0}.seat.camp .face{border-color:var(--tone);box-shadow:0 0 0 3px var(--base),0 0 12px var(--tone)}.seat.camp em{background:var(--base);color:var(--tone)}.trialTitle{text-align:center;margin:13px 0 6px;font-size:14px;color:#d5d7cb}.wintext{font-weight:bold;color:#fbd27e}
+
+.config{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px}.config label{min-width:0}.config select{font-size:14px;padding:6px;width:100%;min-height:42px}
+.ladder{margin:12px 0;background:#03171fd9;border:1px solid #c39c5b60;border-radius:12px;padding:12px}
+.entry{display:grid;grid-template-columns:20px 31px 1fr 28px auto;gap:6px;align-items:center;border-bottom:1px solid #fff1;padding:5px 0;font-size:14px}.entry span,.podium{overflow-wrap:anywhere}.entry i{width:30px;height:30px;background:url(faces.webp);background-size:500% 200%;border-radius:100%;border:1px solid #b79760}.entry small,.mine{color:#84e6d3}.podium{font:700 22px/1.5 Georgia,serif;text-align:center;color:#ffdf95;background:linear-gradient(90deg,transparent,#c1984242,transparent);margin:8px 0;padding:5px}dialog{max-height:89svh;overflow:auto}.scoreNote{font-size:13px;margin:6px 0;color:#bad1d1}.seat em{white-space:nowrap}.scorelink{width:100%;padding:6px;min-height:34px;font-size:14px;color:#ffe4a8}
+@media(max-width:420px){.config{gap:4px}.config select{padding:4px;font-size:13px}.config label{font-size:13px}dialog{padding:14px}}
+header nav{display:flex;gap:5px;letter-spacing:0}
+@media(max-width:430px){header{letter-spacing:1px}header nav button.quiet{padding:6px;font-size:12px}}
+#council{transition:filter .9s}
+body[data-stage=night] #council{filter:brightness(.86) saturate(.82)}
+body[data-stage=ask] #council{filter:drop-shadow(0 0 40px #ffbc5133)}
+#veil{pointer-events:none;position:fixed;inset:0;z-index:8;display:grid;place-content:center;text-align:center;color:#ffedbf;font:bold clamp(24px,4vw,52px) Georgia,serif;letter-spacing:.13em;opacity:0;text-shadow:0 3px 16px #000;background:radial-gradient(ellipse,#194052cd,#03111ce8)}
+#veil[data-fx=ask]{background:radial-gradient(ellipse,#906039bb,#291d21db)}
+#veil[data-fx=end]{background:radial-gradient(ellipse,#6e1827c9,#150917ed)}
+#veil:before{content:'☾';font-size:1.6em}
+#veil[data-fx=ask]:before{content:'☀'}
+#veil[data-fx=end]:before{content:'';margin:0 auto .3em;width:3em;height:3em;border:2px solid #eb976d;border-radius:50%;background:url(camps.webp) center bottom/auto 200%}
+@keyframes omen{0%,100%{opacity:0}20%,64%{opacity:1}}
+@keyframes uncover{from{transform:perspective(750px) rotateY(92deg);opacity:0}to{transform:perspective(750px) rotateY(0);opacity:1}}
+@keyframes blood{50%{filter:drop-shadow(0 0 17px #ff352e) brightness(1.4)}}
+@media(prefers-reduced-motion: no-preference){#veil.run{animation:omen 1.1s both}#veil.run[data-fx=end]{animation-duration:1.65s}.card.flip{animation:uncover .42s ease-out}.reveal .seat.wolf{animation:blood .78s .95s 3}}
+#council .seat.talking .face{box-shadow:0 0 0 4px #ffda88,0 0 25px #ffc254aa}
+#council .seat.talking em{background:#ffdd96;color:#36210b;font-weight:bold}
+#council .seat.raised em{color:#97ffeb;background:#063737}
+.floor{margin:10px 0;padding:12px;border:1px solid #6ccbbb55;border-radius:14px;background:linear-gradient(120deg,#18565466,#071c25aa)}
+.floor b{color:#ffe1a1;overflow-wrap:anywhere}.floor button{flex-shrink:0;font-size:14px;padding:6px 10px;min-height:40px}
+.order{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:8px}
+.order span{font:bold 13px Georgia;background:#105054;border-radius:50%;width:25px;height:25px;display:grid;place-items:center;color:#a6f7e1}
+.order span:first-of-type{border:1px solid #ffe1a1;color:#ffe1a1}
+.notes{max-height:47svh;overflow:auto;margin:10px 0;overscroll-behavior:contain}
+.note{display:grid;grid-template-columns:40px 1fr auto;gap:8px;padding:9px 4px;border-bottom:1px solid #ffe8bf23;align-items:center;font-size:14px;overflow-wrap:anywhere}
+.note b{color:#ffce8a}.note.y b{color:#81edd4}.note.n b{color:#ff9c97}
+#veil[data-fx=end] small{display:block;color:#fff5d9;font:bold clamp(15px,2vw,21px) system-ui;margin-top:14px;letter-spacing:.06em}
+#veil[data-fx=end][data-winner="村民"]{background:radial-gradient(ellipse,#17625bee,#051b26ef)}
+#veil[data-fx=end][data-winner="村民"]:before{background-position:center top}
+.verdict{background:#04172099;border:1px solid #cfb97759;border-radius:14px;padding:12px 14px;margin:10px 0;font-size:14px;overflow-wrap:anywhere}
+.verdict>b{color:#ffe1a1}.verdict p{margin:7px 0}
+.tally{display:grid;align-items:center;grid-template-columns:36% 1fr 36px;gap:8px;margin:6px 0;font-size:13px}
+.tally div{height:7px;border-radius:6px;background:#ffffff10;overflow:hidden}.tally i{display:block;height:100%;border-radius:6px;background:#53bca8;transform-origin:left}
+.tally.lead{color:#ffdc92}.lead i{background:linear-gradient(90deg,#b27738,#ffe29e)}
+.strike{display:flex;justify-content:space-around;align-items:center;gap:6px;color:#ffcebb;background:#6c19284f;padding:10px;border-radius:9px;margin-top:9px}
+.strike i{font:26px Georgia;color:#ff937d}
+#council .struck .face:after{content:'';position:absolute;inset:0;border:3px dashed #ff836c;border-radius:50%;box-shadow:0 0 18px #ff583696}
+.votering{position:absolute;inset:5%;border-radius:50%;background:conic-gradient(#ffdc85 var(--turn),#ffffff22 0);mask:radial-gradient(closest-side,transparent 98%,black 98.5%);pointer-events:none}
+@keyframes tallyUp{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes aim{from{transform:scale(2.3) rotate(-120deg);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes huntLine{from{transform:translateX(-18px);opacity:0}to{transform:translateX(0);opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+.tally i{animation:tallyUp .75s ease-out backwards}
+.strike i{animation:huntLine .55s ease-out 1.45s 2 backwards}
+.struck .face:after{animation:aim .65s ease-out 1.35s backwards}
+#veil.run[data-fx=end]:before{animation:aim .5s ease-out}
+.votering{animation:uncover .35s ease-out}}
+#caption:not(:empty){margin:8px 0;padding:9px 12px;font-size:14px;line-height:1.45;border-left:2px solid #e8c77a;color:#ffe6a6;background:linear-gradient(90deg,#e3ac391a,transparent)}
+.voiceopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#voiceStatus{min-height:3em;color:#9cdcd0}
+@media(max-width:480px){header{left:2%;right:2%;font-size:10px;letter-spacing:0}header nav{gap:3px}header nav button.quiet{padding:5px;font-size:12px}}
+dialog .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:16px 0}
+.metrics div{background:linear-gradient(145deg,#14514e,#0a323a);border:1px solid #66c9b444;border-radius:12px;color:#afdcd6;font-size:13px;text-align:center;padding:10px 0}
+.metrics b{display:block;font:700 23px Georgia;color:#ffdf99;margin-bottom:5px}
+.archive,.person{align-items:center;display:grid;gap:6px;text-align:left;overflow-wrap:anywhere}
+.archive{width:100%;grid-template-columns:60px 1fr auto;margin:8px 0;background:#041c28;font-size:15px}
+.archive span,.person b,.person.self{color:#81e1cd}.archive .red,.person .red{color:#ff9c93}
+.person{grid-template-columns:1fr 54px 48px 25px;border-bottom:1px solid #fff2;font-size:14px;padding:8px 0}
+.person small{font-size:13px}.person b{text-align:right}
+.past{max-height:26svh;overflow-y:auto;margin:8px 0}
+.paging{display:flex;gap:5px;margin-top:10px}.paging button{flex:1;padding:5px;font-size:14px}
+#network{position:fixed;z-index:11;inset:0 0 auto;background:#512629;color:#fff4cf;padding:10px;text-align:center}
+#network:empty,#dock{display:none}
+.manager{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;padding:7px 0;border-bottom:1px solid #fff2;overflow-wrap:anywhere}
+.manager button{padding:7px;min-height:40px;font-size:14px}
+.pausebox{border:1px solid #cfb672;border-radius:14px;text-align:center;padding:18px;background:#6f552334}
+@media(max-width:850px){
+body.inRound main{padding-bottom:calc(85px + env(safe-area-inset-bottom))}
+body.inRound #dock{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:6;align-items:center;justify-content:space-around;gap:6px;background:#041b25fa;border-top:1px solid #c4aa6e77;padding:7px 10px calc(7px + env(safe-area-inset-bottom))}
+#dock button{min-height:44px;padding:6px 12px;font-size:14px}
+#dock b{font:700 20px Georgia;color:#ffdf99}
+#dock b.urgent{color:#ff9389}
+body.inRound #error{bottom:calc(75px + env(safe-area-inset-bottom))}
+#app,#council,.grid{scroll-margin-top:10px}
+.grid button{min-height:48px;overflow-wrap:anywhere}input,select{font-size:16px}
+body.inRound header{position:absolute}
+}
+#volSlide{padding:0;width:100%;accent-color:#f0c779}
+.crest{position:relative;display:flex;align-items:center;justify-content:center;gap:6%;padding:15px 5px;border-radius:14px;background:radial-gradient(ellipse at 23% 50%,color-mix(in srgb,var(--ink) 21%,transparent),transparent 58%),repeating-linear-gradient(60deg,#fff1 0 .4px,transparent .5px 16px),#051825;color:var(--ink);border:1px solid var(--ink);box-shadow:inset 0 0 0 5px #061421,inset 0 0 0 6px #ceaa6355;overflow:hidden}
+.crest svg{width:35%;max-width:124px;filter:drop-shadow(0 0 7px color-mix(in srgb,var(--ink) 52%,transparent))}
+.crest small{color:var(--ink);font-size:13px}.crest strong{display:block;font:700 clamp(23px,5vw,34px) Georgia,"Songti TC",serif;color:#fff3d5;letter-spacing:.13em;margin-top:6px}
+.codex{margin-top:16px}.codex p{min-height:3em}.tabs{display:flex;gap:4px}.tabs button{padding:5px 1px;font-size:13px;flex:1;min-height:44px}
+#veil[data-fx=night]:before{display:none}#veil[data-fx=night] small{color:#f5e5c5;font:16px system-ui;letter-spacing:2px;margin-top:12px}
+.deal{height:clamp(120px,19vw,222px);position:relative;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.deal i{--r:0deg;--x:0%;--y:-8%;position:absolute;display:grid;place-items:center;height:86%;aspect-ratio:2/3;border:2px solid #f7db92;box-shadow:0 10px 30px #000a,inset 0 0 0 5px #0a202b,inset 0 0 0 6px #eacb84;border-radius:10px;background:repeating-radial-gradient(circle,#ffdc870f 1px 2px,transparent 3px 9px),linear-gradient(135deg,#155456,#031522);font-style:normal;transform:translate(var(--x),var(--y)) rotate(var(--r))}
+.deal i:first-child{--r:-19deg;--x:-74%;--y:6%}.deal i:last-child{--r:19deg;--x:74%;--y:6%}.deal i:nth-child(2){z-index:1}
+.aura{position:absolute;inset:7%;border-radius:50%;pointer-events:none;z-index:-1;overflow:hidden}
+.aura i{position:absolute;inset:0;background:radial-gradient(circle at 52% 7%,#ffcd664d,transparent 27%),radial-gradient(circle at 26% 85%,#ff9c433d,transparent 25%)}
+.aura i:nth-child(2){transform:rotate(105deg)}.aura i:nth-child(3){background:conic-gradient(transparent 60%,#93eff928,transparent 80%);mask:radial-gradient(transparent 22%,black 67%)}
+@keyframes driftGlow{from{opacity:.26;scale:.94}to{opacity:.95;scale:1.06}}
+@keyframes sweep{to{transform:rotate(360deg)}}
+@keyframes dealing{from{opacity:0;transform:translateY(85%) rotateY(85deg) scale(.5)}to{opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+@media(prefers-reduced-motion:no-preference){
+body:not(.still) #veil.run[data-fx=night]{animation-duration:2s}
+body:not(.still) .run .deal i{animation:dealing .64s cubic-bezier(.15,.7,.24,1.1) both}
+body:not(.still) .run .deal i:nth-child(2){animation-delay:.12s}
+body:not(.still) .aura i{animation:driftGlow 3.4s ease-in-out infinite alternate}
+body:not(.still) .aura i:nth-child(2){animation-delay:-2s}
+body:not(.still) .aura i:last-child{animation:sweep 24s linear infinite}}
+.still .aura{display:none}.still #council:after{animation:none}
+@media(prefers-reduced-motion:reduce){#council:after{animation:none}}
+body{--portraits:url(roles.webp)}
+.painting{display:block;aspect-ratio:1;background-image:var(--portraits);background-size:300% 200%;background-repeat:no-repeat}
+.crest{padding:0;display:grid;grid-template-columns:51% 49%;gap:0;text-align:center}
+.crest .painting{width:100%;mask-image:linear-gradient(to right,#000 84%,transparent)}
+.crest svg{position:absolute;top:76%;left:49%;width:16%;transform:translate(-50%,-50%);background:#081821;border:1px solid var(--ink);border-radius:50%;filter:none}
+.crest>div{padding:7px 5px;z-index:1}
+.crest strong{font-size:clamp(20px,4.8vw,31px);letter-spacing:.08em}
+.crest small{font-size:12px;line-height:1.65}
+.codex .crest{display:block;position:relative}
+.codex .painting{mask-image:none;width:100%}
+.codex .crest>div{position:absolute;bottom:0;inset-inline:0;padding:25% 14px 12px;text-align:left;background:linear-gradient(transparent,#04121bf5)}
+.codex .crest svg{left:auto;right:5%;bottom:5%;top:auto;transform:none;z-index:2}
+.codex .crest strong{font-size:28px;margin:0}
+#veil[data-fx=end][data-winner="狼人"]{background:radial-gradient(ellipse,#641020ed,#0e050afc);color:#ffdda5}
+#veil[data-fx=end][data-winner="狼人"]:before{display:none}
+.crimson{position:relative;width:min(68vw,48svh,400px);margin:0 auto 22px;box-shadow:0 0 56px #bd261d70;border:1px solid #ed9c73;border-radius:50% 50% 8px 8px;overflow:hidden}
+.crimson .painting{background-position:100% 100%}
+.crimson svg{display:none;position:absolute;inset:0;width:100%;height:100%;stroke:#ffdfbc;stroke-width:3;filter:drop-shadow(0 0 6px red)}
+@keyframes rake{0%{stroke-dashoffset:330;opacity:0}10%,55%{opacity:1}52%,100%{stroke-dashoffset:0}100%{opacity:0;stroke-width:1}}
+@keyframes eclipseReveal{from{clip-path:circle(0 at 50% 28%)}to{clip-path:circle(100% at 50% 28%)}}
+@media(prefers-reduced-motion:no-preference){
+body:not(.still) #veil.run[data-fx=end][data-winner="狼人"]{animation-duration:2.8s}
+body:not(.still) .run .crimson{animation:eclipseReveal .75s ease-out both}
+body:not(.still) .run .crimson svg{display:block}
+.crimson path{stroke-dasharray:330;animation:rake .83s .7s ease-out both}
+.crimson path:nth-child(2){animation-delay:.79s}
+.crimson path:nth-child(3){animation-delay:.88s}}
+body{--headshots:url(faces.webp)}
+#veil[data-fx=end][data-winner="村民"]:before{display:none}
+.daybreak{position:relative;width:min(68vw,48svh,400px);aspect-ratio:1;background:url(dawn.webp) center/cover;border:2px solid #ffe7a4;box-shadow:0 0 60px #efbe5859;margin:0 auto 20px;overflow:hidden;border-radius:50% 50% 10px 10px}
+.crest .painting{position:relative;overflow:hidden}
+@keyframes lanternRise{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translate(12px,-100px)}}
+@keyframes lamp{0%,100%{opacity:.16}50%{opacity:.91}}
+@keyframes ringOut{from{scale:.3;opacity:1}to{scale:2;opacity:0}}
+@keyframes twinkleStar{0%,100%{opacity:.1;rotate:0deg}50%{opacity:1;rotate:90deg}}
+@keyframes sunrise{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}
+@media(prefers-reduced-motion:no-preference){
+body:not(.still) #veil.run[data-fx=end][data-winner="村民"]{animation-duration:2.9s}
+body:not(.still) .run .daybreak{animation:sunrise .66s ease-out both}
+body:not(.still) .daybreak i{position:absolute;background:#ffed90;box-shadow:0 0 10px 3px #ffd87b;border-radius:50%;width:4px;height:5px;animation:lanternRise 1.7s ease-out both}
+body:not(.still) .crest .painting i{position:absolute;pointer-events:none;animation:lamp 2s ease-in-out infinite}
+.portrait0 .painting i:first-child,.portrait1 .painting i:first-child{width:52%;height:52%;left:-1%;top:45%;background:radial-gradient(#ffcf4eac,transparent 68%);mix-blend-mode:screen}
+.portrait1 .painting i:first-child{left:22%;top:55%;background:radial-gradient(#b28cffcc,transparent 68%)}
+.portrait2 .painting i:nth-child(-n+2){left:43%;top:31%;width:10%;height:6%;background:radial-gradient(#ffb385,#ff2600a8 32%,transparent 68%);mix-blend-mode:screen}
+.portrait2 .painting i:nth-child(2){left:54%;top:30%}
+body:not(.still) .portrait3 .painting i{left:10%;top:28%;width:30%;aspect-ratio:1;border-radius:50%;border:1px solid #ffdc8d;animation:ringOut 2.8s infinite}
+body:not(.still) .portrait3 .painting i:nth-child(2){animation-delay:-.4s}
+body:not(.still) .portrait3 .painting i:nth-child(3){animation-delay:-.8s}
+body:not(.still) .portrait4 .painting i{left:76%;top:10%;width:7%;aspect-ratio:1;background:#f3faff;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);animation:twinkleStar 3s infinite}
+body:not(.still) .portrait4 .painting i:nth-child(2){top:23%;left:86%;animation-delay:-1s}
+body:not(.still) .portrait4 .painting i:nth-child(3){top:7%;left:62%;animation-delay:-2s}}
+.still .crest .painting i{display:none}
+ .customRoles{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:12px}
+.customRoles label,#topics label{margin:0;cursor:pointer;border:1px solid #557577;border-radius:10px;padding:8px 5px;display:flex;gap:5px;align-items:center;justify-content:center;min-height:42px;color:#e2f1ec;font-size:14px}
+.customRoles small{font-size:13px}
+.customRoles input,#topics input{margin:0;min-height:0;width:15px;height:15px;accent-color:#65dbb3}
+.customRoles label:has(:checked),#topics label:has(:checked){background:#174c48;border-color:#73debc}
+.pool{padding:10px 12px;border-radius:12px;margin:12px 0 0;border:1px solid #bd9c625e;background:#061c25}
+.pool summary{font-size:14px;cursor:pointer;color:#f5d28b;line-height:1.6}
+#poolTitle{color:#c0ded6}#topics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
+.packInfo{color:#ffd0bf;padding:8px;border-radius:10px;background:#55242a;margin-top:8px;overflow-wrap:anywhere}
+@media(max-width:380px){.customRoles{flex-wrap:wrap}.customRoles small{width:100%}.customRoles label{flex:1}}
+#words15{font:16px/1.6 system-ui;width:100%;background:#061922;border:1px solid #689790;color:#fff6de;border-radius:10px;padding:9px;resize:vertical}
+#wordIssue{color:#ffc68a}#wordCount{color:#9ae2d0}
+.reactions{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:12px}
+.reactions button.quiet{font-size:20px;min-height:44px;padding:4px;line-height:1}
+.bubble{position:absolute;right:-22%;top:-14%;z-index:3;border-radius:50% 50% 50% 5px;background:#fff5d6;font-size:clamp(16px,3cqw,27px);padding:.15em;box-shadow:0 2px 12px #0008;line-height:1.25}
+@media(prefers-reduced-motion:no-preference){body:not(.still) .bubble{animation:pop .25s ease-out}}
+.big,.core span{overflow-wrap:anywhere}
+ @media(max-width:850px){main,main.home{overflow-x:clip;overflow-clip-margin:1.8vw}}
+.lamp{position:absolute;bottom:0;right:0;width:24%;aspect-ratio:1;border:2px solid #0e2226;background:#60f1b5;border-radius:50%;box-shadow:0 0 7px #60f1b585}
+.lamp.slow{background:#ffc75c}.lamp.away{background:#fe7079}.lamp.left{background:#a1aab1}
+.seat.prepared .face{outline:2px solid #79edcd;outline-offset:3px}
+@keyframes joinGlow{from{transform:scale(.86);filter:brightness(1.6)}to{transform:scale(1)}}
+@keyframes askGlow{50%{box-shadow:0 0 0 3px #ffe5aa,0 0 32px 5px #ffc254a6}}
+@media(prefers-reduced-motion:no-preference){body:not(.still) .prepared .face{animation:joinGlow .4s ease-out}body:not(.still) .seat.talking .face{animation:askGlow 1.7s infinite ease-in-out}}
+
+.honor{margin:16px 0;border:1px solid #a98e58;border-radius:17px;padding:15px;background:radial-gradient(ellipse at 50% 0,#c183322b,transparent 75%),#091f29;text-align:center}
+.honor h3{font-size:18px;color:#ffdc90;overflow-wrap:anywhere}.honor small{display:block;margin:6px auto 12px}
+.honorGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(85px,1fr));gap:6px}
+.honorGrid button{padding:6px;font-size:14px;overflow-wrap:anywhere}
+.honorGrid b{display:block;color:#ffdc90}.honorGrid .gold b{color:#533714}
+#veil .mark17{display:grid;place-items:center;width:86px;aspect-ratio:1;position:relative;margin:0 auto 14px;border:1px solid #ffe7bd;border-radius:50%;box-shadow:inset 0 0 20px #ef553a99,0 0 20px #ab2121;font:700 40px Georgia;background:#471622;color:#fff2ce}
+.mark17:before,.mark17:after{content:'';position:absolute;inset:7px;border:2px solid #ffc797;border-width:2px 0;border-radius:50%}.mark17:after{transform:rotate(90deg)}
+@keyframes lock17{0%{transform:scale(1.65) rotate(-35deg);opacity:0}55%{transform:scale(.89)}100%{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:no-preference){body:not(.still) .mark17{animation:lock17 .62s ease-out}body:not(.still) .reveal .struck .face{animation:joinGlow .62s ease-out}}
+
+body{--halo:#efb55e;--mist:#85d6d9}
+body[data-stage=night]{--halo:#8c9eff;--mist:#b0abff}
+body[data-stage=ask]{--halo:#ffcf73;--mist:#ffe6b2}
+body[data-stage=hunt],body[data-stage=vote]{--halo:#fb8057;--mist:#ff846a}
+body[data-stage=end][data-win=狼人]{--halo:#ff4545;--mist:#ff9580}
+body[data-stage=end][data-win=村民]{--halo:#ffe8a1;--mist:#76ffdb}
+.orbit18{position:absolute;inset:6%;border-radius:50%;pointer-events:none;box-shadow:inset 0 0 4cqw color-mix(in srgb,var(--halo) 28%,transparent),0 0 3cqw color-mix(in srgb,var(--halo) 24%,transparent);border:1px solid color-mix(in srgb,var(--halo) 50%,transparent)}
+.orbit18 i{position:absolute;left:50%;top:50%;width:1%;aspect-ratio:1;border-radius:100%;background:var(--mist);box-shadow:0 0 1.5cqw .25cqw var(--halo);transform:translate(-50%,-50%) rotate(var(--a)) translateY(-43.8cqw)}
+#veil[data-fx=ask]{background:radial-gradient(ellipse at 50% 68%,#ffd48455,#301c15dc),url(dawn.webp) center/cover}
+#veil[data-fx=night]{background:radial-gradient(ellipse,#06092a9c,#030418fa),url(night.webp) center/cover}
+.lid18{position:absolute;inset:0;background:#010312;pointer-events:none}
+.lid18+ .lid18{transform:rotate(180deg)}
+.card.flip{position:relative;isolation:isolate;border-color:var(--seal)}
+.card.flip:after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(110deg,transparent 38%,var(--seal) 50%,transparent 62%) 100% 0/320% 100%;opacity:0}
+.stage18{text-align:center;background:radial-gradient(ellipse at 50% 0,#c7974744,transparent 72%),#071c29;border:1px solid #b99a5c;border-radius:18px;padding:20px 10px;margin:12px auto;overflow:hidden}
+.stage18 h3{color:#ffe6a7;letter-spacing:.14em;font-size:23px}
+.winners18{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.laurel18{width:112px;color:#ffe2a3;overflow-wrap:anywhere}
+.laurel18 i{display:block;font:34px Georgia;line-height:1.1}
+.laurel18 span{display:block;width:80px;aspect-ratio:1;border-radius:50%;background-image:url(faces.webp);background-size:500% 200%;border:3px solid gold;box-shadow:0 0 0 3px #654320,0 0 18px #ffbe4b77;margin:5px auto 12px}
+@keyframes glimmer18{from{opacity:.23}to{opacity:1}}
+@keyframes eye18{0%,100%{clip-path:ellipse(90% 0% at 50% 0)}35%,49%{clip-path:ellipse(90% 57% at 50% 0)}}
+@keyframes sun18{from{transform:translateY(20vh);opacity:0}to{transform:none;opacity:1}}
+@keyframes flip18{0%{transform:perspective(840px) rotateY(-90deg);opacity:.15}68%{transform:perspective(840px) rotateY(8deg)}100%{transform:none}}
+@keyframes sheen18{0%{background-position:100% 0;opacity:0}50%{opacity:.32}100%{background-position:0 0;opacity:0}}
+@keyframes seal18{from{stroke-dashoffset:1;opacity:.15}to{stroke-dashoffset:0;opacity:1}}
+@keyframes crown18{from{opacity:0;transform:translateY(-28px) rotate(-15deg)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+body:not(.still) .orbit18 i{animation:glimmer18 2.4s var(--delay) infinite alternate}
+body:not(.still) #veil.run .lid18{animation:eye18 1.45s both}
+body:not(.still) #veil.run[data-fx=ask]{animation-duration:1.85s}
+body:not(.still) #veil.run[data-fx=ask]:before{animation:sun18 1.15s both}
+body:not(.still) .card.flip{animation:flip18 .61s ease-out both}
+body:not(.still) .card.flip:after{animation:sheen18 .85s .18s both}
+body:not(.still) .card.flip .crest path{stroke-dasharray:1;animation:seal18 .95s .24s both}
+body:not(.still) .laurel18{animation:flip18 .58s var(--delay) both}
+body:not(.still) .laurel18 i{animation:crown18 .56s calc(.36s + var(--delay)) both}
+}
+.still .lid18{display:none}.still .card.flip{animation:none}
+.teach{background:linear-gradient(135deg,#153e43,#0a212c);border:1px solid #9c8859;border-radius:15px;padding:14px;margin:12px 0;overflow-wrap:anywhere}.teach h3{font-size:20px;color:#ffe3a9;margin-top:7px}.teach small{color:#93ead1}.teach p{margin:6px 0 10px;font-size:14px}.teach button{min-height:44px;padding:8px}
+
+.rcLevel{display:grid;grid-template-columns:minmax(96px,32%) 1fr;gap:14px;align-items:center;margin:14px 0;padding:12px 14px;border:1px solid #8db2a647;background:#081c25b8;border-radius:15px}
+.rcLevel label{margin:0;font-size:14px}.rcLevel select{font-size:16px;padding:7px}.rcLevel small{color:#c1d6d5;line-height:1.65}
+.rcGuess{padding:18px 14px;margin:12px 0;border-radius:18px;text-align:center;background:radial-gradient(ellipse at 50% 0,#ac7a3247,transparent 85%),#10202b;border:1px solid #d7ac6d;box-shadow:inset 0 0 0 4px #081920}
+.rcGuess small{color:#f0d6a4;font-size:13px}.rcGuess h3{font-size:22px;line-height:1.4;margin:9px 0;overflow-wrap:anywhere}
+.cpuRC .face:before{content:'AI';position:absolute;right:-12%;top:-4%;padding:1px 4px;border:1px solid #c0acde;border-radius:7px;background:#28213b;color:#e8daff;font:700 clamp(9px,1.6cqw,12px)/1.25 system-ui}
+#council.dense .seat .tag{font-size:clamp(11px,1.9cqw,15px)}
+@media(max-width:850px){button,select{touch-action:manipulation}.grid button,.rcGuess button,.rcLevel select{min-height:46px}.grid{gap:8px}.grid button{font-size:16px}.teach .actions{flex-wrap:wrap}#dock button{min-width:72px}#app{min-width:0;overflow-wrap:anywhere}}
+@media(min-width:700px) and (max-width:1050px) and (orientation:portrait){main,main.home{display:flex;flex-direction:column;padding-top:62px;gap:18px}#council{width:min(78vw,620px)}section#app{width:min(90vw,630px);padding:22px 26px}.grid button{min-height:48px}}
+@media(max-width:410px){#app{padding:14px}.rcLevel{gap:10px;padding:10px}.rcLevel small{font-size:12px}.dense .seat.camp em{font-size:10px}.cpuRC .face:before{font-size:8px;padding:1px 2px}.actions button{padding-inline:6px}}
+
+/* Give crowded tables a taller playing surface. */
+#council .seat .tag{font-size:clamp(13px,2.15cqw,17px);font-weight:600;padding:2px 4px;line-height:1.28}
+#council .seat em{font-size:clamp(12px,1.9cqw,15px);line-height:1.3}
+#council .seat strong{font-size:12px;top:-.4em;left:calc(50% + 1em);padding:0 4px;box-shadow:0 1px 5px #180d00aa}
+#council .seat.mayorRC .face{border-color:#ffe49e;box-shadow:0 0 0 2px #845516,0 0 16px #ffc65f99}
+#council.dense .seat .tag{font-size:clamp(12px,2.2cqw,16px)}
+#council.dense .face{width:64%}
+#council .face i{font-size:clamp(12px,1.9cqw,16px)}
+#council .core small,#council .core>span{font-size:clamp(13px,2.45cqw,18px);overflow-wrap:anywhere;letter-spacing:.04em}
+#council .core h2{font-size:clamp(20px,5cqw,40px)}
+#council .core #time{font-size:clamp(23px,5.6cqw,42px);font-variant-numeric:tabular-nums}
+.rcSeats{display:grid;gap:7px;margin:12px 0}.rcPerson{display:grid;align-items:center;grid-template-columns:26px 38px minmax(0,1fr) auto;gap:8px;background:#08212b;border:1px solid #51757665;padding:9px;border-radius:12px}
+.rcPerson.mine{background:#103c40;border-color:#6bc5af}.rcPerson i{display:block;aspect-ratio:1;border:2px solid #ddb979;border-radius:50%;background:url(faces.webp) 0 0/500% 200%}
+.rcPerson span{overflow-wrap:anywhere;font-size:16px;line-height:1.4}.rcPerson small{display:block;font-size:13px;color:#add4ce}.rcPerson b{color:#f1ce86;font-size:16px}
+.rcPerson button{min-height:44px;padding:8px}.rcHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 10px}.rcHead button{min-height:44px;font-size:15px}
+.rcHead small{font-size:14px}.rcSeats .rcPerson>small{max-width:65px;text-align:right}
+@media(max-width:850px){
+ #app button:not(.link):not(.bubble),dialog button{min-height:44px}
+ #app .grid button,#app button.full,dialog button.full{font-size:17px;min-height:48px}
+ #app .scorelink{margin:4px 0;padding:9px 5px;font-size:15px}
+ #app p,.teach p,dialog p{font-size:16px;line-height:1.6}
+ #app .row small{font-size:14px}
+ #dock button{font-size:16px;min-width:0;min-height:44px;padding:6px 11px}
+ #dock b{font-size:21px}
+ header nav button.quiet{min-height:42px;font-size:13px;padding:6px}
+ #council.dense{aspect-ratio:1/1.18}
+ #council.dense:before{background-size:100% 100%;clip-path:ellipse(49.8% 49.8%)}
+ #council.dense .orbit18{height:auto;aspect-ratio:1;inset:0 6%;margin:auto;transform:scaleY(1.18)}
+ #council.dense .core{width:39%}
+ #council.dense .seat{width:18.6%}
+ #council.dense .seat .tag{font-size:13px;padding:2px 3px}
+ #council.dense .seat em{font-size:12px;padding:1px 3px}
+ #council .seat strong{top:-.28em;left:calc(50% + .65em);font-size:14px}
+ #council.dense .face{width:62%}
+ .rcPerson{padding:8px 6px;grid-template-columns:20px 34px minmax(0,1fr) auto;gap:6px}
+}
+@media(max-width:365px){
+ #council.dense{aspect-ratio:1/1.28}
+ #council.dense .orbit18{transform:scaleY(1.28)}
+ #council.dense .seat .tag{font-size:12px}
+ #council .core small,#council .core>span{font-size:12px}
+ #dock button{padding-inline:7px;font-size:15px}
+}
+ .hallBack{color:#96e9dd;text-decoration:none;font-weight:600}
+.roomSetup,.pwRoom{border:1px solid #398b94;background:linear-gradient(120deg,#0d4656,#102c40);padding:12px;border-radius:16px;margin:12px 0}
+.roomSetup{display:grid;grid-template-columns:1fr 1fr;gap:10px}.roomSetup label{margin:0;min-width:0}.roomSetup small{grid-column:1/-1;color:#b8ede5}
+.pwRoom h2,.pwRoom p{margin:4px 0}.pwRoom small{color:#94e9da}.pwRoom b{color:#ffda88}
+.hostLine{display:flex;justify-content:space-between;align-items:center;margin:8px 0}.hostLine button{min-width:46px;font-size:21px}
+@media(min-width:1051px),(min-width:851px) and (orientation:landscape){
+main.home #app,main:has(.pwRoom) #app{max-height:calc(100dvh - 90px);overflow:auto;scrollbar-width:thin;scrollbar-color:#446775 transparent}
+main.home #council,main:has(.pwRoom) #council{width:min(100%,calc(100dvh - 102px))}
+}
+.publishRoom{display:flex;align-items:center;gap:8px;color:#ffde96;font-weight:bold}.publishRoom input{width:20px;height:20px;margin:0;accent-color:#63dfc2}#privacy{display:block;margin-top:5px}
+#gateChoices{display:grid;gap:10px;margin-top:16px}
+.gateChoice{display:grid;text-align:left;gap:3px;background:#0a2634;border:1px solid #497080;padding:12px 16px;color:#effaff}
+.gateChoice[aria-pressed=true]{opacity:1;color:#ffde92;background:linear-gradient(110deg,#154b51,#10323e);border-color:#70dacb}
+.gateChoice small{font-weight:400;line-height:1.5}
+.gateActions{display:flex;gap:8px}.gateActions button{flex:1;padding:9px 5px}
+input:not([type=checkbox]),textarea{font-family:sans-serif;line-height:1.5;cursor:text}
+.phasePath{display:flex;align-items:center;gap:4px;margin:12px 0;padding:5px;border-radius:14px;background:#041b28;border:1px solid #b7dbe61f}
+.phasePath span{font-size:14px;text-align:center;flex:1;color:#96b0bd;padding:6px 0}
+.phasePath .past{color:#72d8c3}
+.phasePath [aria-current]{background:#ffd78b;color:#142537;font-weight:800;border-radius:10px}
+#modal:has(.pickCard){padding:18px;width:min(94vw,415px);background:radial-gradient(circle at 50% 27%,#194955,#061927 75%);text-align:center}
+.pickCard .pickTop{display:flex;justify-content:space-between;align-items:center;color:#fbd995;font-weight:700;margin-bottom:12px}
+#pickTime{font:700 20px ui-monospace,monospace;color:#9bebda}
+#pickTime.warn{color:#ff9686}
+.pickCard .strip13{display:flex;justify-content:space-around;align-items:center;margin:18px auto}
+.pickCard .strip13 button{border-radius:50%;width:46px;font-size:22px;padding:0}
+.pickFace{display:inline-block;width:100px;height:100px;background:var(--headshots) 0 0/500% 200%;border:3px solid;border-radius:50%;box-shadow:0 0 0 6px #081525,0 0 0 7px #eebc78,0 0 40px #ffc66c40}
+.pickCard h2{overflow-wrap:anywhere;font-size:24px;letter-spacing:1px}
+.pickCard .choiceSet{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:15px auto}
+.pickCard .choiceSet button{min-width:43px;min-height:43px;padding:5px}
+.pickCard .choiceSet [aria-pressed=true]{background:#f8cc79;color:#081f30}
+.pickCard p{margin:10px auto;color:#cadadf}
+#verdict{width:min(94vw,660px);padding:0;max-height:94dvh;overscroll-behavior:contain;--light:#8cead9;--shade:#0d3c42;--base:#051e29;background:linear-gradient(var(--shade),var(--base));border:1px solid #debd77;border-radius:22px;box-shadow:0 22px 95px #000b;font-family:system-ui}
+#verdict.red{--light:#ffa38b;--shade:#55232d;--base:#1e101d}
+#verdict::backdrop{background:#020a14d9;backdrop-filter:blur(6px)}
+#verdict .scene13{position:relative;isolation:isolate;aspect-ratio:3.12;overflow:hidden;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;padding-right:6%;text-shadow:0 2px 9px #000}
+.scene13:before,.scene13:after{content:'';position:absolute;inset:0;z-index:-1}
+.scene13:before{background:url(camps.webp) top center/100% 203%}
+.red .scene13:before{background-position:bottom center}
+.scene13:after{background:linear-gradient(90deg,transparent 15%,#02142718 35%,#060d19b8 85%),linear-gradient(transparent 80%,var(--shade))}
+#verdict h2{font:800 clamp(25px,5vw,42px) Georgia,"Noto Serif CJK TC",serif;letter-spacing:.09em;color:#ffe2a1}
+#verdict .scene13 small{color:white;font-size:14px;letter-spacing:.12em}
+.scene13 strong{color:var(--light);font-size:clamp(15px,2.6vw,20px)}
+.scene13 i{position:absolute;bottom:-12px;left:var(--x);width:4px;height:4px;box-shadow:0 0 8px #ffbc68;border-radius:100%;background:#ffe7a2}
+#verdict .facts13{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 5%;background:#0002}
+#verdict .facts13 b{font-size:20px;color:#ffde97;overflow-wrap:anywhere}
+.facts13>div{min-width:28%}.facts13 span{max-width:60%;font-size:15px;line-height:1.5}
+#verdict .facts13 small{display:block;color:var(--light);letter-spacing:.13em}
+#verdict .results13{display:grid;gap:9px;padding:16px 5%}
+.line13{display:grid;grid-template-columns:34px minmax(0,1fr) auto minmax(54px,24%) 39px;align-items:center;gap:10px;font-size:15px}
+.line13 i{width:34px;height:34px;border-radius:50%;border:2px solid;background:var(--headshots) 0 0/500% 200%}
+.line13 strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.line13 small{color:#9cebdc;font-size:14px}
+.line13.enemy small{color:#ff9987}
+.line13 em{height:7px;background:#ffffff18;border-radius:6px;overflow:hidden}
+.line13 em b{display:block;height:100%;border-radius:inherit;background:#79d9c8;transform-origin:left}
+.line13.enemy em b{background:#ff8c76}
+.line13 span{text-align:right;color:#ffe2a1}
+.line13.hunted{grid-template-columns:34px minmax(0,1fr) auto 66px}
+#verdict footer{position:sticky;bottom:0;margin:0;padding:10px 5% 16px;background:var(--base)}
+#verdict footer button{margin:0;width:100%;font-size:16px}
+@media(max-width:480px){.line13{gap:6px;font-size:14px;grid-template-columns:30px minmax(0,1fr) auto 18% 32px}.line13 i{width:30px;height:30px}#verdict .scene13{aspect-ratio:2.6}.scene13:before{background-size:120% 203%;background-position:left top}.red .scene13:before{background-position:left bottom}#verdict .facts13 span{font-size:14px}}
+@media(prefers-reduced-motion:no-preference){
+body:not(.still) #verdict[open] .scene13:before{animation:vista13 1.4s ease-out both}
+body:not(.still) #verdict[open] .scene13 i{animation:embers13 3.4s var(--lag) linear infinite}
+body:not(.still) #verdict[open] .line13{animation:show13 .38s var(--lag) both}
+body:not(.still) #verdict[open] .line13 em b{animation:bars13 .8s var(--lag) ease-out both}
+body:not(.still) #verdict[open] h2,body:not(.still) .pickFace{animation:show13 .36s ease-out both}
+body:not(.still) #council .selectable .face{animation:beacon13 1.6s ease-in-out infinite alternate}}
+@keyframes beacon13{to{box-shadow:0 0 0 4px #ffcb7888,0 0 22px #ffbc5388}}
+@keyframes vista13{from{filter:brightness(.5);transform:scale(1.15)}}
+@keyframes embers13{0%{opacity:0}30%{opacity:1}100%{transform:translate(19px,-220px);opacity:0}}
+@keyframes show13{from{opacity:0;transform:translateY(12px)}}
+@keyframes bars13{from{transform:scaleX(0)}}
+.scene13 .glint{display:none}
+@media(prefers-reduced-motion:no-preference){
+body:not(.still) .scene13 .glint{display:block;position:absolute;inset:0;pointer-events:none;width:100%;height:100%;opacity:0}
+body:not(.still) #verdict:not(.red) .glint{background:linear-gradient(105deg,transparent 28%,#fff5aa99 48%,transparent 65%);animation:sunSweep 1.75s .15s ease-out}
+body:not(.still) #verdict.red .glint{animation:clawFlash 1.55s .17s both;filter:drop-shadow(0 0 5px tomato)}
+.red .glint path{stroke-dasharray:230;stroke-dashoffset:230;animation:clawTrace .43s .23s ease-out forwards}
+.red .glint path:nth-child(2){animation-delay:.34s}.red .glint path:nth-child(3){animation-delay:.45s}
+#verdict:not(.red) .glint path{display:none}}
+@keyframes sunSweep{0%{transform:translateX(-70%);opacity:0}35%{opacity:.9}100%{transform:translateX(80%);opacity:0}}
+@keyframes clawFlash{0%,50%{opacity:1}100%{opacity:0}}
+@keyframes clawTrace{to{stroke-dashoffset:0}}
+#sealBox{width:min(93vw,394px);max-height:94dvh;overscroll-behavior:contain;padding:0;border:1px solid #dfc183;border-radius:22px;background:#071a27;color:#f8eacf;box-shadow:0 18px 80px #0009;overflow:auto}
+#sealBox::backdrop{background:#010c17ed;backdrop-filter:blur(12px)}
+#sealBox .folio{padding:17px;background:radial-gradient(ellipse at 50% 12%,color-mix(in srgb,var(--hue) 22%,#0a1b2a),#071a27 80%);text-align:center}
+#sealBox header{position:static;display:flex;justify-content:space-between;align-items:center;letter-spacing:1px;background:none;width:auto;margin:0 0 12px;padding:0;color:#f6dfa2;font:600 14px system-ui}
+#sealBox .watch{background:#01101c66;padding:4px 10px;border-radius:20px;color:#c3eee7;letter-spacing:0}
+#sealBox .card{padding:0;border:0;box-shadow:none;background:none;margin:0}
+#sealBox .crest{display:grid;grid-template-columns:100%;grid-template-rows:auto auto;border-radius:15px;overflow:hidden;isolation:isolate;border:1px solid var(--ink);background:#04141f}
+#sealBox .painting{width:min(100%,32vh);mask-image:linear-gradient(#000 70%,transparent);margin:auto}
+#sealBox .crest>div{margin-top:-51px;text-shadow:0 2px 7px black;padding:4px 8px 14px;background:linear-gradient(transparent,#04141f 54%)}
+#sealBox .crest strong{font:800 30px Georgia,"Noto Serif CJK TC",serif;letter-spacing:.15em;display:block;color:var(--ink)}
+#sealBox .crest small{font-size:15px;letter-spacing:.11em;color:white}
+#sealBox .crest svg{top:23px;left:24px;width:37px;z-index:2}
+#sealBox .card p{font-size:15px;line-height:1.55;margin:12px 0 6px;text-align:left;color:#d5e7eb}
+#sealBox .big{font:bold 25px/1.35 system-ui;overflow-wrap:anywhere;margin:10px 0 0;letter-spacing:.05em;color:#ffe29e}
+#sealBox .big:before{content:'本局密語';display:block;font:13px system-ui;color:#abd4cf;letter-spacing:.2em}
+#sealBox .packInfo{margin-top:10px;font-size:14px}
+#sealBox footer{position:sticky;bottom:0;margin:0;padding:0 17px 15px;background:#071a27}
+#sealBox footer button{margin:5px 0 0;font-size:16px}
+#sealBox .sealBack{display:none}
+#sealBox .sand{height:3px;background:#ffffff1a;margin:0 -17px 7px;overflow:hidden}
+#sealBox .sand i{display:block;height:100%;background:#e7cb8b;transform-origin:left}
+#veil[data-fx=night],#veil[data-fx=ask]{overflow:hidden;background-position:center;isolation:isolate}
+#veil .horizon{position:absolute;inset:0;z-index:-1;pointer-events:none}
+#veil .horizon i{position:absolute;background:#fff0be;width:3px;height:3px;box-shadow:0 0 8px 1px #ffc781;border-radius:50%;left:var(--x);top:var(--y)}
+#veil[data-fx=ask] small{font:500 clamp(15px,2vw,19px) system-ui;color:#fff2d1;margin-top:12px;letter-spacing:.07em}
+#veil[data-fx=ask] .horizon{background:linear-gradient(0deg,#080d1b88,#100e2155)}
+body[data-stage=ask]:before{background:linear-gradient(#241a1ac2,#071729dd),url(dawn.webp) center/cover}
+body[data-stage=night]:before{background:linear-gradient(#051332b5,#071225b0),url(night.webp) center/cover}
+body.still #veil.run{animation:none}
+@media(prefers-reduced-motion:no-preference){
+body:not(.still) #sealBox[open]{animation:turnFace .66s cubic-bezier(.2,.67,.25,1) both;backface-visibility:hidden}
+body:not(.still) #sealBox[open] .sealBack{display:grid;place-content:center;position:absolute;inset:0;z-index:6;pointer-events:none;background:repeating-radial-gradient(circle,#162a40 0 14px,#88754d55 15px,#162a40 16px 30px),#122230;color:#ffdc8c;box-shadow:inset 0 0 0 9px #0d1c2a,inset 0 0 0 10px #dfbc70;font-size:84px;animation:hideBack .66s steps(1,end) both}
+body:not(.still) #sealBox .crest:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 37%,#fff8ce55,transparent 61%);animation:gild 1s .28s both;z-index:3}
+body:not(.still) #veil.run .horizon i{animation:flyB 1.7s var(--lag) both}
+body:not(.still) #veil.run[data-fx=ask] .horizon:before{content:'';position:absolute;inset:0;background:linear-gradient(#03102aaa,#11152fcc),url(night.webp) center/cover;animation:nightFade 1.32s both}
+body:not(.still) #veil.run[data-fx=ask] .horizon:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 62%,#fff9c9aa,transparent 60%);animation:riseB 1.65s both}
+body:not(.still) #veil.run[data-fx=ask]{animation-duration:2.15s}
+}
+@keyframes turnFace{0%{transform:perspective(950px) rotateY(-17deg) scale(.87)}34%{transform:perspective(950px) rotateY(-89deg) scale(.95)}35%{transform:perspective(950px) rotateY(89deg) scale(.95)}100%{transform:perspective(950px) rotateY(0) scale(1)}}
+@keyframes hideBack{0%{visibility:visible}35%,100%{visibility:hidden}}
+@keyframes gild{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@keyframes flyB{0%{opacity:0}35%{opacity:.95}100%{opacity:0;transform:translate(12px,-62px)}}
+@keyframes nightFade{0%,12%{opacity:1}100%{opacity:0}}
+@keyframes riseB{0%{opacity:0;transform:translateY(40%)}55%{opacity:.85}100%{opacity:0;transform:translateY(-20%)}}
+</style>
+<div id="network" role="status"></div><div id="dock"></div><header>☾　PARTY WORLD <nav><button class="quiet" id="hostBtn" onclick="voiceMenu()">主持</button><button class="quiet" id="music" onclick="audioPanel()">影音</button><button class="quiet" onclick="rules()">玩法說明</button></nav></header><div id="veil" aria-hidden="true"></div><main id="main" class="home"><div id="council" aria-label="議會圓桌"></div><section id="app"></section></main><div id="error" role="status"></div><dialog id="verdict" aria-labelledby="win13"></dialog><dialog id="sealBox" aria-label="私人身分"></dialog><dialog id="modal"></dialog>
+<script>
+const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+const btn=(txt,cmd,cls='',disabled=false)=>'<button class="'+cls+'" onclick="'+cmd+'" '+(disabled?'disabled':'')+'>'+txt+'</button>'
+const action=(txt,op,cls='',disabled=false)=>btn(txt,"send('"+op+"')",cls,disabled)
+let key=sessionStorage.keyMoon||[...crypto.getRandomValues(new Uint8Array(20))].map(n=>n.toString(16).padStart(2,'0')).join('');sessionStorage.keyMoon=key
+let queued,s,room=sessionStorage.moonRoom||'',mode='create',pending=false,signature='',diff=0,toast,shown=false,lastPhase=''
+if(!room&&/^\d{6}$/.test(new URL(location.href).searchParams.get('room')||'')){
+ const p=new URL(location.href).searchParams,u=new URL('/',location.origin);u.searchParams.set('moonLobby','1');u.searchParams.set('moonCode',p.get('room'));if(p.get('invite'))u.searchParams.set('moonInvite',p.get('invite'));if(p.get('listing'))u.searchParams.set('moonListing',p.get('listing'));location.replace(u.href)
+}
+
+let audioCtx,muted=false,beat='',fxTimer
+try{muted=localStorage.moonMute==='1'}catch{}
+function soundLabel(){$('music').textContent='影音'}
+soundLabel()
+function unlock(){if(muted)return
+try{audioCtx??=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state!=='running')audioCtx.resume().catch(()=>{})}catch{}}
+document.addEventListener('click',unlock,true)
+function tone(hz,duration=.13){
+if(muted||document.hidden||audioCtx?.state!=='running')return
+let a=audioCtx,t=a.currentTime,o=a.createOscillator(),g=a.createGain()
+o.frequency.value=hz;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.065,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+duration)
+o.connect(g).connect(a.destination);o.start();o.stop(t+duration+.01)}
+function toggleSound(){muted=!muted;try{localStorage.moonMute=muted?'1':'0'}catch{}soundLabel();unlock();tone(660)}
+const announcement=p=>({night:'夜幕降臨，請私下確認身分。',ask:'天亮了，請開始提問。',vote:'時間進入投票階段，請票選狼人。',hunt:'密語已猜中，請狼人指認先知。',end:s?.win==='村民'?'村民陣營獲勝。':'狼人陣營獲勝。'})[p]
+let narrator='off',pace=1,loud=.8,previousSeconds=null,spoken=new Set(),lastLine='',currentUtterance,voiceWatch
+try{
+let cfg=JSON.parse(localStorage.moonHost||'{}')
+if(['off','key','all','text'].includes(cfg.mode))narrator=cfg.mode
+if([.85,1,1.2].includes(cfg.pace))pace=cfg.pace
+if([.4,.8,1].includes(cfg.loud))loud=cfg.loud
+}catch{}
+function labelHost(){$('hostBtn').textContent=({off:'主持',key:'主持 開',all:'主持 開',text:'字幕'})[narrator]}
+labelHost()
+function sampleVoice(){say("歡迎來到狼人真言，請準備入座。",true)}
+function voiceMenu(){
+popup('圓桌主持', '<p>只在這台裝置播報。共用喇叭時，建議只開一台。猜詞剩 60、30、10 秒時提醒，連續回答時只接著播最新一句。主持不會讀出密語、個人身分或投票對象。</p>'+
+optionsHTML('speakMode','播報內容',[['off','關閉'],['key','精簡 · 階段、加時、倒數與勝負'],['all','完整 · 加入點名和村長回答'],['text','僅字幕 · 完整提示']],narrator)+
+'<div class="voiceopts">'+optionsHTML('pace','語速',[[.85,'舒緩'],[1,'正常'],[1.2,'快速']],pace)+optionsHTML('loud','音量',[[.4,'40%'],[.8,'80%'],[1,'100%']],loud)+'</div>'+
+'<p id="voiceStatus" role="status">優先使用台灣中文語音。無法發聲時仍顯示字幕。設定會自動儲存。</p>',btn('試聽主持','sampleVoice()','full gold'))
+for(let id of ['speakMode','pace','loud'])$(id).onchange=()=>{
+stopVoice();narrator=$('speakMode').value;pace=+$('pace').value;loud=+$('loud').value
+try{localStorage.moonHost=JSON.stringify({mode:narrator,pace,loud})}catch{}
+labelHost();lastLine=announcement(s?.phase)||'';caption();voiceStatus('設定已套用。音效開關與主持音量可分開調整。')
+}}
+function voiceStatus(msg){if($('voiceStatus')&&$('modal').open)$('voiceStatus').textContent=msg}
+function caption(){let c=$('caption');if(c)c.textContent=narrator!=='off'&&s?.pauseUntil?'☾　遊戲暫停，請稍候。':narrator!=='off'&&lastLine?'☾　'+lastLine:''}
+let pendingLine='',nextLineTimer
+function nextLine(){
+ clearTimeout(nextLineTimer)
+ if(!pendingLine)return
+ nextLineTimer=setTimeout(()=>{
+  const line=pendingLine;pendingLine=''
+  if(line&&!document.hidden&&narrator==='all'&&s?.phase==='ask'&&!s.pauseUntil)say(line,false,true)
+ },260)
+}
+function stopVoice(){
+ pendingLine='';clearTimeout(nextLineTimer)
+
+clearTimeout(voiceWatch)
+if(currentUtterance){currentUtterance=null;try{window.speechSynthesis.cancel()}catch{}}
+}
+function say(line,test=false,brief=false){
+if(!line||document.hidden||(!test&&narrator==='off'))return
+if(!test){lastLine=line;caption();if(narrator==='text')return}
+if(brief&&(currentUtterance||pendingLine)){
+ pendingLine=line
+ if(!currentUtterance)nextLine()
+ return
+}
+stopVoice()
+const fail=()=>{voiceStatus('無法播放中文語音，請確認裝置語音設定。遊戲仍會顯示字幕。');if(!test&&$('caption'))$('caption').title='此裝置未成功播放語音'}
+try{
+const engine=window.speechSynthesis,voices=engine.getVoices()
+let voice=voices.find(v=>/^zh[-_]TW/i.test(v.lang))||voices.find(v=>/^zh[-_]Hant/i.test(v.lang))||voices.find(v=>/^zh/i.test(v.lang))
+let u=new SpeechSynthesisUtterance(line)
+u.lang=voice?.lang||'zh-TW';if(voice)u.voice=voice
+u.rate=pace;u.volume=loud;currentUtterance=u
+if(test)voiceStatus('試聽中 · '+line)
+u.onend=()=>{if(currentUtterance===u){clearTimeout(voiceWatch);currentUtterance=null;nextLine();if(test)voiceStatus('試聽結束。請選擇播報內容，關閉視窗即可繼續。')}}
+u.onerror=()=>{if(currentUtterance===u){clearTimeout(voiceWatch);currentUtterance=null;nextLine();fail()}}
+voiceWatch=setTimeout(()=>{if(currentUtterance===u){stopVoice();fail()}},9000)
+engine.speak(u)
+}catch{stopVoice();fail()}
+}
+function publicEvent(prev,v,changed){
+if(changed){stopVoice();spoken.clear();previousSeconds=null;lastLine='';say(v.pauseUntil?'遊戲暫停，請稍候。':announcement(v.phase));return}
+if(v.phase!=='ask'||!prev)return
+if(v.pauseUntil!==prev.pauseUntil){previousSeconds=null;say(v.pauseUntil?'遊戲暫停，請稍候。':'繼續猜詞。');return}
+if(v.rang&&!prev.rang){previousSeconds=null;say('鐘聲響起，加時三十秒。');return}
+if(!['all','text'].includes(narrator)||v.pauseUntil||v.until-Date.now()-diff<3500)return
+if(v.log.length<prev.log.length)say('村長撤銷了回答。',false,true)
+else if(v.log.length>prev.log.length){
+let a=v.log.at(-1)
+if(['是','否','很接近','不確定'].includes(a))say('村長回答，'+a+'。',false,true)
+}else if(v.speaker!==prev.speaker&&Number.isInteger(v.speaker)&&v.speaker>=0&&v.speaker<10)say('請'+(v.speaker+1)+'號提問。',false,true)
+}
+function timeCue(n){
+const prev=previousSeconds;previousSeconds=n
+if(prev===null||n<=0||document.hidden)return
+for(let k of s.phase==='ask'?[10,30,60]:[10]){
+if(prev>k&&n<=k&&n>k-4&&!spoken.has(k)){
+spoken.add(k);say(k===60?'猜詞剩下一分鐘。':k===30?'剩下三十秒。':'最後十秒。');break
+}}
+}
+
+const emblems=[
+['村民','#79e3bb','M23 51L50 26 77 51 70 51V74H30V51Z M39 74V56H51V74 M58 54H65V62H58Z M60 34V25H67V41 M20 78H80 M44 44H56','從回答推理密語。時間到還沒猜中，就投票找出狼人。'],
+['先知','#c1abff','M14 50Q50 12 86 50Q50 88 14 50Z M50 34A16 16 0 1 0 50 66A16 16 0 1 0 50 34 M50 41L55 50 50 59 45 50Z M50 16V26 M30 21L35 30 M70 21L65 30 M50 74V84 M30 79L35 70 M70 79L65 70','知道密語，設法引導大家，又不能讓狼人認出你。'],
+['狼人','#ff907b','M50 82L32 68 19 50 26 49 19 19 40 33 50 30 60 33 81 19 74 49 81 50 68 68Z M26 49L37 41 50 54 63 41 74 49 M30 49L42 53 43 58 36 56Z M70 49L58 53 57 58 64 56Z M44 68H56L50 74Z M50 74V82 M40 33L50 46 60 33','暗中誤導村民。密語被猜中後，指認先知就能逆轉。'],
+['司鐘人','#ffcc75','M24 66Q33 58 33 44A17 17 0 0 1 67 44Q67 58 76 66V70H24Z M45 27V23A5 5 0 0 1 55 23V27 M43 71Q50 86 57 71 M30 61H70 M40 46Q40 35 50 34 M25 32Q19 40 20 49 M75 32Q81 40 80 49','進階村民。猜詞期間可敲鐘一次，為全桌爭取 30 秒。'],
+['觀星者','#86d7ff','M50 13L56 43 85 50 56 57 50 87 44 57 15 50 44 43Z M50 43L55 50 50 57 45 50Z M36 36L26 26 M64 64L74 74 M64 36L74 26 M36 64L26 74 M30 41A22 22 0 0 1 41 30 M59 30A22 22 0 0 1 70 41 M70 59A22 22 0 0 1 59 70 M41 70A22 22 0 0 1 30 59','進階村民。你會私下得知密語的字數，不兼任村長。']]
+function crest(i,chief=false){
+let [role,tint,path]=emblems[i]
+return '<div class="crest portrait'+i+'" style="--ink:'+tint+'"><span class="painting" aria-hidden="true" style="background-position:'+i%3*50+'% '+(i>2?100:0)+'%"><i></i><i></i><i></i></span><svg aria-hidden="true" viewBox="0 0 100 100" fill="none" stroke="currentColor"><circle cx="50" cy="50" r="47" stroke-dasharray="1 4.37" stroke-width="3"/><circle cx="50" cy="50" r="43"/><path stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" d="'+path+'"/></svg><div><small>'+(i===2?'狼人':'村民')+'陣營'+(chief?'　♛ 村長':'')+'</small><strong>'+role+'</strong></div></div>'
+}
+function gallery(i=0){
+let e=emblems[i]
+popup('角色圖鑑','<div class="codex">'+crest(i)+'<p>'+e[3]+'</p></div><div class="tabs">'+emblems.map(([name],j)=>btn(name,'gallery('+j+')',j===i?'gold':'quiet')).join('')+'</div><p>圖鑑只介紹角色，與本局分配無關。</p>')
+}
+let soundtrack=null,mixBus=null,volume=0,loadingMusic=false,lights=true,mastered=-1
+try{volume=Math.min(100,Math.max(0,Number(localStorage.roundVolume)||0));lights=localStorage.roundLights!=='off'}catch{}
+function ambience(){
+document.body.classList.toggle('still',!lights)
+$('music').textContent='影音'
+if(soundtrack&&playing18!==desired18()&&Date.now()>retry18)beginTrack()
+if(!mixBus)return
+let gain=document.hidden||s?.pauseUntil?0:volume/100*(currentUtterance?0.2:1)
+if(gain!==mastered){mastered=gain;mixBus.gain.setTargetAtTime(gain,audioCtx.currentTime,.08)}
+}
+function soundStatus(txt){if($('soundStatus'))$('soundStatus').textContent=txt}
+const tunes18=[['霧夜圓桌','moon.mp3'],['晨鐘歸村','dawn.mp3'],['赤月獵歌','redmoon.mp3']]
+let playing18=-1,channel18,cache18=[],retry18=0
+function desired18(){return s?.phase==='end'?(s.win==='狼人'?2:1):0}
+async function beginTrack(){
+if(!volume||loadingMusic||document.hidden)return
+const n=desired18()
+loadingMusic=true
+try{
+audioCtx??=new (window.AudioContext||window.webkitAudioContext)()
+if(audioCtx.state!=='running')await audioCtx.resume()
+if(playing18===n)return
+if(!cache18[n]){
+soundStatus('正在載入《'+tunes18[n][0]+'》')
+const r=await fetch(tunes18[n][1])
+if(!r.ok)throw Error()
+cache18[n]=await audioCtx.decodeAudioData(await r.arrayBuffer())
+}
+if(desired18()!==n||!volume||document.hidden)return
+if(!mixBus){mixBus=audioCtx.createGain();mixBus.gain.value=0;mixBus.connect(audioCtx.destination)}
+const t=audioCtx.currentTime
+if(soundtrack){channel18.gain.cancelScheduledValues(t);channel18.gain.setTargetAtTime(0,t,.24);soundtrack.stop(t+1.5)}
+channel18=audioCtx.createGain();channel18.gain.value=0;channel18.gain.setTargetAtTime(1,t,.34);channel18.connect(mixBus)
+soundtrack=audioCtx.createBufferSource();soundtrack.buffer=cache18[n];soundtrack.loop=true
+soundtrack.connect(channel18);soundtrack.start();playing18=n;ambience()
+soundStatus('正在播放《'+tunes18[n][0]+'》')
+}catch{retry18=Date.now()+15000;soundStatus('配樂載入失敗，請稍後再試')}
+finally{loadingMusic=false}
+}
+function audioPanel(){
+popup('聲音與光影','<label>'+tunes18[desired18()][0]+'　·　背景音樂 <b id="vol">'+volume+'%</b><input type="range" id="volSlide" min="0" max="100" step="5" value="'+volume+'"></label><div class="paging">'+btn('關閉音樂','setVolume(0)','quiet')+btn('輕聲播放','setVolume(20)','gold')+'</div><p id="soundStatus">村民獲勝播放《晨鐘歸村》，狼人獲勝播放《赤月獵歌》。配樂隨主持降低音量，遊戲暫停或切換分頁時靜音。</p>'+btn(muted?'遊戲音效　關':'遊戲音效　開','toggleSound();audioPanel()','full')+btn(lights?'動態光影　開':'動態光影　關','toggleLights()','full')+btn('查看角色圖鑑','gallery()','scorelink'))
+$('volSlide').oninput=e=>setVolume(+e.target.value)
+}
+function setVolume(v){volume=v;$('vol').textContent=v+'%';$('volSlide').value=v;try{localStorage.roundVolume=v}catch{}ambience();if(v)beginTrack()}
+function toggleLights(){lights=!lights;try{localStorage.roundLights=lights?'on':'off'}catch{}ambience();audioPanel()}
+document.addEventListener('click',()=>{if(volume&&!loadingMusic&&(!soundtrack||audioCtx?.state!=='running'||playing18!==desired18()))beginTrack()},true)
+document.addEventListener('visibilitychange',ambience)
+setInterval(ambience,300)
+ambience()
+
+function replayEnd(){if(s?.phase==='end')transition('end')}
+function transition(p){
+if($('verdict').open)$('verdict').close()
+let f=$('veil'),ring=$('council')
+document.body.dataset.stage=p;document.body.dataset.win=p==='end'?s.win:'';beat='';clearTimeout(fxTimer);ring.classList.remove('reveal');f.className='';f.textContent=''
+if(p==='lobby'||p==='home'||document.hidden&&p!=='end')return
+let title={night:'夜幕降臨',ask:'天亮了，開始猜詞',vote:'票選狼人',hunt:'尋找先知',end:'狼人現身'}
+if(p==='end')verdict()
+else f.textContent=title[p]
+if(p==='night'){
+let deal=document.createElement('div');deal.className='deal';deal.innerHTML='<i>✦</i><i>☾</i><i>✦</i>'
+f.prepend(deal);let label=document.createElement('small');label.textContent=gameLabel(s)+'　·　請私下查看身分';f.append(label)
+}
+if(p==='hunt'){
+const mark=document.createElement('span');mark.className='mark17';mark.textContent=p==='hunt'?'☾':String(s.target+1);f.prepend(mark)
+if(p==='hunt'){const hint=document.createElement('small');hint.textContent='狼人指認 · '+s.huntSec+' 秒';f.append(hint)}
+else f.querySelector('small').textContent=(s.leader+1)+' 號狼人鎖定 '+(s.target+1)+' 號 · '+s.roles[s.target]
+}
+if(p==='night'&&lights&&!matchMedia('(prefers-reduced-motion: reduce)').matches)f.insertAdjacentHTML('beforeend','<div class="lid18"></div><div class="lid18"></div>')
+if(p==='night'||p==='ask'){
+ const dust=Array.from({length:32},(_,i)=>'<i style="--x:'+((i*41)%99)+'%;--y:'+(10+(i*23)%90)+'%;--lag:-'+(i%9)*.09+'s"></i>').join('')
+ f.insertAdjacentHTML('afterbegin','<div class="horizon" aria-hidden="true">'+dust+'</div>')
+ if(p==='ask')f.insertAdjacentHTML('beforeend','<small>村長 '+(s.mayor+1)+' 號　·　猜詞 '+s.seconds/60+' 分鐘</small>')
+}
+f.dataset.fx=p;void f.offsetWidth;if(p!=='end')f.className='run'
+if(p==='end')ring.classList.add('reveal')
+fxTimer=setTimeout(()=>{f.className='';f.textContent='';ring.classList.remove('reveal')},3600)
+if(p==='end'&&s.win==='村民'&&!muted&&!document.hidden&&audioCtx?.state==='running'){
+for(let [i,n] of [392,493.88,587.33,783.99].entries()){
+const a=audioCtx,t=a.currentTime+i*.21
+for(let k of [1,2.01,3.98]){
+let o=a.createOscillator(),g=a.createGain()
+o.frequency.value=n*k;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05/(k*k),t+.018)
+g.gain.exponentialRampToValueAtTime(.0001,t+1.85/k);o.connect(g).connect(a.destination);o.start(t);o.stop(t+2)
+}
+}
+}else if(p==='end'&&s.win==='狼人'&&!muted&&!document.hidden&&audioCtx?.state==='running'){
+let t=audioCtx.currentTime
+for(let [n,hz] of [110,164.81,130.81,82.41].entries()){
+let o=audioCtx.createOscillator(),g=audioCtx.createGain(),start=t+n*.16
+o.type='triangle';o.frequency.setValueAtTime(hz,start);o.frequency.exponentialRampToValueAtTime(hz*.96,start+1.3)
+g.gain.setValueAtTime(0,start);g.gain.linearRampToValueAtTime(.057,start+.05);g.gain.exponentialRampToValueAtTime(.0001,start+1.5)
+o.connect(g).connect(audioCtx.destination);o.start(start);o.stop(start+1.55)}
+}else tone(({night:220,ask:660,vote:330,hunt:247,end:147})[p],.55)}
+function error(m){$('error').textContent=m;clearTimeout(toast);toast=setTimeout(()=>$('error').textContent='',4000)}
+function popup(h,b,a=''){let d=$('modal');d.innerHTML='<h2>'+h+'</h2>'+b+a+btn('關閉',"$('modal').close()",'full');if(!d.open)d.showModal()}
+function rules(){popup('狼人真言',btn('新手教學','guide19()','full gold')+btn('角色圖鑑','gallery()','full')+'<p>離線 20 秒後略過夜間確認及提問。村長離線暫停 40 秒，逾時或再次離線改投票。雙狼可由在線狼隊友接手指認。未投票視為棄權。</p><p>你的座位固定在圓桌下方，大家用相同的座號辨認彼此。頭像與身分無關。4～10 人各用自己的裝置進房，先在平常的語音軟體通話。除了村長，大家可以自由發問，或按「舉手提問」排隊。村長按順序點名，金色頭像代表正在提問。村長回答後可點下一位，也可略過離線玩家。回答紀錄只保留座號與答案，不錄製語音。</p><p><b>夜晚</b>　村民陣營包含村民與一位先知，預設一名狼人。村長是公開職務，勝負由秘密陣營決定。真人局首位村長隨機選出，積分賽之後按座號輪值，另有原本的身分。村長、狼人和先知知道密語。</p><p><b>雙狼局</b>　6～10 人可選。兩狼都知道密語和隊友，真人局隨機指定一名領狼，只有領狼可指認先知。沒猜中密語時，任一狼獨得最高票就由村民獲勝，平票則雙狼勝。兩狼獲勝各得 3 分。狼人示範由你擔任領狼。</p><p><b>特殊村民</b>　司鐘人與觀星者可分別加入。司鐘人每局可在猜詞時加時 30 秒，觀星者能私下看到密語字數，且不兼任村長。兩者均屬村民陣營。勾選司鐘人並選村民陣營即可體驗敲鐘。</p><p><b>猜詞</b>　村長只按按鈕回答，不開口。村民推理，先知暗中引導，狼人設法誤導。村長若是狼人也可以說謊。猜中請按「猜中了」。最後一分鐘出現類別提示。</p><p><b>猜中</b>　狼人須在房主設定的時間內指認先知，猜對就逆轉。<br><b>沒猜中</b>　全體依房間設定限時匿名投票，狼人獨得最高票才算村民勝利。平票或無人投票由狼人獲勝。</p><p><b>積分賽</b>　3、5 或 7 局，每局重新抽身分，題目不重複。村民方勝利時村民陣營每人各得 2 分，狼人勝利得 3 分。落敗得 0 分，總分相同並列。示範局維持所選陣營和村長職務。</p><p>房主可在等待室調整人數、移交或移除座位。猜詞時每局可暫停一次，最多 90 秒。斷線時保留原分頁以便自動重連。自訂題庫不公開清單。房間密碼僅限進房使用，不會包含在邀請連結中。等待室、猜詞期間和結算可每 3 秒送一次表情。右上角「主持」可開啟中文播報或純字幕。語音討論仍使用自己的通話軟體。請勿分享含有身分的畫面。單人示範使用固定座位，模擬玩家不會聽取語音。</p>')}
+const partyRings=["#e8c674", "#41caff", "#d7e7f4", "#b691fa", "#ff7955", "#9df1ff", "#55dcb0", "#ff9ccf"]
+function partyAvatar(){
+ try{
+  const id=localStorage.getItem('partyAvatar')
+  if(/^pw([0-9]|[1-5][0-9])f([0-7])$/.test(id))return id
+ }catch{}
+}
+function portraitStyle(n,b=0){
+ const pw=Number.isInteger(n)&&n>=10&&n<70
+ const image=pw?'background-image:url(pw/'+(n-10)+'.webp);background-size:cover;background-position:center':'background-position:'+n%5*25+'% '+(n>4?100:0)+'%'
+ const color=pw?partyRings[b]:['#edc37c','#79ebd5','#cab1ff','#ff9481'][b]
+ return image+';--edge:'+color+';border-color:var(--edge)'
+}
+function previewFace(i){
+ const id=i===0&&partyAvatar()
+ return id?portraitStyle(10+Number(id.slice(2,-2)),Number(id.slice(-1))):portraitStyle(i)
+}
+function seating(v){
+const home=!v,people=v?.names||['旅人','小鹿','阿哲','米雅','阿凱','小雨'],p=v?.phase||'preview',me=v?.me??0,n=p==='lobby'?v.capacity:Math.max(4,people.length),mayor=home?3:v.mayor,can=p==='vote'&&!v.voted||p==='hunt'&&v.role==='狼人'&&(!v.double||v.lead)
+let ring=$('council')
+ring.className=n>7?'dense':''
+let seats=''
+for(let i=0;i<n;i++){
+let theta=(i-me)*Math.PI*2/n, x=50-Math.sin(theta)*40,y=50+Math.cos(theta)*39,empty=i>=people.length,own=i===me,click=can&&!own&&!empty&&!(p==='hunt'&&v.ally===i)
+let status=empty?'空位':p==='end'?v.roles[i]+(v.nVote?' '+v.counts[i]+'票':''):p==='lobby'?(i===v.host?'房主':v.ready.includes(i)?'已準備':'等待中'):click?(p==='vote'?'點選投票':'點選指認'):''
+if(n<8&&!empty&&v?.limit>1&&p!=='lobby'&&p!=='end'&&!click)status=v.scores[i]+' 分'
+let tag=p==='end'&&v.target===i?'struck ':''
+if(p==='ask'){
+let pos=v.hands?.indexOf(i)??-1
+if(v.speaker===i){status='提問中';tag='talking '}
+else if(pos>=0){status='候位 '+(pos+1);tag='raised '}
+}
+const state=v?.presence?.[i],linkText=({online:'在線',slow:'訊號不穩',away:'離線',left:'已離席'})[state]
+const lit=(!empty&&((p==='lobby'&&v.ready.includes(i))||(p==='end'&&v.again?.includes(i))))
+if(n>=8&&p==='end'&&v?.roles?.[i])status=v.roles[i];if(n>=8&&click)status='可選';if(state&&state!=='online')status=linkText
+else if(lit&&p==='end')status='✓ '+status
+if(lit)tag+='prepared '
+if(v?.bots?.includes(i))tag+='cpuRC ';if(i===mayor)tag+='mayorRC '
+let title=empty?'空位':(i+1)+' 號 '+esc(people[i])+(own?'（你）':'')+(i===mayor?' · 村長':'')+(state?' · '+linkText:'')
+seats+='<button class="seat '+tag+(click?'selectable ':'')+(own?'me ':'')+(p==='end'?(v.camps[i]==='狼人'?'camp wolf ':'camp '):'')+(empty?'open':'')+'" style="left:'+x+'%;top:'+y+'%" title="'+title+'" aria-label="'+title+' '+status+'" '+(click?'onclick="target('+i+')"':'disabled')+'><span class="face" style="'+(home?previewFace(i):portraitStyle(v.icons?.[i]??i,v.rims?.[i]??0))+'">'+(empty?'＋':'<i>'+(i+1)+'</i>')+(state?'<span class="lamp '+state+'"></span>':'')+bubble(v,i)+'</span>'+(i===mayor?'<strong title="村長">♛</strong>':'')+'<span class="tag">'+(empty?'待入座':(own&&n<8?'你 · ':'')+esc(people[i]))+'</span>'+(status&&!empty?'<em>'+status+'</em>':'')+'</button>'
+}
+let top,mid,low
+if(home){top='☽　月夜議會　☾';mid='狼人真言';low='圓桌預覽 · 4–10 人'}
+if(p==='lobby'){top='房間號碼';mid=v.code;low=people.length+' 人入座 · '+(v.ready.length+1)+' 人準備'}
+if(p==='night'){top=gameLabel(v);mid='夜幕降臨';low='已確認 '+v.nReady+' / '+n}
+if(p==='ask'){top=v.speaker!=null?(v.speaker+1)+' 號提問中':'村長回答';mid=v.question?.startsWith('我猜是「')?'電腦猜詞':v.speaker!=null?'請發問':v.log.at(-1)||'等待提問';low=v.cat?'提示 · '+v.cat:'第 '+(v.log.length+1)+' 題'}
+if(v?.pauseUntil){top=v.emergency?'村長離線':'房主暫停';mid='請稍候';low='等待繼續'}
+if(p==='vote'){top='匿名投票';mid=v.voted?'已投票':'票選狼人';low=v.nVote+' / '+n+' 已投票'}
+if(p==='hunt'){top='密語揭曉前';mid='尋找先知';low=can?'點選一位玩家':'等待狼人指認'}
+if(p==='end'){top=gameLabel(v)+'結束';mid=v.win+'獲勝';low='密語 · '+esc(v.word)}
+let points=Array.from({length:12},(_,k)=>'<i style="--a:'+(15+k*30)+'deg;--delay:-'+(k*17%33)/10+'s"></i>').join('')
+ring.innerHTML='<div class="orbit18" aria-hidden="true">'+points+'</div><div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>'+(p==='vote'?'<div class="votering" style="--turn:'+360*v.nVote/n+'deg"></div>':'')+seats+'<div class="core"><small>'+top+'</small><div class="line"></div><h2 class="response">'+mid+'</h2>'+(v?.until?'<div id="time"></div>':'')+'<div class="line"></div><span>'+low+'</span></div>'
+}
+
+function optionsHTML(id,label,choices,current){
+return '<label>'+label+'<select id="'+id+'">'+choices.map(([x,text])=>'<option value="'+x+'" '+(x===current?'selected':'')+'>'+text+'</option>').join('')+'</select></label>'}
+const poolLabels=['動物','美食','物品','場所','現象','職業','運動','交通','植物','音樂']
+function poolTitle(topics){return topics.length&&topics.length<10?topics.join('、')+' · '+topics.length*100+' 題':'綜合 · 1,000 題'}
+function topicList(){return Array.from(document.querySelectorAll('#topics input:checked'),x=>x.value)}
+function refreshTopics(){$('poolTitle').textContent=poolTitle(topicList())}
+function resetTopics(){document.querySelectorAll('#topics input').forEach(x=>x.checked=false);refreshTopics()}
+const marks=['👍','😂','🤔','😱','👏','❤️']
+function reactionRow(){return '<div class="reactions">'+marks.map((m,j)=>btn(m,"send('react',"+j+")",'quiet')).join('')+'</div>'}
+function bubble(v,i){
+let r=v?.reactions?.[i]
+return r&&Date.now()+diff-r.at<4200?'<span class="bubble">'+marks[r.id]+'</span>':''
+}
+function inviteURL(code){let u=new URL('./',location.href);u.searchParams.set('room',code);if(s?.inviteId)u.searchParams.set('invite',s.inviteId);return u.href}
+function gateLabel(){return s.closed?'暫停入座':s.locked?'密碼房':s.listed?'公開房':'邀請房'}
+function gateMenu(){
+ const current=s.closed?'closed':s.listed?'public':'private'
+ const options=[['public','公開房','列入大廳，開放快速入座。'],['private',s.locked?'密碼房':'邀請房',s.locked?'需要房號及密碼，不列入大廳。':'不列入大廳，知道房號即可加入。'],['closed','暫停入座','暫停接受新玩家，已入座玩家仍可重連。']]
+ let items=options.filter(([k])=>!(s.locked&&k==='public')).map(([k,label,help])=>'<button class="gateChoice" aria-pressed="'+(current===k)+'" '+(current===k?'disabled':'')+' onclick="applyGate(&quot;'+k+'&quot;)"><b>'+label+(current===k?'　✓':'')+'</b><small>'+help+'</small></button>').join('')
+ popup('入座管理','<div id="gateChoices">'+items+'</div><p>切換方式會保留座位和準備狀態。更新連結後，舊連結中的邀請碼失效，房號與密碼不變。</p>',btn('更新邀請連結','renewGate()','full quiet'))
+}
+function renewGate(){confirmDo('更新後，先前帶有邀請碼的連結將失效。仍可輸入房號加入，確定更新？',"applyGate('renew')")}
+function applyGate(value){$('modal').close();send('access',value,{gateRev:s.gateRev,roster:s.roster})}
+function invitation(){
+let url=inviteURL(room)
+popup('邀請朋友','<p>房號 '+room+'　·　'+(s.locked?'請另外告知房間密碼':'免密碼')+'</p><input id="inviteUrl" readonly value="'+esc(url)+'" onclick="this.select()"><p id="inviteInfo">連結會自動填入房號。朋友仍須有網站存取權限。區網遊玩時，請用主機的區網網址開啟遊戲再複製。</p>',btn('複製邀請連結','copyInvite()','full gold'))
+}
+async function copyInvite(){
+let el=$('inviteUrl'),msg=$('inviteInfo')
+try{await navigator.clipboard.writeText(el.value);msg.textContent='邀請連結已複製，未包含房間密碼。'}catch{el.select();msg.textContent='已選取連結，請長按或按 Ctrl+C 複製。'}
+}
+let selectedRoom=null
+function fromInvite(){
+ const pick=hallDialog()?.querySelector('iframe')?.dataset
+ if(!room&&pick?.mode==='join'){
+  home('join')
+  if(pick.code){
+   selectedRoom={id:pick.listing,code:pick.code}
+   $('code').value=pick.code
+   if($('nick').value.trim())enter(false)
+   else $('nick').focus()
+  }
+  return
+ }
+let url=location.href
+try{if(parent!==window&&parent.location.origin===location.origin)url=parent.location.href;if(hallDialog()&&parent!==top&&top.location.origin===location.origin)url=top.location.href}catch{}
+let code=new URL(url).searchParams.get('room')
+if(!room&&/^\d{6}$/.test(code)){home('join');if($('code'))$('code').value=code;const inviteId=new URL(url).searchParams.get('invite'),id=new URL(url).searchParams.get('listing');if(inviteId||id)selectedRoom={code,inviteId:inviteId||undefined,id:id||undefined}}
+else home('create')
+}
+function customBox(c){
+return '<details class="pool"><summary>自訂題庫　<span id="wordCount">'+(c.customCount?'沿用 '+c.customCount+' 題':'貼上題目')+'</span></summary><p>輸入 8～100 題，每題最多 16 字。可換行或用逗號、頓號分隔。使用時只從自訂題庫抽題。</p><textarea id="words15" rows="4" maxlength="3000" placeholder="每行一題" oninput="countWords()"></textarea>'+(c.customCount?'<p>留空會沿用原題庫，輸入新清單會整批取代。</p>':'')+btn('改用內建題庫','clearWords()','quiet')+'<p id="wordIssue" role="status"></p></details>'
+}
+function parseWords(){return [...new Set(($('words15')?.value||'').split(/[，,、;；\n\r]+/).map(x=>x.trim().normalize('NFC')).filter(Boolean))]}
+function clearWords(){$('words15').value='';$('words15').dataset.clear='1';countWords()}
+function countWords(){
+let a=parseWords(),keep=s?.customCount&&!a.length&&!$('words15').dataset.clear
+$('wordCount').textContent=keep?'沿用 '+s.customCount+' 題':a.length?a.length+' 題':'使用內建題庫'
+$('wordIssue').textContent=a.length&&a.length<8?'還差 '+(8-a.length)+' 題':a.length>100?'最多 100 題':a.some(x=>Array.from(x).length>16||/[<>\u0000-\u001f]/.test(x))?'每題最多 16 字，不可使用角括號或控制字元。':''
+}
+function validWords(){
+if(!$('words15'))return true
+countWords()
+if(!$('wordIssue').textContent)return true
+$('words15').closest('details').open=true;$('words15').focus();return false
+}
+
+const aiLabels=['簡單','普通','困難']
+function settingsHTML(config={}){
+const topics=config.topics||[],extras=config.extras||[]
+return '<div class="config">'+optionsHTML('limit','賽制',[[1,'單局'],[3,'3 局積分'],[5,'5 局積分'],[7,'7 局積分']],config.limit||1)+optionsHTML('sec','猜詞時間',[120,180,240,300].map(v=>[v,v/60+' 分鐘']),config.seconds||240)+optionsHTML('pack','狼人人數',[[1,'單狼'],[2,'雙狼']],config.double?2:1)+'</div>'+
+'<div class="customRoles"><small>特殊村民 · 可複選</small>'+['司鐘人','觀星者'].map((r,i)=>'<label><input id="extra'+i+'" type="checkbox" '+(extras.includes(r)?'checked':'')+'>'+r+'</label>').join('')+'</div>'+
+'<details class="pool"><summary>題庫多選　<span id="poolTitle">'+poolTitle(topics)+'</span></summary><div id="topics">'+poolLabels.map(x=>'<label><input type="checkbox" value="'+x+'" onchange="refreshTopics()" '+(topics.includes(x)?'checked':'')+'>'+x+'</label>').join('')+'</div>'+btn('恢復綜合題庫','resetTopics()','quiet')+'</details>'+
+'<div class="rcLevel">'+optionsHTML('level','電腦難度',aiLabels.map((x,i)=>[i,x]),config.level??1)+'<small>簡單較早試猜。普通、困難 AI 會依身分調整提問和投票策略。自訂題庫僅一般提問。</small></div>'+
+'<details class="pool"><summary>進階時間設定</summary><div class="config">'+[['pace','電腦間隔',[6,12,20],12],['voteSec','投票',[30,45,60],45],['huntSec','指認',[15,30,45],30]].map(([k,label,opts,def])=>optionsHTML(k,label,opts.map(n=>[n,n+' 秒']),config[k]||def)).join('')+'</div></details>'+
+customBox(config)+'<p id="packNote" '+(config.double?'':'hidden')+'>雙狼需 6～10 人。兩狼互知身分，領狼負責指認先知。任一狼獨得最高票，村民即勝。</p>'
+}
+document.addEventListener('change',e=>{if(e.target.id==='pack')$('packNote').hidden=e.target.value!=='2'})
+function readConfig(){
+if(!$('level'))return {}
+const topics=topicList(),extras=['司鐘人','觀星者'].filter((_,i)=>$('extra'+i)?.checked)
+let a=parseWords();return {level:+$('level').value,pace:+$('pace').value,voteSec:+$('voteSec').value,huntSec:+$('huntSec').value,custom:a.length||$('words15')?.dataset.clear?a:undefined,double:$('pack')?.value==='2',extras,topics,advanced:!!extras.length,limit:+($('limit')?.value||1),seconds:+($('sec')?.value||240),topic:topics.length===1?topics[0]:'綜合'}}
+function wolfIds(){return s.roles.flatMap((r,i)=>r==='狼人'?[i]:[])}
+function reportRole(h,i){return h.leader===i&&h.roles?.filter(r=>r==='狼人').length===2?'領狼':h.roles?.[i]}
+function configure(){popup('房間設定',settingsHTML(s)+'<p>套用後，其他玩家需重新準備。</p>',btn('套用設定','applyConfig()','full gold'))}
+function applyConfig(){if(!validWords())return;let cfg=readConfig();if(cfg.double&&s.capacity<6){$('packNote').textContent='請先在「管理座位」將上限調到 6 人以上。';$('packNote').hidden=false;return}$('modal').close();send('settings',null,cfg)}
+function rankHTML(final=false){
+const entries=s.scores.map((n,i)=>({n,i})).sort((a,b)=>b.n-a.n)
+let best=entries[0]?.n||0,leaders=entries.filter(e=>e.n===best),rank=0
+return '<div class="ladder"><div class="row"><b>'+(final?(leaders.length>1?'並列冠軍':'本場冠軍'):'個人積分')+'</b><small>'+s.history.length+' / '+s.limit+' 局</small></div>'+
+(final?'<div class="podium">'+leaders.map(e=>esc(s.names[e.i])).join('、')+'</div>':'')+
+entries.map(({n,i},j)=>{if(j===0||entries[j-1].n!==n)rank=j+1
+let add=s.history.at(-1)?.delta[i]||0
+return '<div class="entry '+(i===s.me?'mine':'')+'"><b>'+rank+'</b><i style="'+portraitStyle(s.icons?.[i]??i,s.rims?.[i]??0)+'"></i><span>'+esc(s.names[i])+(i===s.me?'（你）':'')+'</span><small>'+(s.phase==='end'&&add?'+'+add:'')+'</small><strong>'+n+' 分</strong></div>'}).join('')+'</div>'}
+function parseTrace(h){
+return Array.from(h.trace||'',c=>{
+const code='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefgh'.indexOf(c)
+return {seat:Math.floor(code/4)-1,answer:['是','否','不確定','很接近'][code%4]}
+})}
+function best17(h){
+const scores=h.applause||[],high=Math.max(0,...scores)
+if(!high)return ''
+const wins=s.names.filter((_,i)=>scores[i]===high)
+return (wins.length>1?'並列 MVP':'本局 MVP')+' · '+wins.join('、')+'　'+high+' 票'
+}
+function matchText(){
+const lines=['狼人真言 · 本場戰報',s.history.length+' / '+s.limit+' 局已結束',...s.names.map((name,i)=>({name,i,points:s.scores[i]})).sort((a,b)=>b.points-a.points).map(o=>o.name+'　'+o.points+' 分')]
+s.history.forEach((h,j)=>{
+lines.push('','第 '+(j+1)+' 局　'+h.word+'　'+h.win+'陣營獲勝',h.why||'舊版對局')
+s.names.forEach((name,i)=>lines.push((i+1)+' 號 '+name+(i===h.mayor?' · 村長':'')+' · '+(reportRole(h,i)||'身分未記錄')+' · +'+h.delta[i]+' 分'+(h.counts?' · '+h.counts[i]+' 票':'')+(h.target===i?' · 被指認':'')))
+if(h.hitRC)lines.push('電腦猜中 · '+h.hitRC)
+if(h.clues?.some(x=>x.clues))h.clues.forEach((x,i)=>{if(x.clues)lines.push((i+1)+' 號 · 可分析的回答 '+x.clues+' 次 · 平均排除 '+x.removed+'%')})
+if(best17(h))lines.push(best17(h))
+if(h.forcedVote)lines.push('村長失聯，轉入投票')
+if(h.deputy)lines.push('狼隊友接手指認')
+if(h.rang)lines.push('司鐘人加時 30 秒')
+parseTrace(h).forEach(({seat,answer},k)=>lines.push('#'+(k+1)+'　'+(seat<0?'自由提問':(seat+1)+' 號')+(h.questions?.[k]?'　'+h.questions[k]:'')+'　'+answer))
+})
+return lines.join('\r\n')
+}
+function saveReport(){
+const a=document.createElement('a'),url=URL.createObjectURL(new Blob(['\ufeff',matchText()],{type:'text/plain;charset=utf-8'}))
+a.href=url;a.download='狼人真言_戰報_'+new Date().toISOString().slice(0,10)+'.txt'
+$('modal').append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)
+}
+function reportPopup(title,body){popup(title,body);$('modal').scrollTop=0}
+function standings(){
+let total=s.history.length,wins=s.history.filter(h=>h.delta[s.me]>0).length
+const archive=s.history.map((h,j)=>'<button class="archive" onclick="review('+j+')"><small>第 '+(j+1)+' 局</small><b>'+esc(h.word)+'</b><span class="'+(h.win==='狼人'?'red':'')+'">'+h.win+'勝　›</span></button>').reverse().join('')
+reportPopup('本場戰績','<div class="metrics"><div><b>'+wins+' / '+total+'</b>我的勝場</div><div><b>'+(total?Math.round(wins*100/total)+'%':'—')+'</b>勝率</div><div><b>'+s.scores[s.me]+'</b>我的積分</div></div>'+
+'<h3>逐局戰報</h3>'+(archive||'<p>首局結束後即可查看。</p>')+rankHTML(total===s.limit)+
+(total?btn('下載已結束對局 · TXT','saveReport()','full gold')+'<p>戰報含玩家暱稱與已揭曉的身分。返回等待室後，本場戰報會清除。</p>':''))
+}
+function review(j){
+let h=s.history[j];if(!h)return
+let seq=parseTrace(h)
+let summary=h.counts?'匿名投票 · '+h.counts.reduce((a,b)=>a+b,0)+' 人已投':h.roles?'狼人指認':'舊版摘要'
+let rows=s.names.map((name,i)=>'<div class="person '+(i===s.me?'self':'')+'"><span>'+(i+1)+' · '+esc(name)+(i===h.mayor?' ♛':'')+'</span><small class="'+(h.roles?.[i]==='狼人'?'red':'')+'">'+(reportRole(h,i)||'—')+'</small><small>'+(h.counts?h.counts[i]+' 票':h.target===i?'被指認':'')+'</small><b>+'+h.delta[i]+'</b></div>').join('')
+let answers=seq.map(({seat,answer},k)=>'<div class="note '+(answer==='是'?'y':answer==='否'?'n':'')+'"><small>#'+(k+1)+'</small><span>'+(seat<0?'自由提問':(seat+1)+' 號 '+esc(s.names[seat]))+(h.questions?.[k]?'<br>'+esc(h.questions[k]):'')+'</span><b>'+answer+'</b></div>').join('')
+const analysis=h.clues?.some(x=>x.clues)?'<h3>提問回顧</h3><div class="tile"><small>僅統計系統記錄且能比對題庫的回答。語音提問未轉文字，無法計算。排除比例不是身分證據。</small>'+h.clues.map((x,i)=>x.clues?'<div class="tally"><span>'+esc(s.names[i])+' · '+x.clues+' 問</span><div><i style="width:'+x.removed+'%"></i></div><b>'+x.removed+'%</b></div>':'').join('')+'</div>':''
+reportPopup('第 '+(j+1)+' 局戰報',strip(h.win,'勝利 · '+esc(h.word))+
+(best17(h)?'<p class="goldtext">'+esc(best17(h))+'</p>':'')+'<p>'+summary+(h.rang?' · 加時 30 秒':'')+'<br>'+esc(h.why||'舊版對局只保留密語、村長與得分。')+'</p>'+rows+
+'<p>♛ 村長　·　最後一欄為本局得分</p>'+analysis+
+(h.roles?'<h3>回答紀錄 · '+seq.length+' 筆</h3><div class="past">'+(answers||'<p>這一局沒有留下回答。</p>')+'</div>':'')+
+'<div class="paging">'+btn('上一局','review('+(j-1)+')','quiet',j===0)+btn('全部戰績','standings()','quiet')+btn('下一局','review('+(j+1)+')','quiet',j+1>=s.history.length)+'</div>')
+}
+function gameLabel(v){return v.limit>1?'第 '+v.game+' / '+v.limit+' 局':'第 '+v.round+' 局'}
+function stopMatch(){confirmDo('結束整場並清除本場積分？所有玩家將回到等待室。',"send('reset')")}
+
+function campsDemo(){return '<div class="trialTitle">單人試玩 · 依上方設定體驗村長</div><div class="trial">'+btn('村民陣營','enter(true,false)','camp banner')+btn('狼人陣營','enter(true,true)','camp banner wolf')+'</div>'}
+function strip(camp,line){return '<div class="banner camp '+(camp==='狼人'?'wolf':'')+'">'+camp+'陣營<span>'+line+'</span></div>'}
+function ringBell(){confirmDo('每局僅能敲鐘一次，現在加時 30 秒？',"send('bell')")}
+function resolution(){
+const wolf=s.leader??s.roles.indexOf('狼人'),seer=s.roles.indexOf('先知'),j=s.target
+const who=i=>(i+1)+' 號 '+esc(s.names[i])
+let panel='<div class="verdict"><b>狼人 · '+wolfIds().map(i=>who(i)+(s.double&&i===wolf?'（領狼）':'')).join('、')+'</b><br><small>先知 · '+who(seer)+'</small>'
+if(s.route==='vote'||s.nVote){
+const max=Math.max(...s.counts)
+panel+='<p>匿名開票　'+s.nVote+' 票 · '+(s.names.length-s.nVote)+' 人未投</p>'
+panel+=s.counts.map((n,i)=>({i,n})).sort((a,b)=>b.n-a.n).map(({i,n},k)=>'<div class="tally '+(n&&n===max?'lead':'')+'"><span>'+who(i)+'</span><div><i style="width:'+100*n/Math.max(1,max)+'%;animation-delay:'+(1.25+k*.065)+'s"></i></div><b>'+n+' 票</b></div>').join('')
+}else if(s.route==='hunt'||j!=null){
+panel+='<div class="strike"><span>'+(wolf+1)+' 號狼人</span><i>⟶</i><span>'+(j==null?'未及指認':who(j)+' · '+s.roles[j])+'</span></div>'
+}
+return panel+'</div>'
+}
+function award18(sound=true){
+if(s?.phase!=='end')return
+const votes=s.history.at(-1).applause||[],high=Math.max(0,...votes)
+if(!high)return
+const list=votes.flatMap((v,i)=>v===high?[i]:[])
+popup('圓桌頒獎','<div class="stage18"><h3>✦ '+(list.length>1?'並列':'本局')+' MVP ✦</h3><p>獲得 '+high+' 票推薦</p><div class="winners18">'+list.map((i,k)=>'<div class="laurel18" style="--delay:'+k*.08+'s"><i>♛</i><span style="'+portraitStyle(s.icons[i],s.rims[i])+'"></span><b>'+esc(s.names[i])+'</b><br><small>'+(i+1)+' 號 · '+s.roles[i]+'</small></div>').join('')+'</div></div><small>依目前票數頒獎，開下一局前仍可改選。</small>')
+if(sound)[523,659,784,1046].forEach((hz,k)=>setTimeout(()=>{if($('modal').open&&$('modal').querySelector('.stage18'))tone(hz,.44)},k*135))
+}
+function honors17(){
+const h=s.history.at(-1),scores=h.applause||[]
+return '<div class="honor"><h3>✦　'+esc(best17(h)||'推薦本局 MVP')+'</h3><small>'+(s.demo?'單人示範 · 只有你投票':'每人一票，可改選')+' · 不影響積分</small>'+(best17(h)?btn('♛　觀看頒獎','award18()','gold full'):'')+'<div class="honorGrid" style="margin-top:10px">'+s.names.map((name,i)=>i===s.me?'':btn('<b>'+(s.starPick===i?'★ ':'')+(i+1)+' 號 · '+(scores[i]||0)+' 票</b>'+esc(name),"send('star',"+i+")",s.starPick===i?'gold':'quiet')).join('')+'</div></div>'
+}
+function recap(){
+return (s.history.at(-1).forcedVote?'<p>村長失聯，本局已轉入投票。</p>':s.deputy?'<p>領狼失聯，狼隊友接手指認。</p>':'')+strip(s.win,s.win===s.camp?'獲勝 · 你是勝方':'獲勝 · 你是落敗方')+'<p>'+esc(s.why)+'</p>'+resolution()+[s.win,s.win==='狼人'?'村民':'狼人'].map(c=>{
+let ids=s.names.map((_,i)=>i).filter(i=>s.camps[i]===c)
+return '<div class="camp block '+(c==='狼人'?'wolf':'')+'"><h3>'+c+'陣營 · '+ids.length+' 人'+(s.win===c?'　勝方':'')+'</h3>'+ids.map(i=>'<div class="row"><span>'+(i+1)+' · '+esc(s.names[i])+(i===s.me?'（你）':'')+'</span><small>'+(i===s.mayor?'♛ 村長 · ':'')+s.roles[i]+(s.target===i?' · 被指認':'')+(s.nVote?' · '+s.counts[i]+'票':'')+'</small></div>').join('')+'</div>'}).join('')}
+let lastTag=null,compactCount=0,fullCount=0,lastSync=0,latency=0
+let disconnected=false,retryAt=0,failures=0
+function lost(){lastTag=null;
+disconnected=true;queued=null;stopVoice();$('modal').close()
+if(shown){coverRole();render()}
+retryAt=Date.now()+Math.min(12000,1200*2**Math.min(failures++,4))
+$('network').innerHTML='連線中斷 · 正在重連　'+btn('立即重試','retryRoom()','quiet')
+}
+function syncInfo(){
+const lag=lastSync?Math.max(0,Math.floor((Date.now()-lastSync)/1000)):0
+popup('連線狀態','<div class="teach"><small>'+ (disconnected?'重新連線中':'已連線 · '+lag+' 秒前同步')+'</small><h3>'+latency+' ms</h3><p>最近一次請求的往返時間</p><div class="row"><b>精簡同步</b><span>'+compactCount+' 次</span></div><div class="row"><b>完整同步</b><span>'+fullCount+' 次</span></div></div><p>畫面未變時，只更新伺服器時間。若資訊看起來不一致，可以重新取得本局狀態。重連請保留原分頁。</p>',btn('重新同步',"$('modal').close();retryRoom()",'gold full'))
+}
+function retryRoom(){lastTag=null;retryAt=0;if(room)send('poll')}
+function connected(){
+if(disconnected)error('已同步房間，請確認最後一次操作')
+disconnected=false;retryAt=0;failures=0;$('network').textContent=''
+}
+function jumpTo(which){
+let el=which?(document.querySelector('#app .pausebox')||(s?.phase==='ask'&&s.me===s.mayor?(document.querySelector('#app .rcGuess')||document.querySelector('#app .grid')):document.querySelector('#app .floor'))||$('app')):$('council')
+el.scrollIntoView({block:which?'center':'start'})
+}
+function adjustCap(step){send('capacity',s.capacity+step,{roster:s.roster})}
+function add19(n){send('bot',n,{roster:s.roster})}
+function guide19(j=0){
+const lessons=[
+['加入圓桌','選擇暱稱、入座，開好語音。房主可用「電腦補位」湊到單狼 4 人或雙狼 6 人。村長由真人輪流擔任。'],
+['夜晚認身分','按「查看我的陣營與身分」，看完按「我記住了」。村長只用按鈕回覆，先知要暗中引導村民，狼人要混淆視聽。'],
+['練習回答','你是村長，密語是「雨傘」。有人問「它能擋雨嗎？」請選一個回答。'],
+['最後的選擇','看到電腦試猜時，村長可按「核對猜詞」。猜中密語，狼人有機會找出先知逆轉。時間用盡就票選狼人，狼人獨得最高票才算村民勝。平手由狼人勝。'],
+['再戰與頒獎','結算可選 MVP。真人都準備好後，房主開始下一局。電腦會自動準備。']]
+const [title,body]=lessons[j]
+popup('新手教學　'+(j+1)+' / 5','<div class="teach"><small>'+('◆ '.repeat(j+1)+'◇ '.repeat(4-j))+'</small><h3>'+title+'</h3><p>'+body+'</p>'+(j===2?'<div class="actions">'+btn('是','guide19(3)','yes')+btn('否','wrong19()','no')+'</div><p id="hint19" role="status"></p>':'')+'</div>',(j?btn('上一步','guide19('+(j-1)+')','quiet full'):'')+(j===2?'':j===4?btn('完成教學',"$('modal').close()",'gold full'):btn('下一步','guide19('+(j+1)+')','gold full')))
+}
+function wrong19(){$('hint19').textContent='雨傘可以擋雨。試著按「是」，不要直接說出密語。'}
+function manageSeats(){
+const choices=Array.from({length:11-Math.max(s.double?6:4,s.names.length)},(_,i)=>10-i).reverse().map(n=>[n,n+' 人'])
+popup('管理座位',optionsHTML('cap','人數上限',choices,s.capacity)+btn('套用人數上限','seatAction(0,0)','full gold')+
+'<p>移交會與新房主交換座號。移除後對方仍可重新加入。座位異動後請重新準備。</p>'+
+s.names.map((name,i)=>'<div class="manager"><span>'+(i+1)+' · '+esc(name)+'</span>'+(i!==s.host?(s.bots.includes(i)?'<small>電腦</small>':btn('移交','seatAction(1,'+i+')','quiet'))+btn('移除','seatAction(2,'+i+')','quiet'):'<small>房主</small>')+'</div>').join(''))
+}
+function seatAction(k,i){
+let op=['capacity','transfer','remove'][k],value=k?i:+$('cap').value
+if(!k){$('modal').close();send(op,value,{roster:s.roster});return}
+confirmDo((k===1?'確定移交房主給':'確定移除')+'「'+esc(s.names[i])+'」？', "send('"+op+"',"+value+",{roster:"+s.roster+"})")
+}
+
+function capacitySetup(){
+ return '<div class="roomSetup">'+optionsHTML('capacity','人數上限',Array.from({length:7},(_,i)=>[i+4,(i+4)+' 人']),10)+'<label>加入電腦<select id="initialBots"></select></label><small id="freeSeats" aria-live="polite"></small></div>'
+}
+function syncSeats(){
+ if(!$('capacity'))return
+ const two=$('pack').value==='2'
+ for(const o of $('capacity').options)o.disabled=two&&+o.value<6
+ if(two&&+$('capacity').value<6)$('capacity').value='6'
+ const cap=+$('capacity').value, bots=$('initialBots'),n=Math.min(+bots.value,cap-1)
+ bots.replaceChildren(...Array.from({length:cap},(_,i)=>new Option(i?i+' 位':'不加入',i,false,i===n)))
+ $('freeSeats').textContent='含房主 1 人 · 可再加入 '+(cap-n-1)+' 位朋友　｜　'+(two?'雙狼至少 6 人':'單狼至少 4 人')
+}
+document.addEventListener('change',e=>{if(['capacity','initialBots','pack'].includes(e.target.id))syncSeats()})
+function hallDialog(){try{return parent===window?null:parent.document.getElementById('moonHall')}catch{return null}}
+function closeHall(){if(hallDialog())hallDialog().close();else location.assign('/')}
+function home(m){
+coverRole()
+selectedRoom=null
+hallDialog()?.classList.remove('playing')
+seating(null);
+mode=m;let create=m==='create'
+$('main').className='home';$('app').innerHTML='<div class="center"><div class="cres"><svg viewBox="0 0 160 48" fill="currentColor"><path d="M73 3a20 20 0 1 0 25 25A19 19 0 0 1 73 3M48 18l2 6 6 2-6 2-2 6-2-6-6-2 6-2zm65-3 2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M10 26h23m95 0h22" stroke="currentColor"/></svg></div><h1>狼人真言</h1><div class="thin">語音推理派對　·　V1.1 RC3</div><p>大廳房間 · 設定完成後直接入座</p>'+btn('新手教學','guide19()','scorelink')+'</div><div class="actions">'+btn('建立房間',"home(\'create\')",create?'gold':'')+btn('加入房間',"home(\'join\')",create?'':'gold')+'</div><label>你的暱稱<input id="nick" maxlength="12" placeholder="輸入暱稱" autocomplete="off"></label>'+(create?capacitySetup()+settingsHTML():'<label>六位數房號<input maxlength="6" id="code" inputmode="numeric" placeholder="000000"></label>')+(create?'<label class="publishRoom"><input type="checkbox" id="listed"> 列入大廳公開房</label><small id="privacy">未勾選時，只有知道房號或持有邀請連結的人能加入。</small>':'')+'<label>房間密碼<input id="roomPass" type="password" autocomplete="off" maxlength="32" placeholder="'+(create?'選填，4～32 字，請勿使用帳號密碼':'無密碼可留空')+'"></label>'+btn(create?'開啟新房間':'進入房間','enter(false)','gold full')+campsDemo()+'<footer>4–10 人　✦　自備語音通話　✦　V1.1 RC3</footer>'
+if(!create){
+ const field=$('code')
+ field.addEventListener('input',()=>{field.value=field.value.normalize('NFKC').replace(/[^0-9]/g,'').slice(0,6)})
+}
+for(const id of ['nick','code','roomPass'])$(id)?.addEventListener('keydown',ev=>{
+ if(ev.key==='Enter'&&!ev.isComposing&&!ev.repeat){ev.preventDefault();if(!create&&id==='nick'&&!$('code').value)$('code').focus();else enter(false)}
+})
+syncSeats()
+if(create){
+ const flag=$('listed'),pass=$('roomPass')
+ const explain=()=>{
+  flag.disabled=!!pass.value
+  if(flag.disabled)flag.checked=false
+  $('privacy').textContent=flag.disabled?'密碼房不公開，請私下分享房號和密碼。':flag.checked?'大廳玩家可看到房號、人數和規則，並快速入座。':'未勾選時，請用房號或邀請連結找朋友。'
+ }
+ flag.onchange=pass.oninput=explain
+}
+let profile=''
+try{profile=(localStorage.getItem('partyName')||'').trim().slice(0,12)}catch{}
+if(hallDialog()||location.pathname==='/games/moon/')$('app').insertAdjacentHTML('afterbegin','<a class="hallBack" href="/" onclick="closeHall();return false">‹ 返回 PARTY WORLD</a>')
+$('nick').value=profile||sessionStorage.nick||''
+if(profile){$('nick').readOnly=true;$('nick').title='沿用大廳暱稱'}
+$('nick').oninput=e=>sessionStorage.nick=e.target.value
+}
+function enter(demo,wolfDemo=false){if(!validWords())return;let pass=demo?'':$('roomPass')?.value||'';if(mode==='create'&&pass&&pass.trim().length<4)return error('密碼至少 4 字');let name=$('nick').value.trim()||(demo?'旅人':null);if(!name)return error('請先輸入暱稱');let code=$('code')?.value.trim();if(!demo&&mode==='join'&&!/^\d{6}$/.test(code))return error('請輸入六位房號');send(demo?'create':mode,null,{name,code,demo,wolfDemo,pass,...(!demo&&mode==='join'&&selectedRoom?.code===code?{listingId:selectedRoom.id,inviteId:selectedRoom.inviteId}:{}),...(!demo&&mode==='create'?{listed:!pass&&!!$('listed')?.checked,capacity:+$('capacity').value,initialBots:+$('initialBots').value}:{}),partyAvatar:partyAvatar(),...(demo||mode==='create'?readConfig():{})})}
+async function send(op,value,data={}){
+if(['answer','judge','call','skip'].includes(op)&&!('turnRev' in data))data={...data,turnRev:s?.turnRev}
+if(disconnected&&room&&op!=='poll')return error('重連中，請稍候')
+if(pending){if(op!=='poll'&&pending==='poll')queued=[op,value,data,s?.round,s?.phase,s?.log?.length,s?.turnRev];else if(op!=='poll')error('正在送出上一個操作');return}pending=op
+if((op==='ack'||op==='bell')&&shown){coverRole();render()}
+try{
+const sent=Date.now();let res=await fetch('./api/game',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key,code:room,op,value,partyAvatar:op==='poll'&&s?.phase==='lobby'?partyAvatar():undefined,compact:2,tag:op==='poll'&&s&&!disconnected?lastTag:null,round:s?.round,seq:s?.log?.length,...data}),signal:AbortSignal.timeout(9000)})
+let v=await res.json()
+if(!v.error){
+ lastSync=Date.now();latency=lastSync-sent
+ if(v.same&&s){compactCount++;connected();diff=v.now-lastSync;clock();return}
+ lastTag=v.tag||null;delete v.tag
+ if(v.left||op==='create'||op==='join'){compactCount=0;fullCount=0}
+ if(!v.left)fullCount++
+}
+if(!v.error||/找不到|已離開/.test(v.error))connected()
+if(v.left||v.error&&op==='poll'&&/找不到|已離開/.test(v.error)){room=sessionStorage.moonRoom='';$('modal').close();document.body.classList.remove('inRound');stopVoice();lastLine='';s=null;signature='';lastPhase='';transition('home');home('create');if(v.error)error(v.error);return}
+if(v.error){if(op==='poll')lost();return error(v.error)}
+if(v.phase==='lobby'&&!v.demo&&sessionStorage.moonIntegrated==='1'){
+ sessionStorage.moonRoom=v.code;sessionStorage.moonOpen='1';location.assign('/?moonLobby=1');return
+}
+let prevState=s;if(v.rang&&s&&!s.rang&&v.phase==='ask')tone(988,1.25);s=v;room=sessionStorage.moonRoom=s.code;diff=s.now-Date.now();delete s.now
+let sig=JSON.stringify(s);if(signature!==sig){signature=sig;let phase=s.phase+s.round+room;let changed=phase!==lastPhase;
+if(prevState&&prevState.host!==s.host&&s.host===s.me)error('你已接任房主')
+if(prevState&&(prevState.gateRev!==s.gateRev||prevState.roster!==s.roster||prevState.pauseUntil!==s.pauseUntil)){$('modal').close();coverRole()}
+if(!changed&&s.phase==='ask'&&s.speaker===s.me&&$('council').querySelector('.me.talking')===null)tone(784,.45);
+if(!changed&&$('modal').open&&$('modal').querySelector('.notes'))notes();if(changed){coverRole();$('modal').close();lastPhase=phase}if(!changed&&$('modal').open&&$('modal').querySelector('.stage18')&&best17(s.history.at(-1))!==best17(prevState.history.at(-1)))award18(false)
+if(!changed&&$('modal').open&&$('modal').querySelector('.rcSeats')){const scroll=$('modal').scrollTop;rosterRC();$('modal').scrollTop=scroll}
+publicEvent(prevState,v,changed);render();if(op==='access'&&value==='renew'){if(!s.closed)invitation();else error('已更新邀請連結，恢復入座後可複製')}if(changed){transition(s.phase);if(['lobby','night'].includes(s.phase)){window.scrollTo(0,0);$('app').scrollTop=0}}}clock()
+}catch{if(room)lost();else error('連線中斷，請檢查網路後重試。')}finally{pending=false;if(queued){let next=queued;queued=null;if(s&&s.round===next[3]&&s.phase===next[4]&&s.log?.length===next[5]&&(!['answer','judge','call','skip'].includes(next[0])||s.turnRev===next[6])&&!disconnected)send(...next.slice(0,3));else if(s)error('狀態已更新，請重新操作')}}}
+function clock(){updatePick();if(!$('time')||!s)return;
+if(s.pauseUntil){
+let remain=Math.ceil((s.until-s.pausedAt)/1000)
+$('time').textContent='暫停中'
+if($('paused'))$('paused').textContent='剩餘 '+remain+' 秒 · '+Math.max(0,Math.ceil((s.pauseUntil-Date.now()-diff)/1000))+(s.emergency?' 秒後進入投票':' 秒後自動繼續')
+$('mini').textContent='暫停中';return}let n=Math.max(0,Math.ceil((s.until-Date.now()-diff)/1000));timeCue(n);if(n>0&&n<=10&&beat!==n){beat=n;if(s.phase==='vote'){tone(n<=3?988:659,.12);if(n<=3){const stamp=s.round;setTimeout(()=>{if(s?.phase==='vote'&&s.round===stamp)tone(1318,.09)},155)}}else tone(n<=3?880:520)}$('time').textContent=Math.floor(n/60)+':'+String(n%60).padStart(2,'0');$('time').className=n<=30?'timer':'';$('mini').textContent=$('time').textContent;$('mini').className=n<=10?'urgent':''}
+function confirmDo(text,cmd){popup('確認操作','<p>'+text+'</p>',btn('確定',"$('modal').close();"+cmd,'full gold'))}
+function floorHTML(){
+const active=s.speaker!=null,chief=s.me===s.mayor,q=s.hands||[],spot=q.indexOf(s.me)
+let title=active?(s.speaker===s.me?'輪到你了，請用語音提問':(s.speaker+1)+' 號 '+esc(s.names[s.speaker])+' 提問中'):q.length?'等待村長點名':'自由提問'
+let control=''
+if(chief)control=active?btn('略過',"send('skip',"+s.speaker+")",'quiet'):q.length?btn('點名 '+(q[0]+1)+' 號',"send('call',"+q[0]+")",'gold'):''
+else if(s.speaker!==s.me)control=btn(spot<0?'舉手提問':'取消舉手',"send('hand',"+(spot<0)+")",spot<0?'gold':'quiet')
+return '<div class="floor"><div class="row"><b>'+title+'</b>'+control+'</div><div class="order"><small>'+(q.length?'候位順序':chief?'有人舉手時可依序點名':'尚未有人排隊')+'</small>'+q.map(i=>'<span>'+(i+1)+'</span>').join('')+(spot>=0?'<small>你排第 '+(spot+1)+' 位</small>':'')+'</div></div>'
+}
+function notes(){
+let lines=s.log.map((v,i)=>{
+let k=s.askers?.[i]
+return '<div class="note '+(v==='是'?'y':v==='否'?'n':'')+'"><small>#'+(i+1)+'</small><span>'+(k==null?'自由提問':(k+1)+' 號 '+esc(s.names[k]))+(s.prompts?.[i]?'<br>'+esc(s.prompts[i]):'')+'</span><b>'+esc(v)+'</b></div>'
+})
+popup('回答紀錄','<p>共 '+lines.length+' 次回答，最新在上方。未點名的回答列為自由提問。</p><div class="notes">'+lines.reverse().join('')+'</div>')
+}
+function answer(a){
+ const data={speaker:s.speaker??null,turnRev:s.turnRev,seq:s.log.length,round:s.round}
+ if(['猜中了','結束猜詞'].includes(a))confirmDo(a==='猜中了'?'已經有人說出完整密語？':'提前結束猜詞，進入全員投票？',"send('answer','"+a+"',"+JSON.stringify(data).replace(/"/g,"&quot;")+")")
+ else send('answer',a,data)
+}
+function rosterRC(){
+if(!s)return
+const eligible=s.phase==='vote'&&!s.voted||s.phase==='hunt'&&s.role==='狼人'&&(!s.double||s.lead)
+const list=s.names.map((n,i)=>{
+const can=eligible&&i!==s.me&&!(s.phase==='hunt'&&s.ally===i)
+const meta=[i===s.me?'你':'',s.bots.includes(i)?'電腦':'',i===s.host?'房主':'',i===s.mayor?'♛ 村長':'',s.phase==='end'?s.roles[i]:'',s.limit>1&&s.scores.length?s.scores[i]+' 分':''].filter(Boolean)
+const status=({slow:'訊號不穩',away:'離線',left:'離席'})[s.presence?.[i]]||(s.phase==='lobby'?(s.ready.includes(i)||i===s.host?'已準備':'等待中'):s.speaker===i?'提問中':s.hands?.includes(i)?'候位中':s.phase==='end'&&s.nVote?s.counts[i]+' 票':'在線')
+return '<div class="rcPerson '+(i===s.me?'mine':'')+'"><b>'+(i+1)+'</b><i style="'+portraitStyle(s.icons[i],s.rims[i])+'"></i><span>'+esc(n)+'<small>'+meta.join(' · ')+'</small></span>'+(can?btn(s.phase==='vote'?'投票':'指認','target('+i+')','quiet'):'<small>'+status+'</small>')+'</div>'
+})
+popup('座位名單 · '+s.names.length+' 人','<div class="rcSeats">'+list.join('')+'</div>')
+}
+function phasePath(){
+ const route=s.phase==='hunt'||s.route==='hunt'?'hunt':'vote'
+ const steps=[['night','夜晚'],['ask','猜詞'],[route,s.phase==='night'||s.phase==='ask'?'決勝':route==='hunt'?'指認':'投票'],['end','結算']]
+ const at=steps.findIndex(([k])=>k===s.phase)
+ return '<div class="phasePath" aria-label="本局進度">'+steps.map(([k,t],j)=>'<span '+(at===j?'aria-current="step"':j<at?'class="past"':'')+'>'+(j<at?'✓ ':'')+t+'</span>').join('')+'</div>'
+}
+function legalPicks(){
+ if(!s||!(s.phase==='vote'&&!s.voted||s.phase==='hunt'&&s.role==='狼人'&&(!s.double||s.lead)))return []
+ return s.names.flatMap((_,i)=>i===s.me||s.phase==='hunt'&&i===s.ally?[]:[i])
+}
+function target(i){
+ const seats=legalPicks(),pos=seats.indexOf(i),n=seats.length
+ if(pos<0)return
+ const vote=s.phase==='vote',d=$('modal')
+ const nav=(label,step)=>'<button aria-label="'+(step<0?'上一位':'下一位')+'" onclick="target('+seats[(pos+n+step)%n]+')" class="quiet">'+label+'</button>'
+ d.innerHTML='<div class="pickCard"><div class="pickTop"><b>'+(vote?'匿名投票 · 找出狼人':'狼人指認 · 找出先知')+'</b><span id="pickTime"></span></div><div class="strip13">'+nav('‹',-1)+'<i class="pickFace" style="'+portraitStyle(s.icons[i],s.rims[i])+'"></i>'+nav('›',1)+'</div><h2 id="pickName">'+(i+1)+' 號　'+esc(s.names[i])+'</h2><div class="choiceSet">'+seats.map(j=>'<button aria-label="選擇 '+(j+1)+' 號" aria-pressed="'+(i===j)+'" onclick="target('+j+')">'+(j+1)+'</button>').join('')+'</div><p>可切換座號，送出後無法更改。</p><button id="sendPick" class="gold full">'+(vote?'確認投給 ':'確認指認 ')+(i+1)+' 號</button>'+btn('返回圓桌',"$('modal').close()",'full quiet')+'</div>'
+ const stamp=s.round,stage=s.phase
+ $('sendPick').onclick=()=>{
+  if(s.round!==stamp||s.phase!==stage||!legalPicks().includes(i)||s.until<=Date.now()+diff)return
+  $('sendPick').disabled=true
+  d.close();send('target',i)
+ }
+ if(!d.open){d.showModal();d.scrollTop=0}
+ updatePick()
+}
+function updatePick(){
+ if(!$('modal').open||!$('pickTime'))return
+ if(!legalPicks().length){$('modal').close();return}
+ const left=Math.max(0,Math.ceil((s.until-Date.now()-diff)/1000))
+ $('pickTime').textContent=left+' 秒'
+ $('pickTime').className=left<=10?'warn':''
+ if(!left)$('sendPick').disabled=true
+}
+function verdict(){
+ if(s?.phase!=='end')return
+ const d=$('verdict'),vote=s.route==='vote',won=s.camp===s.win
+ const order=s.names.map((_,i)=>i)
+ if(vote)order.sort((a,b)=>s.counts[b]-s.counts[a]||a-b)
+ const rows=order.map((i,k)=>{
+  const wolf=s.camps[i]==='狼人',name=esc(s.names[i])
+  const label=wolf&&s.double&&s.leader===i?'領狼':s.roles[i]
+  const note=vote?'<em><b style="width:'+100*s.counts[i]/Math.max(...s.counts,1)+'%"></b></em><span>'+s.counts[i]+' 票</span>':'<span>'+(i===s.target?'被指認':s.leader===i?'指認者':'')+'</span>'
+  return '<div class="line13 '+(wolf?'enemy ':'')+(vote?'':'hunted')+'" style="--lag:'+(k*.07+.13)+'s"><i style="'+portraitStyle(s.icons[i],s.rims[i])+'"></i><strong title="'+name+'">'+(i+1)+' · '+(i===s.me?'你／':'')+name+'</strong><small>'+label+'</small>'+note+'</div>'
+ }).join('')
+ const sparks='<svg class="glint" viewBox="0 0 600 200" preserveAspectRatio="none" stroke="#ffdb9b" stroke-width="4" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M151 7Q50 100 11 155"/><path d="M197 12Q96 106 56 177"/><path d="M239 24Q135 127 106 190"/></svg>'+Array.from({length:23},(_,j)=>'<i style="--x:'+((j*37)%100)+'%;--lag:-'+(j*.31)+'s"></i>').join('')
+ const pts=s.limit>1?'　+'+s.history.at(-1).delta[s.me]+' 分':''
+ d.className=s.win==='狼人'?'red':''
+ d.innerHTML='<div class="scene13">'+sparks+'<small>'+gameLabel(s)+'　·　'+(vote?'匿名投票':'先知指認')+'</small><h2 id="win13">'+s.win+'陣營獲勝</h2><strong>'+(won?'你贏了':'你落敗了')+'　·　'+s.role+pts+'</strong></div><div class="facts13"><div><small>本局密語</small><b>'+esc(s.word)+'</b></div><span><small>'+(vote?'共 '+s.nVote+' 票 · '+(s.names.length-s.nVote)+' 人棄權':s.target==null?'指認逾時':(s.leader+1)+' 號指認 '+(s.target+1)+' 號')+'</small>'+esc(s.why)+'</span></div><div class="results13">'+rows+'</div><footer>'+btn('回到圓桌',"$('verdict').close()",'gold')+'</footer>'
+ d.showModal();d.scrollTop=0
+}
+let sealTimer,sealUntil
+function coverRole(){
+ clearInterval(sealTimer)
+ shown=false
+ const d=$('sealBox')
+ if(d.open)d.close()
+ d.replaceChildren()
+}
+function rememberRole(){
+ if(!shown||s?.phase!=='night'||s.ack)return
+ coverRole();send('ack')
+}
+function secret(){
+ if(shown)return coverRole()
+ if(!s||document.hidden||disconnected||!['night','ask','vote','hunt'].includes(s.phase))return
+ const d=$('sealBox'),role=s.role,chief=s.me===s.mayor,names=s.names
+ const hue=emblems.find(e=>e[0]===role)[1]
+ let card='<div class="card">'+crest(emblems.findIndex(e=>e[0]===role),chief)+(s.ally!=null?'<div class="packInfo">'+(s.lead?'你是領狼 · 由你指認先知':'由領狼指認先知')+'<br>'+(s.lead?'狼隊友':'領狼')+'　'+(s.ally+1)+' 號 '+esc(names[s.ally])+'</div>':'')+(s.word?'<div class="big">'+esc(s.word)+'</div>':'')+'<p>'+({司鐘人:'猜詞時可敲鐘一次，為全桌增加 30 秒。其他人只會看到加時通知。',觀星者:'星象提示 · 密語有 '+s.letters+' 個字。用提問引導同伴，保護先知。',狼人:'誤導討論，避免被投出。密語被猜中後，找出先知就能逆轉。',先知:'你是村民的盟友。暗中引導大家猜中密語，別讓狼人認出你。',村民:chief?'引導村民猜出密語，守住先知的身分。':'猜出密語並保護先知。若時間用完，投出狼人。'})[role]+(chief?'你是村長，只能用按鈕回答。':'')+'</p></div>'
+ const ack=s.phase==='night'&&!s.ack
+ d.innerHTML='<div class="folio" style="--hue:'+hue+'"><header><b>☾　'+(s.me+1)+' 號 · 私人身分</b><span class="watch" id="sealTime">15 秒後收起</span></header>'+card+'</div><footer><div class="sand"><i id="sealSand"></i></div>'+(ack?btn('我記住了','rememberRole()','gold full'):'')+btn('隱藏陣營與身分','coverRole()','full quiet')+'</footer><div class="sealBack" aria-hidden="true">☾</div>'
+ shown=true;sealUntil=Date.now()+15000
+ d.showModal();d.scrollTop=0
+ sealTimer=setInterval(()=>{
+  const left=sealUntil-Date.now()
+  if(left<=0||document.hidden)return coverRole()
+  $('sealTime').textContent=Math.ceil(left/1000)+' 秒後收起'
+  $('sealSand').style.transform='scaleX('+left/15000+')'
+ },200)
+ tone(440)
+}
+$('sealBox').oncancel=e=>{e.preventDefault();coverRole()}
+window.addEventListener('pagehide',coverRole)
+window.addEventListener('blur',()=>{if(shown)coverRole()})
+function copy(){navigator.clipboard?.writeText(room).then(()=>error('已複製房號')).catch(()=>error('房號 '+room))}
+function render(){hallDialog()?.classList.toggle('playing',s.phase!=='lobby');seating(s);
+$('main').className='';let {names,me,phase:p,mayor,role,log=[],demo}=s,host=me===s.host,chief=me===mayor
+let out='<div class="row"><small>'+(demo?'單人示範':('房號 <b>'+room+'</b> '+btn('複製','copy()','link')))+'</small><small>'+esc(names[me])+(host?' · 房主':'')+'</small></div><hr>'
+let list=(fn)=>names.map((x,i)=>'<div class="tile row"><span>'+esc(x)+(me===i?'（你）':'')+'</span><small>'+fn(i)+'</small></div>').join('')
+out+='<div class="rcHead"><small>'+names.length+' 人入座'+(s.presence?.some(x=>x!=='online')?' · 在線 '+s.presence.filter(x=>x==='online').length:'')+(s.bots.length?' · '+s.bots.length+' 位電腦':'')+'</small>'+btn('座位名單','rosterRC()','quiet')+'</div>'
+if(p!=='lobby')out+=phasePath()
+out+='<div id="caption" role="status"></div>'
+if(!demo){
+let absent=names.flatMap((n,i)=>s.presence[i]!=='online'?[(i+1)+' 號'+({slow:'訊號不穩',away:'離線',left:'已離席'})[s.presence[i]]]:[])
+if(!host)out+='<small>房主 · '+esc(names[s.host])+'</small>'
+if(lastSync)out+=btn('查看連線狀態','syncInfo()','scorelink')
+if(absent.length)out+='<p class="goldtext">'+absent.join('、')+(s.presence[s.host]!=='online'?'。房主失聯滿 45 秒後自動移交。':'')+'</p>'
+}
+if(p==='ask'&&host&&!s.usedPause&&!s.pauseUntil)out+=action('暫停猜詞 · 每局一次','pause','scorelink')
+if(log.length)out+=btn('回答紀錄 · '+log.length+' 筆','notes()','scorelink')
+if(p==='end'||s.limit>1&&p!=='lobby')out+=btn(p==='end'?'逐局戰報與下載':'查看戰績　·　'+gameLabel(s),'standings()','scorelink')
+if(p==='lobby'){
+const need=s.double?6:4,free=s.capacity-names.length,wait=names.length-1-s.ready.length
+out+='<div class="pwRoom"><small>狼人真言　／　'+(gateLabel())+'</small><div class="row"><h2>大廳等待室</h2><b>'+names.length+' / '+s.capacity+' 人</b></div><p>真人 '+(names.length-s.bots.length)+'　電腦 '+s.bots.length+'　空位 '+free+'</p></div>'
+out+='<div class="actions gateActions">'+btn(s.closed?'暫停入座':s.locked?'邀請朋友 · 需密碼':'邀請朋友 · 免密碼','invitation()','quiet',s.closed)+(host?btn('入座管理','gateMenu()','quiet'):'')+'</div>'
+if(s.closed)out+='<small>已停止接受新玩家，原有玩家仍能重新連線。</small>'
+if(host){
+ out+='<div class="hostLine"><b>人數上限</b>'+btn('−','adjustCap(-1)','quiet',s.capacity<=Math.max(need,names.length))+'<b>'+s.capacity+' 人</b>'+btn('＋','adjustCap(1)','quiet',s.capacity===10)+'</div>'
+ out+='<div class="actions">'+btn('加入電腦','add19(1)','quiet',!free)+btn('管理座位','manageSeats()','quiet')+'</div>'
+ if(names.length<need-1)out+=btn('補滿 '+need+' 人','add19('+(need-names.length)+')','full')
+}
+out+='<div class="tile"><div class="row"><b>'+(s.double?'雙狼':'單狼')+' · '+s.seconds/60+' 分鐘 · '+(s.limit===1?'單局':s.limit+' 局積分')+'</b>'+(host?btn('修改設定','configure()','quiet'):'')+'</div><small>電腦'+aiLabels[s.level]+' · '+s.pace+' 秒提問 · 投票 '+s.voteSec+' 秒 · 指認 '+s.huntSec+' 秒</small><br><small>'+(s.customCount?'自訂 '+s.customCount+' 題':poolTitle(s.topics))+(s.advanced?' · '+s.extras.join('、'):'')+'</small></div>'
+out+=host?action(names.length<need?'還差 '+(need-names.length)+' 人':wait?'等待 '+wait+' 位玩家準備':'開始發牌','start','full gold',names.length<need||wait!==0||s.presence.some(x=>x!=='online')):action(s.ready.includes(me)?'取消準備':'準備好了','ready','gold full')
+out+='<small>調整人數或規則後需重新準備。開局後直接進入圓桌，請自備語音。</small>'
+}else if(p==='end'){
+let more=s.game<s.limit
+out+=btn('重播勝利演出','replayEnd()','scorelink')
+if(s.history.at(-1).hitRC)out+='<div class="teach"><b>電腦猜中密語</b><p>'+esc(s.history.at(-1).hitRC)+'</p></div>'
+out+=honors17()+recap()+(s.limit>1?rankHTML(!more):'')
+if(demo)out+=action(more?'開始第 '+(s.game+1)+' 局':'再試一次',more?'next':'reset','gold full')
+else {
+const waiting=names.flatMap((n,i)=>i!==s.host&&!s.again.includes(i)?[esc(n)]:[])
+out+='<div class="tile"><b>再戰準備　'+(s.again.length+1)+' / '+names.length+'</b><p>'+(waiting.length?'等待 '+waiting.join('、'):'全員準備完成')+'</p></div>'
+if(host){
+out+=action(more?'開始第 '+(s.game+1)+' 局':'原班人馬再戰 · 積分歸零',more?'next':'rematch','gold full',waiting.length>0||s.presence.some(x=>x!=='online'))
+out+=more?btn('結束積分賽','stopMatch()','link'):action('返回房間','reset','full')
+}else{
+let ok=s.again.includes(me)
+out+=btn(ok?'取消準備':'準備再戰',"send('again',"+!ok+")",'gold full')
+}
+}
+}else{
+out+='<div class="row"><h3>'+({night:'夜幕降臨',ask:'語音猜詞',vote:'票選狼人',hunt:'尋找先知'})[p]+'</h3>'+('<b>'+gameLabel(s)+'</b>')+'</div><p>村長　'+esc(names[mayor])+(chief?'（你）':'')+'</p>'
+out+=btn('查看我的陣營與身分','secret()','full')
+if(p==='night')out+=s.ack?'<p>身分已確認　·　等待其他人 '+s.nReady+'/'+names.length+'</p>':'<p>請私下翻牌，按「我記住了」完成確認。身分卡會在 15 秒後收起，可再次查看。</p>'
+if(p==='ask'&&s.pauseUntil){
+if(s.emergency)out+='<div class="pausebox"><h3>等待村長重新連線</h3><p id="paused"></p>村長回來會自動繼續。逾時或本局再次離線，直接票選狼人。</div>'
+else out+='<div class="pausebox"><h3>遊戲暫停中</h3><p id="paused"></p>'+(host?action('繼續猜詞','resume','full gold'):'<p>等待房主繼續</p>')+'</div>'
+}else if(p==='ask'){
+if(s.skipped?.includes(me)&&!shown)out+='<p class="goldtext">離線期間已略過確認，請先查看你的身分。</p>'
+if(s.rang)out+='<p class="goldtext">鐘聲響起 · 本局已加時 30 秒</p>'
+else if(role==='司鐘人')out+=btn('敲鐘 · 加時 30 秒', 'ringBell()','full')
+out+=floorHTML()
+if(s.cat)out+='<p class="goldtext">月光提示 · '+esc(s.cat)+'</p>'
+if(s.question?.startsWith('我猜是「')){
+out+='<div class="rcGuess" role="status"><small>✦ '+(demo?'模擬提問':esc(names[s.speaker]))+' · '+aiLabels[s.level]+' AI 猜詞</small><h3>'+esc(s.question)+'</h3>'+(chief?btn('核對猜詞', "send('judge',s.question)",'gold full')+'<small>命中即進入指認，猜錯會記為「否」。</small>':'等待村長核對')+'</div>'
+}else if(!demo&&s.question)out+='<div class="teach" role="status"><small>✦ '+esc(names[s.speaker])+' 提問</small><h3>'+esc(s.question)+'</h3></div>'
+else if(demo)out+='<div class="tile">模擬提問　'+esc(s.question)+'<p>'+(role==='狼人'?'按「猜中了」後，請在圓桌上指認先知。':'可先點名再回答，或直接按「猜中了」查看結果。')+'</p></div>'
+if(s.question&&s.botReason){
+ const r=s.botReason
+ out+='<div class="aiExplain" style="margin:8px 0;padding:8px 12px;border:1px solid #84d9ca47;border-radius:12px;background:#113237bf;color:#c6f6ec;font-size:13px"><div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap"><b>✧ AI 推理 · '+r.clues+' 條線索</b><span>候選 <strong style="color:#ffe3a4">'+r.size+'</strong> 詞</span></div>'+(r.conflict?'<div style="color:#ffe3a4">沒有完全符合的詞，暫時保留最接近的答案。</div>':'')+'</div>'
+}
+out+='<div class="dots">'+log.slice(-10).map(a=>'<span class="'+(a==='是'?'yes':a==='否'?'no':'tile')+'">'+a+'</span>').join('')+'</div>'
+if(chief)out+='<div class="grid">'+['是','否','不確定','很接近','撤銷','猜中了'].map((x,i)=>btn(x,"answer('"+x+"')",['yes','no','','','','gold'][i],i===4&&!log.length)).join('')+'</div>'+btn('結束猜詞，開始投票',"answer('結束猜詞')",'link')
+else out+='<p>請用語音問能以「是／否」回答的問題，村長的回答會顯示在圓桌中央。</p>'}
+if(p==='vote'||p==='hunt'){
+let can=p==='vote'?!s.voted:role==='狼人'&&(!s.double||s.lead)
+if(p==='hunt'&&s.deputy&&s.lead)out+='<p class="goldtext">領狼離線，現在由你指認先知。</p>'
+out+='<p>'+(p==='vote'?'點選桌邊頭像投票，找出狼人。已投 '+s.nVote+'/'+names.length:can?'點選桌邊頭像指認先知，猜對就逆轉。':'密語已猜中，等待狼人指認先知。')+'</p>'+(can?'<div class="grid">'+names.map((n,i)=>i===me||p==='hunt'&&i===s.ally?'':btn((i+1)+' · '+esc(n),'target('+i+')')).join('')+'</div>':p==='vote'?'<b>投票已送出</b>':'')}
+}
+if(['lobby','ask','end'].includes(p)&&!s.pauseUntil)out+=reactionRow()
+out+='<hr><div class="row">'+(host&&!demo&&!['lobby','end'].includes(p)?btn(s.limit>1?'結束積分賽':'重開本局','stopMatch()','link'):'<small>狼人真言</small>')+(host||p==='lobby'||(p==='end'&&s.game===s.limit)?btn('離開房間',`confirmDo('離開房間？房主離開時會中止本局。',&quot;send('leave')&quot;)`,'quiet'):'')+'</div>'
+$('app').innerHTML=out;document.body.classList.toggle('inRound',!!s.until)
+$('dock').innerHTML=btn('圓桌','jumpTo(0)','quiet')+'<b id="mini"></b>'+btn('名單','rosterRC()','quiet')+btn(['vote','hunt'].includes(s.phase)?'選人':'操作',['vote','hunt'].includes(s.phase)?'rosterRC()':'jumpTo(1)','quiet')
+caption();clock()}
+fromInvite();if(room)send('poll')
+window.addEventListener('online',retryRoom);window.addEventListener('offline',()=>{if(room)lost()})
+setInterval(()=>{if(room&&!document.hidden&&Date.now()>=retryAt)send('poll')},1450);setInterval(clock,250);document.onvisibilitychange=()=>{if(document.hidden){lastTag=null;stopVoice()}if(document.hidden&&shown){coverRole();render()}else if(!document.hidden&&room)send('poll')}
+</script></html>

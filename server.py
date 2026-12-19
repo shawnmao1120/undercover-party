@@ -1,6 +1,8 @@
 import avatars377a
 import sgs_bridge
 import tide_bridge
+import moon_bridge
+import nightwatch_bridge
 import ember_bridge
 import career, static125, request380
 import timebomb_room
@@ -214,6 +216,8 @@ class H(SimpleHTTPRequestHandler):
  def do_GET(self):
   self.static_cache125=False;self.static_cache376="public, no-cache";self.public_list376=False
   route=self.path.split('?')[0]
+  if moon_bridge.proxy(self,route):return
+  if nightwatch_bridge.proxy(self,route):return
   if tide_bridge.proxy(self,route):return
   if route=='/ember-keep':
    self.send_response(308);self.send_header('Location','/ember-keep/');self.send_header('Content-Length','0');self.end_headers();return
@@ -235,6 +239,10 @@ class H(SimpleHTTPRequestHandler):
  def do_POST(self):
   self.static_cache125=False;self.static_cache376="public, no-cache";self.public_list376=False
   route=self.path.split('?')[0]
+  if route=='/party-world/tide/api' and self.headers.get('Sec-Fetch-Site')=='cross-site':
+   self.close_connection=True;self.send_json_rc13(400,b'{"error":"Invalid Tide origin"}');return
+  if moon_bridge.proxy(self,route):return
+  if nightwatch_bridge.proxy(self,route):return
   if tide_bridge.proxy(self,route):return
   if route=='/ember-keep/api':
    try:
