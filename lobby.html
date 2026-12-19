@@ -1629,6 +1629,23 @@ $('profile').onclick=()=>show('個人中心','訪客模式，尚未接入帳號�
 
 <script src="/pw-nightwatch-lobby.js?v=1.0.0-rc3-381"></script>
 <script src="/pw-moon-lobby.js?v=1.1-rc3-381"></script>
+<script>
+/* Chess games stay together at the bottom of the all-games catalogue.
+   Run after the game adapters so separately rendered cards stay above them. */
+(()=>{
+ const chessKeys=new Set(['gomoku','go','xiangqi','chess','reversi']);
+ const previous=render;
+ render=function(){
+  previous();
+  if(view!=='全部')return;
+  const grid=$('games'),cards=[...grid.querySelectorAll(':scope > .game')];
+  const chess=cards.filter(card=>chessKeys.has(card.dataset.game));
+  if(!chess.length||cards.slice(-chess.length).every(card=>chessKeys.has(card.dataset.game)))return;
+  for(const card of chess)grid.append(card);
+ };
+ render();
+})();
+</script>
 </body></html>
 
 <style id="lobbyAvatar377a">
