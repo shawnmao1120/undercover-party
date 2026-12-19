@@ -1049,7 +1049,7 @@ const chess16=['gomoku','go','xiangqi','chess','reversi'];
 const options16=r=>r.boardOptions||{minutes:10,size:9};
 function summary16(r){
  const k=r.game;
- if(k==='sgs'){const s=r.settings;return [s.shuffle?'隨機座位':'固定座位','選將 '+sec16(s.hero),'出牌 '+sec16(s.play),'響應 '+sec16(s.response),'棄牌 '+sec16(s.discard),'結算 '+sec16(s.result)].join(' · ')}
+ if(k==='sgs'){const s=r.settings;return [s.shuffle?'隨機座位':'固定座位','選將 '+sec16(s.hero),'出牌 '+sec16(s.play),'響應 '+sec16(s.response),'棄牌 '+sec16(s.discard),'結算 '+sec16(s.result),...(typeof s.cards14==='boolean'?[s.cards14?'奇謀神兵：開啟（18種／28張）':'奇謀神兵：關閉']:[])].join(' · ')}
  if(k==='mine'){const m=r.mine_rules;return [m.mode==='custom'?'自訂 '+m.rounds+' 輪':'經典三輪','回合 '+sec16(r.turn_seconds),r.offline_takeover?'離線自動託管':'關閉託管'].join(' · ')}
  if(k==='whitechapel')return [r.mode==='one'?'單夜':'四夜',({host:'房主指定',random:'隨機分配',free:'自由選角'})[r.assignment],r.private?'私人房':'公開房'].join(' · ');
  if(chess16.includes(k)){const o=options16(r);return (k==='go'?o.size+' 路 · ':'')+'每方 '+clock16(o.minutes)+' · 先手 '+(r.players[r.swap?1:0]?.name||'等待入座')}
@@ -1084,6 +1084,7 @@ function edit16(r){
   seconds('response','響應時間',s.response,[10,15,20,30,45,60]);
   seconds('discard','棄牌時間',s.discard,[15,20,30,45,60]);
   seconds('result','結算時間',s.result,[10,15,20,30,60]);
+  if(typeof s.cards14==='boolean')bool('cards14','奇謀神兵擴充包',s.cards14,'開啟・18種／28張','關閉・原牌組');
   note('設定同步給全房玩家，開始選將後鎖定。');payload=settings=>({settings})
  }else if(chess16.includes(k)){
   action='ch_settings';const o=options16(r);
@@ -1148,7 +1149,7 @@ function liveRoom(r){
  $('inside7').hidden=false;$('returnList').hidden=true;$('dismiss').hidden=true;
  $('hallArt').src=gameBy(k).art;$('hallArt').hidden=false;
  $('hallTitle').textContent=gameBy(k).name+' · 等待玩家';
- $('hallInfo').textContent='房號 '+r.code+(r.private?' · 私人房':'');
+ $('hallInfo').textContent='房號 '+r.code+(r.private?' · 私人房':'')+(sg&&typeof r.settings?.cards14==='boolean'?(r.settings.cards14?' · 奇謀神兵：開啟（18種／28張）':' · 奇謀神兵：關閉'):'');
  $('myRoom7').textContent=r.name;$('num7').textContent=count+' / '+cap+' 人';
  const controls=$('sgsHost7'),seats=$('seats7'),panel=$('ready8'),tools=$('roomTools9');
  for(const e of [controls,seats,panel,tools]){e.replaceChildren();e.hidden=false}
