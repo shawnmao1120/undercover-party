@@ -279,8 +279,29 @@ window.addEventListener('message',e=>{
   location.assign('/party-world/tide/?preview=1');
  }else if(type==='left'||type==='error')closeTideWait387(typeof message==='string'?message.slice(0,160):'');
 });
+let nwWait389=null;
+const nwWaitKey389='nw-wait389';
+function openNWWait389(){
+ if(nwWait389)return true;
+ if(!ui?.nwWait389||session||sgsSession||emberWait386||tideWait387)return false;
+ try{sessionStorage.setItem(nwWaitKey389,'1')}catch{return false}
+ nwWait389=ui.nwWait389();return !!nwWait389;
+}
+function closeNWWait389(message=''){
+ try{sessionStorage.removeItem(nwWaitKey389)}catch{}
+ nwWait389=null;ui?.nwEnd389?.(message);ui?.nwRefresh389?.();
+}
+window.addEventListener('message',e=>{
+ if(!nwWait389||e.origin!==location.origin||e.source!==nwWait389.contentWindow||e.data?.channel!=='pw-nw-wait389')return;
+ const {type,message}=e.data;
+ if(type==='ready')ui?.nwReady389?.();
+ else if(type==='started'){
+  try{sessionStorage.removeItem(nwWaitKey389)}catch{}
+  location.assign('/party-world/nightwatch/');
+ }else if(type==='left'||type==='error')closeNWWait389(typeof message==='string'?message.slice(0,160):'');
+});
 function enterLive(k,code,pw,name,priv,opt,guard117){
- if(emberWait386||tideWait387){ui?.error('請先離開目前房間');return false} if(['ember','tide'].includes(k)){
+ if(emberWait386||tideWait387||nwWait389){ui?.error('請先離開目前房間');return false} if(['ember','tide'].includes(k)){
   if(session||sgsSession||pw112Entry||pending){ui?.error('請先離開目前房間');return false}
   if(!$('name').value.trim()){ui?.error('請先設定暱稱');openProfile();return false}
   if(pw){ui?.error('私人房使用六位房號，不使用密碼。');return false}
@@ -330,8 +351,8 @@ frame.onload=()=>{
  roomRules:()=>{if(room){currentRulesGame=room.game;openRules(true)}},
  practice:k=>{chooseLobby(k,false);$('tbPractice').click()},
  player:u=>{const matches=latest[0]?.filter(r=>String(r.code)===String(u.join)&&!r.private&&r.phase==='lobby'&&r.count<Math.min(chessNames[r.game]?2:99,r.capacity||12)&&(!u.game||r.game===u.game));if(matches?.length===1)enterLive(matches[0].game,String(u.join),'',undefined,undefined,undefined,{roomId117:matches[0].roomId117,joinMode117:'seat'});else window.pwInvalid('請從遊戲房列表加入')},
- entryStatus:()=>pw112Entry?'pending':session||sgsSession||emberWait386||tideWait387?'inRoom':'idle',roomListFresh:k=>k==='ember'?emberReady:k==='tide'?tideReady:entryFresh375(k),
- create:(k,n,p,w,o)=>enterLive(k,'',w,n,p,o),join:(k,c,p,g)=>enterLive(k,c,p,undefined,undefined,undefined,g),
+ entryStatus:()=>pw112Entry?'pending':session||sgsSession||emberWait386||tideWait387||nwWait389?'inRoom':'idle',roomListFresh:k=>k==='ember'?emberReady:k==='tide'?tideReady:entryFresh375(k),
+ nwWait389:openNWWait389,create:(k,n,p,w,o)=>enterLive(k,'',w,n,p,o),join:(k,c,p,g)=>enterLive(k,c,p,undefined,undefined,undefined,g),
 
  act:(id,a,d)=>{
  const tr=room?.game==='sgs'?pw112Sgs:pw112Room,stamp=tr.stamp();
@@ -351,13 +372,14 @@ frame.onload=()=>{
  try{if(!session&&!sgsSession){
   if(sessionStorage.getItem(emberWaitKey386)==='1')openEmberWait386();
   else if(sessionStorage.getItem(tideWaitKey387)==='1')openTideWait387();
+  else if(sessionStorage.getItem(nwWaitKey389)==='1')openNWWait389();
  }}catch{}
  const emberInvite=new URL(location.href);
  if(emberInvite.searchParams.has('emberJoin')){
   const code=emberInvite.searchParams.get('emberJoin');emberInvite.searchParams.delete('emberJoin');
   try{history.replaceState(history.state,'',emberInvite.href)}catch{}
   if(!/^\d{6}$/.test(code||''))window.pwInvalid('房號格式不正確');
-  else if(session||sgsSession||pw112Entry||emberWait386||tideWait387)window.pw112Notice('請先離開目前的房間。');
+  else if(session||sgsSession||pw112Entry||emberWait386||tideWait387||nwWait389)window.pw112Notice('請先離開目前的房間。');
   else ui.emberInvite386?.(code);
  }
  const tideInvite=new URL(location.href);
@@ -365,17 +387,25 @@ frame.onload=()=>{
   const code=tideInvite.searchParams.get('tideJoin');tideInvite.searchParams.delete('tideJoin');
   try{history.replaceState(history.state,'',tideInvite.href)}catch{}
   if(!/^[a-f0-9]{6}$/i.test(code||''))window.pwInvalid('房號格式不正確');
-  else if(session||sgsSession||pw112Entry||emberWait386||tideWait387)window.pw112Notice('請先離開目前的房間。');
+  else if(session||sgsSession||pw112Entry||emberWait386||tideWait387||nwWait389)window.pw112Notice('請先離開目前的房間。');
   else ui.tideInvite387?.(code.toUpperCase());
+ }
+ const nwInvite=new URL(location.href);
+ if(nwInvite.searchParams.has('nightJoin')){
+  const code=nwInvite.searchParams.get('nightJoin');nwInvite.searchParams.delete('nightJoin');
+  try{history.replaceState(history.state,'',nwInvite.href)}catch{}
+  if(!/^\d{6}$/.test(code||''))window.pwInvalid('房號格式不正確');
+  else if(session||sgsSession||pw112Entry||emberWait386||tideWait387||nwWait389)window.pw112Notice('請先離開目前的房間。');
+  else ui.nwInvite389?.(code);
  }
  const share=window.PWShare128?.parse(location.href);
  if(share){
   const clean=new URL(location.href);for(const k of ['pwJoin','game','roomId'])clean.searchParams.delete(k);try{history.replaceState(history.state,'',clean.href)}catch{}
   if(share.invalid)window.pwInvalid('分享連結格式不正確。');
-  else if(session||sgsSession||pw112Entry||emberWait386||tideWait387)window.pw112Notice('你已有房間或正在確認入房結果；請先返回大廳，再開啟分享連結。');
+  else if(session||sgsSession||pw112Entry||emberWait386||tideWait387||nwWait389)window.pw112Notice('你已有房間或正在確認入房結果；請先返回大廳，再開啟分享連結。');
   else frame.contentWindow.pwOpenSharedRoom128?.(share);
  }
 };
 if(session&&!busy)api('state');
-frame.src='/lobby.html?v=3.8.1-unified-cover13';
+frame.src='/lobby.html?v=3.8.1-unified-nightwatch';
 })();

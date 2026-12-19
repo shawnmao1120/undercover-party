@@ -29,7 +29,7 @@ window.connectLobby=api=>{
  const oldFresh=api.roomListFresh?.bind(api), oldRefresh=api.refresh?.bind(api)
  api.roomListFresh=k=>k===key?fresh>0&&Date.now()-fresh<15000:oldFresh?oldFresh(k):true
  api.refresh=(...a)=>{poll();return oldRefresh?.(...a)}
- const result=origConnect(api),update=result.update
+ const result=origConnect(api),update=result.update;result.nwRefresh389=poll
  result.update=(list,...rest)=>{nativeRows=list;return update(merge(list),...rest)}
  document.querySelector('.left footer').textContent='V3.8.1 Alpha 2 · 整合測試'
  return result
@@ -44,7 +44,7 @@ function profile(){
 function go(p,seat){
  sessionStorage.setItem(seatKey,JSON.stringify({code:seat.code,token:seat.token,remember:true}))
  sessionStorage.setItem('nw-platform21','1');sessionStorage.setItem('nw-launch21',JSON.stringify(p))
- parent.location.assign(entry)
+ if(!platformAPI?.nwWait389?.())throw Error('座位已保留，請重新整理大廳後再試。')
 }
 async function enter(body){
  const p=profile()
@@ -75,7 +75,7 @@ request=async function(k,code,password,name,guard){
  if(joinBusy117)return
  joinBusy117=true;for(const id of ['confirmRoom','dismiss','returnList','addRoom','byNumber'])$(id).disabled=true
  info('正在加入房間…')
- try{await enter({a:'join',code,password,roomId:guard?.roomId117,publicOnly:!!guard&&!password})}
+ try{await enter({a:'join',code,password,roomId:guard?.roomId117,publicOnly:!!guard&&!password});for(const id of ['confirmRoom','dismiss','returnList','addRoom','byNumber'])$(id).disabled=false}
  catch(e){info(e.message||'加入房間失敗');joinBusy117=false;for(const id of ['confirmRoom','dismiss','returnList','addRoom','byNumber'])$(id).disabled=false;poll()}
 }
 for(const b of $('filters').querySelectorAll('[data-view]')){const n=b.dataset.view;if(n==='全部'||n==='推理')b.textContent=n+' '+(n==='全部'?data.length:data.filter(x=>x.cat===n).length)}

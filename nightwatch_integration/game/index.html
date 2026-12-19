@@ -803,7 +803,19 @@ header .tools button{padding:6px 9px}
 <form id=form18 class=row13><input id=text18 autocomplete=off placeholder="公開發言…" aria-label="聊天內容" maxlength=120><button class=primary id=send18>送出</button></form>
 <div id=hint18 role=status></div>
 </div>
-<dialog id=modal></dialog><dialog id=zoom></dialog></main><script src="platform-avatars.js"></script><script>
+<dialog id=modal></dialog><dialog id=zoom></dialog><style>
+html.embedded389 body{background:#082b43!important;min-width:0}
+html.embedded389 main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(240px,1fr);align-items:start;gap:12px;max-width:none!important;padding:12px!important;margin:0!important;width:100%}
+html.embedded389 header,html.embedded389 #shade18{display:none!important}
+html.embedded389 :is(#notice,#net16,#storage17){grid-column:1/-1;margin:0}
+html.embedded389 #notice:empty{display:none}
+html.embedded389 #zone{min-width:0;grid-column:1}
+html.embedded389 #zone .room15{background:#10384f;border:1px solid #3b7f90;border-radius:12px;width:100%;max-width:none;margin:0;padding:12px;box-sizing:border-box;box-shadow:none}
+html.embedded389 #zone .room15 .box15{background:#092a40}
+html.embedded389 #chat18{position:static!important;grid-column:2;width:100%;height:420px;max-width:none;max-height:none;background:#10384f;border-color:#3b7f90;box-shadow:none;padding:12px;box-sizing:border-box}
+html.embedded389 #chat18 .bar13>button,html.embedded389 #turn18{display:none!important}
+@media(max-width:760px){html.embedded389 main{grid-template-columns:1fr;gap:10px}html.embedded389 #chat18{grid-column:1;height:330px}}
+</style></main><script src="platform-avatars.js"></script><script>
 const $=id=>document.getElementById(id),names=['你','夜鷹','銀狐','黑雨','小滿','墨鏡'],teams=['忠誠方','變節方','炸彈客','叛徒'],roles=['探長','主謀'],colors=['blue','red'],gear=['防護衣','讀卡機','干擾器','望遠鏡','槍鎖','證物袋','煙霧罐','掩護盾',"卷宗", "無線電", "碼錶", "急救包", "救護袋", "防護頭盔", "手銬", "便衣偽裝", "錄音筆", "搜查令", "手電筒", "器材箱", "屏蔽袋", "沙包", "緊急出口", "補給箱"],desc=['被射擊時擋下一槍','私查一人的職務牌','解除一人的瞄準，對方保留槍','私查一人的兩張線索牌','讓一人立即交回手槍','讓一人交回裝備，不公開牌面','解除所有對你的瞄準','旁觀射擊時，替另一人擋下一槍',"私查一人的一張未知檔案。", "呼叫支援，讓一名沒有裝備的其他玩家抽一張。", "爭取時間，立刻轉移手槍瞄準，不耗行動。", "包紮自己，恢復一點首領生命。", "替另一位受傷首領恢復一點生命。", "未持槍時，可擋下對你的一次射擊。", "解除持槍者的武裝，並令其公開一張剩餘線索。", "蓋回自己一張公開線索。已知情報仍會保留。", "私下確認一名玩家手上的裝備。", "公開一人的一張未公開線索。", "照亮持槍者，公開其職務。", "取走一名玩家的裝備，對方改抽一張。", "封存一人的電子器材。若非電子裝備則無效。", "保護未持槍的第三人，擋下一次射擊。", "中槍前撤離，擋下射擊、歸還手槍並解除對你的瞄準。", "查看兩張裝備並選一張留下，不耗行動。"],rand=a=>a[Math.floor(Math.random()*a.length)],others=i=>names.map((_,j)=>j).filter(j=>i!==j&&!P[j].out)
 const icons=['','<svg viewBox="0 0 24 24"><path fill="#afe4ff" d="M4 21L7 12 15 4 20 9 12 17Z"/><path stroke="#ffe0a1" stroke-width="3" d="M12 4L21 13M17 7L22 2"/></svg>','<svg viewBox="0 0 24 24"><circle cx="10" cy="14" r="8" fill="#ffb759"/><path stroke="#ffda97" stroke-width="2" fill="none" d="M13 7Q14 1 19 5M20 1V8M16 4H24"/><path d="M5 14Q5 10 9 10" stroke="#573a24" stroke-width="2" fill="none"/></svg>']
 function stamp(m){return '<span class=stamp title="'+['無','小刀','炸彈','小刀與炸彈'][m]+'">'+icons[m&1]+icons[m&2]+'</span>'}
@@ -927,6 +939,10 @@ function battle(parent,from,to,kind,label,speed=1){
 
 const base20=new URL('./',location.href), api20=new URL('api',base20).href, suffix20=base20.pathname==='/'?'':':'+base20.pathname
 const sessionKey20='nw17'+suffix20,profileKey20='nwProfile19'+suffix20
+const embed389=window.top!==window&&base20.pathname==='/party-world/nightwatch/'&&new URLSearchParams(location.search).get('pw-wait')==='1'
+if(embed389){document.documentElement.classList.add('embedded389');try{sessionStorage.setItem('nw-unified389','1')}catch{}}
+function unified389(){try{return sessionStorage.getItem('nw-unified389')==='1'&&base20.pathname==='/party-world/nightwatch/'}catch{return false}}
+function notify389(type,message=''){if(embed389)window.top.postMessage({channel:'pw-nw-wait389',type,message},location.origin)}
 let state={},cred=retrieve16('sessionStorage',sessionKey20),busy=false,deadline=0,lastFX=0,nt
 function notice(x){$('notice').textContent=x;clearTimeout(nt);nt=setTimeout(()=>$('notice').textContent='',3200)}
 function enter(a,code=$('code').value.trim(),publicOnly=false){
@@ -978,6 +994,10 @@ function connection16(down){
 function exit(stale=false){
  forget16(cred.token)
  try{sessionStorage.removeItem(sessionKey20)}catch{}
+ if(embed389||unified389()){
+  try{sessionStorage.removeItem('nw-platform21');sessionStorage.removeItem(profileKey20);sessionStorage.removeItem('nw-unified389')}catch{}
+  if(embed389)notify389('left',stale?'座位已失效，請重新加入房間。':'');else location.replace('/');return
+ }
  if(platform21&&!stale){try{sessionStorage.removeItem('nw-platform21');sessionStorage.removeItem(profileKey20)}catch{};location.replace('/');return}
  location.replace(base20.href+(stale?'#expired':''))
 }
@@ -996,6 +1016,8 @@ async function send(a,data={}){
  if(s.left||s.error==='連線已失效'){exit(!s.left);return}
  if(s.error){if(a==='config'&&$('summary15'))$('summary15').textContent=s.error;if(a==='predict')$('modal').close();notice(s.error);return}
  cred={code:s.code,token:s.token};store16(s)
+ if(embed389&&s.game){notify389('started');return}
+ if(!embed389&&unified389()&&state.game&&!s.game){try{sessionStorage.setItem('nw-wait389','1');location.replace('/');return}catch{}}
  if(a==='predict')notice('已儲存私人推測')
  let editing=a==='poll'&&s.host&&!s.game&&$('modal').open&&$('apply15')
  if(a==='config'){draft=null;notice('已套用房間設定')}
@@ -1007,7 +1029,7 @@ async function send(a,data={}){
  if(!($('modal').open&&$('stats22')&&s.series&&a==='poll'&&s.series.played===state.series?.played)&&!(s.game?.over&&state.game?.over&&s.match===state.match&&$('case21')&&a==='poll')&&!refreshMap&&!protectBook&&!editing&&(s.hold!==state.hold||!s.game||s.game.over||s.game.prompt||state.game?.prompt||state.game?.turn||a!=='poll'))$('modal').close()
  if(s.game&&$('invite20').open)$('invite20').close()
  if(!s.game)lastFX=0
- if(a==='autoPlay')notice(s.list[s.i].autoPlay?'已啟用 AI 託管':'已恢復手動操作');if(s.host&&state.list&&!state.host)notice('你已接任房主');let prev18=state;state=s;if($('modal').open&&$('stats22')&&s.series&&a==='poll')stats22($('stats22').querySelector('.hist22')?1:0);sync18(prev18);receive18(s.chat);deadline=Date.now()+s.seconds*1000;render();if(editing)revise15();if(newPrompt)request19();else if(refreshMap)map20();effects26(prev18);transition29(prev18)
+ if(a==='autoPlay')notice(s.list[s.i].autoPlay?'已啟用 AI 託管':'已恢復手動操作');if(s.host&&state.list&&!state.host)notice('你已接任房主');let prev18=state;state=s;if($('modal').open&&$('stats22')&&s.series&&a==='poll')stats22($('stats22').querySelector('.hist22')?1:0);sync18(prev18);receive18(s.chat);deadline=Date.now()+s.seconds*1000;render();if(embed389&&!s.game){if($('chat18').hidden)toggle18(true);$('shade18').hidden=true;notify389('ready')}if(editing)revise15();if(newPrompt)request19();else if(refreshMap)map20();effects26(prev18);transition29(prev18)
  }catch(e){fail20();if(cred.token){connection16(true);if(a!=='poll')notice('操作結果待確認，重連後請查看最新狀態')}else notice('無法連線，請重新嘗試');console.error(e)}finally{
  busy=false
  if(queued14){
@@ -1072,7 +1094,7 @@ function edit15(){
  revise15();if(!m.open)m.showModal()
 }
 function invitation20(){
- const u=new URL(base20.href);u.searchParams.set('room',state.code);return u.href
+ const u=new URL(unified389()?'/':base20.href,location.origin);u.searchParams.set(unified389()?'nightJoin':'room',state.code);return u.href
 }
 function invite20(){
  if(!state.code||state.game)return
@@ -2047,6 +2069,7 @@ const wide18=matchMedia('(min-width:1120px)')
 function read18(){unread18=0;$('badge18').textContent='';$('jump18').hidden=true}
 function bottom18(){let f=$('feed18');f.scrollTop=f.scrollHeight;read18()}
 function toggle18(open=$('chat18').hidden){
+ if(embed389){$('chat18').hidden=false;$('shade18').hidden=true;$('toggle18').setAttribute('aria-expanded','true');return}
  $('chat18').hidden=$('shade18').hidden=!open
  $('toggle18').setAttribute('aria-expanded',String(open))
  if(open)bottom18()
@@ -2323,6 +2346,6 @@ if(location.hash==='#expired'){notice('座位已失效，請重新加入房間')
 show16()
 window.addEventListener('online',()=>{retry20=0;if(cred.token&&!busy)send('poll');else pingHome20()})
 window.addEventListener('offline',()=>{if(!failures20)fail20();if(cred.token)connection16(true)})
-if(cred.token)send('poll');else if(platform21&&profile19&&launch21?.quick===true)enter('quick');else if(platform21&&profile19&&launch21?.code&&/^\d{6}$/.test(String(launch21.code)))enter('join',String(launch21.code),launch21.publicOnly===true);else pingHome20()
+if(cred.token)send('poll');else if(embed389)notify389('error','尚未取得房間座位，請重新建立或加入。');else if(platform21&&profile19&&launch21?.quick===true)enter('quick');else if(platform21&&profile19&&launch21?.code&&/^\d{6}$/.test(String(launch21.code)))enter('join',String(launch21.code),launch21.publicOnly===true);else pingHome20()
 setInterval(()=>{tick();if(cred.token&&!busy&&Date.now()>=retry20)send('poll');else if(!cred.token&&Date.now()-lastPing20>10000)pingHome20()},900)
 </script></html>
