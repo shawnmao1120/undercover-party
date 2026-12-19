@@ -1,0 +1,197 @@
+SGS V1.1 RC4 本機發布候選驗收報告
+PASS: JS 語法；RC3 與 RC4 的規則、後端、手機 CSS/JS 位元組相同，index 僅版本與 cache key 變更。
+
+規則與電腦測試：25 套件，修正舊驗收腳本後最終通過 25 套。
+原始 7 套腳本失敗：4 套舊事件欄位清單缺少已存在的 order175；3 套 AI 腳本未推進伺服器節奏時鐘。修正驗收腳本，未修改遊戲規則或後端。電腦模擬時鐘驗收涵蓋 3 種難度 × 4–8 人，共 15 場有勝負的模擬對局。
+
+test: initial=0, final=0
+ai-test: initial=0, final=0
+combat-test: initial=1, final=0
+discard-test: initial=0, final=0
+equipment-test: initial=0, final=0
+fanjian-test: initial=0, final=0
+group-test: initial=0, final=0
+groupfx-test: initial=1, final=0
+guanxing-test: initial=0, final=0
+herofx164-test: initial=1, final=0
+lightning-test: initial=1, final=0
+lord-assist-test: initial=0, final=0
+lord-test: initial=0, final=0
+passive-test: initial=0, final=0
+rule-test: initial=0, final=0
+shuffle-test: initial=0, final=0
+skill-test: initial=0, final=0
+trick-test: initial=0, final=0
+weapon-test: initial=0, final=0
+yiji-hotfix-test: initial=0, final=0
+bot-easy-test: initial=1, final=0
+bot-normal-test: initial=1, final=0
+bot-hard-test: initial=1, final=0
+bot-relations-test: initial=0, final=0
+bot-strategy-test: initial=0, final=0
+
+以下各項為實際本機執行記錄；controlled 表示在真實瀏覽器中注入公開事件作畫面測試，非真人跨網路實戰。
+
+test_audio
+PASS weapon-twin 0.36 peak 0.354 RMS 0.074
+PASS weapon-axe 0.39 peak 0.591 RMS 0.126
+PASS weapon-halberd 0.37 peak 0.494 RMS 0.101
+PASS weapon-spear 0.3 peak 0.377 RMS 0.074
+PASS weapon-jade 0.38 peak 0.487 RMS 0.110
+PASS weapon-crossbow 0.27 peak 0.468 RMS 0.076
+PASS weapon-bow 0.32 peak 0.383 RMS 0.073
+PASS weapon-steel 0.32 peak 0.500 RMS 0.101
+PASS turn-chime 0.48 peak 0.343 RMS 0.073
+PASS life-danger 0.61 peak 0.502 RMS 0.124
+PASS life-rescue 0.51 peak 0.426 RMS 0.089
+PASS life-revive 0.65 peak 0.455 RMS 0.096
+PASS life-death 0.76 peak 0.473 RMS 0.121
+PASS life-heal 0.45 peak 0.353 RMS 0.078
+PASS confirmed turn transition, no response/reconnect/end cue, first real turn
+PASS eight confirmed equipment names route to independent launch cues, unarmed retains swing
+
+
+test_chain_rules
+PASS counter chain 1 responses cancelled rules identical, exact IDs despite names
+PASS counter chain 2 responses restored rules identical, exact IDs despite names
+PASS counter chain 3 responses cancelled rules identical, exact IDs despite names
+PASS two alternating duel responses, no early HP, confirmed actual HP identical
+PASS assisted response actual responder, represented participant, opponent
+PASS no counter used: no fabricated response or settlement event
+
+
+test_order
+PASS duplicate text, public sequence sorting, poll dedup and legacy fallback
+
+
+test_scheduler
+PASS shared chronology, compatible fallback, stale expiry, bounded priority FIFO and tempo
+PASS actual rule equivalence hit unique combat order 2
+PASS actual rule equivalence dodge unique combat order 3
+PASS late fade acceleration only after 78% progress under queue pressure
+
+
+test_http
+PASS real platform HTTP 4 players, authenticated state and private information isolation
+PASS real platform HTTP 5 players, authenticated state and private information isolation
+PASS real platform HTTP 6 players, authenticated state and private information isolation
+PASS real platform HTTP 7 players, authenticated state and private information isolation
+PASS real platform HTTP 8 players, authenticated state and private information isolation
+
+
+test_cards
+4 2048 1020 old 65.25 83.046875 new 94.921875 130.515625 center 682.3125 201.703125 inside True overlap 0 compact False
+4 1440 900 old 56.484375 71.890625 new 82.171875 112.984375 center 408.9375 174.609375 inside True overlap 0 compact False
+4 1366 768 old 44.625 56.78125 new 64.90625 89.25 center 404.265625 137.921875 inside True overlap 0 compact False
+4 1024 600 old 35 46 new 44 62 center 308.546875 80.203125 inside True overlap 0 compact False
+4 390 844 old 22 29 new 22 29 center 109.328125 66.453125 inside True overlap 0 compact True
+4 568 320 old 22 29 new 22 29 center 143.71875 42.828125 inside True overlap 0 compact True
+8 2048 1020 old 65.25 83.046875 new 94.921875 130.515625 center 682.3125 201.703125 inside True overlap 0 compact False
+8 1440 900 old 56.484375 71.890625 new 82.171875 112.984375 center 408.9375 174.609375 inside True overlap 0 compact False
+8 1366 768 old 44.625 56.78125 new 64.90625 89.25 center 404.265625 137.921875 inside True overlap 0 compact False
+8 1024 600 old 35 46 new 44 62 center 308.546875 80.203125 inside True overlap 0 compact False
+8 390 844 old 22 29 new 22 29 center 109.328125 66.453125 inside True overlap 0 compact True
+8 568 320 old 22 29 new 22 29 center 143.71875 42.828125 inside True overlap 0 compact True
+PASS 4/8-player responsive display; long text; hand and deck unchanged; no browser errors
+
+
+test_shield
+1440 900 {'test': True, 'above': True, 'top': '', 'unchanged': True, 'cleared': True, 'z': '28', 'rects': 4}
+PATH 1440 900 [[0, 0], [1.6680201524912928, 0.1210785500888513], [2.9350998318471957, 0.3130398253377701], [6.095144516977735, 0.12220904552695125], [1.9836444005177887, 0.04996723783409831], [0.5898294989310271, 0.00022791804543564922], [0, 0]] total 13.271738400765038 0.6065225768331066
+1024 600 {'test': True, 'above': True, 'top': '', 'unchanged': True, 'cleared': True, 'z': '28', 'rects': 4}
+PATH 1024 600 [[0, 0], [2.73627797730115, 0.4099327788170017], [3.5465975160663636, 0.21052060438662165], [6.782831900460376, 0.056957737987284665], [1.9373253289047547, 0], [0.8542653972599782, 0], [0, 0]] total 15.857298119992622 0.677411121190908
+390 844 {'test': True, 'above': True, 'top': '', 'unchanged': True, 'cleared': True, 'z': '28', 'rects': 4}
+PATH 390 844 [[0, 0], [0, 0], [0.02795851941952482, 0.02795851941952482], [1.9667120804021376, 0.48358276237676195], [0, 0], [0, 0.0010542600096007935], [0, 0]] total 1.9946705998216625 0.5125955418058875
+568 320 {'test': True, 'above': True, 'top': '', 'unchanged': True, 'cleared': True, 'z': '28', 'rects': 4}
+PATH 568 320 [[0.8526328156759141, 0.10139154635313104], [1.4858001431459857, 0.17519643911980126], [0.3680843822673279, 0], [5.341277677324324, 1.7776218790244263], [5.433539660131577, 1.7336407282616515], [4.85679335375292, 2.1674131740649387], [4.674720913111973, 3.7182853723045715]] total 23.01284894541002 9.67354913912852
+
+
+test_melee
+PASS rendered full portrait moves, dims source, hits contact, returns, no residual layer hit False travel 0.97 return 0.133 visible frames 15
+PASS rendered full portrait moves, dims source, hits contact, returns, no residual layer hit True travel 0.947 return 0.003 visible frames 7
+PASS rendered full portrait moves, dims source, hits contact, returns, no residual layer dodge False travel 0.97 return 0.105 visible frames 15
+PASS rendered full portrait moves, dims source, hits contact, returns, no residual layer dodge True travel 0.947 return 0.003 visible frames 7
+PASS rendered full portrait moves, dims source, hits contact, returns, no residual layer hit False travel 0.968 return 0.133 visible frames 11
+PASS rendered full portrait moves, dims source, hits contact, returns, no residual layer hit False travel 0.984 return 0.08 visible frames 13
+PASS rendered full portrait moves, dims source, hits contact, returns, no residual layer hit False travel 0.985 return 0.135 visible frames 11
+PASS rendered full portrait moves, dims source, hits contact, returns, no residual layer hit False travel 0.917 return 0.053 visible frames 13
+PASS ranged no portrait lunge 麒麟弓
+PASS ranged no portrait lunge 諸葛連弩
+PASS cancelling mid-lunge restores portrait, no orphan
+
+
+test_feedback
+PASS desktop rejected real request, visible through polling, auto-dismiss and restored phase 無效手牌
+PASS mobile real response rejected, accessible message inside modal, retry/pass works and clears message 無效響應牌
+PASS transport error then recovery: server state reloaded; action not automatically replayed
+PASS no browser page exceptions
+
+
+test_reload
+PASS real outer page reload retained room identity, hand, audio volume, no stale action notice (390, 844)
+PASS real outer page reload retained room identity, hand, audio volume, no stale action notice (1440, 900)
+
+
+test_live_audio
+PASS actual 4-player hit, correct source/target and exact contact/audio; response button works True
+PASS actual 4-player hit, correct source/target and exact contact/audio; response button works False
+PASS real client turn cue follows exact new seat; repeat is silent True {'id': 'ce15579b9fb4', 'self': 'false', 'dx': 0, 'dy': 0, 'dw': 0, 'pointer': 'none'}
+PASS actual render of controlled same-poll chronology dodge → skill → block True [(1004, 'dodge'), (1006, '馬術'), (1007, 'block')]
+PASS operation focus interrupts current and queued visuals, no modal canvas, no late sound/replay True
+PASS fresh events resume normally after prompt closed True
+PASS all five life event canvases play corresponding contact audio True
+PASS real client turn cue follows exact new seat; repeat is silent False {'id': '2ee10089170b', 'self': 'false', 'dx': 0, 'dy': 0.0078125, 'dw': 0, 'pointer': 'none'}
+PASS actual render of controlled same-poll chronology dodge → skill → block False [(1004, 'dodge'), (1006, '馬術'), (1007, 'block')]
+PASS operation focus interrupts current and queued visuals, no modal canvas, no late sound/replay False
+PASS fresh events resume normally after prompt closed False
+PASS all five life event canvases play corresponding contact audio False
+PASS no browser page errors
+
+
+test_group
+PASS real eight-player cast True 南蠻入侵 release .17, ordered arrivals {'2be1fe64207f': 0.5, 'e715c1b9a920': 0.542, '89c79eac5a12': 0.583, 'f7e055c9ac72': 0.625, 'd4137a58d4a3': 0.667, '5fdb7a334367': 0.708, 'eae624b393bb': 0.75}
+PASS real eight-player cast False 南蠻入侵 release .17, ordered arrivals {'2be1fe64207f': 0.5, 'e715c1b9a920': 0.542, '89c79eac5a12': 0.583, 'f7e055c9ac72': 0.625, 'd4137a58d4a3': 0.667, '5fdb7a334367': 0.708, 'eae624b393bb': 0.75}
+PASS controlled cast True 南蠻入侵 targets 7 audio/arrival keyframes
+PASS controlled cast True 萬箭齊發 targets 7 audio/arrival keyframes
+PASS controlled cast True 桃園結義 targets 8 audio/arrival keyframes
+PASS controlled cast True 五穀豐登 targets 8 audio/arrival keyframes
+PASS cancelled before release True
+PASS controlled cast False 南蠻入侵 targets 7 audio/arrival keyframes
+PASS controlled cast False 萬箭齊發 targets 7 audio/arrival keyframes
+PASS controlled cast False 桃園結義 targets 8 audio/arrival keyframes
+PASS controlled cast False 五穀豐登 targets 8 audio/arrival keyframes
+PASS cancelled before release False
+PASS no browser errors
+
+
+test_chain_observers
+fixture 14 無中生有 2
+PASS real HTTP chain same public events for both participants, two counter responses and settlement
+PASS real chain ordered response → response → settlement True ['4', '6', '7']
+PASS controlled alternating duel directions and central response fallback True
+PASS cancelled response before contact, no late audio True
+PASS real chain ordered response → response → settlement False ['4', '6', '7']
+PASS controlled alternating duel directions and central response fallback False
+PASS cancelled response before contact, no late audio False
+PASS zero browser page errors
+
+
+test_recovery
+PASS genuine transport failure, cancelled active FX/audio, server hit during outage, recovered authoritative HP without stale replay True
+PASS genuine transport failure, cancelled active FX/audio, server hit during outage, recovered authoritative HP without stale replay False
+PASS fresh ordered combat/skill/block after recovery True
+PASS controlled 40-event burst bounded queue, expires without overlapping canvas or orphaned audio True {'seen': 10, 'peak': 1, 'groups': 0, 'nodes': 0}
+PASS fresh ordered combat/skill/block after recovery False
+PASS controlled 40-event burst bounded queue, expires without overlapping canvas or orphaned audio False {'seen': 10, 'peak': 1, 'groups': 0, 'nodes': 0}
+PASS no browser page errors
+
+
+補測記錄：初次連鎖測試將需要響應的桌面角色當作可完整觀看動畫的角色，其動畫因操作優先中斷；改用不需響應的兩位玩家觀看同一真實公開連鎖，兩版面通過。群體測試首次不同執行工作環境的服務連接失敗，於同一執行環境啟動獨立本機測試服務後通過。
+
+特效全項目快速顯示驗收（直接啟動既有公開特效，檢查畫布尺寸、進度及清除；不是每種技能的完整真人操作）：
+PROFILE SMOKE False {'weapon': 9, 'skill': 39, 'trick': 12, 'errors': 0} []
+PROFILE SMOKE True {'weapon': 9, 'skill': 39, 'trick': 12, 'errors': 0} []
+PASS reduced-motion preference suppresses cinematic effects
+
+補測：第一次快速驗收非群體錦囊少傳 target 欄位；補正後高併發執行一筆畫布尚未推進，獨立重跑並採較合理的等待上限，桌面與手機皆通過。
+尚未驗收實體 iPhone/Safari、Render、真實跨裝置網路、長時間正式服負載。

@@ -1,48 +1,30 @@
-SGS V1.1 RC2a local regression, 2026-12-19
-PASS all current inline scripts and SGS JS syntax.
-PASS core.js, server.js, mobile135.css byte-identical to RC2.
+PARTY WORLD 三國殺 V1.1 正式發布包｜本機追加驗收
+PASS JavaScript syntax. PASS exact RC4 logic and mobile files; version/cache identifiers only changed; SHA-256 verified.
 
-Melee: first four checks real server play/respond (False desktop; True compact/mobile viewport); next four controlled combat events on actual eight-player desktop layout; ranged and cancellation controlled.
-PASS rendered full portrait moves, dims source, hits contact, returns, no residual layer hit False travel 0.97 return 0.079 visible frames 10
-PASS rendered full portrait moves, dims source, hits contact, returns, no residual layer hit True travel 0.947 return 0 visible frames 8
-PASS rendered full portrait moves, dims source, hits contact, returns, no residual layer dodge False travel 0.97 return 0.079 visible frames 14
-PASS rendered full portrait moves, dims source, hits contact, returns, no residual layer dodge True travel 0.947 return 0.036 visible frames 8
-PASS rendered full portrait moves, dims source, hits contact, returns, no residual layer hit False travel 0.917 return 0.099 visible frames 15
-PASS rendered full portrait moves, dims source, hits contact, returns, no residual layer hit False travel 0.984 return 0.135 visible frames 8
-PASS rendered full portrait moves, dims source, hits contact, returns, no residual layer hit False travel 0.984 return 0.148 visible frames 6
-PASS rendered full portrait moves, dims source, hits contact, returns, no residual layer hit False travel 0.917 return 0.12 visible frames 16
+HTTP platform room and public/private data: 
+PASS real platform HTTP 4 players, authenticated state and private information isolation
+PASS real platform HTTP 5 players, authenticated state and private information isolation
+PASS real platform HTTP 6 players, authenticated state and private information isolation
+PASS real platform HTTP 7 players, authenticated state and private information isolation
+PASS real platform HTTP 8 players, authenticated state and private information isolation
+
+Real server melee and controlled presentation tests (False desktop; True mobile viewport):
+PASS rendered full portrait moves, dims source, hits contact, returns, no residual layer hit False travel 0.97 return 0.133 visible frames 14
+PASS rendered full portrait moves, dims source, hits contact, returns, no residual layer hit True travel 0.947 return 0.003 visible frames 7
+PASS rendered full portrait moves, dims source, hits contact, returns, no residual layer dodge False travel 0.97 return 0.104 visible frames 15
+PASS rendered full portrait moves, dims source, hits contact, returns, no residual layer dodge True travel 0.947 return 0.102 visible frames 7
+PASS rendered full portrait moves, dims source, hits contact, returns, no residual layer hit False travel 0.917 return 0.126 visible frames 15
+PASS rendered full portrait moves, dims source, hits contact, returns, no residual layer hit False travel 0.975 return 0.134 visible frames 9
+PASS rendered full portrait moves, dims source, hits contact, returns, no residual layer hit False travel 0.985 return 0.135 visible frames 13
+PASS rendered full portrait moves, dims source, hits contact, returns, no residual layer hit False travel 0.968 return 0.133 visible frames 14
 PASS ranged no portrait lunge 麒麟弓
 PASS ranged no portrait lunge 諸葛連弩
 PASS cancelling mid-lunge restores portrait, no orphan
 
-Scheduler/Rule regression:
-PASS shared chronology, compatible fallback, stale expiry, bounded priority FIFO and tempo
-PASS actual rule equivalence hit unique combat order 2
-PASS actual rule equivalence dodge unique combat order 3
-PASS late fade acceleration only after 78% progress under queue pressure
+Final release version and outer-page reload:
+PASS final version/cached assets; real outer page reload retained room identity, hand, audio volume, no stale action notice (390, 844)
+PASS final version/cached assets; real outer page reload retained room identity, hand, audio volume, no stale action notice (1440, 900)
 
-Central card regression:
-4 2048 1020 old 65.25 83.046875 new 94.921875 130.515625 center 682.3125 201.703125 inside True overlap 0 compact False
-4 1440 900 old 56.484375 71.890625 new 82.171875 112.984375 center 408.9375 174.609375 inside True overlap 0 compact False
-4 1366 768 old 44.625 56.78125 new 64.90625 89.25 center 404.265625 137.921875 inside True overlap 0 compact False
-4 1024 600 old 35 46 new 44 62 center 308.546875 80.203125 inside True overlap 0 compact False
-4 390 844 old 22 29 new 22 29 center 109.328125 66.453125 inside True overlap 0 compact True
-4 568 320 old 22 29 new 22 29 center 143.71875 42.828125 inside True overlap 0 compact True
-8 2048 1020 old 65.25 83.046875 new 94.921875 130.515625 center 682.3125 201.703125 inside True overlap 0 compact False
-8 1440 900 old 56.484375 71.890625 new 82.171875 112.984375 center 408.9375 174.609375 inside True overlap 0 compact False
-8 1366 768 old 44.625 56.78125 new 64.90625 89.25 center 404.265625 137.921875 inside True overlap 0 compact False
-8 1024 600 old 35 46 new 44 62 center 308.546875 80.203125 inside True overlap 0 compact False
-8 390 844 old 22 29 new 22 29 center 109.328125 66.453125 inside True overlap 0 compact True
-8 568 320 old 22 29 new 22 29 center 143.71875 42.828125 inside True overlap 0 compact True
-PASS 4/8-player responsive display; long text; hand and deck unchanged; no browser errors
-
-Network recovery and controlled stress:
-PASS genuine transport failure, cancelled active FX/audio, server hit during outage, recovered authoritative HP without stale replay True
-PASS genuine transport failure, cancelled active FX/audio, server hit during outage, recovered authoritative HP without stale replay False
-PASS fresh ordered combat/skill/block after recovery True
-PASS controlled 40-event burst bounded queue, expires without overlapping canvas or orphaned audio True {'seen': 10, 'peak': 1, 'groups': 0, 'nodes': 0}
-PASS fresh ordered combat/skill/block after recovery False
-PASS controlled 40-event burst bounded queue, expires without overlapping canvas or orphaned audio False {'seen': 10, 'peak': 1, 'groups': 0, 'nodes': 0}
-PASS no browser page errors
-
-Not tested: real Render deployment or physical iPhone/Safari.
+Note: first desktop reload test attempted to access sgsNet112 before script initialization; added safe wait to the test script and repeated both layouts successfully. No product change needed.
+Prior exhaustive RC4 results included separately; not rerun in full during this release stage.
+Not tested: actual Render deployment, physical iPhone/Safari, real cross-device internet and live production load. Deployment by project owner only after test-server acceptance.
