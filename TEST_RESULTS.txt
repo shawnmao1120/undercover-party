@@ -1,13 +1,15 @@
-V1.1 A1.7.6 本機驗證
-
-PASS 內嵌 JS、core.js、server.js、mobile135.js 語法。
-PASS 共用排序：技能與戰鬥事件的真實公共序號交錯、舊版缺欄位及重複序號回退、狀態推導事件附在後方、過期清理、24 項上限、優先級、積壓快轉，以及非群體效果達 78% 後才加速淡出。
-PASS A1.7.5 對照：真實命中／閃避的規則狀態逐操作完全相同，僅新增或推進公開演出序號。新增 combatFx.order175 為獨立有效序號。
-PASS 既有規則回歸：5 戰鬥、6 裝備、6 群體規則、12 群體施放、武將技能公開事件、2 雷擊、3 主公協助。戰鬥與雷擊預期資料增加 order175，仍檢查原欄位完全一致。公開記錄排序、重複文字及快照去重測試通過。
-PASS 真實本機 HTTP 四人房，桌面玩家在真正的響應對話框按下「放棄響應」，對話框沒有特效畫布，立即結算實際 HP。390×844 與 1440×900 Chromium 兩端都收到同一新 combatFx，正確錨定傷害及命中音的關鍵幀吻合。
-PASS 上述兩個真實客戶端的受控公開快照：同一次更新包含「閃避 → 武將技能 → 抵擋」時，依 3 個公共序號正確順序繪製，最多一個排程畫布同時存在。同一快照重複不重播。
-PASS 桌面及手機在演出排隊中開啟受控原生操作視窗：立即取消畫布與佇列、對話框無畫布、按鈕可正常操作；關閉後不延遲播放舊事件或舊音效，新的事件繼續正確播放。
-PASS 上述瀏覽器測試無頁面 JS 例外。server.js 和 mobile135.css 與 A1.7.5 位元組完全相同。
-PASS ZIP CRC。
-
-限制：混合事件、手機與桌面操作中斷是受控快照與視窗測試，不是所有技能及反制組合的真實實戰。本次未重新跑八人群體與連鎖反制的全套瀏覽器測試，保留其畫布關鍵幀程式；已跑相關核心規則測試。操作視窗期間刻意不補播全動畫，以即時狀態及紀錄為準。快照生命差異沒有逐動作序號。未測實體 iPhone、耗電、實際聽感及遠端 Render。
+RC1.1 本機測試：實際本機 PARTY WORLD V3.8.0 建立 4、8 人房並選將，針對中央牌面使用受控事件顯示比較原樣式與新版。
+4 2048 1020 old 65.25 83.046875 new 94.921875 130.515625 center 682.3125 201.703125 inside True overlap 0 compact False
+4 1440 900 old 56.484375 71.890625 new 82.171875 112.984375 center 408.9375 174.609375 inside True overlap 0 compact False
+4 1366 768 old 44.625 56.78125 new 64.90625 89.25 center 404.265625 137.921875 inside True overlap 0 compact False
+4 1024 600 old 35 46 new 44 62 center 308.546875 80.203125 inside True overlap 0 compact False
+4 390 844 old 22 29 new 22 29 center 109.328125 66.453125 inside True overlap 0 compact True
+4 568 320 old 22 29 new 22 29 center 143.71875 42.828125 inside True overlap 0 compact True
+8 2048 1020 old 65.25 83.046875 new 94.921875 130.515625 center 682.3125 201.703125 inside True overlap 0 compact False
+8 1440 900 old 56.484375 71.890625 new 82.171875 112.984375 center 408.9375 174.609375 inside True overlap 0 compact False
+8 1366 768 old 44.625 56.78125 new 64.90625 89.25 center 404.265625 137.921875 inside True overlap 0 compact False
+8 1024 600 old 35 46 new 44 62 center 308.546875 80.203125 inside True overlap 0 compact False
+8 390 844 old 22 29 new 22 29 center 109.328125 66.453125 inside True overlap 0 compact True
+8 568 320 old 22 29 new 22 29 center 143.71875 42.828125 inside True overlap 0 compact True
+PASS 4/8-player responsive display; long text; hand and deck unchanged; no browser errors
+未執行真實 Render 或實體 iPhone 測試。

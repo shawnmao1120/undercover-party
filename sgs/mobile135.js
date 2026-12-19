@@ -170,7 +170,7 @@
  // Lightweight mobile effects use only already-public action and seat data.
  // They never modify seat elements, target handling, card state, timers or requests.
  function motionAllowed(){
-  return active&&tab==='battle'&&state?.started&&document.body.dataset.sgs135Select!=='true'&&
+  return sgsRc1MayPresent()&&active&&tab==='battle'&&state?.started&&document.body.dataset.sgs135Select!=='true'&&
    !document.hidden&&!sgs177Focus()&&typeof effectsEnabled!=='undefined'&&effectsEnabled&&!motionPreference.matches;
  }
  function clearMotion(){
@@ -265,8 +265,7 @@
   if(e.chainFx){if(!created)sgs175Cue(e.chainFx,true);return}
   if(e.combat){if(!created)sgs166CombatAudio(e.combat);return}
   if(e.variant==='lightning'&&e.kind==='attack'){if(!created)sgs171PlayCue('thunder-hit',true);return}
-  if(e.life?.kind==='damage'){if(!created)sgs173DamageFallback();return}
-  if(e.life){if(['rescue','heal'].includes(e.life.kind))fx32Sound('桃');else if(e.life.kind==='death')playSound('death');return}
+  if(e.life){if(!created)sgs178LifeFallback(e.life);return}
   if(e.heroSkill||e.direction||e.anchor==='center'){
    const name=e.heroSkill?.name||e.direction?.name||e.label;
    if(Object.hasOwn(sgs171Tricks,name))sgs171CardSound(name,!created);
@@ -328,7 +327,7 @@
   if(!events.length||!motionAllowed())return;
   const logs=[],combat=[],inferred=[],minor=new Map();
   for(const e of events){
-   if(state.winner&&e.kind!=='death')continue;
+   if(state.winner)continue;
    if(e.anchor!=='center'&&(!e.id||!state.players.some(p=>p.id===e.id)))continue;
    if(e.confirmedCombat){combat.push(e);continue}
    if(e.logRecord&&importantMotion(e)){logs.push(e);continue}
@@ -346,7 +345,9 @@
   const key=JSON.stringify([v.code,v.matchId||'']);
   const snap={key,logs:[...(v.logs||[])],seq:v.combatFx?.at(-1)?.seq||0,groupCastSeq:sgs162Seq(v),skillSeq164:sgs164Seq(v),chainSeq175:sgs175ChainSeq(v),logSeq175:sgs175LogSeq(v),players:new Map(v.players.map(p=>[p.id,{id:p.id,name:p.name,hero:p.hero,hp:p.hp,alive:p.alive,equip:Object.fromEntries(Object.entries(p.equip||{}).filter(([,c])=>c?.name).map(([slot,c])=>[slot,{name:c.name,id:c.id}]))}]))};
   const old=eventPrev;eventPrev=snap;
-  if(!old||old.key!==key||snap.seq<old.seq){
+  if(sgsRc1Rebase){
+   const line=sgsRc1Latest(v);eventLast=line?{kind:battleKind(line),text:line}:null;eventBadges.clear();clearMotion();
+  }else if(!old||old.key!==key||snap.seq<old.seq){
    eventLast=null;eventBadges.clear();clearMotion();
   }else if(on){
    const events=[],handled=new Set(),now=performance.now();
@@ -387,7 +388,7 @@
    const logMotion=sgs175Notices(lines,v,old).map(({line,direction,heroSkill,chainFx,display175,order175})=>{const m=chainFx?{kind:'card',anchor:'center',id:chainFx.source,source:chainFx.source,label:chainFx.kind==='duel'?'決鬥響應':chainFx.kind==='settle'?'反制結算':'連鎖反制',text:display175,weight:4,chainFx}:heroSkill?{kind:'skill',id:heroSkill.source,source:heroSkill.source,label:heroSkill.name,text:line,weight:4,heroSkill}:direction?.group?{kind:'card',anchor:'center',id:direction.source,source:direction.source,label:direction.name,text:line,weight:4,direction}:publicLogMotion(line,snap.players);return m?{...m,order175,logRecord:true}:null}).filter(Boolean);
    // Combat results and card-play logs may refer to the same action. Keep named
    // skills, but avoid playing a duplicate card animation for an actual hit/dodge.
-   motionBatch=[...events,...logMotion.filter(e=>e.anchor==='center'||!events.some(q=>q.source===(e.source||e.id)&&q.id===e.id&&['attack','dodge'].includes(q.kind)&&e.kind==='card'))];
+   motionBatch=[...events,...logMotion.filter(e=>e.anchor==='center'||(!sgs178OwnsLife(e.text,events.filter(q=>q.life).map(q=>q.life),v.players)&&!events.some(q=>q.source===(e.source||e.id)&&q.id===e.id&&['attack','dodge'].includes(q.kind)&&e.kind==='card')))];
    if(events.length){
     // Prefer the local player's critical updates, then the latest important event.
     eventLast=events.reduce((a,b)=>a.weight+(a.id===v.me?1:0)>b.weight+(b.id===v.me?1:0)?a:b);
@@ -409,7 +410,8 @@
   if(e.dataset.kind!==kind)e.dataset.kind=kind;
   if($('sgs137Kind').textContent!==label)$('sgs137Kind').textContent=label;
   const text=shown?.text||'等待戰鬥動態';
-  if($('sgs137Text').textContent!==text)$('sgs137Text').textContent=text;
+  const textEl=$('sgs137Text'),skill=shown?.heroSkill;
+  if(textEl.textContent!==text||(textEl.dataset.sgs178Skill||'')!==(skill?.name||''))sgs178Label(textEl,text,skill);
   const now=performance.now();
   for(const [id,event] of eventBadges){if(event.expires<=now)eventBadges.delete(id)}
   for(const seat of $('players').querySelectorAll('li[id^=seat-]')){
@@ -446,7 +448,7 @@
   // Only navigate when a new personal operation arrives, not on every clock tick.
   const key=JSON.stringify([v.phase,v.turn,v.pending?.actor,v.offers?.length,!!v.winner]);
   if(sync.last!==key&&tab!=='battle'&&(choosing||v.turn===v.me||v.pending?.actor===v.me)){select('battle')}
-  sync.last=key;paintRing();targets();paintMotionPreference();if(motionBatch.length){if(motionAllowed())playMobileMotion(motionBatch);else if(!v.winner&&!sgs177Focus())for(const e of [...motionBatch.filter(q=>q.anchor==='center'||q.heroSkill).reverse(),...motionBatch.filter(q=>q.anchor!=='center'&&!q.heroSkill)])soundMotion169(e,false)}motionBatch=[];
+  sync.last=key;paintRing();targets();paintMotionPreference();if(motionBatch.length){if(motionAllowed())playMobileMotion(motionBatch);else if(!v.winner&&sgsRc1MayPresent()&&!sgs177Focus())for(const e of [...motionBatch.filter(q=>q.anchor==='center'||q.heroSkill).reverse(),...motionBatch.filter(q=>q.anchor!=='center'&&!q.heroSkill)])soundMotion169(e,false)}motionBatch=[];
  }
  setInterval(()=>{paintClock();paintEvents();if(active)paintMotionPreference()},250);
  window.addEventListener('resize',()=>{if(state)sync(state);refreshMotion()});
@@ -454,6 +456,6 @@
  motionPreference.addEventListener('change',paintMotionPreference);
  window.visualViewport?.addEventListener('resize',()=>{viewport();refreshMotion()});
  media.addEventListener('change',()=>{if(state)sync(state)});
- window.PWSgs135={sync,targets,compact:()=>active,quietMotion:()=>{clearMotion();paintEvents()},motionPressure:()=>motionQueue.filter(e=>sgs169Priority(e)>0).length};
+ window.PWSgs135={sync,targets,compact:()=>active,quietMotion:()=>{clearMotion();motionBatch=[];eventBadges.clear();paintEvents()},motionPressure:()=>motionQueue.filter(e=>sgs169Priority(e)>0).length};
  if(typeof pw17State!=='undefined'&&pw17State)sync(pw17State);
 })();
