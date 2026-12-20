@@ -128,7 +128,10 @@
     mini.dataset.sig=signature;
     const top=miniElement('div','sgs1381Top','');
     top.append(miniElement('b','sgs1381Hero',p.hero||'選將中'),miniElement('span','sgs1381Mark',mark));
-    const hp=miniElement('div','sgs1381Hp',(p.hp??'—')+'/'+(p.maxHp??'—')+' ♥ · '+(p.handCount??0)+' 張');
+    const hp=miniElement('div','sgs1381Hp','');
+    const heart=miniElement('span','sgs1381Heart',p.alive===false||p.hp<=0?'♡':'♥');
+    heart.setAttribute('aria-hidden','true');heart.dataset.critical=String(p.alive!==false&&p.hp<=1);
+    hp.append(heart,miniElement('span','sgs1381HpValue',(p.hp??'—')+'/'+(p.maxHp??'—')),miniElement('span','sgs1381HandValue','· '+(p.handCount??0)+'張'));
     const d=miniElement('div','sgs1381Dist',distance);
     mini.replaceChildren(top,miniElement('div','sgs1381Name',p.name),hp,d);
    }

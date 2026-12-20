@@ -419,3 +419,42 @@ body.sgs135.pw17.battle main{
  body.sgs135.pw17.battle #sgs135More{min-height:40px!important}
  body.sgs135.pw17.battle #sgs135Tabs button{height:40px}
 }
+
+/* V1.5 RC 2 – readable heart-shaped HP, including compact mobile seats. */
+body.battle #players .hpbar{
+ display:flex!important;align-items:center;gap:3px;margin:2px 0!important;min-width:0;
+ flex-wrap:nowrap;flex-shrink:0;--pw-heart-size:clamp(16px,4.7cqh,24px);
+}
+body.battle #players .hpbar i{
+ box-sizing:border-box;width:var(--pw-heart-size)!important;height:var(--pw-heart-size)!important;
+ flex:0 1 var(--pw-heart-size);min-width:0;display:grid;place-items:center;
+ background:none!important;border:0!important;transform:none!important;font-style:normal;
+}
+body.battle #players .hpbar i::before{
+ content:"\2665";font:700 var(--pw-heart-size)/1 Arial,"Segoe UI Symbol",sans-serif;
+ color:#ff6576;text-shadow:0 1px 1px #571522,0 0 5px #f1475b55;
+}
+body.battle #players .hpbar i.empty::before{
+ content:"\2661";color:#9baab5;text-shadow:none;
+}
+body.battle #players .sgs11Hp{font-weight:800}
+body.battle #players li[data-sgs15-low="true"]:not(.dead) .hpbar i:not(.empty)::before{
+ color:#ff394f;text-shadow:0 0 7px #ff395fa0;
+}
+@media(min-width:821px){
+ body.pw17.battle:not(.sgs135) #players .hpbar{display:flex!important}
+}
+@media(max-height:650px){
+ body.battle #players .hpbar{--pw-heart-size:16px;margin:0!important;gap:2px}
+}
+body.sgs135.battle #players .hpbar{--pw-heart-size:21px}
+body.sgs135.pw17.battle #players.sgs1381Ring .sgs1381Hp{
+ display:flex;align-items:center;gap:2px;line-height:1.1;
+}
+body.sgs135.pw17.battle #players.sgs1381Ring .sgs1381Heart{
+ color:#ff6576;font:700 17px/1 Arial,"Segoe UI Symbol",sans-serif;flex:none;
+}
+body.sgs135.pw17.battle #players.sgs1381Ring .sgs1381Heart[data-critical=true]{color:#ff394f}
+body.sgs135.pw17.battle #players.sgs1381Ring .sgs1381Hp .sgs1381HpValue{font-weight:800;white-space:nowrap}
+body.sgs135.pw17.battle #players.sgs1381Ring .sgs1381Hp .sgs1381HandValue{white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+body.sgs135.pw17.battle #players.sgs1381Ring.sgs1381Short .sgs1381Heart{font-size:15px}
