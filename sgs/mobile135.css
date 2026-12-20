@@ -458,3 +458,90 @@ body.sgs135.pw17.battle #players.sgs1381Ring .sgs1381Heart[data-critical=true]{c
 body.sgs135.pw17.battle #players.sgs1381Ring .sgs1381Hp .sgs1381HpValue{font-weight:800;white-space:nowrap}
 body.sgs135.pw17.battle #players.sgs1381Ring .sgs1381Hp .sgs1381HandValue{white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
 body.sgs135.pw17.battle #players.sgs1381Ring.sgs1381Short .sgs1381Heart{font-size:15px}
+
+/* V2.0 Alpha 1 — vitality feedback. Never move actual seats, hearts or controls. */
+.pw20Vitality{position:fixed;z-index:90;pointer-events:none!important;user-select:none;isolation:isolate;
+ width:0;height:0;color:#ff6576;animation:pw20BurstFade .82s ease-out both}
+.pw20Vitality[data-kind=gain]{color:#92f3b5}
+.pw20VitalityHeart{position:absolute;left:-14px;top:-14px;width:28px;text-align:center;
+ font:700 27px/1 Arial,"Segoe UI Symbol",sans-serif;text-shadow:0 0 9px currentColor;animation:pw20HeartLoss .62s ease-out both}
+.pw20Vitality[data-kind=gain] .pw20VitalityHeart{animation:pw20HeartGain .68s ease-out both}
+.pw20VitalityValue{position:absolute;left:13px;top:-25px;font:800 21px/1 system-ui,sans-serif;
+ white-space:nowrap;text-shadow:0 2px 3px #15202c,0 0 7px currentColor;animation:pw20Value .82s ease-out both}
+.pw20VitalitySpark{position:absolute;left:-2px;top:-2px;width:4px;height:6px;border-radius:1px;background:currentColor;
+ box-shadow:0 0 5px currentColor;animation:pw20Spark .68s ease-out both}
+@keyframes pw20BurstFade{0%,70%{opacity:1}100%{opacity:0}}
+@keyframes pw20HeartLoss{0%{transform:scale(.9)}20%{transform:scale(1.55);filter:brightness(1.5)}60%{transform:scale(.88) rotate(-12deg);opacity:.8}100%{transform:scale(.45) translateY(12px);opacity:0}}
+@keyframes pw20HeartGain{0%{transform:scale(.55);opacity:.1}35%{transform:scale(1.45);filter:brightness(1.35)}70%{transform:scale(1)}100%{transform:scale(.82) translateY(-12px);opacity:0}}
+@keyframes pw20Value{0%{transform:translateY(8px);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateY(-26px);opacity:0}}
+@keyframes pw20Spark{0%{transform:rotate(var(--angle)) translateX(4px);opacity:0}18%{opacity:1}100%{transform:rotate(var(--angle)) translateX(35px) rotate(90deg);opacity:0}}
+body.battle #players li[data-sgs15-low=true]:not(.dead) .hpbar,
+body.sgs135.battle #players .sgs1381Hp:has(.sgs1381Heart[data-critical=true]){
+ border-radius:4px;outline:1px solid #f95a6c66;outline-offset:1px
+}
+body[data-sgs1391-effects=on].battle #players li[data-sgs15-low=true]:not(.dead) .hpbar i:not(.empty)::before,
+body[data-sgs1391-effects=on].sgs135.battle #players .sgs1381Heart[data-critical=true]{
+ animation:pw20Critical 1.7s ease-in-out 2
+}
+@keyframes pw20Critical{0%,100%{filter:brightness(1)}18%{filter:brightness(1.45)}34%{filter:brightness(1.05)}46%{filter:brightness(1.3)}65%{filter:brightness(1)}}
+@media(prefers-reduced-motion:reduce){.pw20Vitality{display:none!important}body.battle #players .hpbar i::before,body.battle #players .sgs1381Heart{animation:none!important}}
+.pw20Vitality[data-kind=loss] .pw20VitalityHeart{color:transparent;text-shadow:none;animation:none}
+.pw20Vitality[data-kind=loss] .pw20VitalityHeart::before,
+.pw20Vitality[data-kind=loss] .pw20VitalityHeart::after{content:"♥";position:absolute;inset:0;color:#ff6576;text-shadow:0 0 7px #ff6576;animation:pw20SplitLeft .65s ease-out both;clip-path:polygon(0 0,57% 0,43% 40%,57% 56%,38% 100%,0 100%)}
+.pw20Vitality[data-kind=loss] .pw20VitalityHeart::after{clip-path:polygon(57% 0,100% 0,100% 100%,38% 100%,57% 56%,43% 40%);animation-name:pw20SplitRight}
+@keyframes pw20SplitLeft{0%{transform:scale(.9)}20%{transform:scale(1.35)}100%{transform:translate(-10px,12px) rotate(-28deg);opacity:0}}
+@keyframes pw20SplitRight{0%{transform:scale(.9)}20%{transform:scale(1.35)}100%{transform:translate(10px,12px) rotate(28deg);opacity:0}}
+body:has(dialog[open]) .pw20Vitality,body:has(#target33:not([hidden])) .pw20Vitality,body:has(#discard33:not([hidden])) .pw20Vitality{display:none!important}
+
+/* Alpha 2b: only original image opacity changes while the masked canvas
+   paints a moved duplicate. Never transform, hide, or reflow real game UI. */
+#players .heroPortrait.pw20RecoilDeparted{opacity:.22!important}
+body:has(dialog[open]) #players .heroPortrait.pw20RecoilDeparted,
+body:has(#target33:not([hidden])) #players .heroPortrait.pw20RecoilDeparted,
+body:has(#discard33:not([hidden])) #players .heroPortrait.pw20RecoilDeparted{opacity:1!important}
+@media(prefers-reduced-motion:reduce){#players .heroPortrait.pw20RecoilDeparted{opacity:1!important}}
+
+/* Alpha 3: persist the public zero-HP warning while a response is open.
+   No animation/overlay on input controls and no changes to the board geometry. */
+#players .pw20LifeDanger .heroPortrait{outline:2px solid #d84b68;outline-offset:-2px;box-shadow:0 0 12px #da395c80}
+#players .pw20LifeDanger .hpbar,#players .pw20LifeDanger .sgs1381Hp{outline:1px solid #ff6680;border-radius:4px;outline-offset:1px}
+#players .pw20LifeDanger .sgs1381Heart{color:#ff4564!important}
+
+/* Alpha4 intro: noninteractive, below dialogs and controls. */
+.pw20A4Intro{position:fixed;inset:0;width:100vw;height:100vh;z-index:98;pointer-events:none!important;touch-action:none}
+
+/* Alpha 5 result stage: preserve controls and existing true outcome text. */
+#resultFx.lose .warBanner span:first-child,#resultFx.lose .warBanner span:last-child{visibility:hidden}
+#resultFx .pw20A5ResultCanvas{display:block;width:100%;height:clamp(160px,32vh,290px);border:1px solid #70563b;border-radius:7px;pointer-events:none!important;margin:10px 0;box-sizing:border-box}
+#resultFx.pw20A5Playing .warSeal{display:none!important}
+#resultFx.pw20A5Playing>div{padding-top:clamp(10px,2vh,20px);padding-bottom:clamp(10px,2vh,20px)}
+#resultFx.lose .pw20A5ResultCanvas{border-color:#4d5361}
+@media(max-height:540px){#resultFx .pw20A5ResultCanvas{height:120px}}
+
+/* Alpha 5a: public effect inspection is not a game target-selection action. */
+#players .pw15PublicBadges{flex:0 1 auto;gap:3px;max-width:100%;align-items:center;overflow:visible}
+#players button.pw20WindButton{cursor:pointer;color:#bcecf5;min-height:0!important;height:auto!important;padding:1px 4px!important;margin:0!important;font-family:inherit;font-size:.86em;font-weight:600;line-height:1.3;white-space:nowrap;max-width:100%;border-radius:3px;box-shadow:none;appearance:none}
+#players button.pw20WindButton:hover,#players button.pw20WindButton:focus-visible{outline:1px solid #e7c785;outline-offset:1px;color:#fff0b7}
+#pw20WindPopover{position:fixed;z-index:850;box-sizing:border-box;width:min(320px,calc(100vw - 16px));max-height:min(65vh,460px);overflow:auto;background:#152937;color:#e7edf2;border:1px solid #cfb77e;border-radius:8px;padding:12px;box-shadow:0 12px 35px #000b;text-align:left}
+#pw20WindPopover .pw20WindHead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#pw20WindPopover h3{font-size:16px;line-height:1.35;margin:0;color:#f1d79b}
+#pw20WindPopover button{font-size:12px;line-height:1.2;padding:5px 8px;min-height:28px;flex:none}
+#pw20WindPopover .pw20WindList{display:grid;gap:7px;margin-top:9px}
+#pw20WindPopover .pw20WindItem{border:1px solid #48616c;background:#1d3443;border-radius:5px;padding:8px}
+#pw20WindPopover .pw20WindItem.selected{border-color:#d6b978}
+#pw20WindPopover strong{font-size:14px;color:#c9eff5;display:block}
+#pw20WindPopover small{display:block;font-size:11px;color:#e1c38b;margin-top:2px}
+#pw20WindPopover p{font-size:13px;line-height:1.55;margin:5px 0 0;overflow-wrap:anywhere}
+
+/* Alpha 5b: true portrait fragments, independent of the masked life canvas. */
+.pw20A5bShatterCanvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:96;pointer-events:none!important;touch-action:none;border:0;margin:0;padding:0;background:transparent}
+#players .heroPortrait.pw20ShatterSource{opacity:var(--pw20ShatterOpacity,0)!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){#players .heroPortrait.pw20ShatterSource{opacity:1!important}}
+
+/* Alpha 6: visual copy only; fit to live seat and restore on every cancellation. */
+canvas.pw20A6Canvas{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:94!important;pointer-events:none!important;display:block;clip-path:none!important;margin:0;padding:0;border:0;background:transparent!important}
+#players .heroPortrait.pw20A6Moved{opacity:0!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){#players .heroPortrait.pw20A6Moved{opacity:1!important}}
+
+/* Alpha 7: preserve scheduler canvas classes and board clipping; no input layer. */
+canvas.pw20A7Canvas{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:92!important;pointer-events:none!important;display:block;clip-path:none!important;margin:0;padding:0;border:0;background:transparent!important}
