@@ -555,7 +555,7 @@
   const inBattle=v?.started&&!v.winner&&!['lord','select','dealt'].includes(v.phase);
   const snapshot=inBattle?{key:JSON.stringify([v.code,v.matchId]),turn:v.turn,players:new Map(v.players.map(p=>[p.id,{hp:p.hp,alive:p.alive}]))}:null;
   const old=vitalityPrev;vitalityPrev=snapshot;
-  const bar=$('pw17Name');if(bar&&v?.started){bar.textContent=bar.textContent.replace('V1.5 Final','V2.0 Final');bar.title=bar.textContent}
+  const bar=$('pw17Name');if(bar&&v?.started){bar.textContent=bar.textContent.replace('V1.5 Final','V2.0.1 Final');bar.title=bar.textContent}
   if(silent||!snapshot||!old||old.key!==snapshot.key||!vitalityAllowed()){clearVitality();return}
   const me=v.players.find(p=>p.id===v.me),prior=old.players.get(v.me);
   if(me?.alive!==false&&me?.hp===1&&(prior?.hp>1||(v.turn===v.me&&old.turn!==v.me)))heartbeat20();
@@ -1993,6 +1993,33 @@ function shield(x,y,r,t){ctx.save();ctx.translate(x,y);ctx.globalAlpha=clamp(sm(
   };
  }
 
+/* V2.0.1: use the approved Alpha 6 duel cinematic at the initial card cast.
+    Response events retain their original queue path. The cast is cosmetic. */
+ function pw201DuelCast(e,valid,compact=false,withSound=true){
+  if(e?.name!=='決鬥'||e.group||e.heroSkill||!e.source||!e.target||e.source===e.target)return null;
+  const c=pw20A6.play('duel',e,valid,compact,withSound);
+  if(c){c.classList.add('sgs161DirectionCanvas');c.dataset.duelStage='cast'}
+  return c;
+ }
+ if(typeof sgs161PlayDirection==='function'){
+  const base=sgs161PlayDirection;
+  sgs161PlayDirection=function(e,valid,compact=false,withSound=false){
+   return pw201DuelCast(e,valid,compact,withSound)||base(e,valid,compact,withSound);
+  };
+ }
+ if(typeof trickEffect25==='function'){
+  const base=trickEffect25;
+  trickEffect25=function(name,direction){
+   if(name==='決鬥'&&direction?.name===name&&!window.PWSgs135?.compact()&&sgs16Allowed()){
+    const b=previousBattle;
+    sgs161ClearDesktop();sgs16ClearDesktop();
+    const c=pw201DuelCast(direction,()=>!window.PWSgs135?.compact()&&previousBattle?.started&&!previousBattle.winner&&previousBattle.code===b?.code&&previousBattle.matchId===b?.matchId,false,true);
+    if(c){sgs161DesktopCanvas=c;return}
+   }
+   return base(name,direction);
+  };
+ }
+
 /* Alpha 8a: approved equipment art and audio on confirmed public combat events.
    No game actions, HP mutations, invented costs, or hidden-card reads. */
  const pw20A8=(()=>{
@@ -2383,6 +2410,6 @@ function wind(x,y,r,t,col){if(t<=0||t>=1)return;ctx.save();ctx.translate(x,y);ct
  motionPreference.addEventListener('change',clearVitality);
  document.addEventListener('click',e=>{if(e.target.closest('#effects,#sound'))queueMicrotask(()=>{if(!effectsEnabled||!soundEnabled)clearVitality()})});
  setInterval(()=>{if(vitalityNodes.length&&(!vitalityAllowed()||!effectsEnabled||motionPreference.matches))clearVitality()},100);
- document.title=document.title.replace('V1.5 Final','V2.0 Final');
- for(const el of document.querySelectorAll('small'))if(el.textContent.trim()==='V1.5 Final｜多人連線')el.textContent=el.textContent.replace('V1.5 Final','V2.0 Final');
+ document.title=document.title.replace('V1.5 Final','V2.0.1 Final');
+ for(const el of document.querySelectorAll('small'))if(el.textContent.trim()==='V1.5 Final｜多人連線')el.textContent=el.textContent.replace('V1.5 Final','V2.0.1 Final');
 })();
