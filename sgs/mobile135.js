@@ -555,7 +555,7 @@
   const inBattle=v?.started&&!v.winner&&!['lord','select','dealt'].includes(v.phase);
   const snapshot=inBattle?{key:JSON.stringify([v.code,v.matchId]),turn:v.turn,players:new Map(v.players.map(p=>[p.id,{hp:p.hp,alive:p.alive}]))}:null;
   const old=vitalityPrev;vitalityPrev=snapshot;
-  const bar=$('pw17Name');if(bar&&v?.started){bar.textContent=bar.textContent.replace('V1.5 Final','V2.0.1 Final');bar.title=bar.textContent}
+  const bar=$('pw17Name');if(bar&&v?.started){bar.textContent=bar.textContent.replace('V1.5 Final','V2.0.2 Final');bar.title=bar.textContent}
   if(silent||!snapshot||!old||old.key!==snapshot.key||!vitalityAllowed()){clearVitality();return}
   const me=v.players.find(p=>p.id===v.me),prior=old.players.get(v.me);
   if(me?.alive!==false&&me?.hp===1&&(prior?.hp>1||(v.turn===v.me&&old.turn!==v.me)))heartbeat20();
@@ -2410,6 +2410,46 @@ function wind(x,y,r,t,col){if(t<=0||t>=1)return;ctx.save();ctx.translate(x,y);ct
  motionPreference.addEventListener('change',clearVitality);
  document.addEventListener('click',e=>{if(e.target.closest('#effects,#sound'))queueMicrotask(()=>{if(!effectsEnabled||!soundEnabled)clearVitality()})});
  setInterval(()=>{if(vitalityNodes.length&&(!vitalityAllowed()||!effectsEnabled||motionPreference.matches))clearVitality()},100);
- document.title=document.title.replace('V1.5 Final','V2.0.1 Final');
- for(const el of document.querySelectorAll('small'))if(el.textContent.trim()==='V1.5 Final｜多人連線')el.textContent=el.textContent.replace('V1.5 Final','V2.0.1 Final');
+
+ // V2.0.2: use the existing hand-card visual language for resolution artwork only.
+ // The public log does not identify the physical card's suit/rank: do not invent it.
+ if(typeof showResolution==='function'){
+  const baseResolution=showResolution;
+  const cardStyle=document.createElement('style');
+  cardStyle.textContent=`
+body.battle #tableCenter #resolution:has(.pw20CenterCard){display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;flex-wrap:nowrap!important;min-height:0!important;height:100%!important;max-height:100%!important;overflow:hidden!important}
+body.battle #tableCenter #resolution .pw20CenterCard{box-sizing:border-box;flex:0 0 auto;width:clamp(70px,6.5vw,112px);aspect-ratio:93/130;max-height:100%;margin:0;padding:3px;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:2px;border:1px solid #a98b53;border-radius:6px;background:#e9d7ae;color:#39291b;overflow:hidden;box-shadow:0 2px 6px #0006}
+body.battle #tableCenter #resolution .pw20CenterArt{display:flex;align-items:center;justify-content:center;flex:1 1 0;min-height:0;min-width:0;overflow:hidden;border:1px solid #a98b53;background:#d9c7a2}
+body.battle #players #tableCenter #resolution .pw20CenterCard img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;flex:0 1 auto!important}
+body.battle #tableCenter #resolution .pw20CenterLabel{flex:none;text-align:center;background:#efe0bd;color:#39291b;line-height:1.1;padding:2px 0}
+body.battle #tableCenter #resolution .pw20CenterLabel b{display:block;font:bold clamp(10px,1vw,15px) serif;overflow-wrap:anywhere}
+body.battle #tableCenter #resolution .pw20CenterLabel small{display:block;font:clamp(7px,.6vw,10px) system-ui;color:#39291b;line-height:1.15;overflow-wrap:anywhere}
+body.battle #tableCenter #resolution:has(.pw20CenterCard)>span{min-width:0;max-width:65%;white-space:normal!important;overflow-wrap:anywhere}
+body.sgs135.pw17.battle #tableCenter #resolution .pw20CenterCard{width:42px;padding:1px;gap:1px;border-radius:3px}
+body.sgs135.pw17.battle #tableCenter #resolution .pw20CenterLabel{padding:0}
+body.sgs135.pw17.battle #tableCenter #resolution .pw20CenterLabel b{font-size:8px}
+body.sgs135.pw17.battle #tableCenter #resolution .pw20CenterLabel small{font-size:6px;line-height:1}
+body.sgs135.pw17.battle #players.sgs1381Ring #tableCenter #resolution .pw20CenterCard{width:32px}
+body.sgs135.pw17.battle #players.sgs1381Ring #tableCenter #resolution .pw20CenterLabel b{font-size:7px}
+body.sgs135.pw17.battle #players.sgs1381Ring #tableCenter #resolution .pw20CenterLabel small{display:none}
+body.sgs135.pw17.battle #players.sgs1381Ring.sgs1381Short #tableCenter #resolution .pw20CenterCard{width:26px}
+`;
+  document.head.append(cardStyle);
+  function frameResolutionCard(){
+   const area=$('resolution'),img=area?.querySelector('img');
+   if(!img||img.closest('.pw20CenterCard'))return;
+   const name=img.alt;if(!name)return;
+   const figure=document.createElement('figure');figure.className='pw20CenterCard';
+   const art=document.createElement('div');art.className='pw20CenterArt';
+   const label=document.createElement('figcaption');label.className='pw20CenterLabel';
+   const title=document.createElement('b');title.textContent=name;label.append(title);
+   const detail=typeof shortEffects!=='undefined'?shortEffects[name]:null;
+   if(detail){const small=document.createElement('small');small.textContent=detail;label.append(small)}
+   figure.append(art,label);img.replaceWith(figure);art.append(img);
+  }
+  showResolution=function(...args){const result=baseResolution.apply(this,args);frameResolutionCard();return result};
+  frameResolutionCard();
+ }
+ document.title=document.title.replace('V1.5 Final','V2.0.2 Final');
+ for(const el of document.querySelectorAll('small'))if(el.textContent.trim()==='V1.5 Final｜多人連線')el.textContent=el.textContent.replace('V1.5 Final','V2.0.2 Final');
 })();
