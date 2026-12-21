@@ -1,12 +1,38 @@
 (()=>{
 if(new URLSearchParams(location.search).get('legacy')==='1')return;
 const frame=$('betaFrame');
+ // Use native platform rooms; navigate only when match starts.
+ const baseChooseVolcano=chooseLobby,baseEnterVolcano=enter,baseRenderVolcano=render,baseRulesVolcano=openRules;
+ chooseLobby=function(k,refresh=true){
+  if(k!=='volcano')return baseChooseVolcano(k,refresh);
+  $('gameType').value=k;$('cgConfig').hidden=false;$('pwWcConfig').hidden=true;$('tbPractice').hidden=true;
+  $('cgCap').replaceChildren(...[2,3,4].map(n=>new Option(n,n)));$('cgCap').value='4';
+  $('gameFilter').value=k;if(refresh)refreshRooms();
+ };
+ enter=function(action,code,password='',seatLimit,guard117){
+  if($('gameType').value!=='volcano')return baseEnterVolcano(action,code,password,seatLimit,guard117);
+  return api(action,{...guard117,name:$('name').value,avatar:$('avatar').value,code,game:'volcano',roomName:$('roomName').value,capacity:seatLimit||Number($('cgCap').value),private:$('privacy').value==='private',password:action==='create'?$('password').value:password});
+ };
+ openRules=function(inRoom){
+  const k=inRoom?currentRulesGame:$('gameType').value;
+  if(k!=='volcano')return baseRulesVolcano(inRoom);
+  const root=$('rules');let section=root.querySelector('[data-rules-game="volcano"]');
+  if(!section){section=document.createElement('section');section.dataset.rulesGame='volcano';section.textContent='2–4 人。每回合 3 步，可沿亮起的相鄰路線移動、拾取寶藏。回港存放寶藏。每輪火山噴發，被撞飛將失去最多一件未存放寶藏。先存滿 12 分或第 8 輪結算時已存放分數最多者獲勝（同分並列）。';root.append(section)}
+  $('rulesTitle').textContent='熔岩秘境－遊戲規則';root.querySelectorAll('[data-rules-game]').forEach(el=>{el.hidden=el!==section;el.style.display=el.hidden?'none':''});if(!root.open)root.showModal();
+ };
+ render=function(r){
+  if(r.game!=='volcano')return baseRenderVolcano(r);
+  window.betaState?.(r);
+  $('entry').hidden=true;$('game').hidden=true;$('chessHall').hidden=true;
+  if(r.phase!=='lobby')location.assign('/volcano/');
+ };
+
 let ui,latest=[null,false,[]],room=window.initialRoom11||null,pending=false;
 delete window.initialRoom11;
 const restoring=!!(session||sgsSession);
 window.loadStage11?.(2,restoring?'正在重新連接房間…':'正在載入新版大廳…');
 const key=r=>r.game+'#'+r.code;
-const games116=['sgs','avalon','whitechapel','undercover','soup','cats','mine','ra','timebomb','gomoku','go','xiangqi','chess','reversi','ember','tide'];
+const games116=['sgs','avalon','whitechapel','undercover','soup','cats','mine','ra','timebomb','gomoku','go','xiangqi','chess','reversi','ember','tide','volcano'];
 const RECENT116='partyRecent116',ACTIVE116='partyRecentActive116';
 let recentActive116='';
 try{recentActive116=sessionStorage.getItem(ACTIVE116)||''}catch{}
@@ -200,7 +226,7 @@ function display(){
   }
  }
 
- const modern18=window.pw18Sync?.(home?null:room);window.PWGame129?.sync(home?null:room,modern18);
+ const renderRoom=home||room?.game==='volcano'?null:room;const modern18=window.pw18Sync?.(renderRoom);window.PWGame129?.sync(renderRoom,modern18);
  exit12.hidden=modern18||!(room&&room.game!=='sgs'&&room.phase==='end'&&session);
  frame.hidden=!(ui&&(home||waiting));$('entry').inert=!frame.hidden;ui?.performance125?.(frame.hidden||document.hidden);
  if(waiting)ui?.room(room);else{ui?.closeOptions();if(!home){ui?.closeFriends?.();ui?.closeNotices?.();$('peerCard120')?.close()}}connection112();
@@ -407,5 +433,5 @@ frame.onload=()=>{
  }
 };
 if(session&&!busy)api('state');
-frame.src='/lobby.html?v=3.8.1-unified-nightwatch';
+frame.src='/lobby.html?v=3.8.1-volcano-v1';
 })();

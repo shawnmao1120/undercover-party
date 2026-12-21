@@ -2,7 +2,7 @@
    never put a seat credential, visitor ID or private-room password in a link. */
 (()=>{
  'use strict';
- const allowed=new Set(['sgs','avalon','whitechapel','undercover','soup','cats','mine','ra','timebomb','gomoku','go','xiangqi','chess','reversi']);
+ const allowed=new Set(['sgs','avalon','whitechapel','undercover','soup','cats','mine','ra','timebomb','gomoku','go','xiangqi','chess','reversi','volcano']);
  const valid=(game,code,id)=>allowed.has(game)&&typeof code==='string'&&(game==='sgs'?/^[a-f0-9]{6}$/i:/^\d{6}$/).test(code)&&typeof id==='string'&&/^[a-f0-9]{24}$/.test(id);
  function parse(href){
   try{
