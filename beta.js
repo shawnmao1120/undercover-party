@@ -1,12 +1,36 @@
 (()=>{
 if(new URLSearchParams(location.search).get('legacy')==='1')return;
 const frame=$('betaFrame');
+ // Use native platform rooms; navigate only when match starts.
+ const baseChooseWerewolf=chooseLobby,baseEnterWerewolf=enter,baseRenderWerewolf=render,baseRulesWerewolf=openRules;
+ chooseLobby=function(k,refresh=true){
+  if(k!=='werewolf')return baseChooseWerewolf(k,refresh);
+  $('gameType').value=k;$('cgConfig').hidden=false;$('pwWcConfig').hidden=true;$('tbPractice').hidden=true;
+  $('cgCap').replaceChildren(...[6,7,8,9,10,11,12].map(n=>new Option(n,n)));$('cgCap').value='8';
+  $('gameFilter').value=k;if(refresh)refreshRooms();
+ };
+ enter=function(action,code,password='',seatLimit,guard117){
+  if($('gameType').value!=='werewolf')return baseEnterWerewolf(action,code,password,seatLimit,guard117);
+  return api(action,{...guard117,name:$('name').value,avatar:$('avatar').value,code,game:$('gameType').value,roomName:$('roomName').value,capacity:seatLimit||Number($('cgCap').value),private:$('privacy').value==='private',password:action==='create'?$('password').value:password});
+ };
+ openRules=function(inRoom){
+  const k=inRoom?currentRulesGame:$('gameType').value;
+  if(k==='werewolf'){const root=$('rules');let section=root.querySelector('[data-rules-game="werewolf"]');if(!section){section=document.createElement('section');section.dataset.rulesGame='werewolf';section.textContent='月影村 V1.1 Final：6～12 人。確認身分後，進入夜間技能、黎明、白天發言、投票及放逐。獵人遭襲擊或放逐可反擊（毒殺除外）；女巫兩種藥劑各限一次；守衛不得連續守同一人。狼人數達其他存活人數獲勝，狼人全數出局則村莊獲勝。短暫斷線保留原座位，主動離房由電腦接手。';root.append(section)}$('rulesTitle').textContent='狼人殺・月影村－玩法';root.querySelectorAll('[data-rules-game]').forEach(el=>{el.hidden=el!==section;el.style.display=el.hidden?'none':''});if(!root.open)root.showModal();return}
+  return baseRulesWerewolf(inRoom);
+ };
+ render=function(r){
+  if(r.game!=='werewolf')return baseRenderWerewolf(r);
+  window.betaState?.(r);
+  $('entry').hidden=true;$('game').hidden=true;$('chessHall').hidden=true;
+  if(r.phase!=='lobby')location.assign('/werewolf/');
+ };
+
 let ui,latest=[null,false,[]],room=window.initialRoom11||null,pending=false;
 delete window.initialRoom11;
 const restoring=!!(session||sgsSession);
 window.loadStage11?.(2,restoring?'正在重新連接房間…':'正在載入新版大廳…');
 const key=r=>r.game+'#'+r.code;
-const games116=['sgs','avalon','whitechapel','undercover','soup','cats','mine','ra','timebomb','gomoku','go','xiangqi','chess','reversi','ember','tide'];
+const games116=['sgs','avalon','whitechapel','undercover','soup','cats','mine','ra','timebomb','gomoku','go','xiangqi','chess','reversi','ember','tide','werewolf'];
 const RECENT116='partyRecent116',ACTIVE116='partyRecentActive116';
 let recentActive116='';
 try{recentActive116=sessionStorage.getItem(ACTIVE116)||''}catch{}
@@ -200,7 +224,7 @@ function display(){
   }
  }
 
- const modern18=window.pw18Sync?.(home?null:room);window.PWGame129?.sync(home?null:room,modern18);
+ const renderRoom=home||room?.game==='werewolf'?null:room;const modern18=window.pw18Sync?.(renderRoom);window.PWGame129?.sync(renderRoom,modern18);
  exit12.hidden=modern18||!(room&&room.game!=='sgs'&&room.phase==='end'&&session);
  frame.hidden=!(ui&&(home||waiting));$('entry').inert=!frame.hidden;ui?.performance125?.(frame.hidden||document.hidden);
  if(waiting)ui?.room(room);else{ui?.closeOptions();if(!home){ui?.closeFriends?.();ui?.closeNotices?.();$('peerCard120')?.close()}}connection112();
@@ -407,5 +431,5 @@ frame.onload=()=>{
  }
 };
 if(session&&!busy)api('state');
-frame.src='/lobby.html?v=3.8.1-unified-nightwatch';
+frame.src='/lobby.html?v=3.8.1-werewolf-final';
 })();

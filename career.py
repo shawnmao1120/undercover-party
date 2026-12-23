@@ -1,7 +1,7 @@
 import os,sqlite3,time,uuid,re,datetime
 from contextlib import closing
 DB=os.environ.get('PARTY_CAREER_DB',os.path.join(os.path.dirname(__file__),'career.sqlite3'))
-GAMES=('sgs','avalon','whitechapel','undercover','soup','cats','mine','mine_ai','ra','timebomb','gomoku','go','xiangqi','chess','reversi')
+GAMES=('sgs','avalon','whitechapel','undercover','soup','cats','mine','mine_ai','ra','timebomb','gomoku','go','xiangqi','chess','reversi','werewolf')
 OUTCOMES=('win','loss','draw','solved','unsolved')
 def connect():
  os.makedirs(os.path.dirname(os.path.abspath(DB)),exist_ok=True)
