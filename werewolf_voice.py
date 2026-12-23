@@ -79,6 +79,13 @@ def act(g,ps,i,d,now):
  # Budgets are seat-scoped for the match, not reset by new tabs/leave/resume.
  limits=g.setdefault('voice_limits',{}).setdefault(i,dict(joins=deque(),signals=deque()))
  generations=g.setdefault('voice_generations',{})
+ # Stale control requests may arrive after a session renews. They must not
+ # acknowledge newer messages or retire a newer connection.
+ if op in ('poll','leave') and e and e['sid']==sid and 'generation' in d:
+  same=type(d['generation']) is int and d['generation']==e.get('generation',0)
+  if not same:
+   if op=='leave':return dict(**pol,joined=False,peers=[],signals=[],rev=g['rev'])
+   raise ValueError('語音連線世代已更新')
  if op=='join':
   if not e or e['sid']!=sid or not e.get('active',True):
    rate_limit(limits['joins'],MAX_JOINS,now,'語音切換過於頻繁，請稍候')
@@ -121,7 +128,7 @@ def act(g,ps,i,d,now):
   rate_limit(limits['signals'],MAX_RATE,now,'語音連線請求過多')
   # Per-recipient sequence, bounded queue, no audio, no public timeline.
   size=len(str(body).encode('utf-8'))+256;other['seq']+=1
-  msg=dict(seq=other['seq'],sender=i,senderSession=sid,voiceCall=call,signal=body,at=now,size=size)
+  msg=dict(seq=other['seq'],sender=i,senderSession=sid,senderGeneration=e['generation'],targetGeneration=other['generation'],voiceCall=call,signal=body,at=now,size=size)
   other['queue'].append(msg);other['bytes']+=size
   while len(other['queue'])>MAX_QUEUE or other['bytes']>MAX_BYTES:
    old=other['queue'].pop(0);other['bytes']-=old['size']
@@ -130,7 +137,7 @@ def act(g,ps,i,d,now):
  if op in ('join','poll') and pol['scope']:
   for m in e['queue']:
    src=table.get(m['sender'])
-   if src and src.get('active',True) and src['scope']==pol['scope'] and src['sid']==m['senderSession']:
-    signals.append({k:m[k] for k in ('seq','sender','senderSession','voiceCall','signal')})
+   if src and src.get('active',True) and src['scope']==pol['scope'] and src['sid']==m['senderSession'] and src['generation']==m.get('senderGeneration',src['generation']) and e['generation']==m.get('targetGeneration',e['generation']):
+    signals.append({k:m[k] for k in ('seq','sender','senderSession','senderGeneration','voiceCall','signal') if k in m})
  return dict(**pol,joined=True,peers=peers,signals=signals,generation=e.get('generation',0),rev=g['rev'])
 

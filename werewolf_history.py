@@ -84,16 +84,12 @@ def record(g,ps,now,labels):
  try:
   try:_save_spool(match,payload)
   except OSError:LOG.warning('Werewolf career outbox unavailable; memory fallback')
-  try:
-   _write(match,payload)
-   _remove_spool(match)
-   g['career_saved']=True;g.pop('career_payload',None)
-  except (sqlite3.Error,OSError):
-   with _LOCK:
-    if len(_PENDING)<MAX_PENDING or match in _PENDING:
-     _PENDING[match]=(g,payload,now+2,0);g['career_pending']=True
-    else:g['career_retry']=now+30
-   LOG.warning('Werewolf career persistence failed; retry scheduled')
+  with _LOCK:
+   if len(_PENDING)<MAX_PENDING or match in _PENDING:
+    _PENDING[match]=(g,payload,now,0);g['career_pending']=True
+   else:
+    # Keep the durable outbox, and let a subsequent room tick retry queueing.
+    g['career_retry']=now+30
  finally:
   with _LOCK:_ACTIVE.discard(match)
 

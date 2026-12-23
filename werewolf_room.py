@@ -1,4 +1,4 @@
-"""Original Moonshadow Village social deduction prototype, V1.1 Final.
+"""Original Moonshadow Village social deduction prototype, V1.1.1 stability update.
 Private role reveal, night actions and dawn preview.
 """
 import secrets
@@ -11,7 +11,7 @@ import werewolf_history as history
 import werewolf_voice as voice
 import werewolf_ai as ai
 from collections import Counter
-BUILD_VERSION='1.1-final'
+BUILD_VERSION='1.1.1'
 ROLES={'wolf':'狼人','villager':'平民','seer':'預言家','witch':'女巫','hunter':'獵人','guard':'守衛','idiot':'白癡','whitewolf':'白狼王','knight':'騎士','wolfbeauty':'狼美人','gravedigger':'守墓人'}
 # Composition is public, actual assignments remain server-only.
 SPECIALS=('seer','witch','hunter','guard')

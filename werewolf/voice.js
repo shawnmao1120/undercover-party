@@ -155,7 +155,7 @@ window.WolfVoice=(()=>{
  }
  async function remote(p,sdp){await p.pc.setRemoteDescription(sdp);for(let c of p.early.splice(0)){if(!isCurrent(p))return;await p.pc.addIceCandidate(c)}}
  async function receive(msg){
-  let m=members.get(msg.sender);if(!m||m.session!==msg.senderSession||!scope)return;
+  let m=members.get(msg.sender);if(!m||m.session!==msg.senderSession||!scope||(msg.senderGeneration!==undefined&&msg.senderGeneration!==m.generation))return;
   let p=peers.get(m.id),b=msg.signal;
   if(b.type==='offer'){
    if(game.me<m.id)return; // deterministic offer owner prevents glare
@@ -170,7 +170,7 @@ window.WolfVoice=(()=>{
   const stamp=epoch;
   if(!enabled||suspended||view.rev<rev)return;
   if(!view.joined){stop(false);lastError='語音連線已過期或其他分頁接管，請重新啟用';draw();return}
-  ownGeneration=view.generation||0;authorityAt=view.authorityAt;if(lastError==='語音授權逾時，已靜音等待同步')lastError='';
+  let generation=view.generation||0;if(generation!==ownGeneration){dropAll();ack=0;intent=false;held=null}ownGeneration=generation;authorityAt=view.authorityAt;if(lastError==='語音授權逾時，已靜音等待同步')lastError='';
   if(!policy(view,view.rev))return;
   let allowed=new Map(view.peers.map(m=>[m.id,m]));
   for(const [id,p] of peers){let m=allowed.get(id);if(!m||m.session!==p.session||(m.generation||0)!==p.generation||Date.now()-p.created>15000&&p.pc.connectionState!=='connected')drop(id)}
@@ -192,7 +192,7 @@ window.WolfVoice=(()=>{
  }
  async function loop(){
   if(!valid()||suspended||document.hidden)return;if(loopBusy){clearTimeout(timer);timer=setTimeout(loop,700);return}loopBusy=true;let stamp=epoch;
-  try{let renewing=needsRenew;let view=renewing?await rpc('resume',{renew:true}):await rpc('poll',{voiceAck:ack});if(stamp===epoch&&enabled&&!suspended){retryFailures=0;if(renewing){needsRenew=false;lastError='語音已恢復，麥克風保持關閉'}if(lastError==='語音暫時斷線，正在重試')lastError='';if(!view.joined&&view.canResume){intent=false;held=null;dropAll();syncMedia();view=await rpc('resume');if(stamp!==epoch||!enabled||suspended)return;lastError='語音已恢復，麥克風保持關閉'}await apply(view)}}
+  try{let renewing=needsRenew;let view=renewing?await rpc('resume',{renew:true}):await rpc('poll',{voiceAck:ack,generation:ownGeneration});if(stamp===epoch&&enabled&&!suspended){retryFailures=0;if(renewing){needsRenew=false;lastError='語音已恢復，麥克風保持關閉'}if(lastError==='語音暫時斷線，正在重試')lastError='';if(!view.joined&&view.canResume){intent=false;held=null;dropAll();syncMedia();view=await rpc('resume');if(stamp!==epoch||!enabled||suspended)return;lastError='語音已恢復，麥克風保持關閉'}await apply(view)}}
   catch(e){if(stamp===epoch&&enabled){if(/語音對局已更新|請重新加入|找不到房間/.test(String(e.message))){forget();return}retryFailures=Math.min(retryFailures+1,4);authorityAt=null;needsRenew=true;intent=false;held=null;dropAll();lastError='語音暫時斷線，正在重試';syncMedia()}}
   finally{loopBusy=false;if(enabled&&!suspended&&stamp===epoch){clearTimeout(timer);timer=setTimeout(loop,retryFailures?Math.min(8000,1000*2**(retryFailures-1)):scope?900:2000)}}
  }
@@ -210,9 +210,9 @@ window.WolfVoice=(()=>{
  }
  function stop(send=true){
   updateTurnClock(null,0);latestPlan109=null;cancelNarratorK();narratorKeyH='';narratorMatchK='';
-  let id=session,context=game,was=enabled;epoch++;clearTimeout(timer);enabled=false;starting=false;intent=false;held=null;suspended=false;authorityAt=null;needsRenew=false;ownGeneration=0;session='';dropAll();
+  let id=session,context=game,was=enabled,generation=ownGeneration;epoch++;clearTimeout(timer);enabled=false;starting=false;intent=false;held=null;suspended=false;authorityAt=null;needsRenew=false;ownGeneration=0;session='';dropAll();
   endTest();clearTimeout(activityTimer);activityTimer=0;clearRings();disconnectMeter(micMeter);micMeter=null;try{audioCtx?.close().catch(()=>{})}catch(e){}audioCtx=null;if(stream){for(let t of stream.getTracks()){t.onended=null;t.stop()}stream=null}lastError='';localMic();draw();
-  if(send&&was&&context?.match&&id)rpc('leave',{},id,context).catch(()=>{})
+  if(send&&was&&context?.match&&id)rpc('leave',{generation},id,context).catch(()=>{})
  }
  // Independent blockers: a browser event must not release the game's sync gate.
  function suspend(reason='game'){pauseReasons.add(reason);endTest();clearTimeout(activityTimer);activityTimer=0;clearRings();narratorKeyH='';narratorMatchK='';latestPlan109=null;cancelNarratorK();paintNarrator109();if(!enabled){if(starting)stop(false);draw();return}if(suspended)return;epoch++;starting=false;suspended=true;authorityAt=null;needsRenew=true;intent=false;held=null;clearTimeout(timer);dropAll();syncMedia()}
