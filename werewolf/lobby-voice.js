@@ -25,7 +25,7 @@
   if(!r||r.game!=='werewolf'||r.phase!=='lobby'||!r.voiceLobby||!r.token){close();return}
   latest=r;act=send;mount();panel.hidden=false;moderation();
   if(window.WolfVoice){sync();return}
-  if(!loading){let script=document.createElement('script');script.src='/werewolf/voice.js?v=1111';loading=script;script.onload=()=>{loading=null;if(latest)sync();else window.WolfVoice?.forget()};script.onerror=()=>{loading=null;script.remove();if(latest)document.getElementById('voiceStatusH').textContent='語音載入失敗，等待重新同步'};document.head.append(script)}
+  if(!loading){let script=document.createElement('script');script.src='/werewolf/voice.js?v=1112final';loading=script;script.onload=()=>{loading=null;if(latest)sync();else window.WolfVoice?.forget()};script.onerror=()=>{loading=null;script.remove();if(latest)document.getElementById('voiceStatusH').textContent='語音載入失敗，等待重新同步'};document.head.append(script)}
  }
  function close(){if(!latest)return;latest=null;act=null;moderationKey='';window.WolfVoice?.forget();if(panel)panel.hidden=true}
  window.WolfLobbyVoice={update,close};

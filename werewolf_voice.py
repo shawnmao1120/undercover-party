@@ -6,7 +6,11 @@ import re
 from werewolf_ai import is_wolf
 from collections import deque
 SID=re.compile(r'^[A-Za-z0-9_-]{16,64}$')
-TTL=18
+# Signaling presence and queued metadata have separate bounded lifetimes.
+# A slow HTTP round trip must not silently erase a current generation.
+# This does NOT extend the browser's fail-closed 4.5-second media authorization.
+SESSION_TTL=35
+SIGNAL_TTL=25
 MAX_QUEUE=72
 MAX_BYTES=160_000
 MAX_RATE=160
@@ -37,13 +41,13 @@ def _table(g,ps,now):
   if i not in humans:del g['voice_limits'][i]
  for i,e in list(table.items()):
   if i not in humans:del table[i];continue
-  if now-e['seen']>TTL:
+  if now-e['seen']>SESSION_TTL:
    e['active']=False;e['queue']=[];e['bytes']=0
   scope=policy(g,i)['scope']
   if e['scope']!=scope:
    e['scope']=scope;e['queue']=[];e['bytes']=0
   else:
-   e['queue']=[m for m in e['queue'] if now-m['at']<=TTL]
+   e['queue']=[m for m in e['queue'] if now-m['at']<=SIGNAL_TTL]
    e['bytes']=sum(m['size'] for m in e['queue'])
  return table
 
@@ -102,7 +106,19 @@ def act(g,ps,i,d,now):
   # Old tabs may not silently replace a new tab's session.
   return dict(**pol,joined=False,peers=[],signals=[],rev=g['rev'])
  elif op=='resume':
-  if not e.get('active',True) or d.get('renew') is True:
+  renew=d.get('renew') is True
+  if renew and 'generation' in d:
+   expected=d['generation']
+   if type(expected) is not int or expected<0:raise ValueError('語音連線世代無效')
+   if expected>e['generation']:raise ValueError('語音連線世代無效')
+   if expected!=e['generation']:
+    # Renewal already committed, but its reply may have been lost. Return the
+    # authoritative generation without flushing the new queue or spending a
+    # second renewal budget. An expired session must resume explicitly.
+    if not e.get('active',True):
+     return dict(**pol,joined=False,canResume=True,generation=e['generation'],peers=[],signals=[],rev=g['rev'])
+    renew=False
+  if not e.get('active',True) or renew:
    rate_limit(limits['joins'],MAX_JOINS,now,'語音切換過於頻繁，請稍候')
    generation=max(generations.get(i,-1),e.get('generation',0))+1;generations[i]=generation
    e.update(active=True,generation=generation,queue=[],bytes=0)
