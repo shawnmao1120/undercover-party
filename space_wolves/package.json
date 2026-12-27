@@ -1,0 +1,12 @@
+{
+  "name": "party-world-space-wolves-playtest",
+  "version": "1.0.13",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=24"},
+  "scripts": {
+    "build": "node scripts/build-worker.mjs",
+    "start": "node server/index.mjs",
+    "test": "node tests/run-all.mjs"
+  }
+}

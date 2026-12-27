@@ -254,7 +254,7 @@ html:has(dialog[open]){overflow:hidden}
 <footer><button type="button" id="cancel15">取消</button><button id="save15" class="gold" type="submit">儲存設定</button></footer>
 </form></dialog>
 <dialog id="dissolveDialog" aria-labelledby="dissolveTitle" aria-describedby="dissolveText"><h2 id="dissolveTitle">解散房間</h2><p id="dissolveText">確定要解散此房間嗎？<br>解散後，所有玩家將離開房間。</p><form method="dialog" class="confirm-actions"><button value="cancel" autofocus>取消</button><button id="dissolveYes" value="yes">確定解散</button></form></dialog><dialog id="modal" aria-labelledby="mt" aria-describedby="md"><h2 id="mt"></h2><p id="md"></p><form method="dialog"><button class="gold" autofocus>確定</button></form></dialog><script src="/werewolf/cover.js?v=2"></script><script src="/werewolf/lobby-voice.js?v=1112final"></script><script>const data=[{"name": "三國殺", "cat": "卡牌", "art": "/pwmedia376/fb20fae101dafbcc80f6f2d6c7a8336934ec857607946dce03a2840528399c1c.webp", "desc": "4–8 人 · 正式版 V1.0"}, {"name": "阿瓦隆", "cat": "推理", "art": "/pwmedia376/74f0809a680dd7f2bba1df728400b5db3112c4c975a2ec8420b42dd82c7d3f57.webp", "desc": "正常開放"}, {"name": "白教堂血案", "cat": "策略", "art": "/pwmedia376/9ee21feea94f5f5cd54d470352fd46817f5d7e444e2464ecd5b6352a0ef7544c.webp", "desc": "多人連線測試"}, {"name": "誰是臥底", "cat": "推理", "art": "/pwmedia376/9ce78c464a3cd826a900ae60d8f83d2c38d7cb934361dc77fd79964c5b6bec50.webp", "desc": "正常開放"}, {"name": "海龜湯", "cat": "推理", "art": "/pwmedia376/21dc4e4b29a9dc3accdfb54297ecfb4dd14c732473d2086c5e15e370d55b353b.webp", "desc": "正常開放"}, {"name": "炸彈貓", "cat": "卡牌", "art": "/pwmedia376/e0da00979350de618312729e6e027343aff9215f3e3c470dfd8a35befa3bd185.webp", "desc": "多人連線測試"}, {"name": "矮人礦坑", "cat": "策略", "art": "/pwmedia376/239b2de5dabcfb8e20462dac713c25b3884ac0503bcc8af9f134acfac56e6133.webp", "desc": "多人連線測試"}, {"name": "拉／太陽神 RA", "cat": "策略", "art": "/pwmedia376/0f420807a7a91025cb5cd76a5b9b3511cdb264f951e866afe4b33452ba336cfb.webp", "desc": "2–5 人 · 正式開放"}, {"name": "驚爆倫敦 TIME BOMB", "cat": "推理", "art": "/pwmedia376/8bfd8fa2f4673ccd8ef8c83cdc0911e84e5a3f25bb9ef428c54b03bc51670144.webp", "desc": "4–8 人 · 測試版"}, {"name": "五子棋", "cat": "棋類", "icon": "⚫", "desc": "棋類對戰", "art": "/pwmedia376/fa7ba1b90c1caddc199a2b4f7289e756e14d3cae72a7baa08b4162af34df6724.webp"}, {"name": "圍棋", "cat": "棋類", "icon": "⚪", "desc": "棋類對戰", "art": "/pwmedia376/a8b5583ddc3c038348a17259db900a51aa7283ed341679e32ad79359aa5f6ccf.webp"}, {"name": "中國象棋", "cat": "棋類", "icon": "象", "desc": "棋類對戰", "art": "/pwmedia376/8eb276a04d2a5d5152a97c0ae6df9dd0c95f50ee2ff8198caffc61c61b2cc8a6.webp"}, {"name": "西洋棋", "cat": "棋類", "icon": "♞", "desc": "棋類對戰", "art": "/pwmedia376/1812d8a305ac0e42d226e665d3fb24a452f21ef5af4b85cf6198c533b0ff2b21.webp"}, {"name": "黑白棋", "cat": "棋類", "icon": "◐", "desc": "棋類對戰", "art": "/pwmedia376/97ca09666702d12a95ccdd3a39014c295a3aa15821445afc335945ad952c9d64.webp"}, {"name": "兇煞迴廊", "cat": "策略", "art": "/pwmedia376/2ae86711926d1ab66ccf42dbec152638abea0fa55fe32b35a9f4cf677f17fe9d.webp", "desc": "2–4 人 · 逃生追獵", "icon": "♜"}, {"name": "推倒堤基", "cat": "策略", "art": "/pwmedia376/d18e8014374e70c7b006b099c1ec12b1bd64b644e4faa571b98279b1a9eb4195.webp", "desc": "2–4 人 · 圖騰策略"},{"name": "狼人殺・月影村", "cat": "推理", "art": (window.WolfCover||""), "desc": "6–12 人 · V1.1.2 Final"}];const keys=['sgs','avalon','whitechapel','undercover','soup','cats','mine','ra','timebomb','gomoku','go','xiangqi','chess','reversi','ember','tide','werewolf'];
-let view='全部',query='',fav=[],recent=[],availableOnly116=false,librarySignature116='';
+let view='全部',query='',fav=[],recent=[],availableOnly116=false,librarySignature116='',spaceWolvesEnabled116=false,spaceWolvesPublic116=false;
 const $=id=>document.getElementById(id);
 const FAVORITES116='partyFavorites116',RECENT116='partyRecent116';
 const aliases116={werewolf:'狼人殺 月影村 werewolf 狼人 神職',ember:"燼堡 兇煞 ember keep 逃生 殭屍",tide:"潮汐 推倒 堤基 tide totems",sgs:'三國 殺 sanguosha',avalon:'avalon',whitechapel:'letters from whitechapel',undercover:'undercover',soup:'situation puzzle turtle soup',cats:'exploding kittens',mine:'saboteur 礦工 礦坑',ra:'ra 太陽神',timebomb:'time bomb timebomb',gomoku:'gomoku 五目',go:'go weiqi',xiangqi:'xiangqi chinese chess',chess:'chess 西洋棋 國際象棋',reversi:'reversi othello'};
@@ -341,15 +341,27 @@ function makeGameCard116(k){
  };
  e.append(open,star);return e;
 }
+function spaceWolvesVisible116(){return spaceWolvesEnabled116&&!availableOnly116&&['全部','推理'].includes(view)&&(!norm116(query)||norm116('太空狼人殺 2.5D 太空船 船員 狼人 space wolves').includes(norm116(query)))}
+function spaceWolvesCard116(){
+ const e=document.createElement('article');e.className='game';e.dataset.spaceWolves=spaceWolvesPublic116?'public':'playtest';
+ const icon=document.createElement('div');icon.className='chess';icon.textContent='🚀';icon.setAttribute('aria-hidden','true');icon.style.background='radial-gradient(circle at 65% 30%,#335f84,#111e3d)';e.append(icon);
+ const open=document.createElement('button');open.type='button';open.className='open';
+ const title=document.createElement('b');title.textContent='太空狼人殺';
+ const desc=document.createElement('small');desc.textContent='2.5D 星際探索 · 4–15 人及 AI';
+ const badge=document.createElement('span');badge.className='gameAvailability116';badge.dataset.state='idle';badge.textContent=spaceWolvesPublic116?'公開遊玩':'私人封測入口';
+ open.append(title,desc,badge);open.onclick=()=>window.open('/space-wolves/','_blank','noopener');
+ e.append(open);return e
+}
 function render(){
  paintLibraryNav116();
- const list=filteredGames116();
- const sig=JSON.stringify([view,list,fav,recent,availableOnly116,query,!!rows]);
+ const list=filteredGames116(),showSpaceWolves=spaceWolvesVisible116();
+ const sig=JSON.stringify([view,list,fav,recent,availableOnly116,query,!!rows,showSpaceWolves,spaceWolvesPublic116]);
  if(sig===librarySignature116){document.querySelectorAll('.game[data-game]').forEach(card=>{const x=roomLabel116(card.dataset.game),label=card.querySelector('.gameAvailability116');if(label){label.textContent=x.text;label.dataset.state=x.state}});return}
  librarySignature116=sig;
  const games=$('games');games.replaceChildren();
  for(const k of list)games.append(makeGameCard116(k));
- if(!list.length){
+ if(showSpaceWolves)games.append(spaceWolvesCard116());
+ if(!list.length&&!showSpaceWolves){
   const empty=document.createElement('div');empty.className='empty panel';
   empty.textContent=availableOnly116?(!rows?'房間資料暫無法取得，請稍後再試。':'目前沒有符合條件的公開等待房。'):query?'沒有符合搜尋條件的遊戲。':view==='收藏'?'尚未收藏遊戲，點選遊戲右上角的星星即可收藏。':view==='最近'?'尚無遊玩紀錄，實際開始一局遊戲後將自動記錄。':'沒有符合條件的遊戲。';
   if(view==='收藏'||view==='最近'||availableOnly116){const b=document.createElement('button');b.type='button';b.textContent=availableOnly116?'顯示全部遊戲':'返回遊戲大廳';b.onclick=()=>{view='全部';query='';availableOnly116=false;$('gameSearch116').value='';render()};empty.append(b)}
@@ -1756,3 +1768,7 @@ $('profile').onclick=()=>show('個人中心','訪客模式，尚未接入帳號�
 @keyframes pwLobbyAvatarGleam377a{0%,22%{transform:translateX(-130%)}50%,100%{transform:translateX(130%)}}
 @media(prefers-reduced-motion:reduce){.profile.pwCrownMotion377a .face7 img,.profile.pwCrownMotion377a .face7:after{animation:none!important}}
 </style>
+
+<script>
+(()=>{fetch('/space-wolves/availability',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(r=>{if(r?.enabled===true){spaceWolvesEnabled116=true;spaceWolvesPublic116=r.mode==='public';librarySignature116='';render()}}).catch(()=>{})})();
+</script>

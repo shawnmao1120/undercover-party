@@ -1,0 +1,8 @@
+ALTER TABLE sw_rooms ADD COLUMN expert INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE sw_rooms ADD COLUMN quick_signals INTEGER NOT NULL DEFAULT 1;
+ALTER TABLE sw_players ADD COLUMN scout_until INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE sw_players ADD COLUMN signal_kind TEXT;
+ALTER TABLE sw_players ADD COLUMN signal_at INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE sw_players ADD COLUMN signal_room TEXT;
+ALTER TABLE sw_players ADD COLUMN signal_target TEXT;
+ALTER TABLE sw_players ADD COLUMN signal_target_name TEXT;
