@@ -344,7 +344,7 @@ function makeGameCard116(k){
 function spaceWolvesVisible116(){return spaceWolvesEnabled116&&!availableOnly116&&['全部','推理'].includes(view)&&(!norm116(query)||norm116('太空狼人殺 2.5D 太空船 船員 狼人 space wolves').includes(norm116(query)))}
 function spaceWolvesCard116(){
  const e=document.createElement('article');e.className='game';e.dataset.spaceWolves=spaceWolvesPublic116?'public':'playtest';
- const icon=document.createElement('div');icon.className='chess';icon.textContent='🚀';icon.setAttribute('aria-hidden','true');icon.style.background='radial-gradient(circle at 65% 30%,#335f84,#111e3d)';e.append(icon);
+ const cover=document.createElement('img');cover.src='/pwmedia376/ddba3d7713f7fdc748f234d2cf6838e71fe6c101fcbbc035dfe9003128c9ab8c.webp';cover.alt='';cover.loading='lazy';cover.decoding='async';cover.style.objectPosition='50% 40%';e.append(cover);
  const open=document.createElement('button');open.type='button';open.className='open';
  const title=document.createElement('b');title.textContent='太空狼人殺';
  const desc=document.createElement('small');desc.textContent='2.5D 星際探索 · 4–15 人及 AI';

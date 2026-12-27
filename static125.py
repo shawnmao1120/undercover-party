@@ -14,6 +14,7 @@ PATHS['/']='index.html';PATHS['/sgs/']='sgs/index.html'
 PATHS.update({'/ember-keep/':'ember-keep/index.html','/ember-keep/index.html':'ember-keep/index.html','/ember-keep/cover.webp':'ember-keep/cover.webp'})
 PATHS.update({f'/cardart/{n}.jpg':f'cardart/{n}.jpg' for n in ('bomb','defuse','attack','skip','peek','shuffle','cat','favor','break','repair','rock','map')})
 PATHS.update({"/pwmedia376/"+n:"pwmedia376/"+n for n in (
+ 'ddba3d7713f7fdc748f234d2cf6838e71fe6c101fcbbc035dfe9003128c9ab8c.webp',
  '086859941791c29c04115f6016138acff876f3f27c5bb88ae8240b85e43b6692.jpg',
  '0f420807a7a91025cb5cd76a5b9b3511cdb264f951e866afe4b33452ba336cfb.webp',
  '239b2de5dabcfb8e20462dac713c25b3884ac0503bcc8af9f134acfac56e6133.webp',
