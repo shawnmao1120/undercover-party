@@ -1,11 +1,11 @@
 
-/* V1.1.2 Final: bounded peer repair, accurate link quality, fail-closed clock checks. */
+/* V1.1.3 Final: bounded microphone permission, cancellation and stale stream cleanup; RC1 signaling guards retained. */
 window.WolfVoice=(()=>{
  const $=id=>document.getElementById(id),peers=new Map(),members=new Map(),prefs=new Map();
  let narrationH=false,narratorKeyH='',narratorVolume=.65,narratingK=false;try{narrationH=localStorage.getItem('wolfNarrationH')==='on';let v=localStorage.getItem('wolfNarratorVolumeK');if(v!==null&&Number.isFinite(+v))narratorVolume=Math.max(0,Math.min(1,+v))}catch(e){}
  let game=null,session='',stream=null,enabled=false,starting=false,intent=false,suspended=false,scope=null,canSpeak=false,label='尚未開局',rev=-1,match='',ack=0,timer=0,loopBusy=false,epoch=0,serial=0,lastError='',speaker=null,publicSpeech=false,renderKey='';
  let mode='toggle',master=1,held=null;try{mode=localStorage.getItem('wolfVoiceModeJ')==='hold'?'hold':'toggle';let x=localStorage.getItem('wolfVoiceMasterJ');if(x!==null&&Number.isFinite(+x))master=Math.max(0,Math.min(1,+x))}catch(e){}
- let micInterrupted=false;
+ let micInterrupted=false,micFallbackBlocked=false,micDeviceEnded=false;
  const peerState=pc=>pc.connectionState||({completed:'connected',checking:'connecting'}[pc.iceConnectionState]||pc.iceConnectionState||'new');
  let audioCtx=null,micMeter=null,testStream=null,testMeter=null,testUntil=0,testEpoch=0,activityTimer=0,lastStats=0;const peerUI=new Map(),speaking=new Set();
  function meterFor(media){if(!media||!audioCtx)return null;try{let source=audioCtx.createMediaStreamSource(media),analyser=audioCtx.createAnalyser();analyser.fftSize=256;source.connect(analyser);return {source,analyser,data:new Uint8Array(analyser.fftSize),until:0}}catch(e){return null}}
@@ -29,8 +29,29 @@ window.WolfVoice=(()=>{
   for(let id of ['voiceTurnH','voiceTurnModalH']){let n=$(id);if(!n)continue;n.hidden=!label;if(n.textContent!==label)n.textContent=label;n.classList.toggle('voice-turn-urgent108',!!label&&own&&seconds<=10&&seconds>0)}
  }
  function clearRings(){speaking.clear();paintRings()}
- function endTest(){testEpoch++;disconnectMeter(testMeter);testMeter=null;if(testStream){for(let t of testStream.getTracks())t.stop();testStream=null}testUntil=0;if(!enabled&&!starting){try{audioCtx?.close().catch(()=>{})}catch(e){}audioCtx=null}$('voiceTestI').textContent='測試麥克風（僅自己）';$('voiceTestStatusI').textContent='測試不會傳送聲音';$('voiceMeterI').style.width='0%';draw()}
- async function testMic(){if(testStream||testUntil){endTest();return}if(!navigator.mediaDevices?.getUserMedia){$('voiceTestStatusI').textContent='瀏覽器不支援麥克風測試';return}intent=false;held=null;cancelNarratorK();syncMedia();prepareMeter();let id=++testEpoch;testUntil=Date.now()+15000;startActivity();draw();$('voiceTestI').textContent='停止測試';$('voiceTestStatusI').textContent='等待麥克風權限…';try{let media=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:false});if(id!==testEpoch||document.hidden){media.getTracks().forEach(t=>t.stop());return}testStream=media;testMeter=meterFor(media);testUntil=Date.now()+15000;$('voiceTestStatusI').textContent=testMeter?'請說話，音量條應隨聲音變動（15 秒）':'已取得麥克風，但此瀏覽器無法顯示音量';startActivity()}catch(e){if(id===testEpoch){endTest();$('voiceTestStatusI').textContent='無法取得麥克風，請檢查權限'}}}
+ // Native getUserMedia cannot be aborted portably. Cancel the UI wait immediately,
+ // keep a bounded count until the browser settles, and destroy every late stream.
+ const MIC_PERMISSION_MS=25000,MAX_PENDING_MIC=2,micWaits=new Map();let nativeMicPending=0;
+ function stopMicTracksRC2(media){for(const t of media?.getTracks?.()||[]){try{t.stop()}catch(_){}}}
+ function cancelMicWaitRC2(kind){micWaits.get(kind)?.cancel()}
+ function acquireMicRC2(kind,constraints,valid){
+  if(nativeMicPending>=MAX_PENDING_MIC)return Promise.reject(Error('尚有麥克風權限視窗未處理，請完成或關閉後再試'));
+  cancelMicWaitRC2(kind);
+  return new Promise((resolve,reject)=>{
+   let active=true,timeout=0;const finish=(error,media)=>{
+    if(!active){stopMicTracksRC2(media);return}
+    active=false;clearTimeout(timeout);if(micWaits.get(kind)===wait)micWaits.delete(kind);
+    if(error||!valid()){stopMicTracksRC2(media);reject(error||Error('麥克風請求已取消'));return}resolve(media)
+   };
+   const wait={cancel:()=>finish(Error('麥克風請求已取消'))};
+   micWaits.set(kind,wait);timeout=setTimeout(()=>finish(Error('等待麥克風權限逾時，請確認瀏覽器權限後重試')),MIC_PERMISSION_MS);
+   nativeMicPending++;
+   let native;try{native=navigator.mediaDevices.getUserMedia(constraints)}catch(e){nativeMicPending--;finish(e);return}
+   Promise.resolve(native).then(media=>{nativeMicPending--;finish(null,media)},error=>{nativeMicPending--;finish(error||Error('無法取得麥克風'))})
+  })
+ }
+ function endTest(){testEpoch++;cancelMicWaitRC2('test');disconnectMeter(testMeter);testMeter=null;if(testStream){for(let t of testStream.getTracks())t.stop();testStream=null}testUntil=0;if(!enabled&&!starting){try{audioCtx?.close().catch(()=>{})}catch(e){}audioCtx=null}$('voiceTestI').textContent='測試麥克風（僅自己）';$('voiceTestStatusI').textContent='測試不會傳送聲音';$('voiceMeterI').style.width='0%';draw()}
+ async function testMic(){if(testStream||testUntil){endTest();return}if(starting||document.hidden||pauseReasons.size)return;if(!navigator.mediaDevices?.getUserMedia){$('voiceTestStatusI').textContent='瀏覽器不支援麥克風測試';return}intent=false;held=null;cancelNarratorK();syncMedia();prepareMeter();let id=++testEpoch;testUntil=Date.now()+MIC_PERMISSION_MS+1000;startActivity();draw();$('voiceTestI').textContent='停止測試';$('voiceTestStatusI').textContent='等待麥克風權限…';try{let media=await acquireMicRC2('test',{audio:{echoCancellation:true,noiseSuppression:true},video:false},()=>id===testEpoch&&!document.hidden&&!pauseReasons.size);if(id!==testEpoch||document.hidden||pauseReasons.size){stopMicTracksRC2(media);return}if(!media.getAudioTracks().some(t=>t.readyState!=='ended')){stopMicTracksRC2(media);throw Error('找不到可用麥克風')}testStream=media;testMeter=meterFor(media);testUntil=Date.now()+15000;$('voiceTestStatusI').textContent=testMeter?'請說話，音量條應隨聲音變動（15 秒）':'已取得麥克風，但此瀏覽器無法顯示音量';startActivity()}catch(e){if(id===testEpoch){endTest();$('voiceTestStatusI').textContent='無法取得麥克風：'+String(e.message||e)}}}
  // Quality uses same-stream interval deltas, never lifetime loss or stale
  // counters after track replacement. Jitter is in seconds per WebRTC stats.
  function qualitySample(report,previous=new Map()){
@@ -64,13 +85,25 @@ window.WolfVoice=(()=>{
   finally{clearTimeout(timeout);p.statsBusy=false}
  }
  function startActivity(){if(activityTimer)return;activityTimer=setTimeout(activityTick,160)}
- function activityTick(){activityTimer=0;let now=Date.now();if(testUntil&&now>=testUntil)endTest();if(enabled&&!suspended&&authorityAt!==null&&!leaseOK()){authorityAt=null;needsRenew=true;intent=false;held=null;dropAll();lastError='語音授權逾時，已靜音等待同步';syncMedia()}speaking.clear();let vol=0;if(testStream)vol=level(testMeter,now);else if(localMic()){vol=level(micMeter,now);if(micMeter?.until>now)speaking.add(game.me)}
+ function activityTick(){activityTimer=0;if(document.hidden){suspend('hidden');return}let now=Date.now();if(testUntil&&now>=testUntil)endTest();if(enabled&&!suspended&&authorityAt!==null&&!leaseOK()){authorityAt=null;needsRenew=true;intent=false;held=null;dropAll();lastError='語音授權逾時，已靜音等待同步';syncMedia()}speaking.clear();let vol=0;if(testStream)vol=level(testMeter,now);else if(localMic()){vol=level(micMeter,now);if(micMeter?.until>now)speaking.add(game.me)}
   for(let p of peers.values())if(!p.audio.muted&&!p.playBlocked&&p.audio.volume!==0&&peerState(p.pc)==='connected'){level(p.meter,now);if(p.meter?.until>now)speaking.add(p.id)}
   if(speaking.size){cancelNarratorK();window.WolfFX?.quietAudio?.()}paintNarrator109();$('voiceMeterI').style.width=vol+'%';paintRings();if(now-lastStats>=3000){lastStats=now;for(let p of peers.values())stats(p)}if(enabled&&!suspended||testUntil)startActivity()
  }
  // Fail closed even if a media peer survives a stalled signaling request.
  // This is a client-side safety guard, not a server-side media relay.
  const pauseReasons=new Set();let authorityAt=null,authorityMono=null,needsRenew=false,ownGeneration=0,missingOfferAt=null,retryFailures=0;const LEASE_MS=4500,PEER_REPAIR_MS=15000,DISCONNECT_GRACE_MS=6000,MAX_ICE_BUFFER=72;
+ // A browser API can remain pending even after abort/close. Bound the
+ // entire operation (including parsing), not just its underlying request.
+ async function deadline(task,ms,onTimeout=()=>{}){
+  let timeout;
+  try{return await Promise.race([Promise.resolve().then(task),new Promise((_,reject)=>{timeout=setTimeout(()=>{try{onTimeout()}finally{reject(Error('語音操作逾時'))}},ms)})])}
+  finally{clearTimeout(timeout)}
+ }
+ async function rtc(p,task){
+  if(!isCurrent(p))throw Error('語音連線已更新');
+  try{let result=await deadline(()=>{if(!isCurrent(p))throw Error('語音連線已更新');return task()},2500);if(!isCurrent(p))throw Error('語音連線已更新');return result}
+  catch(e){if(isCurrent(p)){drop(p.id);lastError='語音協商中斷，嘗試重連';syncMedia()}throw e}
+ }
  const monoNow=()=>typeof window.performance?.now==='function'?window.performance.now():null;
  const withinLease=(wall,mono)=>{let elapsed=Date.now()-wall,m=monoNow(),delta=m===null||mono==null?0:m-mono;return wall!==null&&Number.isFinite(elapsed)&&elapsed>=0&&elapsed<LEASE_MS&&Number.isFinite(delta)&&delta>=0&&delta<LEASE_MS};
  const leaseOK=()=>withinLease(authorityAt,authorityMono);
@@ -89,16 +122,35 @@ window.WolfVoice=(()=>{
  function queueICE(p,field,body){if(p[field].length>=MAX_ICE_BUFFER){if(isCurrent(p)){drop(p.id);lastError='語音候選資料超限，嘗試重連';syncMedia()}return false}p[field].push(body);return true}
  const uuid=()=>crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
  const valid=()=>enabled&&game?.seat?.code&&game?.seat?.token&&game?.match;
- function isCurrent(p){return enabled&&!suspended&&leaseOK()&&scope===p.scope&&peers.get(p.id)===p}
- function drop(id){let p=peers.get(id);if(!p)return;peers.delete(id);disconnectMeter(p.meter);speaking.delete(id);paintRings();p.audio.pause();p.audio.srcObject=null;p.audio.remove();try{p.pc.close()}catch(e){}}
- function dropAll(){for(const id of [...peers.keys()])drop(id);members.clear();missingOfferAt=null;renderKey=''}
- function localMic(){let on=!!(enabled&&!suspended&&leaseOK()&&scope&&canSpeak&&intent&&!micInterrupted&&!testUntil);for(let t of stream?.getAudioTracks()||[])t.enabled=on;return on}
- function syncMedia(){if(localMic()){cancelNarratorK();window.WolfFX?.quietAudio?.()}for(const [id,p] of peers){let m=members.get(id),pref=prefs.get(id)||{mute:false,volume:1};p.audio.muted=!enabled||suspended||!leaseOK()||!scope||!m?.canSpeak||pref.mute||pref.volume*master===0||(publicSpeech&&id!==speaker);try{p.audio.volume=pref.volume*master}catch(e){}}if(!localMic())speaking.delete(game?.me);for(const id of [...speaking])if(id!==game?.me&&(!peers.has(id)||peers.get(id).audio.muted||peers.get(id).audio.volume===0))speaking.delete(id);paintRings();draw()}
+ function isCurrent(p){return enabled&&!suspended&&!document.hidden&&!pauseReasons.size&&leaseOK()&&scope===p.scope&&peers.get(p.id)===p}
+ function drop(id,quiet=false){
+  let p=peers.get(id);if(!p)return;peers.delete(id);
+  // Fail closed first; retired event closures cannot retain or restart media.
+  try{p.audio.muted=true;p.audio.pause()}catch(e){}
+  try{p.audio.srcObject=null;p.audio.remove()}catch(e){}
+  disconnectMeter(p.meter);p.meter=null;p.statsVersion=(p.statsVersion||0)+1;p.lastPkt=new Map();
+  p.playAttempt=(p.playAttempt||0)+1;
+  for(let key of ['ontrack','ondatachannel','onicecandidate','onconnectionstatechange','oniceconnectionstatechange']){try{p.pc[key]=null}catch(e){}}
+  try{p.pc.close()}catch(e){}
+  speaking.delete(id);if(!quiet)paintRings()
+ }
+ function dropAll(){for(const id of [...peers.keys()])drop(id,true);members.clear();missingOfferAt=null;renderKey='';paintRings()}
+ function refreshMicA2(){
+  if(!enabled||!stream)return;
+  const tracks=stream.getAudioTracks();if(!tracks.length)return;
+  const ended=tracks.some(t=>t.readyState==='ended'),blocked=ended||tracks.some(t=>t.muted===true);
+  micDeviceEnded=ended;
+  if(blocked){micFallbackBlocked=true;micInterrupted=true;intent=false;held=null}
+  else if(micFallbackBlocked){micFallbackBlocked=false;micInterrupted=false;intent=false;held=null}
+ }
+ function localMic(){refreshMicA2();let on=!!(enabled&&!suspended&&!document.hidden&&!pauseReasons.size&&leaseOK()&&scope&&canSpeak&&intent&&!micInterrupted&&!testUntil);for(let t of stream?.getAudioTracks()||[])t.enabled=on;return on}
+ function syncMedia(){if(localMic()){cancelNarratorK();window.WolfFX?.quietAudio?.()}for(const [id,p] of peers){let m=members.get(id),pref=prefs.get(id)||{mute:false,volume:1};p.audio.muted=!enabled||suspended||document.hidden||pauseReasons.size>0||!leaseOK()||!scope||!m?.canSpeak||pref.mute||pref.volume*master===0||(publicSpeech&&id!==speaker);try{p.audio.volume=pref.volume*master}catch(e){}}if(!localMic())speaking.delete(game?.me);for(const id of [...speaking])if(id!==game?.me&&(!peers.has(id)||peers.get(id).audio.muted||peers.get(id).audio.volume===0))speaking.delete(id);paintRings();draw()}
  function draw(){
+  refreshMicA2();
   let connected=[...peers.values()].filter(p=>peerState(p.pc)==='connected').length;
-  $('voiceEnableH').textContent=enabled?'關閉語音':starting?'啟用中…':'啟用語音';$('voiceEnableH').disabled=starting||!game?.match||(!enabled&&pauseReasons.size>0);$('voiceTestI').disabled=starting;
+  $('voiceEnableH').textContent=enabled?'關閉語音':starting?'取消啟用':'啟用語音';$('voiceEnableH').disabled=!starting&&!enabled&&(!game?.match||pauseReasons.size>0);$('voiceTestI').disabled=starting;
   $('voiceMicH').disabled=!enabled||suspended||!leaseOK()||!scope||!canSpeak||micInterrupted||!!testUntil;$('voiceMicH').textContent=mode==='hold'?(localMic()?'發話中・放開靜音':'按住發話（V）'):(localMic()?'麥克風開':'麥克風關');$('voiceMicH').setAttribute('aria-pressed',String(localMic()));
-  $('voiceStatusH').textContent=enabled?(suspended?'語音暫停・等待同步':label+(scope?' · '+connected+'/'+members.size+' 位玩家連線':''))+(micInterrupted?' · 麥克風暫時中斷，請等待裝置恢復':'')+([...peers.values()].some(p=>p.playBlocked)?' · 請按恢復聆聽':'')+(lastError?' · '+lastError:''):(lastError||'語音未啟用');
+  $('voiceStatusH').textContent=enabled?(suspended?'語音暫停・等待同步':label+(scope?' · '+connected+'/'+members.size+' 位玩家連線':''))+(micDeviceEnded?' · 麥克風已停止，請關閉語音後重新啟用':micInterrupted?' · 麥克風暫時中斷，請等待裝置恢復':'')+([...peers.values()].some(p=>p.playBlocked&&(p.playPending||0)>=2)?' · 聆聽裝置未回應，請重新啟用語音':[...peers.values()].some(p=>p.playBlocked)?' · 請按恢復聆聽':'')+(lastError?' · '+lastError:''):(lastError||'語音未啟用');
   $('voiceEnableModalH').textContent=$('voiceEnableH').textContent;$('voiceEnableModalH').disabled=$('voiceEnableH').disabled;
   $('voiceMicModalH').textContent=$('voiceMicH').textContent;$('voiceMicModalH').disabled=$('voiceMicH').disabled;$('voiceMicModalH').setAttribute('aria-pressed',String(localMic()));$('voiceStatusModalH').textContent=$('voiceStatusH').textContent;
   let key=JSON.stringify([enabled,scope,[...members.values()],[...peers].map(([id,p])=>[id,peerState(p.pc)]),game?.players?.map(x=>[x.id,x.name])]);
@@ -170,15 +222,26 @@ window.WolfVoice=(()=>{
   let g=s?.werewolf||s?.voiceLobby;if(!g)return;
   if(match&&match!==g.match_id){stop(false);rev=-1;scope=null;ack=0;prefs.clear()}
   if(g.rev<rev&&match===g.match_id)return;
-  match=g.match_id;game={seat,match,players:s.players,me:s.me};
+  match=g.match_id;game={seat,match,players:s.players,me:s.me,rosterRev:g.rev};
+  // Keep preferences for seated players only (lobby churn can recycle many IDs).
+  if(Array.isArray(s.players)){
+   let seated=new Set(s.players.filter(p=>!p.bot).map(p=>p.id));
+   for(let id of prefs.keys())if(!seated.has(id))prefs.delete(id);
+   // Authoritative roster withdrawal is immediate; do not wait for the next
+   // independent voice poll to silence a revoked or bot-replaced seat.
+   for(let id of [...members.keys()])if(!seated.has(id)){
+    members.delete(id);drop(id,true)
+   }
+   for(let id of [...peers.keys()])if(!seated.has(id))drop(id,true)
+  }
   publicSpeech=!!g.voicePolicy?.scope?.endsWith(':council');speaker=g.stage==='discussion'?g.day?.speaker:g.stage==='last_words'?g.day?.exiled:null;
   policy(g.voicePolicy,g.rev);narrateH(g);
  }
  async function rpc(op,extra={},id=session,context=game){
-  let ctl=new AbortController(),sentAt=Date.now(),sentMono=monoNow(),t=setTimeout(()=>ctl.abort(),6000);
-  try{let r=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'wolf_voice',code:context.seat.code,token:context.seat.token,match_id:context.match,voiceSession:id,voiceOp:op,...extra}),signal:ctl.signal});
+  let ctl=new AbortController(),sentAt=Date.now(),sentMono=monoNow();
+  return deadline(async()=>{let r=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'wolf_voice',code:context.seat.code,token:context.seat.token,match_id:context.match,voiceSession:id,voiceOp:op,...extra}),signal:ctl.signal});
    let j=await r.json();if(!r.ok||j.error||!j.voice)throw Error(j.error||'語音連線失敗');if(op!=='signal'&&op!=='leave'&&!withinLease(sentAt,sentMono))throw Error('語音授權回應逾時');return {...j.voice,authorityAt:sentAt,authorityMono:sentMono}
-  }finally{clearTimeout(t)}
+  },4000,()=>ctl.abort())
  }
  function emit(p,body){
   if(!isCurrent(p))return Promise.resolve();
@@ -190,9 +253,14 @@ window.WolfVoice=(()=>{
  // blocked state until that exact current peer actually succeeds.
  function playPeer(p){
   if(!isCurrent(p)||!p.audio.srcObject)return;
+  // Some mobile browsers leave play() pending indefinitely. Bound outstanding
+  // promises while keeping the user-gesture retry path for ordinary rejection.
+  if((p.playPending||0)>=2){p.playBlocked=true;draw();return}
   const stamp=epoch,attempt=(p.playAttempt||0)+1;p.playAttempt=attempt;
   const done=blocked=>{if(stamp===epoch&&isCurrent(p)&&p.playAttempt===attempt){p.playBlocked=blocked;draw()}};
-  try{Promise.resolve(p.audio.play()).then(()=>done(false),()=>done(true))}catch(e){done(true)}
+  try{let raw=Promise.resolve(p.audio.play());p.playPending=(p.playPending||0)+1;
+   raw.then(()=>{p.playPending--;done(false)},()=>{p.playPending--;done(true)})
+  }catch(e){done(true)}
  }
  function newPeer(m,call){
   drop(m.id);
@@ -208,11 +276,11 @@ window.WolfVoice=(()=>{
   return p
  }
  async function localDescription(p,type){
-  let desc=type==='offer'?await p.pc.createOffer():await p.pc.createAnswer();if(!isCurrent(p))return;
-  await p.pc.setLocalDescription(desc);if(!isCurrent(p))return;
+  let desc=await rtc(p,()=>type==='offer'?p.pc.createOffer():p.pc.createAnswer());
+  await rtc(p,()=>p.pc.setLocalDescription(desc));
   await emit(p,{type,sdp:p.pc.localDescription.sdp});if(!isCurrent(p))return;p.localSent=true;for(let c of p.localIce.splice(0))emit(p,c)
  }
- async function remote(p,sdp){await p.pc.setRemoteDescription(sdp);for(let c of p.early.splice(0)){if(!isCurrent(p))return;await p.pc.addIceCandidate(c)}}
+ async function remote(p,sdp){await rtc(p,()=>p.pc.setRemoteDescription(sdp));for(let c of p.early.splice(0))await rtc(p,()=>p.pc.addIceCandidate(c))}
  async function receive(msg){
   let m=members.get(msg.sender);if(!m||m.session!==msg.senderSession||!scope||(msg.senderGeneration!==undefined&&msg.senderGeneration!==m.generation))return;
   let p=peers.get(m.id),b=msg.signal;
@@ -223,21 +291,47 @@ window.WolfVoice=(()=>{
   }
   if(!p||p.call!==msg.voiceCall)return;
   if(b.type==='answer'){if(p.pc.signalingState==='have-local-offer')await remote(p,{type:'answer',sdp:b.sdp})}
-  else if(b.type==='candidate'){let c={candidate:b.candidate,sdpMid:b.sdpMid,sdpMLineIndex:b.sdpMLineIndex};if(p.pc.remoteDescription)await p.pc.addIceCandidate(c);else queueICE(p,'early',c)}
+  else if(b.type==='candidate'){let c={candidate:b.candidate,sdpMid:b.sdpMid,sdpMLineIndex:b.sdpMLineIndex};if(p.pc.remoteDescription)await rtc(p,()=>p.pc.addIceCandidate(c));else queueICE(p,'early',c)}
+ }
+ // Process each sender in order, but do not block unrelated peers behind a
+ // slow offer/ICE operation. Acknowledgements only advance over the completed
+ // prefix in the server's delivered sequence, never across a pending message.
+ async function drainSignalsB1(signals,fresh){
+  if(!fresh())return;
+  const ordered=[...new Map(signals.filter(m=>Number.isSafeInteger(m.seq)&&m.seq>ack).map(m=>[m.seq,m])).values()].sort((a,b)=>a.seq-b.seq);
+  const lanes=new Map(),done=new Set();let cursor=0;
+  for(let m of ordered){if(!lanes.has(m.sender))lanes.set(m.sender,[]);lanes.get(m.sender).push(m)}
+  await Promise.all([...lanes.values()].map(async lane=>{
+   for(let m of lane){
+    if(!fresh())return;
+    try{await receive(m)}catch(e){/* rtc() retires only that exact peer. */}
+    if(!fresh())return;
+    done.add(m.seq);
+    while(cursor<ordered.length&&done.has(ordered[cursor].seq)){ack=Math.max(ack,ordered[cursor++].seq)}
+   }
+  }))
+ }
+ function retryDelayB1(failures,activeScope,random=Math.random()){
+  if(failures){let cap=Math.min(8000,1000*2**(failures-1));return Math.round(cap*(.8+.2*random))}
+  return (activeScope?900:2000)+Math.floor(random*121)
  }
  async function apply(view){
   const stamp=epoch;
-  if(!enabled||suspended||view.rev<rev)return;
+  if(!enabled||suspended||document.hidden||pauseReasons.size||view.rev<rev)return;
   if(!view.joined){stop(false);lastError='語音連線已過期或其他分頁接管，請重新啟用';draw();return}
   let generation=view.generation||0;if(generation!==ownGeneration){dropAll();ack=0;intent=false;held=null}ownGeneration=generation;authorityAt=view.authorityAt;authorityMono=view.authorityMono??null;if(lastError==='語音授權逾時，已靜音等待同步')lastError='';
   if(!policy(view,view.rev))return;
-  let allowed=new Map(view.peers.map(m=>[m.id,m]));
+  // A voice response at the same/older roster revision cannot reintroduce
+  // a seat removed by an authoritative game snapshot. Newer voice revisions
+  // may contain newly joined waiting-room players before the next game poll.
+  let seated=Array.isArray(game?.players)&&view.rev<=game.rosterRev?new Set(game.players.filter(p=>!p.bot).map(p=>p.id)):null;
+  let allowed=new Map(view.peers.filter(m=>!seated||seated.has(m.id)).map(m=>[m.id,m]));
   for(const [id,p] of peers){let m=allowed.get(id);if(!m||m.session!==p.session||(m.generation||0)!==p.generation||peerExpired(p))drop(id)}
   members.clear();for(let [id,m] of allowed)members.set(id,m);syncMedia();
   // Async WebRTC callbacks may finish after a new match/session or phase.
   // Never advance the replacement session's acknowledgement or drop its peers.
-  const fresh=()=>stamp===epoch&&enabled&&!suspended&&leaseOK()&&scope===view.scope&&view.rev>=rev;
-  for(let msg of view.signals){if(!fresh())return;if(msg.seq<=ack)continue;try{await receive(msg)}catch(e){if(fresh())drop(msg.sender)}if(!fresh())return;ack=Math.max(ack,msg.seq)}
+  const fresh=()=>stamp===epoch&&enabled&&!suspended&&!document.hidden&&!pauseReasons.size&&leaseOK()&&scope===view.scope&&view.rev>=rev;
+  await drainSignalsB1(view.signals,fresh);
   if(!fresh())return;
   for(let m of members.values())if(scope&&game.me<m.id&&!peers.has(m.id)){try{let p=newPeer(m,uuid());localDescription(p,'offer').catch(()=>{if(isCurrent(p))drop(p.id)})}catch(e){lastError='無法建立語音連線'}}
   // The higher seat waits for a remote offer. If that peer still thinks its
@@ -253,21 +347,21 @@ window.WolfVoice=(()=>{
   if(!valid()||suspended||document.hidden)return;if(loopBusy){clearTimeout(timer);timer=setTimeout(loop,700);return}loopBusy=true;let stamp=epoch;
   try{let renewing=needsRenew;let view=renewing?await rpc('resume',{renew:true,generation:ownGeneration}):await rpc('poll',{voiceAck:ack,generation:ownGeneration});if(stamp===epoch&&enabled&&!suspended){retryFailures=0;if(renewing){needsRenew=false;lastError='語音已恢復，麥克風保持關閉'}if(lastError.startsWith('語音暫時斷線，正在重試'))lastError='';if(!view.joined&&view.canResume){intent=false;held=null;dropAll();syncMedia();view=await rpc('resume');if(stamp!==epoch||!enabled||suspended)return;lastError='語音已恢復，麥克風保持關閉'}await apply(view)}}
   catch(e){if(stamp===epoch&&enabled){if(/語音對局已更新|請重新加入|找不到房間/.test(String(e.message))){forget();return}retryFailures=Math.min(retryFailures+1,4);authorityAt=null;needsRenew=true;intent=false;held=null;dropAll();lastError='語音暫時斷線，正在重試（退避 '+Math.min(8,2**(retryFailures-1))+' 秒）';syncMedia()}}
-  finally{loopBusy=false;if(enabled&&!suspended&&stamp===epoch){clearTimeout(timer);timer=setTimeout(loop,retryFailures?Math.min(8000,1000*2**(retryFailures-1)):scope?900:2000)}}
+  finally{loopBusy=false;if(enabled&&!suspended&&stamp===epoch){clearTimeout(timer);timer=setTimeout(loop,retryDelayB1(retryFailures,scope))}}
  }
  async function enable(){
   if(starting||enabled||pauseReasons.size||document.hidden||!game?.match)return;if(!navigator.mediaDevices?.getUserMedia||!window.RTCPeerConnection){lastError='此瀏覽器不支援安全語音連線';draw();return}
   endTest();prepareMeter();starting=true;lastError='';draw();let stamp=++epoch,context=game;
   try{
-   let mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false});
-   if(stamp!==epoch||game?.match!==context.match||document.hidden){mic.getTracks().forEach(t=>t.stop());return}
+   let mic=await acquireMicRC2('enable',{audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false},()=>stamp===epoch&&game?.match===context.match&&!document.hidden&&!pauseReasons.size);
+   if(stamp!==epoch||game?.match!==context.match||document.hidden||pauseReasons.size){stopMicTracksRC2(mic);return}
    if(!mic.getAudioTracks().length||mic.getAudioTracks().every(t=>t.readyState==='ended')){mic.getTracks().forEach(t=>t.stop());throw Error('找不到可用麥克風')}
-   stream=mic;micInterrupted=mic.getAudioTracks().some(t=>t.muted);micMeter=meterFor(stream);
+   stream=mic;micDeviceEnded=false;micFallbackBlocked=false;micInterrupted=mic.getAudioTracks().some(t=>t.muted);micMeter=meterFor(stream);
    for(let t of stream.getAudioTracks()){
     t.enabled=false;
     const current=()=>stream===mic&&enabled;
-    t.onmute=()=>{if(!current())return;micInterrupted=true;intent=false;held=null;syncMedia()};
-    t.onunmute=()=>{if(!current())return;micInterrupted=mic.getAudioTracks().some(k=>k.muted);intent=false;held=null;syncMedia()};
+    t.onmute=()=>{if(!current())return;micFallbackBlocked=false;micInterrupted=true;intent=false;held=null;syncMedia()};
+    t.onunmute=()=>{if(!current())return;micFallbackBlocked=false;micInterrupted=mic.getAudioTracks().some(k=>k.muted||k.readyState==='ended');intent=false;held=null;syncMedia()};
     t.onended=()=>{if(!current())return;stop(true);lastError='麥克風已停止，請重新啟用';draw()}
    }
    session=uuid();ack=0;retryFailures=0;needsRenew=false;ownGeneration=0;enabled=true;intent=false;suspended=false;startActivity();renderKey='';let view=await rpc('join');
@@ -277,18 +371,18 @@ window.WolfVoice=(()=>{
  }
  function stop(send=true){
   updateTurnClock(null,0);latestPlan109=null;cancelNarratorK();narratorKeyH='';narratorMatchK='';
-  let id=session,context=game,was=enabled,generation=ownGeneration;epoch++;clearTimeout(timer);enabled=false;starting=false;intent=false;held=null;suspended=false;authorityAt=null;needsRenew=false;ownGeneration=0;session='';dropAll();
-  endTest();clearTimeout(activityTimer);activityTimer=0;clearRings();disconnectMeter(micMeter);micMeter=null;try{audioCtx?.close().catch(()=>{})}catch(e){}audioCtx=null;if(stream){for(let t of stream.getTracks()){t.onended=t.onmute=t.onunmute=null;t.stop()}stream=null}micInterrupted=false;lastError='';localMic();draw();
+  let id=session,context=game,was=enabled,generation=ownGeneration;epoch++;cancelMicWaitRC2('enable');clearTimeout(timer);enabled=false;starting=false;intent=false;held=null;suspended=false;authorityAt=null;needsRenew=false;ownGeneration=0;session='';dropAll();
+  endTest();clearTimeout(activityTimer);activityTimer=0;clearRings();disconnectMeter(micMeter);micMeter=null;try{audioCtx?.close().catch(()=>{})}catch(e){}audioCtx=null;if(stream){for(let t of stream.getTracks()){t.onended=t.onmute=t.onunmute=null;t.stop()}stream=null}micInterrupted=false;micFallbackBlocked=false;micDeviceEnded=false;lastError='';localMic();draw();
   if(send&&was&&context?.match&&id)rpc('leave',{generation},id,context).catch(()=>{})
  }
  // Independent blockers: a browser event must not release the game's sync gate.
  function suspend(reason='game'){pauseReasons.add(reason);endTest();clearTimeout(activityTimer);activityTimer=0;clearRings();narratorKeyH='';narratorMatchK='';latestPlan109=null;cancelNarratorK();paintNarrator109();if(!enabled){if(starting)stop(false);draw();return}if(suspended)return;epoch++;starting=false;suspended=true;authorityAt=null;needsRenew=true;intent=false;held=null;clearTimeout(timer);dropAll();syncMedia()}
  function resume(reason='game'){pauseReasons.delete(reason);if(pauseReasons.size||document.hidden){draw();return}if(!enabled||!suspended){draw();return}suspended=false;retryFailures=0;lastError='';startActivity();clearTimeout(timer);timer=setTimeout(loop,loopBusy?800:0);syncMedia()}
- function allowed(){return enabled&&leaseOK()&&canSpeak&&scope&&!suspended&&!micInterrupted&&!testUntil}
+ function allowed(){refreshMicA2();return enabled&&leaseOK()&&canSpeak&&scope&&!suspended&&!document.hidden&&!pauseReasons.size&&!micInterrupted&&!testUntil}
  function release(id){if(held!==null&&(id===undefined||held===id)){held=null;intent=false;syncMedia()}}
  function press(id){if(mode==='hold'&&held===null&&allowed()){prepareMeter();held=id;intent=true;syncMedia()}}
  function bindMic(b){b.onclick=()=>{if(mode==='toggle'&&allowed()){prepareMeter();intent=!intent;syncMedia()}};b.onpointerdown=e=>{if(mode!=='hold'||e.button!==0)return;e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}press('p'+e.pointerId)};b.onpointerup=b.onpointercancel=b.onlostpointercapture=e=>release('p'+e.pointerId);b.oncontextmenu=e=>{if(mode==='hold')e.preventDefault()};b.onkeydown=e=>{if(mode==='hold'&&[' ','Enter'].includes(e.key)){e.preventDefault();if(!e.repeat)press('button')}};b.onkeyup=e=>{if([' ','Enter'].includes(e.key))release('button')};b.onblur=()=>release('button')}
- $('voiceEnableH').onclick=()=>enabled?stop():enable();$('voiceEnableModalH').onclick=$('voiceEnableH').onclick;bindMic($('voiceMicH'));bindMic($('voiceMicModalH'));
+ $('voiceEnableH').onclick=()=>enabled||starting?stop():enable();$('voiceEnableModalH').onclick=$('voiceEnableH').onclick;bindMic($('voiceMicH'));bindMic($('voiceMicModalH'));
  const modeControls=[$('voiceModeJ'),$('voiceModeModal108')].filter(Boolean),masterControls=[$('voiceMasterJ'),$('voiceMasterModal108')].filter(Boolean);
  for(let control of modeControls){control.value=mode;control.onchange=()=>{mode=control.value==='hold'?'hold':'toggle';for(let n of modeControls)n.value=mode;intent=false;held=null;try{localStorage.setItem('wolfVoiceModeJ',mode)}catch(e){}syncMedia()}}
  function paintMaster(){for(let n of masterControls)n.value=String(master);for(let id of ['voiceMasterValue108','voiceMasterModalValue108']){let n=$(id);if(n)n.textContent=Math.round(master*100)+'%'}}
@@ -299,6 +393,14 @@ window.WolfVoice=(()=>{
  $('voiceListenModalH').onclick=$('voiceListenH').onclick;
  window.addEventListener('offline',()=>suspend('network'));window.addEventListener('online',()=>resume('network'));
  document.addEventListener('visibilitychange',()=>document.hidden?suspend('hidden'):resume('hidden'));
+ document.addEventListener('freeze',()=>suspend('frozen'));
+ document.addEventListener('resume',()=>resume('frozen'));
+ const connectionA2=typeof navigator!=='undefined'?navigator.connection:null;
+ const transportA2=()=>['wifi','cellular','ethernet','bluetooth','wimax'].includes(connectionA2?.type)?connectionA2.type:null;
+ let lastTransportA2=transportA2();
+ connectionA2?.addEventListener?.('change',()=>{let next=transportA2(),changed=next&&lastTransportA2&&next!==lastTransportA2;if(next)lastTransportA2=next;if(changed){suspend('transport');if(navigator.onLine===false)suspend('network');resume('transport')}});
+ if(document.hidden)pauseReasons.add('hidden');
+ if(typeof navigator!=='undefined'&&navigator.onLine===false)pauseReasons.add('network');
  window.addEventListener('pagehide',e=>{try{window.speechSynthesis?.cancel()}catch(e){}if(e.persisted)suspend('pagecache');else stop(false)});
  window.addEventListener('pageshow',e=>{if(e.persisted)resume('pagecache')});
  const narratorButtons109=[$('voiceNarratorH'),$('voiceNarratorModal109'),$('judgeToggleB3'),$('judgeModalToggleB3')].filter(Boolean),narratorVolumes109=[$('narratorVolumeK'),$('narratorVolumeModal109')].filter(Boolean);
