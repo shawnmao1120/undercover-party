@@ -59,6 +59,10 @@ PATHS['/werewolf/roles.css']='werewolf/roles.css'
 PATHS['/werewolf/fx.js']='werewolf/fx.js'
 PATHS['/werewolf/voice.js']='werewolf/voice.js'
 PATHS['/werewolf/lobby-voice.js']='werewolf/lobby-voice.js'
+PATHS['/volcano/']='volcano/index.html'
+PATHS['/volcano/index.html']='volcano/index.html'
+PATHS['/volcano/cards.webp']='volcano/cards.webp'
+PATHS['/volcano/roles.webp']='volcano/roles.webp'
 # Each whitelisted file has one lock. The LRU stores compressed representations only.
 # PARTY_WORLD_COVER_ART_V1 (13 current titles)
 PATHS.update({

@@ -5,6 +5,7 @@ import tide_bridge
 import moon_bridge
 import nightwatch_bridge
 import ember_bridge
+import volcano
 import werewolf_room
 import career, static125, request380
 import timebomb_room
@@ -166,6 +167,7 @@ def advance(r,text='',reason='完成'):
  if r['turn']>=len(r['order']):vote_start(r)
  else:r['deadline']=time.time()+r['seconds']
 def update(r,now):
+ if r.get('game')=='volcano':volcano.tick(r,now);return
  if r.get('game')=='werewolf':werewolf_room.tick(r,now);return
  if r.get("phase")=="lobby":return # No waiting-room AI/timer work.
  if r.get('game') in ('whitechapel','ra','timebomb')+cardgames.GAMES:return
@@ -359,7 +361,7 @@ class H(SimpleHTTPRequestHandler):
     out=chat.act(a,d,rooms,visitors,now,sgs_bridge.presence)
     return json.dumps(out,ensure_ascii=False).encode()
    if a=="list":
-    out={"online":len(visitors),"rooms":[{"code":k,"name":v["name"],"private":bool(v["password"]),"host":v["players"][0]["name"],"count":len(v["players"]),"capacity":v.get("capacity",10 if v.get("game")=="avalon" else 12),"phase":v["phase"],"game":v.get("game","undercover"),"roomId117":v.setdefault("room_id117",secrets.token_hex(12)),**({"seatCapacity":2,"seatCount":min(2,len(v["players"])),"spectators":max(0,len(v["players"])-2),"spectatorCapacity":10} if v.get("game") in chessnet.GAMES else {})} for k,v in rooms.items() if v["players"] and not v.get('ranked')]}
+    out={"online":len(visitors),"rooms":[{"code":k,"name":v["name"],"private":bool(v["password"]),"host": (volcano.room_host(v) or v["players"][0])["name"] if v.get("game")=="volcano" else v["players"][0]["name"],"count":len(v["players"]),"capacity":v.get("capacity",10 if v.get("game")=="avalon" else 12),"phase":v["phase"],"game":v.get("game","undercover"),"roomId117":v.setdefault("room_id117",secrets.token_hex(12)),**({"seatCapacity":2,"seatCount":min(2,len(v["players"])),"spectators":max(0,len(v["players"])-2),"spectatorCapacity":10} if v.get("game") in chessnet.GAMES else {})} for k,v in rooms.items() if v["players"] and not v.get('ranked')]}
     roster=[]
     # Keep the original first-room ordering and precedence (main room over SGS).
     main_seats125={};sgs_seats125={}
@@ -399,13 +401,13 @@ class H(SimpleHTTPRequestHandler):
      elif a=='resume_entry':
       return b'{"entryNotFound":true}'
    if a=='create':
-    if d.get('game','undercover') not in ('undercover','avalon','soup','whitechapel','ra','timebomb','werewolf')+chessnet.GAMES+cardgames.GAMES:raise ValueError('遊戲不存在')
+    if d.get('game','undercover') not in ('undercover','avalon','soup','whitechapel','ra','timebomb','volcano','werewolf')+chessnet.GAMES+cardgames.GAMES:raise ValueError('遊戲不存在')
     if not str(d.get('name','')).strip():raise ValueError('請輸入暱稱')
     password=str(d.get('password',''))[:64] if d.get('private') else ''
     if d.get('private') and not password:raise ValueError('請設定私人房密碼')
     code=str(random.randint(100000,999999))
     while code in rooms:code=str(random.randint(100000,999999))
-    rooms[code]={'players':[],'phase':'lobby','message':'等待玩家加入','votes':{},'turn':0,'deadline':0,'seconds':30,'targets':[],'used':[],'name':str(d.get('roomName','')).strip()[:40] or '歡樂派對房','password':password,'last':now,'room_id117':secrets.token_hex(12),'game':d.get('game') if d.get('game') in ('avalon','soup','whitechapel','ra','timebomb','werewolf')+chessnet.GAMES+cardgames.GAMES else 'undercover'}
+    rooms[code]={'players':[],'phase':'lobby','message':'等待玩家加入','votes':{},'turn':0,'deadline':0,'seconds':30,'targets':[],'used':[],'name':str(d.get('roomName','')).strip()[:40] or '歡樂派對房','password':password,'last':now,'room_id117':secrets.token_hex(12),'game':d.get('game') if d.get('game') in ('avalon','soup','whitechapel','ra','timebomb','volcano','werewolf')+chessnet.GAMES+cardgames.GAMES else 'undercover'}
    r=rooms.get(code)
    if a=='create' and r and r['game'] in SEATS:
     lo,hi=SEATS[r['game']]
@@ -421,6 +423,11 @@ class H(SimpleHTTPRequestHandler):
    if a=='create' and r and r['game']=='werewolf':
     cap=d.get('capacity',8)
     if type(cap) is not int or not 6<=cap<=12:
+     del rooms[code];raise ValueError('人數上限不合法')
+    r['capacity']=cap
+   if a=='create' and r and r['game']=='volcano':
+    cap=d.get('capacity',4)
+    if type(cap) is not int or not 2<=cap<=4:
      del rooms[code];raise ValueError('人數上限不合法')
     r['capacity']=cap
    if a=='create' and r and r['game']=='timebomb':r['capacity']=max(4,min(8,int(d.get('capacity',8))))
@@ -471,6 +478,11 @@ class H(SimpleHTTPRequestHandler):
     p['seen']=0;return b'{"left":true}'
    if r.get('game')=='werewolf':
     out=werewolf_room.act(r,p,a,d,host,code,now)
+    if not out.get('left'):lifecycle121.decorate(r,out,now)
+    if not r['players']:rooms.pop(code,None)
+    return json.dumps(out,ensure_ascii=False).encode()
+   if r.get('game')=='volcano':
+    out=volcano.act(r,p,a,d,host,code,now)
     if not out.get('left'):lifecycle121.decorate(r,out,now)
     if not r['players']:rooms.pop(code,None)
     return json.dumps(out,ensure_ascii=False).encode()
