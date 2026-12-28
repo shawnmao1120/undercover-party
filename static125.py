@@ -80,6 +80,14 @@ PATHS.update({
     '/pwmedia376/2ae86711926d1ab66ccf42dbec152638abea0fa55fe32b35a9f4cf677f17fe9d.webp': 'pwmedia376/2ae86711926d1ab66ccf42dbec152638abea0fa55fe32b35a9f4cf677f17fe9d.webp',
     '/pwmedia376/bc063cf5aa87bff3079eaaee591173215fd72fe3685e734e17321edc06f92c16.webp': 'pwmedia376/bc063cf5aa87bff3079eaaee591173215fd72fe3685e734e17321edc06f92c16.webp',
 })
+PATHS.update({
+ '/deepsea/':'deepsea/index.html',
+ '/deepsea/index.html':'deepsea/index.html',
+ '/deepsea/style.css':'deepsea/style.css',
+ '/deepsea/engine.js':'deepsea/engine.js',
+ '/deepsea/ui.js':'deepsea/ui.js',
+ '/deepsea/cover.webp':'deepsea/cover.webp',
+})
 LOCKS={name:threading.Lock() for name in set(PATHS.values())}
 CACHE_LOCK=threading.Lock();CACHE=OrderedDict();META={};CACHE_BYTES=0;MAX_BYTES=24*1024*1024
 CHUNK=128*1024

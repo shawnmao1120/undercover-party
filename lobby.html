@@ -352,23 +352,35 @@ function spaceWolvesCard116(){
  open.append(title,desc,badge);open.onclick=()=>window.open('/space-wolves/','_blank','noopener');
  e.append(open);return e
 }
+function deepSeaVisible116(){return !availableOnly116&&['全部','策略'].includes(view)&&(!norm116(query)||norm116('深海尋寶 潛水艇 潛艇 海底 寶藏 探險 deepsea').includes(norm116(query)))}
+function deepSeaCard116(){
+ const e=document.createElement('article');e.className='game';e.dataset.deepsea='public';
+ const cover=document.createElement('img');cover.src='/deepsea/cover.webp?v=final100';cover.alt='';cover.loading='lazy';cover.decoding='async';e.append(cover);
+ const open=document.createElement('button');open.type='button';open.className='open';
+ const title=document.createElement('b');title.textContent='深海尋寶';
+ const desc=document.createElement('small');desc.textContent='2–6 人 · 三次深海探索';
+ const label=document.createElement('span');label.className='gameAvailability116';label.dataset.state='idle';label.textContent='獨立連線房間';
+ open.append(title,desc,label);open.onclick=()=>window.open('/deepsea/','_blank','noopener');
+ e.append(open);return e;
+}
 function render(){
  paintLibraryNav116();
- const list=filteredGames116(),showSpaceWolves=spaceWolvesVisible116();
- const sig=JSON.stringify([view,list,fav,recent,availableOnly116,query,!!rows,showSpaceWolves,spaceWolvesPublic116]);
+ const list=filteredGames116(),showSpaceWolves=spaceWolvesVisible116(),showDeepSea=deepSeaVisible116();
+ const sig=JSON.stringify([view,list,fav,recent,availableOnly116,query,!!rows,showSpaceWolves,spaceWolvesPublic116,showDeepSea]);
  if(sig===librarySignature116){document.querySelectorAll('.game[data-game]').forEach(card=>{const x=roomLabel116(card.dataset.game),label=card.querySelector('.gameAvailability116');if(label){label.textContent=x.text;label.dataset.state=x.state}});return}
  librarySignature116=sig;
  const games=$('games');games.replaceChildren();
  for(const k of list)games.append(makeGameCard116(k));
  if(showSpaceWolves)games.append(spaceWolvesCard116());
- if(!list.length&&!showSpaceWolves){
+ if(showDeepSea)games.append(deepSeaCard116());
+ if(!list.length&&!showSpaceWolves&&!showDeepSea){
   const empty=document.createElement('div');empty.className='empty panel';
   empty.textContent=availableOnly116?(!rows?'房間資料暫無法取得，請稍後再試。':'目前沒有符合條件的公開等待房。'):query?'沒有符合搜尋條件的遊戲。':view==='收藏'?'尚未收藏遊戲，點選遊戲右上角的星星即可收藏。':view==='最近'?'尚無遊玩紀錄，實際開始一局遊戲後將自動記錄。':'沒有符合條件的遊戲。';
   if(view==='收藏'||view==='最近'||availableOnly116){const b=document.createElement('button');b.type='button';b.textContent=availableOnly116?'顯示全部遊戲':'返回遊戲大廳';b.onclick=()=>{view='全部';query='';availableOnly116=false;$('gameSearch116').value='';render()};empty.append(b)}
   games.append(empty)
  }
 }
-for(const n of ['全部','推理','策略','卡牌','棋類']){let b=document.createElement('button');b.type='button';b.dataset.view=n;b.textContent=n+' '+(n==='全部'?data.length:data.filter(x=>x.cat===n).length);$('filters').append(b)}
+for(const n of ['全部','推理','策略','卡牌','棋類']){let b=document.createElement('button');b.type='button';b.dataset.view=n;b.textContent=n+' '+((n==='全部'?data.length:data.filter(x=>x.cat===n).length)+(['全部','策略'].includes(n)?1:0));$('filters').append(b)}
 const search116=document.createElement('input');search116.id='gameSearch116';search116.type='search';search116.placeholder='搜尋遊戲…';search116.setAttribute('aria-label','搜尋遊戲');search116.oninput=()=>{query=search116.value;render()};$('filters').append(search116);
 const availableLabel116=document.createElement('label');availableLabel116.className='availableFilter116';
 const availableInput116=document.createElement('input');availableInput116.id='availableOnly116';availableInput116.type='checkbox';availableInput116.onchange=()=>{availableOnly116=availableInput116.checked;render()};
