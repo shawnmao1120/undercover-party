@@ -6,6 +6,7 @@ import moon_bridge
 import nightwatch_bridge
 import ember_bridge
 import volcano
+import deepsea_bridge
 import werewolf_room
 import career, static125, request380
 import timebomb_room
@@ -252,6 +253,16 @@ class H(SimpleHTTPRequestHandler):
   if moon_bridge.proxy(self,route):return
   if nightwatch_bridge.proxy(self,route):return
   if tide_bridge.proxy(self,route):return
+  if route=='/deepsea/api':
+   try:
+    if self.headers.get('Sec-Fetch-Site')=='cross-site':raise request380.BadRequest('來源無效')
+    d=request380.read(self,4096,'op')
+    out=deepsea_bridge.act(d);status=400 if 'error' in out else 200
+   except request380.BadRequest as exc:
+    self.close_connection=True;out={'error':str(exc)};status=400
+   except (TimeoutError,ConnectionError):self.close_connection=True;return
+   except RuntimeError as exc:out={'error':str(exc),'code':'server'};status=503
+   self.send_json_rc13(status,json.dumps(out,ensure_ascii=False).encode());return
   if route=='/ember-keep/api':
    try:
     if self.headers.get('Sec-Fetch-Site')=='cross-site':raise request380.BadRequest('來源無效')

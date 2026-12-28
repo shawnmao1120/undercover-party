@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>深海尋寶 · PARTY WORLD · Final</title>
+<meta name="theme-color" content="#071928">
+<link rel="stylesheet" href="/deepsea/style.css?v=final100">
+</head>
+<body>
+<header class="topbar">
+ <a class="home" href="/" aria-label="返回大廳"><span>♛</span> PARTY WORLD</a>
+ <div class="brand"><span class="brand-mark">⚓</span><div><h1>深海尋寶</h1><span class="subtitle">海龜號深海探險隊 · <strong>V1.0 Final</strong></span></div></div>
+ <div class="top-actions"><span class="test-tag">獨立連線 · 同機練習</span><button id="audioBtn" class="soft" type="button">音效：開</button><button id="motionBtn" class="soft" type="button" aria-pressed="true">動畫：開</button><button id="rulesBtn" class="soft">遊戲規則</button><button id="restartBtn" class="soft">新遊戲</button></div>
+</header>
+<main>
+ <section id="onlineBar" class="online-bar" hidden aria-label="連線房間">
+  <div><span class="eyebrow">房間代碼</span><b id="onlineCode">—</b><button id="copyRoom" type="button" class="soft">複製房號</button></div>
+  <div><span id="onlineYou" class="you-label"></span><span id="syncText" class="connection-chip">連線中</span><span id="onlineClock" class="online-clock"></span><span id="onlineSettings" class="online-settings"></span><span id="syncReceipt" class="sync-receipt" role="status" hidden></span></div>
+ </section>
+ <section class="statusbar" aria-label="探索狀態">
+  <div class="sortie-block"><span class="eyebrow">探索航次</span><b id="sortie">1 / 3</b><div class="pips" id="pips"></div></div>
+  <div class="oxygen-block"><div class="oxygen-head"><span><i class="bubble"></i> 潛艇共用氧氣</span><strong id="oxygenText">—</strong></div><div id="oxygenTrack" class="meter" role="progressbar" aria-label="剩餘氧氣" aria-valuemin="0"><div id="oxygenBar"></div></div><div id="oxygenHint" class="oxygen-hint">氧氣供所有探險者使用</div><div id="teamForecast" class="team-forecast" hidden><strong id="teamReturn"></strong><span id="teamSafety"></span></div></div>
+  <div class="turn-block"><span class="eyebrow">目前行動</span><div class="active-player"><span id="activeBadge" class="active-badge" hidden>1</span><b id="activeName">準備出發</b></div><span id="actionCount">—</span></div>
+ </section>
+ <div class="game-layout">
+  <section class="board-panel">
+   <div class="board-toolbar"><div><h2>海底航線</h2><span id="boardStats">25 地點 · 單線航道</span></div><div class="map-tools"><button id="zoomOut" aria-label="縮小地圖">−</button><span id="zoomLevel">100%</span><button id="zoomIn" aria-label="放大地圖">＋</button><button id="centerBtn">置中</button></div></div>
+   <div id="boardScroll" class="board-scroll" tabindex="0" aria-label="海底地圖，可橫向捲動">
+    <div id="board" class="board">
+     <canvas id="terrain" aria-hidden="true"></canvas><div id="waterLayer" class="water-layer" aria-hidden="true"></div><div id="depthAura" class="depth-aura" hidden aria-hidden="true"></div><div id="swimTrail" class="swim-trail" hidden aria-hidden="true"></div><div id="mapFx" class="map-fx" hidden aria-hidden="true"></div>
+     <div id="depthLabels" class="depth-labels" aria-hidden="true"></div>
+     <div id="nodes" class="nodes"></div><div id="movingPawn" class="moving-pawn" hidden aria-hidden="true"></div>
+    </div>
+   </div>
+   <div class="legend zone-legend" id="zoneLegend" aria-label="海域顏色"></div><div id="playerStrip" class="player-strip" aria-label="玩家位置"></div><div class="legend map-legend"><span><i class="dot available"></i>骰子可能落點</span><span><i class="dot current"></i>目前位置</span><span><i class="dot empty"></i>已取走</span><span id="mapHint">彩色棋子為玩家 · 金色光圈為行動中</span></div>
+   <div id="expeditionEvent" class="expedition-event" hidden role="status" aria-live="polite"><span id="eventIcon" class="event-icon" aria-hidden="true"></span><div><strong id="eventTitle"></strong><span id="eventDetail"></span></div><b id="eventScore" class="event-score" hidden></b></div>
+   <div id="diveAlert" class="dive-alert" hidden role="status"></div>
+   <div id="lastReveal" class="last-reveal" hidden><span id="revealIcon" aria-hidden="true"></span><div><small>最近拾取 · 寶藏原始分數</small><strong id="revealName"></strong></div><b id="revealValue"></b></div>
+   <div class="action-panel" aria-label="目前玩家操作">
+    <div class="action-head"><div><span class="eyebrow">目前位置</span><h3 id="locationName">海龜號</h3></div><div id="depthChip" class="depth-chip">0 m · 安全區</div></div>
+    <div id="actionWarning" class="notice" role="status" aria-live="polite">先選擇探險隊成員。</div><div id="lastActionLine" class="last-action-line" hidden></div>
+    <div class="dice-panel">
+     <div class="die" id="dieFace" role="img" aria-label="尚未擲骰">–</div>
+     <div class="dice-copy"><strong id="rollText">擲骰移動</strong><span id="rollHint">選擇下潛或返航方向。</span><span id="directionText">尚未出發</span></div>
+    </div>
+    <div class="action-dock"><div id="turnStrip" class="turn-strip" hidden><div class="turn-strip-main"><strong id="turnHeadline"></strong><span id="turnNext"></span></div><span id="dockClock" class="dock-clock" hidden></span></div><div class="roll-controls" aria-label="擲骰方向"><button id="outBtn" class="teal" disabled>↓ 下潛擲骰</button><button id="backBtn" class="gold" disabled>↑ 返航擲骰</button></div>
+    <div class="actions"><button id="collectBtn" class="gold" disabled>拾取寶藏</button><button id="surfaceBtn" class="soft" disabled>留在潛艇</button><button id="passBtn" class="teal" disabled>結束回合</button></div></div>
+   </div>
+  </section>
+  <aside class="sidebar">
+    <section class="panel diver-panel"><div class="section-title"><h2>探險隊</h2><span id="crewCount">—</span></div><div id="crew"></div></section>
+    <section class="panel cargo-panel"><div class="section-title"><h2>本航次背包</h2><span id="weightLabel">0 / 5</span></div><div class="cargo-meter" id="cargoMeter"></div><div class="score-grid"><div><small>未入庫寶藏</small><b id="cargoValue">0 分</b></div><div><small>返航估計氧氣</small><b id="returnCost">0 格</b></div></div><div id="returnRisk" class="return-risk" hidden><strong id="returnEstimate"></strong><small>僅依當前氧氣與負重估算，未計他人耗氧。</small></div><div id="cargoList" class="cargo-list"><span class="muted">尚未取得寶藏</span></div></section>
+    <section class="panel log-panel"><div class="section-title"><h2>航海紀錄</h2><span class="live-dot"></span></div><ol id="logList" aria-live="off"></ol></section>
+  </aside>
+ </div>
+</main>
+<footer>Final · 獨立連線房間 · 連線及同機練習 · 不寫入平台戰績</footer>
+<div id="rollOverlay" class="roll-overlay" hidden aria-hidden="true"><div class="roll-stage"><div class="roll-player" id="rollPlayer">探險者</div><div id="rollStageDirection" class="roll-stage-direction">下潛擲骰</div><div class="dice-perspective"><div id="diceCube" class="dice-cube"><div class="cube-face face-1"><i data-pip="5"></i></div><div class="cube-face face-2"><i data-pip="1"></i><i data-pip="9"></i></div><div class="cube-face face-3"><i data-pip="1"></i><i data-pip="5"></i><i data-pip="9"></i></div><div class="cube-face face-4"><i data-pip="1"></i><i data-pip="3"></i><i data-pip="7"></i><i data-pip="9"></i></div><div class="cube-face face-5"><i data-pip="1"></i><i data-pip="3"></i><i data-pip="5"></i><i data-pip="7"></i><i data-pip="9"></i></div><div class="cube-face face-6"><i data-pip="1"></i><i data-pip="3"></i><i data-pip="4"></i><i data-pip="6"></i><i data-pip="7"></i><i data-pip="9"></i></div></div></div><div id="rollStageResult" class="roll-stage-result">擲骰中…</div><div id="rollStageDetail" class="roll-stage-detail"></div></div></div>
+<dialog id="entryDialog" class="dialog entry-dialog">
+ <div class="hero-water"><span>⚓</span><b>海龜號</b><p>單線航道 · 四色深海區域</p></div>
+ <h2>組成探險隊</h2>
+ <label for="onlineName">你的暱稱</label><input id="onlineName" maxlength="18" placeholder="探險者" autocomplete="off">
+ <div class="entry-grid"><div><label for="roomSize">探險隊人數上限</label><select id="roomSize"><option value="2">2 人</option><option value="3">3 人</option><option value="4" selected>4 人</option><option value="5">5 人</option><option value="6">6 人</option></select><button id="createRoom" class="gold full">建立連線房間</button></div>
+ <div><label for="joinCode">朋友的房號</label><input id="joinCode" maxlength="6" placeholder="6 碼房號" autocomplete="off" autocapitalize="characters"><button id="joinRoom" class="teal full">加入房間</button></div></div>
+ <p id="entryStatus" class="net-message" role="status" aria-live="polite"></p>
+ <button id="resumeRoom" class="teal full resume-room" hidden>恢復上次房間</button>
+ <small id="resumeHelp" class="resume-help" hidden>限此瀏覽器的原玩家座位。無法恢復已解散或伺服器重啟的房間。</small>
+ <button id="cancelReconnect" class="soft full resume-room" hidden>停止重新連線</button>
+ <button id="practiceBtn" class="soft full">同機／電腦練習</button>
+ <button id="entryAudio" class="soft full audio-entry">音效設定</button>
+ <a class="entry-return" href="/">返回大廳</a>
+</dialog>
+<dialog id="roomDialog" class="dialog room-dialog">
+ <div class="section-title"><h2>海龜號 · 等待出發</h2><span class="badge-online" id="lobbyConnection">● 已連線</span></div>
+ <div class="room-code-box"><small>房間代碼</small><strong id="lobbyCode"></strong><button id="copyInvite" class="soft">複製邀請連結</button></div>
+ <p id="lobbyCount" class="muted"></p><div id="roomSeats" class="room-seats"></div>
+ <section class="room-config" aria-label="房間設定">
+  <div class="section-title"><h3>房間設定</h3><span id="settingsOwner" class="muted"></span></div>
+  <div class="config-grid">
+   <div><label for="lobbyTotal">人數上限</label><select id="lobbyTotal"><option value="2">2 人</option><option value="3">3 人</option><option value="4">4 人</option><option value="5">5 人</option><option value="6">6 人</option></select></div>
+   <div><label for="lobbyDifficulty">電腦難度</label><select id="lobbyDifficulty"><option value="easy">簡單（保守）</option><option value="normal" selected>普通（平衡）</option><option value="hard">困難（策略）</option></select></div>
+   <div><label for="lobbyPace">遊戲節奏</label><select id="lobbyPace"><option value="quick">快速</option><option value="normal" selected>標準</option><option value="cinematic">沉浸</option></select></div>
+   <div><label for="lobbyTime">每次操作時間</label><select id="lobbyTime"><option value="30">30 秒</option><option value="60" selected>60 秒</option><option value="90">90 秒</option></select></div>
+  </div>
+  <p id="lobbyOxygen" class="oxygen-preview"></p><label class="config-check" for="lobbyFill"><input type="checkbox" id="lobbyFill" checked> 空位自動由電腦補齊</label>
+  <button id="saveSettings" type="button" class="soft full" disabled>儲存房間設定</button>
+ </section>
+ <button id="lobbyAudio" class="soft full audio-entry">音效設定</button>
+ <p id="roomStatus" class="net-message" role="status" aria-live="polite"></p>
+ <div class="dialog-actions"><button id="lobbyLeave" class="soft">離開房間</button><button id="lobbyStart" class="gold">開始探索</button></div>
+</dialog>
+<dialog id="leaveDialog" class="dialog">
+ <h2>離開連線房間？</h2><p class="muted">對局已開始時，離開會將你的座位交由電腦操作。若只是重新整理或切換分頁，不必離開。</p>
+ <div class="dialog-actions"><button id="leaveCancel" class="soft">取消</button><button id="leaveConfirm" class="gold">確認離開</button></div>
+ <p id="leaveStatus" role="status" class="net-message"></p>
+</dialog>
+<dialog id="setupDialog" class="dialog">
+ <form id="setupForm">
+  <div class="hero-water"><span>⚓</span><b>海龜號</b><p>單線航道 · 四色深海區域</p></div>
+  <h2>組成探險隊</h2>
+  <p class="muted">三次探索，將寶物帶回潛艇後才會計分。</p>
+  <label for="totalSelect">探險隊人數</label><select id="totalSelect"><option value="2">2 人</option><option value="3">3 人</option><option value="4">4 人</option><option value="5">5 人</option><option value="6">6 人</option></select>
+  <p id="practiceOxygen" class="oxygen-preview"></p><label for="humanSelect">同機真人玩家</label><select id="humanSelect"></select>
+  <div class="config-grid practice-config"><div><label for="practiceDifficulty">電腦難度</label><select id="practiceDifficulty"><option value="easy">簡單（保守）</option><option value="normal" selected>普通（平衡）</option><option value="hard">困難（策略）</option></select></div>
+  <div><label for="practicePace">遊戲節奏</label><select id="practicePace"><option value="quick">快速</option><option value="normal" selected>標準</option><option value="cinematic">沉浸</option></select></div></div>
+  <div id="namesForm" class="names-form"></div>
+  <div class="setup-note">同機練習模式：其餘座位由電腦自動操作。</div>
+  <div class="dialog-actions"><button type="button" id="setupCancel" class="soft">返回</button><button type="submit" class="gold">開始探索</button></div>
+ </form>
+</dialog>
+<dialog id="audioDialog" class="dialog audio-dialog">
+ <h2>音效設定</h2><button id="audioEnabled" class="soft full" type="button" aria-pressed="true">音效：開</button>
+ <label for="sfxVolume">遊戲音效 <output id="sfxPercent" for="sfxVolume">50%</output></label><input id="sfxVolume" type="range" min="0" max="100" value="50">
+ <label for="ambientVolume">水下環境音 <output id="ambientPercent" for="ambientVolume">20%</output></label><input id="ambientVolume" type="range" min="0" max="100" value="20">
+ <p id="audioStatus" class="audio-status" role="status"></p><p class="muted">設定儲存在此瀏覽器，連線對局不會暫停。</p>
+ <div class="dialog-actions"><button id="audioPreview" class="soft" type="button">試聽尋寶音效</button><button id="closeAudio" class="gold" type="button">完成</button></div>
+</dialog>
+<dialog id="rulesDialog" class="dialog rules">
+ <div class="section-title"><h2>深海尋寶 · 遊戲規則</h2><button id="closeRules" class="soft" aria-label="關閉規則">✕</button></div>
+ <ol><li>連線房間由房主設定人數、電腦補位、難度、節奏與每次操作時間（30／60／90 秒）。超時結束回合。網路中斷時會重新同步操作結果，不會自動重送擲骰或拾取。航次結算後由房主開始下一航次，房主離線時其他玩家可開始。</li><li>每局共三次探索。所有探險者從海龜號出發，在同一條 24 格航道上往返，格號越大越深入。</li><li>每回合有 2 個行動，最多擲一次六面骰、拾取一次寶藏。先按「下潛擲骰」或「返航擲骰」，依點數自動移動；一旦開始返航，本航次不再下潛。抵達航道末端停止，不會超出地圖。</li><li>負重 2–3 時骰子少走 1 格，負重 4–5 時少走 2 格，至少移動 1 格。擲骰消耗 1 格氧氣，從 65 米以下出發再加 1，另每 2 負重再加 1。</li><li>在目前位置拾取寶藏消耗 1 格氧氣與 1 行動，負重上限 5。未拾取的寶藏只顯示重量與海域，拾取後才揭曉名稱及分數，分數需返航入庫才正式計入總分。不同深度寶藏入庫可獲得 2 分勘查獎勵。</li><li>回到海龜號自動入庫並結束本航次，也可直接留守。起始共用氧氣依 2–6 人分別為 60、86、112、138、164 格。氧氣供全隊使用，耗盡時未返航者緊急撤離，未入庫寶物全部遺失。</li><li>返航預估依六種骰面機率計算，未計入其他玩家的耗氧，不保證足夠氧氣。完全沒有操作而結束回合消耗 1 氧氣。三次探索後總分最高者獲勝，平手共享冠軍。</li></ol>
+ <button id="closeRules2" class="gold full">了解</button>
+</dialog>
+<dialog id="resultDialog" class="dialog result-dialog">
+ <div class="result-medal"><div id="victoryFx" class="victory-fx" hidden aria-hidden="true"></div><div class="result-emblem" id="resultEmblem">⚓</div></div><h2 id="resultTitle">本次探索完成</h2><p id="resultReason"></p><div id="personalResult" class="personal-result" hidden><div><small>你的排名</small><strong id="personalRank"></strong></div><div><small>累積分數</small><strong id="personalScore"></strong></div><span id="personalGap"></span></div><div class="result-stats" id="resultStats"></div><div id="resultList"></div><div id="lossList"></div>
+ <div id="voyageHistory" class="voyage-history"></div><p id="resultNextHint" class="muted" role="status"></p>
+ <div class="dialog-actions"><button id="resultClose" class="soft">查看地圖</button><button id="continueBtn" class="gold">下一次探索</button></div>
+</dialog>
+<script src="/deepsea/engine.js?v=final100"></script>
+<script src="/deepsea/ui.js?v=final100"></script>
+</body>
+</html>
