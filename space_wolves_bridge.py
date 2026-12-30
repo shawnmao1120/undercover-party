@@ -23,7 +23,7 @@ class PublicGuard:
         'api':(240.0,240,1),'assets':(25.0,75,1),'health':(2.0,6,1),
         'entry':(1.0,48,1),'create':(.20,12,1),
         'peer_entry':(.50,32,256),'peer_create':(.10,4,256),
-        'token':(9.0,18,4096)
+        'token':(9.0,18,4096),'list':(5.0,20,1)
     }
     def __init__(self,clock=time.monotonic):
         self.clock=clock;self.key=secrets.token_bytes(32);self.lock=threading.Lock()
@@ -268,6 +268,7 @@ def _api(handler,route,origin,public):
             rules=[('token',token.lower())]
             if entry:rules.extend([('entry',''),('peer_entry',peer)])
             if action=='create':rules.extend([('create',''),('peer_create',peer)])
+            if action=='list':rules.append(('list',''))
             if not _public_guard.take(*rules):
                 _limited(handler);return True
     try:
