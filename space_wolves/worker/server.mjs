@@ -90,7 +90,7 @@ async function snapshot(db,code,id,now,extra={}){
  const activeSab=playing&&room.sabotage_state==='active',eventType=playing?activeSpaceEvent(room,now):null,radius=roomSight(me,room,now);
  const sabotage=playing&&room.sabotage_id?{id:room.sabotage_id,type:room.sabotage_type,state:room.sabotage_state,deadline:room.sabotage_deadline,mask:room.sabotage_mask,resultAt:room.sabotage_result_at}:null;
  const reported=new Set(allBodies.filter(b=>b.reported_at>0).map(b=>b.victim_id));
- const roster=members.map(p=>({id:p.id,name:p.name,color:p.color,outfit:outfitOf(p.outfit),ready:!!p.ready,bot:!!p.is_bot,online:!!(p.is_bot||p.last_seen>=now-ONLINE_MS),host:p.id===room.host_id,reported:reported.has(p.id)||!!p.ejected,...((playing&&room.meeting_until>now)||finished?{alive:!!p.alive}:{}),...(finished?{role:p.role,specialty:p.specialty}:{})}));
+ const roster=members.map(p=>({id:p.id,name:p.name,color:p.color,outfit:outfitOf(p.outfit),avatar:p.platform_avatar??null,ready:!!p.ready,bot:!!p.is_bot,online:!!(p.is_bot||p.last_seen>=now-ONLINE_MS),host:p.id===room.host_id,reported:reported.has(p.id)||!!p.ejected,...((playing&&room.meeting_until>now)||finished?{alive:!!p.alive}:{}),...(finished?{role:p.role,specialty:p.specialty}:{})}));
  // Never send a living crew member the identities of wolves or positions of ghosts/hidden players.
  const players=playing?members.filter(p=>p.id!==me.id&&(p.is_bot||p.last_seen>=now-ONLINE_MS)&&(p.alive||!alive)&&lineVisible(me.x,me.y,p.x,p.y,null,radius)).map(p=>({id:p.id,name:p.name,color:p.color,outfit:outfitOf(p.outfit),x:p.x,y:p.y,face:p.face,seq:p.seq,ghost:!p.alive,...(wolf&&p.role==='wolf'?{ally:true}:{})})): [];
  const bodies=(playing?allBodies:[]).filter(b=>!b.reported_at&&lineVisible(me.x,me.y,b.x,b.y,null,radius)).map(b=>({id:b.id,name:b.name,color:b.color,x:b.x,y:b.y,cabin:b.cabin,createdAt:b.created_at}));
@@ -165,9 +165,26 @@ async function recoverEntry(db,token,requestedCode,now){
  await q(db,'UPDATE sw_players SET last_seen=MAX(last_seen,?) WHERE id=?',now,member.id).run();
  const state=await snapshot(db,member.room_code,member.id,now,{token});return state?json(state):null;
 }
+async function lobbyPassword(value,salt){
+ const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(value),'PBKDF2',false,['deriveBits']);
+ const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(salt),iterations:120000,hash:'SHA-256'},k,256);
+ return Array.from(new Uint8Array(bits),b=>b.toString(16).padStart(2,'0')).join('');
+}
+async function listPlatformRooms(db,now){
+ const r=await q(db,`SELECT r.code,r.capacity,r.phase,r.created_at, m.title,m.password_hash IS NOT NULL AS private, p.name AS host,m.id AS roomId117,p.platform_avatar AS hostAvatar,
+ (SELECT count(*) FROM sw_players WHERE room_code=r.code) AS count
+ FROM sw_lobby_meta m JOIN sw_rooms r ON r.code=m.code JOIN sw_players p ON p.id=r.host_id
+ WHERE EXISTS(SELECT 1 FROM sw_players WHERE room_code=r.code AND is_bot=0 AND last_seen>=?) ORDER BY r.created_at DESC LIMIT 50`,now-SEAT_GRACE).all();
+ return json({ok:true,version:'1.0.14',rooms:r.results.map(x=>({game:'spacewolves',code:x.code,capacity:x.capacity,phase:x.phase,name:x.title,private:!!x.private,host:x.host,hostAvatar:x.hostAvatar,roomId117:x.roomId117,count:x.count}))});
+}
 async function createRoom(db,b,now,entryToken=null,publicMode=false){
  const name=nameOf(b.name),cap=Number(b.capacity);if(!name||!Number.isInteger(cap)||cap<2||cap>15)return fail('請輸入暱稱與 2–15 人房間上限');
  const recovered=await recoverEntry(db,entryToken,null,now);if(recovered)return recovered;
+ const listed=b.platform===true;
+ const title=typeof b.title==='string'?Array.from(b.title.trim().replace(/[\u0000-\u001f\u007f]/g,'')).slice(0,40).join(''):'';
+ if(listed&&(!title||typeof b.private!=='boolean'||b.private&&(typeof b.password!=='string'||!b.password.trim()||b.password.length>64)))return fail('請輸入房名及有效的私人房密碼');
+ const salt=listed&&b.private?crypto.randomUUID():null, passwordHash=salt?await lobbyPassword(b.password,salt):null;
+ const avatar=typeof b.avatar==='string'&&/^[A-Za-z0-9_:-]{1,64}$/.test(b.avatar)?b.avatar:null;
  const id=crypto.randomUUID(),token=entryToken||crypto.randomUUID(),digest=await hashToken(token),[x,y]=SPAWN_POINTS[0];
  // Keep temporary rooms bounded; active rooms survive as long as a member is present.
  const idle=publicMode?PUBLIC_IDLE_MS:21600000;
@@ -182,8 +199,9 @@ async function createRoom(db,b,now,entryToken=null,publicMode=false){
   try{const [created,seat]=await db.batch([
     q(db,`INSERT INTO sw_rooms(code,host_id,capacity,phase,epoch,created_at)
       SELECT ?,?,?,'lobby',0,? WHERE ?=0 OR (SELECT COUNT(*) FROM sw_rooms)<?`,code,id,cap,now,publicMode?1:0,PUBLIC_ROOM_LIMIT),
-    q(db,`INSERT INTO sw_players(id,room_code,token_hash,slot,name,color,ready,x,y,spawn_x,spawn_y,last_seen,moved_at,joined_at,outfit)
-      SELECT ?,?,?,?,?,?,?,?,?,?,?,?,?,?,? WHERE EXISTS(SELECT 1 FROM sw_rooms WHERE code=? AND host_id=?)`,id,code,digest,0,name,CREW_COLORS[0],1,x,y,x,y,now,now,now,outfitOf(b.outfit),code,id)
+    q(db,`INSERT INTO sw_players(id,room_code,token_hash,slot,name,color,ready,x,y,spawn_x,spawn_y,last_seen,moved_at,joined_at,outfit,platform_avatar)
+      SELECT ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,? WHERE EXISTS(SELECT 1 FROM sw_rooms WHERE code=? AND host_id=?)`,id,code,digest,0,name,CREW_COLORS[0],1,x,y,x,y,now,now,now,outfitOf(b.outfit),avatar,code,id),
+    ...(listed?[q(db,`INSERT INTO sw_lobby_meta(code,id,title,password_salt,password_hash,avatar) SELECT ?,?,?,?,?,? WHERE EXISTS(SELECT 1 FROM sw_rooms WHERE code=? AND host_id=?)`,code,crypto.randomUUID(),title,salt,passwordHash,avatar,code,id)]:[])
    ]);
    if(!created.meta.changes){const existing=await recoverEntry(db,entryToken,null,now);return existing||fail('目前公開房間已達上限，請稍候或加入朋友的房間',429,'room_limit')}
    if(!seat.meta.changes)throw Error('Space Wolves seat allocation missing');
@@ -199,12 +217,15 @@ async function joinRoom(db,b,now,entryToken=null){
  await trimLobby(db,code,now);
  const room=await q(db,'SELECT * FROM sw_rooms WHERE code=?',code).first();
  if(!room||room.phase!=='lobby'){const existing=await recoverEntry(db,entryToken,code,now);if(existing)return existing;return !room?fail('找不到這個房間',404,'room_missing'):fail('遊戲已開始，暫時不能加入',409)}
+ const meta=await q(db,'SELECT id,password_salt,password_hash FROM sw_lobby_meta WHERE code=?',code).first();
+ if(b.roomId117&&meta?.id!==b.roomId117)return fail('房間已變更，請重新選擇',409);
+ if(meta?.password_hash&&(typeof b.password!=='string'||b.password.length>64||await lobbyPassword(b.password,meta.password_salt)!==meta.password_hash))return fail('房間密碼錯誤',403,'wrong_password');
  const id=crypto.randomUUID(),token=entryToken||crypto.randomUUID(),digest=await hashToken(token);
  // Allocation and capacity check are part of the same write. Concurrent joining cannot overfill.
  let result;try{result=await q(db,`WITH slots(slot,x,y,color) AS (VALUES ${spawnSlotRows()})
- INSERT INTO sw_players(id,room_code,token_hash,slot,name,color,ready,x,y,spawn_x,spawn_y,last_seen,moved_at,joined_at,outfit)
- SELECT ?,r.code,?,s.slot,?,s.color,0,s.x,s.y,s.x,s.y,?,?,?,? FROM sw_rooms r CROSS JOIN slots s
- WHERE r.code=? AND r.phase='lobby' AND s.slot<r.capacity AND NOT EXISTS(SELECT 1 FROM sw_players p WHERE p.room_code=r.code AND p.slot=s.slot) ORDER BY s.slot LIMIT 1`,id,digest,name,now,now,now,outfitOf(b.outfit),code).run()}catch(e){const existing=await recoverEntry(db,entryToken,code,now);if(existing)return existing;throw e}
+ INSERT INTO sw_players(id,room_code,token_hash,slot,name,color,ready,x,y,spawn_x,spawn_y,last_seen,moved_at,joined_at,outfit,platform_avatar)
+ SELECT ?,r.code,?,s.slot,?,s.color,0,s.x,s.y,s.x,s.y,?,?,?,?,? FROM sw_rooms r CROSS JOIN slots s
+ WHERE r.code=? AND r.phase='lobby' AND s.slot<r.capacity AND NOT EXISTS(SELECT 1 FROM sw_players p WHERE p.room_code=r.code AND p.slot=s.slot) ORDER BY s.slot LIMIT 1`,id,digest,name,now,now,now,outfitOf(b.outfit),typeof b.avatar==='string'&&/^[A-Za-z0-9_:-]{1,64}$/.test(b.avatar)?b.avatar:null,code).run()}catch(e){const existing=await recoverEntry(db,entryToken,code,now);if(existing)return existing;throw e}
  if(!result.meta.changes){const existing=await recoverEntry(db,entryToken,code,now);return existing||fail('房間已滿或已開始',409)}
  return json(await snapshot(db,code,id,now,{token}));
 }
@@ -215,7 +236,7 @@ export function makeHandler(assets, clock=()=>Date.now()){
   if(request.method!=='GET'&&request.method!=='HEAD')return new Response(null,{status:405,headers:{allow:'GET, HEAD','cache-control':'no-store'}});
   let ready=false;
   try{ready=!!env?.DB&&(await q(env.DB,'SELECT 1 AS ready').first())?.ready===1}catch{}
-  const result=json({version:'1.0.13',status:ready?'ready':'unavailable'},ready?200:503);
+  const result=json({version:'1.0.14',status:ready?'ready':'unavailable'},ready?200:503);
   return request.method==='HEAD'?new Response(null,{status:result.status,headers:result.headers}):result;
  }
  if(path!=='/api/room'){
@@ -231,6 +252,7 @@ export function makeHandler(assets, clock=()=>Date.now()){
   let b;try{b=JSON.parse(bodyText)}catch{return fail('請求格式錯誤')}
   if(!b||typeof b!=='object'||Array.isArray(b))return fail('請求格式錯誤');
   const db=env.DB,now=clock(),publicMode=env.PUBLIC_MODE===true;
+  if(b.action==='list')return await listPlatformRooms(db,now);
   if(b.action==='create'||b.action==='join'){
    const token=request.headers.get('x-player-token');
    if((publicMode&&!token)||(token&&!REQUEST_ID_RE.test(token)))return fail('無效的入房憑證',400,'entry_token_required');
@@ -248,7 +270,7 @@ export function makeHandler(assets, clock=()=>Date.now()){
   if(p.phase==='playing'&&!p.winner&&p.meeting_id&&!p.meeting_resolved&&p.meeting_vote_until<=now){await resolveMeeting(db,p,now);p=await auth(db,request);if(!p)return fail('房間連線已失效',401,'session_expired')}
   if(p.phase==='playing'&&!p.winner&&p.sabotage_state==='active'&&p.sabotage_deadline<=now&&p.meeting_until<=now){await expireSabotage(db,code,p.epoch,now);p=await auth(db,request);if(!p)return fail('房間連線已失效',401,'session_expired')}
   // Legacy callers may omit the epoch only for lobby/administrative requests.
-  if(['appearance','ready','addBot','removeBot','settings','rules','start','return'].includes(b.action)&&b.epoch!==undefined&&b.epoch!==p.epoch)return fail('回合已更新，請重新確認',409,'stale_epoch');
+  if(['appearance','ready','addBot','removeBot','settings','rules','capacity','start','return'].includes(b.action)&&b.epoch!==undefined&&b.epoch!==p.epoch)return fail('回合已更新，請重新確認',409,'stale_epoch');
   const op=await actionOperation(p,b);if(op===false)return fail('無效操作識別或回合已更新',409,'stale_epoch');
   if(op){const prior=await receipt(db,op);if(prior){if(!receiptMatches(prior,op))return fail('操作識別已使用',409,'request_conflict');const current=await snapshot(db,code,id,now,{confirmedRequest:op.requestId});return current?json(current):fail('房間已結束',401,'session_expired')}}
   if(p.winner&&!['sync','return','leave'].includes(b.action))return fail('這場對局已結束',409,'round_finished');
@@ -281,6 +303,12 @@ export function makeHandler(assets, clock=()=>Date.now()){
    if(p.host_id!==id)return fail('只有房主能調整房間',403);
    if(p.phase!=='lobby')return fail('只能在等待室調整',409);
    const changed=await configureRoom(db,p,b,now,op);if(changed)return changed;
+  }else if(b.action==='capacity'){
+   if(p.host_id!==id)return fail('只有房主能調整房間',403);
+   const n=Number(b.capacity);
+   if(!Number.isInteger(n)||n<2||n>15||p.phase!=='lobby'||(p.advanced&&n<6)||(p.expert&&n<8)||p.wolf_count>maxWolfSeats(n))return fail('人數上限與現有規則不相容',409);
+   const changed=await q(db,`UPDATE sw_rooms SET capacity=? WHERE code=? AND host_id=? AND phase='lobby' AND epoch=? AND NOT EXISTS(SELECT 1 FROM sw_players WHERE room_code=? AND slot>=?)`,n,code,id,p.epoch,code,n).run();
+   if(!changed.meta.changes)return fail('請先移除超過新上限的席位',409);
   }else if(b.action==='rules'){
    if(p.host_id!==id)return fail('只有房主能調整房間',403);
    if(p.phase!=='lobby'||typeof b.advanced!=='boolean'||typeof b.events!=='boolean'||(b.mobility!==undefined&&typeof b.mobility!=='boolean')||(b.expert!==undefined&&typeof b.expert!=='boolean')||(b.quickSignals!==undefined&&typeof b.quickSignals!=='boolean'))return fail('設定不合法或對局已開始',409);
