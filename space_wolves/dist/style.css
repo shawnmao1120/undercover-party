@@ -244,3 +244,45 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
  .netDialog,.meetingCard,.resultCard,.roleCard,.dialog{max-height:calc(100vh - 16px);max-height:calc(100dvh - max(8px,env(safe-area-inset-top)) - max(8px,env(safe-area-inset-bottom)));overscroll-behavior:contain}
  .netField input,.netField select,.roomSettingsGrid select,.rulesGrid select,.practiceSetup select,.chatForm input{font-size:16px}
 }
+
+
+/* V1.0.15 mobile HUD: collapse the whole mission panel, not just normal tasks.
+   Critical emergency countdown and reconnect feedback stay visible. */
+#game{-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior:none}
+#world,#joy,.actions,.action,.zoom,.zoom button,#boostButton{touch-action:none}
+#killLabel{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:740px),(max-height:500px){
+ #missionPanel{
+  display:flex;flex-direction:column;align-items:stretch;
+  padding:8px;
+  max-height:calc(100vh - max(65px,calc(env(safe-area-inset-top) + 54px)) - max(12px,env(safe-area-inset-bottom)) - 192px);
+  max-height:calc(100dvh - max(65px,calc(env(safe-area-inset-top) + 54px)) - max(12px,env(safe-area-inset-bottom)) - 192px);
+  overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
+  -webkit-overflow-scrolling:touch;
+ }
+ #missionPanel>*{flex-shrink:0}
+ #missionPanel .missionHead{
+  order:-1;position:sticky;top:0;z-index:1;background:#142d41;
+  border-radius:8px;min-height:44px;padding:0 2px;
+ }
+ #missionPanel .missionHead h2{margin:0;line-height:1.2;flex:1;font-size:13px}
+ #missionPanel #hudToggle{flex-shrink:0;min-height:44px;min-width:54px;font-size:10px;padding:4px}
+ .compactHUD #missionPanel{gap:3px}
+ .compactHUD #missionPanel>:not(.missionHead):not(#taskCount):not(#emergencyPanel):not(#networkDetail):not(#networkRetry){display:none!important}
+ .compactHUD #missionPanel #taskCount{margin:0;padding:1px 2px;font-size:11px;line-height:1.25}
+ .compactHUD #missionPanel #emergencyStatus,.compactHUD #missionPanel #emergencyNodes{display:none!important}
+ .compactHUD #missionPanel #emergencyPanel{margin:0;padding:5px 6px;box-shadow:none}
+ .compactHUD #missionPanel .emergencyHead{font-size:11px;gap:3px;line-height:1.2}
+ .compactHUD #missionPanel .emergencyHead strong{min-width:0;overflow-wrap:anywhere}
+ .compactHUD #missionPanel .emergencyTrack{height:4px;margin:4px 0 0}
+}
+@media(max-width:350px){
+ #missionPanel .missionHead h2{font-size:12px}
+ #missionPanel .missionHead .light{display:none}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #missionPanel{
+  max-height:calc(100vh - max(65px,calc(env(safe-area-inset-top) + 54px)) - 172px);
+  max-height:calc(100dvh - max(65px,calc(env(safe-area-inset-top) + 54px)) - 172px);
+ }
+}
