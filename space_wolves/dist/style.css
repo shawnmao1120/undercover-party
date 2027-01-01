@@ -286,3 +286,17 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
   max-height:calc(100dvh - max(65px,calc(env(safe-area-inset-top) + 54px)) - 172px);
  }
 }
+
+/* V1.0.16: block native page pinch/double-tap zoom in discussion, ballots
+   and results, including nested scrolling lists. Do not block one-finger pan. */
+#meetingOverlay,#meetingOverlay *,#resultOverlay,#resultOverlay *{
+ touch-action:pan-x pan-y;
+}
+#meetingOverlay,#resultOverlay{overscroll-behavior:contain}
+@media(max-width:740px),(max-height:500px),(pointer:coarse){
+ /* iOS may auto-zoom focus when an input appears smaller than 16px. */
+ #meetingOverlay input,#meetingOverlay textarea,#meetingOverlay select,
+ #resultOverlay input,#resultOverlay textarea,#resultOverlay select{
+  font-size:17px;
+ }
+}

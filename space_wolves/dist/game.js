@@ -359,7 +359,7 @@ function personalResult(id,mode,role,won,stats){if(!stats){$('resultPersonal').t
 }
 function showHistory(){const all=roundRecords(),summarize=mode=>{const a=all.filter(r=>r.mode===mode),wins=a.filter(r=>r.won).length;return mode+'：'+a.length+' 場 · '+wins+' 勝 · '+(a.length?Math.round(100*wins/a.length):0)+'% 勝率'};
  show('個人戰績','<div class="historyStats"><strong>'+summarize('多人')+'</strong><strong>'+summarize('AI')+'</strong></div><p>本裝置最近 100 場已完成對局，不跨裝置同步。</p>'+ (all.length?all.slice(0,12).map(r=>'<div class="historyRow"><span>'+r.mode+' · '+(r.role==='wolf'?'狼人':'船員')+'</span><strong class="'+(r.won?'historyWin':'historyLoss')+'">'+(r.won?'勝利':'敗北')+'</strong></div>').join(''):'<p>尚無已完成的對局。</p>')+'<button id="historyBack" class="choice">返回設定</button>');$('historyBack').onclick=settings}
-const RELEASE_VERSION='V1.0.15';
+const RELEASE_VERSION='V1.0.16';
 function playtestReport(){const d=globalThis.SpaceNet?.diagnostics?.()||{},mode=globalThis.SpaceAI?.active()?'單人 AI':d.mode||'自由探索',quality=({auto:'自動',high:'高畫質',low:'省電流暢'})[prefs.quality]||'自動';return ['太空狼人殺 '+RELEASE_VERSION+' 封測回報','模式：'+mode,'畫面：'+sw+' × '+sh+'（CSS 像素）','畫質：'+quality,frameSample?'畫面更新：約 '+frameSample.fps+' FPS（本機估算）':'畫面更新：尚未取得樣本',...(frameSample?['每次繪製 JS 耗時：約 '+frameSample.drawMs+' ms（不含 GPU）']:[]),'連線：'+(d.connection||'不適用'),...(d.ping!=null?['最近成功請求延遲：'+d.ping+' ms']:[]),...(d.failures!=null?['連續失敗次數：'+d.failures]:[]),...(d.syncRequests!=null?['本次連線同步請求：'+d.syncRequests]:[]),...(d.failedRequests!=null?['本次連線請求失敗：'+d.failedRequests,'成功恢復連線：'+d.recoveries]:[]),...(d.recoveredActions!=null?['已確認失聯操作：'+d.recoveredActions,'待確認操作：'+(d.pendingAction?'有':'無')]:[]),'問題描述：'].join('\n')}
 async function copyReport(text){try{await navigator.clipboard.writeText(text);return true}catch{return false}}
 function showPlaytestReport(){show('封測回報','<p>若遇到卡頓、斷線或操作問題，可複製以下資訊並附上問題描述。只包含畫面設定與連線狀態，不會自動上傳，也不包含身分、房號或登入憑證。</p><textarea id="playtestText" class="playtestText" readonly aria-label="匿名測試資訊"></textarea><button id="playtestCopy" class="netPrimary">複製回報資訊</button><p id="playtestStatus" role="status"></p><button id="playtestBack" class="choice">返回設定</button>');$('playtestText').value=playtestReport();$('playtestCopy').onclick=async()=>{const text=$('playtestText').value;const ok=await copyReport(text);if($('modalTitle').textContent!=='封測回報')return;$('playtestStatus').textContent=ok?'已複製，可貼給開發者。':'無法使用剪貼簿，請長按文字手動複製。';if(!ok)$('playtestText').select?.()};$('playtestBack').onclick=settings}
@@ -438,15 +438,27 @@ function showGuide(){show('遊戲指南 · '+RELEASE_VERSION,'<div class="releas
 function settings(){show('遊戲設定','<div class="settingsGroup"><label class="soundSetting"><span>遊戲音效</span><button id="soundToggle" class="netSecondary" aria-pressed="'+prefs.sound+'">'+(prefs.sound?'開啟':'關閉')+'</button></label><label>音效音量 <strong id="sfxValue">'+prefs.sfxVolume+'%</strong><input id="sfxVolume" type="range" min="0" max="100" value="'+prefs.sfxVolume+'"></label><label class="soundSetting"><span>原創太空音樂</span><button id="musicToggle" class="netSecondary" aria-pressed="'+prefs.music+'">'+(prefs.music?'開啟':'關閉')+'</button></label><label>音樂音量 <strong id="musicValue">'+prefs.musicVolume+'%</strong><input id="musicVolume" type="range" min="0" max="100" value="'+prefs.musicVolume+'"></label></div><div class="settingsGroup"><label>畫質<select id="quality"><option value="auto">自動（手機優化）</option><option value="high">高畫質</option><option value="low">省電流暢</option></select></label><label class="soundSetting"><span>減少動態效果</span><button id="motionToggle" class="netSecondary" aria-pressed="'+prefs.reducedMotion+'">'+(prefs.reducedMotion?'開啟':'關閉')+'</button></label><button class="choice" id="reset">重新開始</button><button class="choice" id="dress">更換太空服</button><button class="choice" id="history">個人戰績</button><button class="choice" id="guide">遊戲指南</button><button class="choice" id="playtestReport">封測回報</button>'+(globalThis.location?.pathname?.startsWith('/space-wolves/')?'<button class="choice" id="backToParty">返回 PARTY WORLD</button>':'')+'</div><p>電腦：WASD 或方向鍵移動，E 互動，Q 暗殺，M 地圖。手機：左下搖桿、右下互動按鍵。也可點擊地面、地圖或任務自動尋路。</p>');$('soundToggle').onclick=()=>{savePreferences({sound:!prefs.sound});$('soundToggle').textContent=prefs.sound?'開啟':'關閉';$('soundToggle').setAttribute('aria-pressed',String(prefs.sound));audioVolumes();beep()};$('musicToggle').onclick=()=>{savePreferences({music:!prefs.music});$('musicToggle').textContent=prefs.music?'開啟':'關閉';$('musicToggle').setAttribute('aria-pressed',String(prefs.music));audioVolumes();if(!prefs.music)stopMusic();else unlockAudio()};for(const [id,key,label] of [['sfxVolume','sfxVolume','sfxValue'],['musicVolume','musicVolume','musicValue']])$(id).oninput=()=>{savePreferences({[key]:pct(Number($(id).value),20)});$(label).textContent=prefs[key]+'%';audioVolumes();if(key==='musicVolume'&&prefs[key]===0)stopMusic()};$('quality').value=prefs.quality;$('quality').onchange=()=>{if(['auto','high','low'].includes($('quality').value)){savePreferences({quality:$('quality').value});floorCache=null;cacheBounds=null;resize()}};$('motionToggle').onclick=()=>{savePreferences({reducedMotion:!prefs.reducedMotion});$('motionToggle').textContent=prefs.reducedMotion?'開啟':'關閉';$('motionToggle').setAttribute('aria-pressed',String(prefs.reducedMotion));motionPreference()};$('reset').onclick=reset;$('dress').onclick=wardrobe;$('history').onclick=showHistory;$('guide').onclick=showGuide;$('playtestReport').onclick=showPlaytestReport;if(globalThis.location?.pathname?.startsWith('/space-wolves/'))$('backToParty').onclick=()=>{if(!globalThis.SpaceNet?.active?.()||confirm('返回大廳會暫停本局同步，建議先離開房間。仍要返回？'))globalThis.location.assign('/')}}
 motionPreference();motionQuery?.addEventListener?.('change',motionPreference);
 $('hudToggle').onclick=()=>{savePreferences({compactHUD:!prefs.compactHUD});compactHUD();$('missionPanel').scrollTop=0};
-// iOS can treat a fast second tap or a simultaneous joystick + action touch as
-// a native page zoom gesture. Keep native zoom out of the live playfield only;
-// game zoom buttons still work, and dialogs/inputs retain normal browser behavior.
+// Prevent browser page zoom during live exploration, voting/discussion and
+// round results. A pinch in a meeting otherwise survives when play resumes.
+// Preserve one-finger scrolling, chat typing and explicit game-camera zoom.
 function installPlayfieldTouchGuard(){
  const controls=['world','joy','interact','killButton','boostButton','zoomIn','zoomOut'];
- const live=()=>['modal','netPanel','roleOverlay','meetingOverlay','resultOverlay'].every(id=>$(id).hidden);
- function cancelGesture(e){if(live()&&e.cancelable)e.preventDefault()}
+ const overlays=['meetingOverlay','resultOverlay'];
+ const live=()=>['modal','netPanel','roleOverlay',...overlays].every(id=>$(id).hidden);
+ const inMeetingOrResult=()=>overlays.some(id=>!$(id).hidden);
+ const zoomLocked=()=>live()||inMeetingOrResult();
+ function cancelGesture(e){if(zoomLocked()&&e.cancelable)e.preventDefault()}
  for(const type of ['gesturestart','gesturechange'])document.addEventListener(type,cancelGesture,{capture:true,passive:false});
+ // Fallback for touch browsers which don't fully honor touch-action on nested
+ // scrolling panels. Only multi-touch is canceled; single taps/swipes pass.
+ function cancelOverlayPinch(e){
+  if(inMeetingOrResult()&&e.touches?.length>1&&e.cancelable)e.preventDefault();
+ }
+ for(const type of ['touchstart','touchmove'])document.addEventListener(type,cancelOverlayPinch,{capture:true,passive:false});
  for(const id of controls)$(id).addEventListener('dblclick',e=>{if(live()&&e.cancelable)e.preventDefault()});
+ for(const id of overlays)$(id).addEventListener('dblclick',e=>{
+  if(!$(id).hidden&&e.cancelable&&!e.target?.closest?.('input,textarea,select,[contenteditable="true"]'))e.preventDefault();
+ });
  // Legacy Safari double-tap fallback. Do not cancel the first tap, mouse/keyboard
  // input, or the synthetic click generated by an ordinary single touch.
  let lastKillTap=-Infinity;
