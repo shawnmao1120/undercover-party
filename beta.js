@@ -337,6 +337,10 @@ function openNWWait389(){
  try{sessionStorage.setItem(nwWaitKey389,'1')}catch{return false}
  nwWait389=ui.nwWait389();return !!nwWait389;
 }
+function launchNWWait389(){
+ try{sessionStorage.removeItem(nwWaitKey389)}catch{}
+ location.assign('/party-world/nightwatch/');
+}
 function closeNWWait389(message=''){
  try{sessionStorage.removeItem(nwWaitKey389)}catch{}
  nwWait389=null;ui?.nwEnd389?.(message);ui?.nwRefresh389?.();
@@ -346,8 +350,7 @@ window.addEventListener('message',e=>{
  const {type,message}=e.data;
  if(type==='ready')ui?.nwReady389?.();
  else if(type==='started'){
-  try{sessionStorage.removeItem(nwWaitKey389)}catch{}
-  location.assign('/party-world/nightwatch/');
+  launchNWWait389();
  }else if(type==='left'||type==='error')closeNWWait389(typeof message==='string'?message.slice(0,160):'');
 });
 function enterLive(k,code,pw,name,priv,opt,guard117){
@@ -402,7 +405,7 @@ frame.onload=()=>{
  practice:k=>{chooseLobby(k,false);$('tbPractice').click()},
  player:u=>{const matches=latest[0]?.filter(r=>String(r.code)===String(u.join)&&!r.private&&r.phase==='lobby'&&r.count<Math.min(chessNames[r.game]?2:99,r.capacity||12)&&(!u.game||r.game===u.game));if(matches?.length===1)enterLive(matches[0].game,String(u.join),'',undefined,undefined,undefined,{roomId117:matches[0].roomId117,joinMode117:'seat'});else window.pwInvalid('請從遊戲房列表加入')},
  entryStatus:()=>pw112Entry?'pending':session||sgsSession||emberWait386||tideWait387||nwWait389?'inRoom':'idle',roomListFresh:k=>k==='ember'?emberReady:k==='tide'?tideReady:entryFresh375(k),
- nwWait389:openNWWait389,create:(k,n,p,w,o)=>enterLive(k,'',w,n,p,o),join:(k,c,p,g)=>enterLive(k,c,p,undefined,undefined,undefined,g),
+ nwWait389:openNWWait389,nwExit389:closeNWWait389,nwLaunch389:launchNWWait389,create:(k,n,p,w,o)=>enterLive(k,'',w,n,p,o),join:(k,c,p,g)=>enterLive(k,c,p,undefined,undefined,undefined,g),
 
  act:(id,a,d)=>{
  const tr=room?.game==='sgs'?pw112Sgs:pw112Room,stamp=tr.stamp();
