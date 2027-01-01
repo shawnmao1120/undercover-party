@@ -176,7 +176,7 @@ const colors=['#54c8df','#f78db5','#f5c462','#8ce0b0','#b0a2fb','#ff9878','#e6ee
 const player={...SPAWN,color:colors[0],outfit:'classic',name:'星星船員',moving:false,face:1};
 const npcs=[{x:29,y:20.5,color:colors[1],name:'桃桃'},{x:7.5,y:6.5,color:colors[2],name:'橘子'},{x:38,y:7.5,color:colors[3],name:'小芽'},{x:39.5,y:22,color:colors[4],name:'星雲'},{x:58.5,y:38,color:colors[5],name:'柚柚'},{x:48.5,y:5.5,color:colors[6],name:'雪球'},{x:17.5,y:38,color:colors[7],name:'阿藍'},{x:7.5,y:22,color:colors[2],name:'布丁'}].map((n,i)=>({...n,face:1,moving:false,route:[],wait:i*.7}));
 let lastRender=-Infinity;
-let sw=innerWidth,sh=innerHeight,dpr=1,zoom=1,camera={x:0,y:0},pressed=new Set(),joy={x:0,y:0,id:null},last=0,clock=0,paused=false,near=null,toastTimer,stars=[];
+let sw=innerWidth,sh=innerHeight,dpr=1,zoom=1,landscapeHUD=false,camera={x:0,y:0},pressed=new Set(),joy={x:0,y:0,id:null},last=0,clock=0,paused=false,near=null,toastTimer,stars=[];
 let worldTap=null;
 let sound=true, audio=null, autoRoute=[], visionEnabled=true, taskAssignment=TASK_MASKS[0],signalEffects=[],modalVersion=0;
 function assignedTasks(){return tasks.filter((t,i)=>taskAssignment&(1<<i))}
@@ -359,7 +359,7 @@ function personalResult(id,mode,role,won,stats){if(!stats){$('resultPersonal').t
 }
 function showHistory(){const all=roundRecords(),summarize=mode=>{const a=all.filter(r=>r.mode===mode),wins=a.filter(r=>r.won).length;return mode+'：'+a.length+' 場 · '+wins+' 勝 · '+(a.length?Math.round(100*wins/a.length):0)+'% 勝率'};
  show('個人戰績','<div class="historyStats"><strong>'+summarize('多人')+'</strong><strong>'+summarize('AI')+'</strong></div><p>本裝置最近 100 場已完成對局，不跨裝置同步。</p>'+ (all.length?all.slice(0,12).map(r=>'<div class="historyRow"><span>'+r.mode+' · '+(r.role==='wolf'?'狼人':'船員')+'</span><strong class="'+(r.won?'historyWin':'historyLoss')+'">'+(r.won?'勝利':'敗北')+'</strong></div>').join(''):'<p>尚無已完成的對局。</p>')+'<button id="historyBack" class="choice">返回設定</button>');$('historyBack').onclick=settings}
-const RELEASE_VERSION='V1.0.16';
+const RELEASE_VERSION='V1.0.17';
 function playtestReport(){const d=globalThis.SpaceNet?.diagnostics?.()||{},mode=globalThis.SpaceAI?.active()?'單人 AI':d.mode||'自由探索',quality=({auto:'自動',high:'高畫質',low:'省電流暢'})[prefs.quality]||'自動';return ['太空狼人殺 '+RELEASE_VERSION+' 封測回報','模式：'+mode,'畫面：'+sw+' × '+sh+'（CSS 像素）','畫質：'+quality,frameSample?'畫面更新：約 '+frameSample.fps+' FPS（本機估算）':'畫面更新：尚未取得樣本',...(frameSample?['每次繪製 JS 耗時：約 '+frameSample.drawMs+' ms（不含 GPU）']:[]),'連線：'+(d.connection||'不適用'),...(d.ping!=null?['最近成功請求延遲：'+d.ping+' ms']:[]),...(d.failures!=null?['連續失敗次數：'+d.failures]:[]),...(d.syncRequests!=null?['本次連線同步請求：'+d.syncRequests]:[]),...(d.failedRequests!=null?['本次連線請求失敗：'+d.failedRequests,'成功恢復連線：'+d.recoveries]:[]),...(d.recoveredActions!=null?['已確認失聯操作：'+d.recoveredActions,'待確認操作：'+(d.pendingAction?'有':'無')]:[]),'問題描述：'].join('\n')}
 async function copyReport(text){try{await navigator.clipboard.writeText(text);return true}catch{return false}}
 function showPlaytestReport(){show('封測回報','<p>若遇到卡頓、斷線或操作問題，可複製以下資訊並附上問題描述。只包含畫面設定與連線狀態，不會自動上傳，也不包含身分、房號或登入憑證。</p><textarea id="playtestText" class="playtestText" readonly aria-label="匿名測試資訊"></textarea><button id="playtestCopy" class="netPrimary">複製回報資訊</button><p id="playtestStatus" role="status"></p><button id="playtestBack" class="choice">返回設定</button>');$('playtestText').value=playtestReport();$('playtestCopy').onclick=async()=>{const text=$('playtestText').value;const ok=await copyReport(text);if($('modalTitle').textContent!=='封測回報')return;$('playtestStatus').textContent=ok?'已複製，可貼給開發者。':'無法使用剪貼簿，請長按文字手動複製。';if(!ok)$('playtestText').select?.()};$('playtestBack').onclick=settings}
@@ -378,7 +378,17 @@ function setResultReport(text,roundKey=text){const box=$('resultReportBox'),stat
 function resultMetrics(roster,progress){const crew=roster.filter(p=>p.role==='crew'),wolves=roster.filter(p=>p.role==='wolf');$('resultMetrics').textContent='船員存活 '+crew.filter(p=>p.alive).length+' / '+crew.length+'　·　狼人存活 '+wolves.filter(p=>p.alive).length+' / '+wolves.length+'　·　任務 '+(progress?.done||0)+' / '+(progress?.total||0)}
 function signalBurst(x,y){signalEffects.push({x,y,at:clock});if(signalEffects.length>24)signalEffects.shift()}
 function drawSignalEffects(){signalEffects=signalEffects.filter(f=>clock-f.at<1.25);if(motionReduced())return;for(const f of signalEffects){if(!visible(f))continue;const [x,y]=iso(f.x,f.y),t=(clock-f.at)/1.25;ctx.save();ctx.globalAlpha=Math.max(0,1-t);ell(ctx,x,y-22,12+44*t,7+20*t,null,'#ffc9a5',2);ctx.save();ctx.globalAlpha=Math.sin(t*Math.PI)*.65;ell(ctx,x,y-5,14+36*t,5+12*t,null,'#bbaaef',2);for(let j=0;j<4;j++){const a=j*Math.PI/2+t*2,dx=Math.cos(a)*(14+28*t),dy=Math.sin(a)*(10+20*t);starPath(ctx,x+dx,y-18-35*t+dy,4+2*(1-t),'#c5e8ff','#e9b6ff')}ctx.restore();ell(ctx,x,y-18,10+62*t,5+28*t,null,'#a8eaff',1.4);if(t<.35){starPath(ctx,x,y-27,18*(1-t), '#fff6d6','#ffbb9d');}for(let i=0;i<(lowQuality()?6:12);i++){const a=i*Math.PI*2/(lowQuality()?6:12),dx=Math.cos(a)*(9+39*t),dy=Math.sin(a)*(9+22*t);ell(ctx,x+dx,y-29+dy,2.7*(1-t)+.5,2.7*(1-t)+.5,'#fce0a8')}ctx.restore()}}
-function render(){ctx.setTransform(dpr,0,0,dpr,0,0);backdrop();const base=sw<740?.78:1.02,scale=base*zoom;const bounds={left:camera.x-sw/2/scale,top:camera.y-(sh/2+26)/scale,w:sw/scale,h:sh/scale};ctx.save();ctx.translate(sw/2,sh/2+26);ctx.scale(scale,scale);ctx.translate(-camera.x,-camera.y);cachedFloor(bounds);
+// Share the same camera projection for draw and tap-to-route. The landscape
+// base scale fits short phone screens without changing visibility or game rules.
+function cameraProjection(){
+ const base=landscapeHUD?Math.max(.58,Math.min(.78,sh/500)):(sw<740?.78:1.02);
+ return {scale:base*zoom,x:sw/2,y:sh/2+(landscapeHUD?8:26)};
+}
+function worldPointAt(clientX,clientY,rect){
+ const view=cameraProjection();
+ return {x:(clientX-rect.left-view.x)/view.scale+camera.x,y:(clientY-rect.top-view.y)/view.scale+camera.y};
+}
+function render(){ctx.setTransform(dpr,0,0,dpr,0,0);backdrop();const view=cameraProjection(),scale=view.scale;const bounds={left:camera.x-view.x/scale,top:camera.y-view.y/scale,w:sw/scale,h:sh/scale};ctx.save();ctx.translate(view.x,view.y);ctx.scale(scale,scale);ctx.translate(-camera.x,-camera.y);cachedFloor(bounds);
 
  const [lx,ly]=iso(player.x,player.y);if(!lowQuality()){const glow=ctx.createRadialGradient(lx,ly-12,12,lx,ly-12,190);const cabin=tile(player.x,player.y);glow.addColorStop(0,(cabin?.c||'#a2e8e8')+'25');glow.addColorStop(.56,'#a2e8e80b');glow.addColorStop(1,'#a2e8e800');ctx.fillStyle=glow;ctx.fillRect(lx-190,ly-202,380,380)}drawFog(bounds);const net=globalThis.SpaceNet,online=net?.active();if(!online||net.canHatch())hatches.filter(h=>inBounds(h.x,h.y,bounds)&&visible(h)).forEach(hatchDraw);if(!online||net.canTask())assignedTasks().filter(t=>inBounds(t.x,t.y,bounds)&&visible(t)).forEach(marker);if(online&&net.terminalAvailable()&&visible({x:29,y:22.5})){const [tx,ty]=iso(29,22.5);ell(ctx,tx,ty,23,11,'#91a7ff30','#a9bdff',1.5);ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.fillStyle='#d9e2ff';ctx.fillText('◈ 會議',tx,ty-14)}if(online&&net.monitorAvailable()&&visible(MONITOR_TERMINAL)){const [tx,ty]=iso(MONITOR_TERMINAL.x,MONITOR_TERMINAL.y);ell(ctx,tx,ty,23,11,'#73d6ef30','#a6f2ff',1.5);ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.fillStyle='#abedff';ctx.fillText('◎ 監視',tx,ty-14)}if(online)net.repairNodes().filter(t=>inBounds(t.x,t.y,bounds)&&visible(t)).forEach(emergencyMarker);if(online)activeGhostNodes().filter(n=>inBounds(n.x,n.y,bounds)&&visible(n)).forEach(ghostMarker);if(online)net.bodies().filter(b=>inBounds(b.x,b.y,bounds)&&visible(b)).forEach(bodyDraw);const target=online?net.killTarget():null;if(target){const [tx,ty]=iso(target.x,target.y);ell(ctx,tx,ty,31,15,'#ff536329','#ff7e90',2)}
  const items=[...props.filter(p=>inBounds(p.x,p.y,bounds,125)).map(p=>({p,z:p.x+p.y,kind:'prop'})),...(globalThis.SpaceNet?.active()?globalThis.SpaceNet.remotes():npcs).filter(p=>inBounds(p.x,p.y,bounds,125)&&visible(p)).map(p=>({p,z:p.x+p.y,kind:'npc'})),{p:player,z:player.x+player.y,kind:'player'}];items.sort((a,b)=>a.z-b.z);
@@ -427,9 +437,21 @@ function drawPortrait(){const p=portrait.getContext('2d');p.clearRect(0,0,84,84)
 function outfitPreview(canvas,color,outfit){const g=canvas.getContext('2d');g.clearRect(0,0,104,112);ell(g,52,56,48,48,'#183a51','#42788b');astronaut(g,52,100,color,0,false,1,1.04,outfit)}
 function wardrobe(){if(globalThis.SpaceNet?.active()){toast(globalThis.SpaceAI?.active()?'練習開始前可調整裝扮':'請於多人等待室選擇頭盔配件');return;}show('角色裝扮','<p>選擇你的太空服與頭盔配件。多人保留房間分配的辨識色。</p><div class="outfitFeatured"><canvas id="wardrobePreview" width="104" height="112" aria-label="角色預覽"></canvas><div><strong id="outfitCurrent">'+OUTFITS[prefs.outfit].name+'</strong><small>所有裝扮皆為純外觀</small></div></div><div class="outfitGrid">'+Object.entries(OUTFITS).map(([key,o])=>'<button id="outfit-'+key+'" class="outfitChoice '+(player.outfit===key?'chosen':'')+'" aria-pressed="'+(player.outfit===key)+'"><canvas id="outfitPreview-'+key+'" width="104" height="112"></canvas><span>'+o.name+'</span></button>').join('')+'</div><div class="outfitColorTitle">太空服顏色</div><div id="swatches">'+colors.map((c,i)=>'<button id="outfitColor-'+i+'" aria-label="太空服 '+(i+1)+'" class="swatch '+(player.color===c?'selected':'')+'" style="background:'+c+'"></button>').join('')+'</div><button id="wardrobeDone" class="netPrimary">完成裝扮</button>');const refresh=()=>{outfitPreview($('wardrobePreview'),player.color,player.outfit);$('outfitCurrent').textContent=OUTFITS[player.outfit].name;for(const k of Object.keys(OUTFITS)){outfitPreview($('outfitPreview-'+k),player.color,k);$('outfit-'+k).classList.toggle('chosen',player.outfit===k);$('outfit-'+k).setAttribute('aria-pressed',String(player.outfit===k))}colors.forEach((c,i)=>$('outfitColor-'+i).classList.toggle('selected',player.color===c));drawPortrait()};for(const k of Object.keys(OUTFITS))$('outfit-'+k).onclick=()=>{player.outfit=k;savePreferences({outfit:k});refresh();beep(560)};colors.forEach((c,i)=>$('outfitColor-'+i).onclick=()=>{player.color=c;savePreferences({color:c});refresh();beep(460)});$('wardrobeDone').onclick=closeModal;refresh()}
 function reset(){if(globalThis.SpaceAI?.active()){globalThis.SpaceAI.leave();return}if(globalThis.SpaceNet?.active()){toast('連線中請由房主返回等待室');return;}autoRoute=[];player.x=SPAWN.x;player.y=SPAWN.y;visibilityPoly=[];resetSoloTasks();near=null;$('interact').disabled=true;$('interact').classList.remove('ready');$('actionLabel').textContent='互動';$('hint').textContent='WASD / 方向鍵 移動　·　E 互動';const [x,y]=iso(player.x,player.y);camera={x,y:y-25};updateHUD();closeModal();toast('已重新開始探索')}
+function touchLandscape(w=sw,h=sh){
+ if(w<=h||h>500)return false;
+ const touch=globalThis.matchMedia?.('(pointer:coarse), (any-pointer:coarse), (hover:none)')?.matches||Number(globalThis.navigator?.maxTouchPoints)>0;
+ // Screen orientation prevents the small visual viewport created by a narrow
+ // portrait phone's soft keyboard from masquerading as physical landscape.
+ const orientation=globalThis.screen?.orientation?.type;
+ const physicallyPortrait=typeof orientation==='string'&&orientation.startsWith('portrait')&&Math.abs(Number(globalThis.orientation)||0)!==90;
+ return !!touch&&!physicallyPortrait;
+}
 function compactHUD(){
+ const wide=touchLandscape(sw,sh);
+ if(wide!==landscapeHUD){landscapeHUD=wide;lastRender=-Infinity}
  const mobile=globalThis.matchMedia?.('(max-width:740px), (max-height:500px)')?.matches??(sw<=740||sh<=500);
  const collapsed=mobile&&prefs.compactHUD,button=$('hudToggle');
+ $('game').classList.toggle('landscapeHUD',wide);
  $('game').classList.toggle('compactHUD',collapsed);
  button.textContent=collapsed?'展開任務':'收合任務';
  button.setAttribute('aria-expanded',String(!collapsed));
@@ -484,7 +506,7 @@ window.addEventListener('pointerup',globalPointerEnd);window.addEventListener('p
 $('interact').onclick=interact;$('visionToggle').onclick=toggleVision;$('overview').onclick=showMap;$('mapToggle').onclick=showMap;$('close').onclick=closeModal;$('settings').onclick=settings;$('wardrobe').onclick=wardrobe;$('zoomIn').onclick=()=>zoom=Math.min(1.4,zoom+.15);$('zoomOut').onclick=()=>zoom=Math.max(.45,zoom-.15);$('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen?.();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>toast('此裝置不支援全螢幕'));else toast('此裝置不支援全螢幕')};canvas.onpointerdown=e=>{if(joy.id!==null||paused||globalThis.SpaceNet?.blocked())return;worldTap=tapStart(e)};
 canvas.onpointermove=e=>{worldTap=tapMove(worldTap,e)};
 canvas.onpointercancel=canvas.onpointerleave=e=>{if(worldTap?.id===e.pointerId)worldTap=null};
-canvas.onpointerup=e=>{const matched=tapRelease(worldTap,e);if(worldTap?.id===e.pointerId)worldTap=null;if(!matched||joy.id!==null||paused||globalThis.SpaceNet?.blocked())return;const r=canvas.getBoundingClientRect(),scale=(sw<740?.78:1.02)*zoom;const px=(e.clientX-r.left-sw/2)/scale+camera.x,py=(e.clientY-r.top-sh/2-26)/scale+camera.y;const x=(px/TW+py/TH)/2,y=(py/TH-px/TW)/2;if(tile(x,y)&&isFree(x,y))setRoute(x,y)};
+canvas.onpointerup=e=>{const matched=tapRelease(worldTap,e);if(worldTap?.id===e.pointerId)worldTap=null;if(!matched||joy.id!==null||paused||globalThis.SpaceNet?.blocked())return;const r=canvas.getBoundingClientRect(),p=worldPointAt(e.clientX,e.clientY,r);const x=(p.x/TW+p.y/TH)/2,y=(p.y/TH-p.x/TW)/2;if(tile(x,y)&&isFree(x,y))setRoute(x,y)};
 window.addEventListener('pointerdown',unlockAudio,{passive:true});window.addEventListener('keydown',unlockAudio);document.addEventListener?.('visibilitychange',()=>{audioVolumes();if(document.hidden){stopMusic();cancelPlayerInput()}else{musicNext=0;last=perfNow();lastRender=-Infinity;resetPerf()}});
 function fitGameViewport(){
  const w=canvas.clientWidth,h=canvas.clientHeight;if(w<=0||h<=0)return;
@@ -493,7 +515,11 @@ function fitGameViewport(){
  compactHUD()
 }
 window.onresize=fitGameViewport;
-window.addEventListener('orientationchange',cancelPlayerInput);
+window.addEventListener('orientationchange',()=>{cancelPlayerInput();requestAnimationFrame(fitGameViewport)});
+globalThis.screen?.orientation?.addEventListener?.('change',()=>{cancelPlayerInput();requestAnimationFrame(fitGameViewport)});
+// Browser bars and safe-area changes can resize the canvas without a classic
+// window resize on mobile; re-fit from its actual layout box.
+if(typeof ResizeObserver==='function')new ResizeObserver(fitGameViewport).observe(canvas);
 window.addEventListener('pagehide',cancelPlayerInput);
 resize();compactHUD();drawPortrait();updateHUD();const [x,y]=iso(player.x,player.y);camera={x,y:y-25};requestAnimationFrame(frame);
 
