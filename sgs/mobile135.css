@@ -586,3 +586,89 @@ body:not(.battle) #status:has(.sgs11Track[aria-label="回合階段"]),
 body:not(.battle) .pw15PublicBadges,
 body:not(.battle) .pw15PublicBadge,
 body:not(.battle) #sgs137Event{display:none!important}
+
+/* V2.0.4 Alpha 1: additive, non-interactive cinematic overlay. */
+.pw204UltimateCanvas{position:fixed!important;inset:auto;z-index:18;pointer-events:none!important;touch-action:none;background:transparent!important;max-width:none!important;max-height:none!important;margin:0!important}
+#pw204UltimateToggle[aria-pressed=true]{border-color:#e2bc72!important;color:#ffdf9f!important}
+#pw204Preview{box-sizing:border-box;width:min(920px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:14px;background:#10212e;color:#f7e4bc;border:1px solid #c2a273;border-radius:14px;overflow:auto}
+#pw204Preview::backdrop{background:#050a10cc}#pw204Preview .pw204PreviewHead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+#pw204Preview h2{margin:0;font-size:clamp(16px,2.6vw,24px)}#pw204Preview canvas{display:block;width:100%;aspect-ratio:16/9;max-height:57vh;object-fit:contain;background:#102331;border:1px solid #776b50;border-radius:7px}
+#pw204Preview .pw204PreviewActions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}#pw204Preview p{font-size:12px;margin:8px 0 0;color:#bac5c4}
+.pw204PublicFly{position:fixed!important;z-index:25!important;pointer-events:none!important;max-width:none!important;max-height:none!important;margin:0!important;box-sizing:border-box!important;background:#e9d7ae!important;border:1px solid #a98b53;border-radius:6px;overflow:hidden;box-shadow:0 0 20px #ffd88b}
+.pw204PublicFly img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}.pw204PublicFly.painted img{inset:17% 3% 26%;width:94%;height:57%;object-fit:cover;border:1px solid #a98b53}
+.pw204PublicFly .phSuit{position:absolute;top:3%;left:5%;font:bold 12px Georgia,serif;color:#191919;background:#efe0bded;border-radius:2px;padding:0 2px}.pw204PublicFly .phSuit.phRed{color:#a31e25}
+.pw204PublicFly .phLabel{position:absolute;bottom:2%;left:3%;right:3%;background:#efe0bd;color:#39291b;font:bold 11px serif;text-align:center}.pw204PublicFly .phLabel small{display:block;font:8px system-ui;color:#594737}
+@media(prefers-reduced-motion:reduce){.pw204UltimateCanvas,.pw204PublicFly{display:none!important}}
+
+/* V2.0.4 Alpha 1a — same authoritative P1 buttons, new physical harvest stage.
+   Scoped to this single card's public picker. No original card art or other FX edits. */
+#pwHarvestPublic.pw204HarvestStage:not(.phDock) .phPanel{
+ position:relative;isolation:isolate;width:min(1080px,calc(100vw - 28px));overflow:auto;max-height:calc(100dvh - 26px);
+ background:radial-gradient(ellipse at 50% 61%,#8b633343 0%,#a77d3233 36%,#18232bea 67%,#0e1922f5 100%);
+ border:1px solid #d5b46f;border-radius:18px;padding:clamp(12px,2.1vw,25px);
+ box-shadow:0 0 46px #ad7c342b,inset 0 0 25px #d7b35c20,0 13px 36px #0009
+}
+#pwHarvestPublic.pw204HarvestStage:not(.phDock) .phPanel::before,
+#pwHarvestPublic.pw204HarvestStage:not(.phDock) .phPanel::after{
+ content:"";position:absolute;z-index:-1;left:50%;top:62%;width:81%;height:43%;border:1px solid #f6d57b80;border-radius:50%;
+ transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 0 14px #ffd98f50,inset 0 0 12px #ffe3a62a
+}
+#pwHarvestPublic.pw204HarvestStage:not(.phDock) .phPanel::after{width:92%;height:56%;border-color:#d6b46042;box-shadow:0 0 23px #ebc37225}
+#pwHarvestPublic.pw204HarvestStage.pw204Reveal:not(.phDock) .phPanel::before{animation:pw204HarvestRing 1.05s ease-out both}
+#pwHarvestPublic.pw204HarvestStage.pw204Reveal:not(.phDock) .phPanel::after{animation:pw204HarvestRing 1.05s .08s ease-out both}
+@keyframes pw204HarvestRing{0%{transform:translate(-50%,-50%) scale(.22);opacity:.1}48%{opacity:1;border-color:#ffe6a6;box-shadow:0 0 36px #ffce69b0,inset 0 0 30px #ffe0a14d}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+#pwHarvestPublic.pw204HarvestStage:not(.phDock) .phTitle{font-size:clamp(22px,2.75vw,35px);color:#ffe4a2;text-shadow:0 0 18px #e7b15e88}
+#pwHarvestPublic.pw204HarvestStage:not(.phDock) .phStatus{margin:6px 0 11px;color:#f4edd9}
+#pwHarvestPublic.pw204HarvestStage:not(.phDock) .phOrder{margin-bottom:15px}
+#pwHarvestPublic.pw204HarvestStage:not(.phDock) .phGrid{gap:clamp(4px,.95vw,13px);padding:14px 0 2px;align-items:start}
+#pwHarvestPublic.pw204HarvestStage:not(.phDock) .phCard{
+ position:relative;gap:7px;padding:4px 3px 3px;min-width:0;border-color:#b99a5855;border-radius:9px;outline:none;background:#101b2455
+}
+#pwHarvestPublic.pw204HarvestStage:not(.phDock) .phCard:not(:disabled){
+ border-color:#e5c57f;background:#8a652b26;box-shadow:0 0 13px #e1b97639,inset 0 0 11px #ffd9961f
+}
+#pwHarvestPublic.pw204HarvestStage:not(.phDock) .phCard:not(:disabled):hover,
+#pwHarvestPublic.pw204HarvestStage:not(.phDock) .phCard:focus-visible{border-color:#fff1b7;outline:2px solid #fff1b7;box-shadow:0 0 22px #f6cb7299;transform:translateY(-4px)}
+#pwHarvestPublic.pw204HarvestStage:not(.phDock) .phFace{
+ width:100%;max-width:148px;flex-shrink:0;aspect-ratio:93/130;border:2px solid #d4b673;box-shadow:0 4px 10px #0008,0 0 14px #f5cf7355;
+ transform-origin:center center;backface-visibility:visible
+}
+#pwHarvestPublic.pw204HarvestStage:not(.phDock) .phWaiting .phFace{filter:none}
+#pwHarvestPublic.pw204HarvestStage:not(.phDock) .phFace.pw204RevealFace{animation:pw204PhysicalReveal .66s var(--pw204-reveal-delay,0s) cubic-bezier(.19,.78,.21,1) both}
+@keyframes pw204PhysicalReveal{0%{transform:perspective(480px) rotateY(83deg) translateY(17px) scale(.72);opacity:.15;filter:brightness(1.3)}60%{transform:perspective(480px) rotateY(-7deg) translateY(-5px) scale(1.05);opacity:1;filter:brightness(1.3);box-shadow:0 0 27px #ffde8faa}100%{transform:none;opacity:1;filter:none}}
+/* Claimed cards remain identifiable as a dim outline/name plus public owner;
+   the full-color physical face flies to the confirmed seat. */
+#pwHarvestPublic.pw204HarvestStage:not(.phDock) .phTaken{border:1px dashed #b99a5855;background:transparent!important;box-shadow:none}
+#pwHarvestPublic.pw204HarvestStage:not(.phDock) .phTaken .phFace{opacity:.16;animation:none!important;filter:saturate(.65);box-shadow:none}
+#pwHarvestPublic.pw204HarvestStage:not(.phDock) .phTaken::after{
+ content:attr(data-pw204-card-name);position:absolute;left:50%;top:41%;transform:translate(-50%,-50%);color:#f4dcaa;background:#101b24df;
+ border:1px solid #9b8052;border-radius:5px;font-size:clamp(10px,1.05vw,14px);white-space:nowrap;padding:4px 7px;pointer-events:none
+}
+#pwHarvestPublic.pw204HarvestStage:not(.phDock) .phOwner{min-height:24px;line-height:1.25}
+#pwHarvestPublic.pw204HarvestStage.phDock .phPanel{border-color:#c6a05d;box-shadow:0 0 20px #f5c77024,0 3px 14px #0006}
+/* Full-color clone remains above the public picker; flights never intercept clicks. */
+.pw204PublicFly{opacity:0;filter:none;box-shadow:0 0 26px #ffd88bcc,0 7px 18px #0008!important;transform-origin:center center;border:2px solid #efce87!important}
+.pw204HarvestArrival{position:fixed;z-index:25;pointer-events:none!important;display:grid;place-items:center;width:clamp(72px,12vw,154px);aspect-ratio:1.9;
+ border:2px solid #ffe5a2;border-radius:50%;opacity:0;background:radial-gradient(ellipse,#edbe5c75,#f4c46522 50%,transparent 70%);
+ color:#fff3cb;box-shadow:0 0 20px #ffd970b0,inset 0 0 14px #ffe4a27b;font-weight:800;font-size:clamp(11px,1.2vw,16px);text-shadow:0 2px 3px #1b160c}
+.pw204HarvestArrival span{margin-top:-34%;white-space:nowrap;background:#2a2117ed;border:1px solid #ccaa65;border-radius:5px;padding:3px 7px}
+@media(max-width:720px) and (orientation:portrait){
+ #pwHarvestPublic.pw204HarvestStage:not(.phDock) .phPanel{width:100%;padding:10px;max-height:calc(100dvh - 16px);border-radius:12px}
+ #pwHarvestPublic.pw204HarvestStage:not(.phDock) .phGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:8px 0 0}
+ #pwHarvestPublic.pw204HarvestStage:not(.phDock) .phCard{padding:2px;gap:4px}
+ #pwHarvestPublic.pw204HarvestStage:not(.phDock) .phFace{max-width:112px;border-width:1px}
+ #pwHarvestPublic.pw204HarvestStage:not(.phDock) .phOwner{min-height:20px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #pwHarvestPublic.pw204HarvestStage:not(.phDock) .phPanel{padding:8px 12px;max-height:calc(100dvh - 14px)}
+ #pwHarvestPublic.pw204HarvestStage:not(.phDock) .phGrid{gap:5px;padding:3px 0 0}
+ #pwHarvestPublic.pw204HarvestStage:not(.phDock) .phFace{max-width:min(104px,20vh)}
+ #pwHarvestPublic.pw204HarvestStage:not(.phDock) .phOrder{margin-bottom:4px}
+ #pwHarvestPublic.pw204HarvestStage:not(.phDock) .phStatus{margin:3px 0 4px}
+ #pwHarvestPublic.pw204HarvestStage:not(.phDock) .phCard{padding:2px;gap:2px}
+}
+@media(prefers-reduced-motion:reduce){
+ #pwHarvestPublic.pw204HarvestStage .phFace.pw204RevealFace,
+ #pwHarvestPublic.pw204HarvestStage .phPanel::before,#pwHarvestPublic.pw204HarvestStage .phPanel::after{animation:none!important}
+ .pw204HarvestArrival,.pw204PublicFly{display:none!important}
+}
