@@ -2453,3 +2453,206 @@ body.sgs135.pw17.battle #players.sgs1381Ring.sgs1381Short #tableCenter #resoluti
  document.title=document.title.replace('V1.5 Final','V2.0.2 Final');
  for(const el of document.querySelectorAll('small'))if(el.textContent.trim()==='V1.5 Final｜多人連線')el.textContent=el.textContent.replace('V1.5 Final','V2.0.2 Final');
 })();
+
+// Public harvest P0 — P1a: render the public snapshot using the existing hand-card artwork.
+(function(){
+ const style=document.createElement('style');
+ style.textContent=`
+ #pwHarvestPublic[hidden]{display:none!important}
+ /* Keep the public board below the official battle-effect canvases (26+),
+    and out of the native-dialog top layer. Only the panel accepts input. */
+ #pwHarvestPublic{position:fixed;inset:0;z-index:24;display:flex;align-items:center;justify-content:center;padding:12px;background:transparent;box-sizing:border-box;pointer-events:none;font:inherit;color:#f5ead0}
+ #pwHarvestPublic *{box-sizing:border-box}
+ #pwHarvestPublic.phObserve .phPanel{pointer-events:none}
+ #pwHarvestPublic .phPanel{pointer-events:auto;width:min(880px,100%);max-height:calc(100% - 24px);overflow:auto;overscroll-behavior:contain;border:1px solid #bd9958;border-radius:12px;background:linear-gradient(155deg,#20354aee,#101b2bf5 62%);padding:clamp(10px,1.6vw,18px);box-shadow:0 8px 28px #0009}
+ #pwHarvestPublic .phHead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+ #pwHarvestPublic .phTitle{font-size:clamp(20px,2.2vw,28px);font-weight:800;color:#ffe3a0}
+ #pwHarvestPublic .phClock{font-size:15px;font-variant-numeric:tabular-nums;color:#ffe3a0}
+ #pwHarvestPublic .phStatus{margin:5px 0 8px;font-size:14px;line-height:1.4;color:#e5eff7}
+ #pwHarvestPublic .phOrder{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}
+ #pwHarvestPublic .phOrder span{padding:3px 7px;border-radius:6px;background:#ffffff12;color:#c7d7e7;font-size:12px}
+ #pwHarvestPublic .phOrder .current{border:1px solid #f1c770;background:#7d5a2a;color:#fff}
+ #pwHarvestPublic .phOrder .done{color:#a6e2bd}
+ #pwHarvestPublic .phGrid{display:grid;grid-template-columns:repeat(var(--ph-cols,4),minmax(0,1fr));gap:9px;align-items:start}
+ #pwHarvestPublic .phCard{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;min-width:0;width:100%;padding:3px;margin:0;background:transparent;border:1px solid transparent;border-radius:7px;color:#f5ead0;font:inherit;white-space:normal;box-shadow:none;transform:none}
+ #pwHarvestPublic .phCard:disabled{opacity:1;cursor:default;background:transparent}
+ #pwHarvestPublic .phCard:not(:disabled){cursor:pointer;border-color:#c6aa75;background:#263548;outline:1px solid #d8ac68}
+ #pwHarvestPublic .phCard:not(:disabled):hover,#pwHarvestPublic .phCard:focus-visible{outline:2px solid #fff2a9;background:#4b3b26;transform:translateY(-2px)}
+ /* Same picture source and proportions as official hand cards. No new art files. */
+ #pwHarvestPublic .phFace{position:relative;width:100%;max-width:112px;aspect-ratio:93/130;margin:0;background:#e9d7ae;color:#39291b;border:1px solid #a98b53;border-radius:6px;overflow:hidden;box-shadow:0 2px 5px #0005}
+ #pwHarvestPublic .phFace img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+ #pwHarvestPublic .phFace.painted img{inset:17% 3% 26%;width:94%;height:57%;object-fit:cover;border:1px solid #a98b53}
+ #pwHarvestPublic .phSuit{position:absolute;top:3%;left:5%;z-index:2;font:bold clamp(12px,1.1vw,16px) Georgia,serif;color:#191919;background:#efe0bded;border-radius:2px;padding:0 2px;line-height:1.15}
+ #pwHarvestPublic .phRed{color:#a31e25}
+ #pwHarvestPublic .phLabel{position:absolute;bottom:2%;left:3%;right:3%;z-index:2;text-align:center;background:#efe0bd;color:#39291b;font:bold clamp(11px,1.3vw,16px) serif;line-height:1.2;overflow-wrap:anywhere}
+ #pwHarvestPublic .phLabel small{display:block;font:clamp(8px,.8vw,10px) system-ui;color:#594737;line-height:1.1}
+ #pwHarvestPublic .phOwner{font-size:11px;line-height:1.2;max-width:100%;min-height:24px;overflow-wrap:anywhere;text-align:center;color:#f5ead0}
+ #pwHarvestPublic .phTaken .phFace{filter:brightness(.53) saturate(.7)}
+ #pwHarvestPublic .phTaken .phOwner{color:#b8e6c7}
+ #pwHarvestPublic .phWaiting .phFace{filter:brightness(.85)}
+ #pwHarvestPublic .phCard.phTaken{outline:none;border-color:#526b73}
+ #pwHarvestPublic .phCard.phNewlyTaken .phFace{animation:phClaim .45s ease-out}
+ @keyframes phClaim{0%{filter:brightness(1.15);box-shadow:0 0 15px #ffe4a0;transform:scale(1.05)}100%{filter:brightness(.53) saturate(.7);transform:scale(1)}}
+ /* Original counter and skill prompts retain their native dialog and controls. */
+ #pwHarvestPublic.phDock{align-items:flex-start;padding-top:8px}
+ #pwHarvestPublic.phDock .phPanel{pointer-events:none;width:min(660px,100%);max-height:34vh;padding:6px 10px;background:#152639eb;box-shadow:0 3px 14px #0006}
+ #pwHarvestPublic.phDock .phFace{max-width:57px}
+ #pwHarvestPublic.phDock .phLabel small{display:none}
+ #pwHarvestPublic.phDock .phLabel{font-size:9px}
+ #pwHarvestPublic.phDock .phSuit{font-size:10px}
+ #pwHarvestPublic.phDock .phCard{padding:1px;gap:2px}
+ #pwHarvestPublic.phDock .phOwner{font-size:9px;min-height:0}
+ #pwHarvestPublic.phDock .phOrder,#pwHarvestPublic.phDock .phClock{display:none}
+ #pwHarvestPublic.phDock .phTitle{font-size:16px}
+ #pwHarvestPublic.phDock .phStatus{font-size:11px;margin:2px 0 4px}
+ #actions .phLegacyPick{display:none!important}
+ @media(max-width:640px) and (orientation:portrait){#pwHarvestPublic{padding:8px}#pwHarvestPublic .phPanel{padding:9px;max-height:calc(100% - 16px)}#pwHarvestPublic .phGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}#pwHarvestPublic .phCard{padding:2px;gap:3px}#pwHarvestPublic .phFace{max-width:88px}#pwHarvestPublic .phOrder{margin-bottom:6px}#pwHarvestPublic .phOrder span{font-size:10px;padding:3px 4px}#pwHarvestPublic .phOwner{font-size:10px;min-height:22px}#pwHarvestPublic.phDock .phFace{max-width:46px}}
+ @media(max-height:480px) and (orientation:landscape){#pwHarvestPublic{padding:5px}#pwHarvestPublic .phPanel{padding:6px 10px;max-height:calc(100% - 10px)}#pwHarvestPublic .phFace{max-width:78px}#pwHarvestPublic .phGrid{gap:5px}#pwHarvestPublic .phTitle{font-size:18px}#pwHarvestPublic .phStatus{font-size:12px;margin:2px 0 4px}#pwHarvestPublic .phOrder{margin-bottom:4px}#pwHarvestPublic .phOrder span{font-size:10px;padding:2px 4px}#pwHarvestPublic .phLabel small{font-size:8px}#pwHarvestPublic .phOwner{font-size:10px;min-height:20px}#pwHarvestPublic.phDock .phFace{max-width:42px}}
+ @media(prefers-reduced-motion:reduce){#pwHarvestPublic .phCard.phNewlyTaken .phFace{animation:none}#pwHarvestPublic .phCard:hover{transform:none}}
+ `;
+ document.head.append(style);
+ const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
+ const root=el('section');root.id='pwHarvestPublic';root.hidden=true;root.dataset.version='P1a';root.setAttribute('role','region');root.setAttribute('aria-label','五穀豐登公開選牌');
+ const panel=el('div','phPanel'),head=el('div','phHead'),title=el('strong','phTitle','五穀豐登'),clock=el('span','phClock'),status=el('div','phStatus'),order=el('div','phOrder'),grid=el('div','phGrid');
+ status.setAttribute('aria-live','polite');head.append(title,clock);panel.append(head,status,order,grid);root.append(panel);document.body.append(root);
+ const publicPhase=v=>!!(v?.started&&!v.winner&&v.harvestPublic&&!v.harvestPublic.complete&&v.phase==='harvest');
+ // Suppress only the previous harvest picker. Restore the original counter/skill UI,
+ // including special legal response skills, instead of replacing it with a duplicate modal.
+ if(typeof syncChoice==='function'){
+  const baseChoice=syncChoice;
+  syncChoice=function(v){
+   const active=publicPhase(v),result=baseChoice.call(this,active?{...v,pending:{...v.pending,actor:null}}:v);
+   const actions=document.getElementById?.('actions');
+   if(actions){const labels=new Set((active?v.pool||[]:[]).map(c=>c.suit+c.rank+' '+c.name));for(const b of actions.querySelectorAll('button'))b.classList.toggle('phLegacyPick',active&&labels.has(b.textContent.trim()))}
+   return result;
+  };
+ }
+ let latest=null,signature='',locked=false,ends=0,completionUntil=0,completedKey='',previousKey='',previousPicked=new Map();
+ const label=(v,id)=>{const p=v.players.find(q=>q.id===id);return p?(p.hero||p.name)+' · '+p.name+(id===v.me?'（你）':''):'未知玩家'};
+ const rank=c=>({1:'A',11:'J',12:'Q',13:'K'}[c.rank]||c.rank);
+ const hide=()=>{root.hidden=true;signature='';latest=null;clock.textContent='';previousKey='';previousPicked.clear()};
+ function timer(){
+  if(root.hidden)return;
+  if(!document.body.classList.contains('battle'))return hide();
+  if(completionUntil&&performance.now()>=completionUntil)return hide();
+  clock.textContent=ends?Math.max(0,Math.ceil((ends-performance.now())/1000))+' 秒':'';
+ }
+ function cardFace(c){
+  const src=typeof sourceCards!=='undefined'?sourceCards[c.name]:null;
+  const detail=(typeof shortEffects!=='undefined'&&shortEffects[c.name])||(typeof descriptions!=='undefined'&&descriptions[c.name])||'';
+  const painted=!!((typeof newArt!=='undefined'&&newArt[c.name])||detail||!src);
+  const f=el('figure','phFace'+(painted?' painted':''));
+  if(src){const img=el('img');img.src=src;img.alt=c.name;img.draggable=false;f.append(img)}
+  f.append(el('figcaption','phSuit'+(['♥','♦'].includes(c.suit)?' phRed':''),c.suit+rank(c)));
+  if(painted){const name=el('div','phLabel',c.name);if(detail)name.append(el('small','',detail));f.append(name)}
+  return f;
+ }
+ async function send(id){
+  if(locked||!latest)return;
+  const v=latest,me=v.players.find(p=>p.id===v.me);
+  if(!publicPhase(v)||v.pending?.actor!==v.me||!me?.alive||me.autoPlay||!v.harvestPublic.cards.some(c=>c.id===id&&c.pickedBy===null))return;
+  locked=true;signature='';paint(v,false);
+  try{await call('respond',{cardId:id})}finally{locked=false;signature='';if(latest)paint(latest,false)}
+ }
+ function paint(v,fresh=true){
+  const h=v?.harvestPublic;
+  if(!v?.started||v.winner||!h||!document.body.classList.contains('battle'))return hide();
+  const key=v.code+'|'+v.matchId+'|'+h.id;
+  if(h.complete){
+   if(completedKey!==key){completedKey=key;completionUntil=performance.now()+2300}
+   if(!h.completedAt||v.serverNow-h.completedAt>3500||performance.now()>=completionUntil)return hide();
+  }else completionUntil=0;
+  latest=v;
+  if(fresh)ends=!h.complete&&v.deadline&&Number.isFinite(v.serverNow)?performance.now()+Math.max(0,v.deadline-v.serverNow):0;
+  const pick=publicPhase(v),negate=!h.complete&&v.phase==='counter'&&v.pending?.cardName==='五穀豐登';
+  const me=v.players.find(p=>p.id===v.me),own=v.pending?.actor===v.me&&me?.alive&&!me.autoPlay;
+  const dock=h.complete||(!pick&&own);
+  root.classList.toggle('phDock',dock);root.classList.toggle('phObserve',!own||!pick);root.hidden=false;
+  const picked=h.cards.filter(c=>c.pickedBy!==null);
+  const sig=JSON.stringify([key,h.cards,h.current,h.skipped,h.complete,v.phase,v.pending?.actor,v.pending?.counterCount,own,locked]);
+  if(signature===sig){timer();return}signature=sig;
+  title.textContent=h.complete?'五穀豐登 · 結算完成':'五穀豐登';
+  status.textContent=h.complete?'已選取 '+picked.length+'/'+h.cards.length+' 張 · 剩餘公開牌進入棄牌堆':negate?'等待無懈可擊：'+label(v,v.pending.actor)+'（目標 '+label(v,h.current)+'）':pick?(own?'輪到你選牌':'輪到 '+label(v,h.current)+' 選牌')+' · '+picked.length+'/'+h.cards.length+' 已選':'等待其他技能響應 · 公開牌保留';
+  order.replaceChildren(...h.order.map((id,i)=>{const selected=picked.some(c=>c.pickedBy===id),skipped=h.skipped.find(q=>q.id===id);return el('span',id===h.current?'current':selected||skipped?'done':'',(i+1)+'. '+label(v,id)+(selected?' ✓':skipped?(skipped.reason==='counter'?' · 被抵消':' · 略過'):''))}));
+  const animate=previousKey===key&&typeof effectsEnabled!=='undefined'&&effectsEnabled&&!(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+  grid.style.setProperty('--ph-cols',String(Math.max(1,Math.min(8,h.cards.length))));
+  grid.replaceChildren(...h.cards.map(c=>{
+   const taken=c.pickedBy!==null,newly=taken&&animate&&previousPicked.get(c.id)===null;
+   const b=el('button','phCard'+(taken?' phTaken':!own?' phWaiting':'')+(newly?' phNewlyTaken':''));b.type='button';b.disabled=taken||!pick||!own||locked;b.dataset.cardId=String(c.id);
+   const owner=taken?'✓ '+label(v,c.pickedBy):h.complete?'未選取':own&&pick?'可選取':'等待選取';
+   b.append(cardFace(c),el('span','phOwner',owner));b.setAttribute('aria-label',c.suit+rank(c)+' '+c.name+'，'+owner);
+   if(!b.disabled)b.onclick=()=>send(c.id);return b;
+  }));
+  previousKey=key;previousPicked=new Map(h.cards.map(c=>[c.id,c.pickedBy]));
+  timer();
+ }
+ // Keep the official effect pipeline untouched and render only from its authoritative snapshots.
+ const previous=typeof battleEffects==='function'?battleEffects:null;
+ if(previous)battleEffects=function(v){const result=previous.apply(this,arguments);paint(v);const bar=document.getElementById?.('pw17Name');if(bar&&v?.started&&!bar.textContent.includes('P1a')){bar.textContent=bar.textContent.replace('V2.0.2 Final','V2.0.2 Final · P1a');bar.title=bar.textContent}return result};
+ if(typeof document.title==='string')document.title=document.title.replace('V2.0.2 Final','V2.0.2 Final · P1a');
+ setInterval(timer,250);
+ new MutationObserver(()=>{if(!document.body.classList.contains('battle'))hide()}).observe(document.body,{attributes:true,attributeFilter:['class']});
+})();
+
+// SGS P1: warn before a voluntary black Slash against an active shield; retain the rules
+// for intentionally played attacks, forced attacks, redirected attacks and armor bypass.
+(function(){
+ function blockedTargets(v,a){
+  if(!v?.started||v.winner||v.phase!=='play'||v.turn!==v.me)return [];
+  const me=v.players.find(p=>p.id===v.me);
+  if(!me?.alive||me.autoPlay||me.equip?.weapon?.name==='青釭劍')return [];
+  const hand=v.hand||[],black=c=>['♠','♣'].includes(c?.suit);
+  let isBlackSlash=false;
+  if(Array.isArray(a.cardIds)){
+   const cards=a.cardIds.map(id=>hand.find(c=>c.id===id));
+   isBlackSlash=me.equip?.weapon?.name==='丈八蛇矛'&&cards.length===2&&new Set(a.cardIds).size===2&&cards.every(black);
+  }else{
+   const c=hand.find(c=>c.id===a.cardId);
+   isBlackSlash=black(c)&&(c.name==='殺'&&(!a.as||a.as==='殺')||a.as==='殺'&&me.hero==='趙雲'&&c.name==='閃');
+  }
+  if(!isBlackSlash)return [];
+  return (a.targets||[a.target]).map(id=>v.players.find(p=>p.id===id)).filter(p=>p?.alive&&p.equip?.armor?.name==='仁王盾'&&!v.cards14?.armorOff?.includes(p.id));
+ }
+ if(typeof call!=='function')return;
+ const original=call;
+ const snapshot=()=>typeof roomFlowState123!=='undefined'&&roomFlowState123?roomFlowState123:typeof pw17State!=='undefined'?pw17State:null;
+ const sameContext=(a,b)=>!!(a&&b&&a.code===b.code&&a.matchId===b.matchId&&a.revision===b.revision&&b.phase==='play'&&b.turn===b.me);
+ let open=null,openingView=null;
+ if(typeof battleEffects==='function'){
+  const previous= battleEffects;
+  battleEffects=function(v){
+   if(open&&!sameContext(openingView,v)&&open.open)open.close();
+   return previous.apply(this,arguments);
+  };
+ }
+ call=async function(action,a={}){
+  const v=snapshot();
+  const targets=action==='play'?blockedTargets(v,a):[];
+  if(!targets.length)return original.apply(this,arguments);
+  if(open)return;
+  const targetNames=targets.map(q=>q.hero||q.name).join('、');
+  const message='黑色殺對 '+targetNames+' 的仁王盾無效。這次攻擊會被抵消，仍可能消耗殺及出牌次數。';
+  let yes=false;
+  // Reuse the existing accessible game dialog and button styling.
+  if(typeof skillDialog==='function'&&typeof skillBtn==='function'){
+   const d=skillDialog('sgsShieldConfirm','仁王盾・攻擊提醒');open=d;openingView=v;
+   const msg=document.createElement('p');msg.textContent=message;d.append(msg);
+   const footer=document.createElement('footer');d.append(footer);
+   yes=await new Promise(resolve=>{
+    let done=false;const finish=answer=>{if(done)return;done=true;resolve(answer);if(d.open)d.close()};
+    d.addEventListener('cancel',e=>{e.preventDefault();finish(false)});
+    d.addEventListener('close',()=>finish(false));
+    skillBtn(footer,'取消攻擊',()=>finish(false)).autofocus=true;
+    skillBtn(footer,'仍要使用殺',()=>finish(true));
+    if(typeof d.showModal==='function')d.showModal();else finish(false);
+   });
+   open=null;openingView=null;
+  }else yes=window.confirm(message+'\n仍要使用殺嗎？');
+  if(!yes)return;
+  const fresh=snapshot();
+  if(!sameContext(v,fresh)){
+   if(typeof sgsRc2Warn==='function')sgsRc2Warn('遊戲狀態已更新，請重新選擇攻擊目標。');return;
+  }
+  return original.call(this,action,a);
+ };
+})();
