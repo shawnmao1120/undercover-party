@@ -1,0 +1,1 @@
+ALTER TABLE sw_rooms ADD COLUMN round_started_at INTEGER NOT NULL DEFAULT 0;

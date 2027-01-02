@@ -351,7 +351,7 @@ function spaceWolvesCard116(){
  const title=document.createElement('b');title.textContent='太空狼人殺';
  const desc=document.createElement('small');desc.textContent='2.5D 星際探索 · 4–15 人及 AI';
  const badge=document.createElement('span');badge.className='gameAvailability116';badge.dataset.state='idle';badge.textContent=spaceWolvesPublic116?'公開遊玩':'私人封測入口';
- open.append(title,desc,badge);open.onclick=()=>window.open('/space-wolves/','_blank','noopener');
+ open.append(title,desc,badge);open.onclick=()=>window.open('/space-wolves-remake-beta1/','_blank','noopener');
  e.append(open);return e
 }
 function deepSeaVisible116(){return !availableOnly116&&['全部','策略'].includes(view)&&(!norm116(query)||norm116('深海尋寶 潛水艇 潛艇 海底 寶藏 探險 deepsea').includes(norm116(query)))}
@@ -1787,15 +1787,15 @@ $('profile').onclick=()=>show('個人中心','訪客模式，尚未接入帳號�
 
 <script>
 // V1.0.14 Final — isolated adapter for the existing PARTY WORLD room dialog.
-let swListBusy114=false,swBusy114=false,swState114=null,swWaitSig114='',swTimer114=0;
-const swKey114='spacewolves',swSessionKey114='spaceWolfRoom-v03',swPendingKey114='pwSwPending114';
+let swListBusy114=false,swBusy114=false,swState114=null,swWaitSig114='',swTimer114=0,swActiveAction114='',swQueuedFill114=null,swQueuedCharacter114=null,swCharacterOpen114=false,swCharacterRoom114='',swCharacterLoading114=null,swCharacterLoadError114=false;
+const swKey114='spacewolves',swSessionKey114='spaceWolfRoom-remake-beta1',swPendingKey114='pwSwPendingRemakeBeta1',swFillPendingKey114='pwSwFillPendingRemakeBeta1';
 const swCode114=/^[A-HJ-NP-Z2-9]{6}$/i;
 function swRead114(key){try{return JSON.parse(sessionStorage.getItem(key)||'null')}catch{return null}}
 function swStore114(key,value){if(value===null)sessionStorage.removeItem(key);else sessionStorage.setItem(key,JSON.stringify(value))}
 async function swCall114(action,data={},token=crypto.randomUUID()){
  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),8500);
  try{
-  const res=await fetch('/space-wolves/api/room',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json','X-Player-Token':token},body:JSON.stringify({action,...data}),signal:ctl.signal});
+  const res=await fetch('/space-wolves-remake-beta1/api/room',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json','X-Player-Token':token},body:JSON.stringify({action,...data,mapVersion:'remake-beta1'}),signal:ctl.signal});
   const result=await res.json().catch(()=>null);
   if(!res.ok||!result?.ok){const e=Error(result?.error||'太空狼人殺連線暫時失敗');e.status=res.status;e.key=result?.key;throw e}
   return result;
@@ -1816,7 +1816,7 @@ function swError114(e){return e?.message||'連線結果待確認，請重新嘗�
 function swDisable114(flag){joinBusy117=flag;for(const id of ['confirmRoom','dismiss','returnList','addRoom','byNumber'])$(id).disabled=flag}
 function swLaunch114(){
  clearTimeout(swTimer114);
- window.top.location.assign('/space-wolves/?pw-room=1');
+ window.top.location.assign('/space-wolves-remake-beta1/?pw-room=1');
 }
 function swOpenWait114(result){
  if(!result?.room||!result?.me)throw Error('無法確認房間資料');
@@ -1827,34 +1827,56 @@ function swOpenWait114(result){
  finishCreate371(false);swDisable114(false);selected=swKey114;switchMode('waiting');$('returnList').hidden=true;$('dismiss').hidden=true;
  for(const id of ['roomInviteCenter114','roomFriends118','roomNotice119','roomBulletin122'])$(id).hidden=true;
  $('hallArt').hidden=true;$('hallTitle').textContent='太空狼人殺 · 等待玩家';
- $('hallInfo').textContent='房號 #'+result.room.code+' · V1.0.14 Final';
+ $('hallInfo').textContent='房號 #'+result.room.code+' · V1.1.0 REMAKE Beta 2'+(result.room.characterMode?'':' · 舊房間');
  let wrap=$('swWait114');
  if(!wrap){wrap=node('section','','swWait114');wrap.id='swWait114';$('inside7').after(wrap)}
  if(!hall.open)hall.showModal();swWaitSig114='';swPaintWait114();swSchedule114()
 }
+function swLoadCharacterPicker114(){
+ if(globalThis.SWCharacterPicker||swCharacterLoading114)return;
+ swCharacterLoadError114=false;
+ const script=document.createElement('script');script.src='/space-wolves-remake-beta1/remake-characters.js?v=v110remakebeta2a';swCharacterLoading114=script;
+ script.onload=()=>{swCharacterLoading114=null;swWaitSig114='';if(swState114?.room.characterMode)swPaintWait114()};
+ script.onerror=()=>{swCharacterLoading114=null;swCharacterLoadError114=true;script.remove();swWaitSig114='';if(swState114?.room.characterMode)swPaintWait114()};
+ document.head.append(script);
+}
 function swPaintWait114(){
  const wrap=$('swWait114'),s=swState114;if(!wrap||!s)return;
  const r=s.room,me=s.me,host=!!me.host;
- const signature=JSON.stringify([r.roster,r.capacity,r.settings,r.rules,r.expert,r.mobility,r.quickSignals,me.id]);
+ const signature=JSON.stringify([r.roster,r.capacity,r.settings,r.rules,r.expert,r.mobility,r.quickSignals,r.characterMode,r.characters,me.id,me.characterId]);
  if(signature===swWaitSig114)return;swWaitSig114=signature;wrap.replaceChildren();
  const tools=node('div','','tools'),roster=node('div','','swRoster114');
  const buttonSW=(parent,label,fn,disabled=false,cls='')=>{const b=node('button',label,cls);b.type='button';b.disabled=disabled;b.onclick=fn;parent.append(b);return b};
  const selectSW=(parent,label,items,value,fn)=>{const lab=node('label',label),el=document.createElement('select');for(const [v,t] of items)el.add(new Option(t,String(v)));el.value=String(value);el.onchange=()=>fn(el.value);lab.append(el);parent.append(lab)};
  const title=node('h3',r.roster.length+' / '+r.capacity+' 人 · '+r.roster.filter(p=>p.ready).length+' 人已準備');
- wrap.append(title,roster,tools);
+ let pickerParent=wrap;
+ if(r.characterMode){
+  const waitingMain=node('div','','swWaitingMain114'),playerPanel=node('div','','swWaitingPlayers114');
+  pickerParent=node('div','','swWaitingCharacters114');
+  playerPanel.append(title,roster,tools);waitingMain.append(playerPanel,pickerParent);wrap.append(waitingMain);
+ }else wrap.append(title,roster,tools);
  for(const p of r.roster){
   const tile=node('div','','swSeat114'),state=p.bot?'ready':!p.online?'offline':p.ready?'ready':'waiting';
   tile.dataset.seatState=state;tile.dataset.seatSelf=String(p.id===me.id);
-  tile.append(p.bot?node('span','🤖','swBotFace114'):avatar7({name:p.name,avatar:p.avatar}),node('strong',(p.host?'♛ ':'')+p.name+(p.id===me.id?'（你）':'')));
+  const character=r.characterMode&&r.characters?.find(c=>c.id===p.characterId);
+  tile.append(character&&globalThis.SWCharacterPicker?SWCharacterPicker.portrait(character.id,{base:'/space-wolves-remake-beta1',kind:'swCharRosterPortrait'}):p.bot?node('span','🤖','swBotFace114'):avatar7({name:p.name,avatar:p.avatar}),node('strong',(p.host?'♛ ':'')+p.name+(p.id===me.id?'（你）':'')));
+  if(character)tile.append(node('small',character.name,'swSeatLabel114'));
   tile.append(node('small',p.bot?'✓ 電腦已準備':state==='offline'?'暫時離線':p.host&&p.ready?'✓ 房主已準備':p.ready?'✓ 已準備':'尚未準備','swSeatLabel114'));
   if(host&&p.bot)buttonSW(tile,'移除',()=>swAct114('removeBot',{target:p.id}),false,'swRemove114');
   roster.append(tile)
  }
  for(let i=r.roster.length;i<r.capacity;i++)roster.append(node('div','等待加入','swSeat114 swEmpty114'));
+ if(r.characterMode){
+  if(swCharacterRoom114!==r.code){swCharacterRoom114=r.code;swCharacterOpen114=false}
+  if(globalThis.SWCharacterPicker)SWCharacterPicker.render(pickerParent,r,me,(characterId,expectedCharacterId)=>swAct114('selectCharacter',{characterId,expectedCharacterId}),{base:'/space-wolves-remake-beta1',open:swCharacterOpen114,onToggle:v=>{swCharacterOpen114=v}});
+  else if(swCharacterLoadError114)buttonSW(pickerParent,'選角介面載入失敗 · 重新載入',()=>{swLoadCharacterPicker114();swWaitSig114='';swPaintWait114()});
+  else{pickerParent.append(node('p','正在載入原創角色…'));swLoadCharacterPicker114()}
+ }
  buttonSW(tools,'複製房號邀請',async()=>{const url=new URL('/',location.origin);url.searchParams.set('swroom',r.code);try{await navigator.clipboard.writeText(url.href);info('已複製房間邀請連結')}catch{info(url.href)}});
  buttonSW(tools,me.ready?'取消準備':'準備',()=>swAct114('ready',{ready:!me.ready}),host);
  if(host){
   buttonSW(tools,'＋ 加入電腦',()=>swAct114('addBot',{requestId:crypto.randomUUID()}),r.roster.length>=r.capacity);
+  buttonSW(tools,r.roster.length>=r.capacity?'席位已滿':'一鍵補滿電腦（'+(r.capacity-r.roster.length)+'）',()=>swAct114('fillBots'),r.roster.length>=r.capacity,'gold');
   const config=node('div','','swSettings114');wrap.append(node('h3','房主設定'),config);
   const nums=(seq,suffix)=>seq.map(v=>[v,v+suffix]),options=r.settings;
   selectSW(config,'人數上限',nums(Array.from({length:14},(_,i)=>i+2),' 人'),r.capacity,v=>swAct114('capacity',{capacity:+v}));
@@ -1873,20 +1895,40 @@ function swPaintWait114(){
  buttonSW(bottom,'離開房間',()=>{if(confirm('確定離開太空狼人殺房間？'))swAct114('leave')});
 }
 function swEnd114(message){
- clearTimeout(swTimer114);swState114=null;swWaitSig114='';swStore114(swSessionKey114,null);swStore114(swPendingKey114,null);$('swWait114')?.remove();swDisable114(false);showList();info(message||'已離開房間');void swRefresh114()
+ clearTimeout(swTimer114);swState114=null;swWaitSig114='';swQueuedFill114=null;swQueuedCharacter114=null;swCharacterOpen114=false;swCharacterRoom114='';swStore114(swSessionKey114,null);swStore114(swPendingKey114,null);swStore114(swFillPendingKey114,null);$('swWait114')?.remove();swDisable114(false);showList();info(message||'已離開房間');void swRefresh114()
 }
 function swSchedule114(){clearTimeout(swTimer114);if(swState114)swTimer114=setTimeout(()=>swAct114('sync'),document.hidden?5000:1800)}
 async function swAct114(actionName,data={}){
- if(swBusy114||!swState114)return;const session=swRead114(swSessionKey114);if(!session)return;
- swBusy114=true;const wrap=$('swWait114');if(wrap&&actionName!=='sync')wrap.setAttribute('inert','');
+ if(!swState114)return;
+ if(swBusy114){
+  const {room,me}=swState114;
+  if(actionName==='fillBots'&&swActiveAction114==='sync'&&room.phase==='lobby'&&me.host&&room.roster.length<room.capacity){swQueuedFill114={code:room.code,epoch:room.epoch};info('正在同步房間，完成後將自動補滿電腦…')}
+  if(actionName==='selectCharacter'&&swActiveAction114==='sync'&&room.phase==='lobby'&&room.characterMode){swQueuedCharacter114={code:room.code,epoch:room.epoch,data};info('正在同步房間，完成後將確認選角…')}
+  return;
+ }
+ const session=swRead114(swSessionKey114);if(!session)return;
+ swBusy114=true;swActiveAction114=actionName;const wrap=$('swWait114');if(wrap&&actionName!=='sync')wrap.setAttribute('inert','');
  try{
-  const result=await swCall114(actionName,{...data,epoch:swState114.room.epoch},session.token);
+  const room=swState114.room;let pendingFill=swRead114(swFillPendingKey114);
+  if(pendingFill&&(pendingFill.code!==room.code||pendingFill.epoch!==room.epoch)){swStore114(swFillPendingKey114,null);pendingFill=null}
+  if(actionName==='fillBots'){if(!pendingFill){pendingFill={code:room.code,epoch:room.epoch,id:crypto.randomUUID()};swStore114(swFillPendingKey114,pendingFill)}data={...data,requestId:pendingFill.id}}
+  if(actionName==='sync'&&pendingFill)data={...data,checkRequestId:pendingFill.id};
+  const result=await swCall114(actionName,{...data,epoch:room.epoch},session.token);
+  if(pendingFill&&result.confirmedRequest===pendingFill.id)swStore114(swFillPendingKey114,null);
   if(actionName==='leave'){swEnd114();return}
   swState114=result;
   if(result.room.phase!=='lobby'){swLaunch114();return}
   swPaintWait114();if(actionName!=='sync')info('');
- }catch(e){if(e.key==='session_expired'){swEnd114('原房間已不存在，請重新加入');return}info(swError114(e));if(actionName!=='sync'){swWaitSig114='';swPaintWait114()}}
- finally{swBusy114=false;wrap?.removeAttribute('inert');swSchedule114()}
+ }catch(e){if(e.key==='session_expired'){swEnd114('原房間已不存在，請重新加入');return}if(actionName==='fillBots'&&e.status>=400&&e.status<500&&e.status!==429&&e.status!==401)swStore114(swFillPendingKey114,null);info(swError114(e));if(actionName!=='sync'){swWaitSig114='';swPaintWait114()}}
+ finally{
+  swBusy114=false;swActiveAction114='';wrap?.removeAttribute('inert');
+  const queuedCharacter=swQueuedCharacter114;swQueuedCharacter114=null;
+  const room=swState114?.room;
+  if(queuedCharacter&&room?.code===queuedCharacter.code&&room.epoch===queuedCharacter.epoch&&room.phase==='lobby'&&room.characterMode&&swState114.me.characterId===queuedCharacter.data.expectedCharacterId){void swAct114('selectCharacter',queuedCharacter.data);return}
+  const queued=swQueuedFill114;swQueuedFill114=null;
+  if(queued&&room?.code===queued.code&&room.epoch===queued.epoch&&room.phase==='lobby'&&swState114.me.host&&room.roster.length<room.capacity)void swAct114('fillBots');
+  else swSchedule114();
+ }
 }
 async function swEnter114(actionName,data){
  if(joinBusy117||swBusy114)return;
@@ -1909,16 +1951,16 @@ async function swEnter114(actionName,data){
 }
 function swRegister114(){
  if(keys.includes(swKey114))return;
- keys.push(swKey114);data.push({name:'太空狼人殺',cat:'推理',icon:'🚀',art:'/pwmedia376/ddba3d7713f7fdc748f234d2cf6838e71fe6c101fcbbc035dfe9003128c9ab8c.webp',desc:'V1.0.14 Final · 2–15 人及 AI'});capacities.push(8);ranges7[swKey114]=[2,15,8];aliases116[swKey114]='太空船 船員 狼人 2.5D space wolves';
+ keys.push(swKey114);data.push({name:'太空狼人殺',cat:'推理',icon:'🚀',art:'/pwmedia376/ddba3d7713f7fdc748f234d2cf6838e71fe6c101fcbbc035dfe9003128c9ab8c.webp',desc:'V1.1.0 REMAKE 正式版 · 2–15 人及 AI'});capacities.push(8);ranges7[swKey114]=[2,15,8];aliases116[swKey114]='太空船 船員 狼人 2.5D space wolves';
  $('pickGame').add(new Option('太空狼人殺',swKey114));$('roomGame115').add(new Option('太空狼人殺',swKey114));
- const solo=node('button','單人 AI 練習');solo.id='swSolo114';solo.type='button';solo.hidden=true;solo.onclick=()=>window.top.location.assign('/space-wolves/');$('addRoom').after(solo);
+ const solo=node('button','單人 AI 練習');solo.id='swSolo114';solo.type='button';solo.hidden=true;solo.onclick=()=>window.top.location.assign('/space-wolves-remake-beta1/');$('addRoom').after(solo);
  const oldRender=render;render=function(){oldRender();const card=document.querySelector('.game[data-game="spacewolves"]');if(card){const cover=card.querySelector('img');if(cover)cover.style.objectPosition='50% 40%'}};
  fav=readFavorites116();recent=readRecent116();librarySignature116='';render();void swRefresh114();$('reloadRooms').addEventListener('click',()=>{if(selected===swKey114||!selected)void swRefresh114()});setInterval(swRefresh114,6000);
  const invite=new URL(window.top.location.href).searchParams.get('swroom'),saved=swRead114(swSessionKey114);
  if(saved){openHall(swKey114);void swEnter114('join',{code:invite||''})}
  else if(swCode114.test(invite||'')){openHall(swKey114);form('code');$('numberRoom').value=invite.toUpperCase()}
 }
-fetch('/space-wolves/availability',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(r=>{if(r?.enabled===true){spaceWolvesEnabled116=true;spaceWolvesPublic116=r.mode==='public';swRegister114()}}).catch(()=>{});
+fetch('/space-wolves-remake-beta1/availability',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(r=>{if(r?.enabled===true){spaceWolvesEnabled116=true;spaceWolvesPublic116=r.mode==='public';swRegister114()}}).catch(()=>{});
 
 </script>
 
@@ -1936,4 +1978,18 @@ fetch('/space-wolves/availability',{cache:'no-store'}).then(r=>r.ok?r.json():nul
 #swWait114 .swSeat114[data-seat-self="true"]{box-shadow:inset 0 0 0 1px #e9c66a}
 #swWait114 .swEmpty114{justify-content:center;border:1px dashed #4d8099;color:#a8cbdd;background:#072b44;text-align:center;font-size:14px}
 #hall #swWait114 .swRemove114{margin:0;padding:4px 8px;min-height:0;font-size:12px;color:#ffc2bd;border-color:#b86666;background:#652d40}
-@media(max-width:560px){#swWait114 .swRoster114{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#swWait114 .swSeat114{padding:7px;min-height:68px}}#swWait114 .swSettings114{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px}#swWait114 select{display:block;width:100%;margin-top:4px}#swWait114 .tools{flex-wrap:wrap}</style>
+@media(max-width:560px){#swWait114 .swRoster114{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#swWait114 .swSeat114{padding:7px;min-height:68px}}#swWait114 .swSettings114{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px}#swWait114 select{display:block;width:100%;margin-top:4px}#swWait114 .tools{flex-wrap:wrap}
+#swWait114 .swWaitingMain114,#swWait114 .swWaitingPlayers114{display:grid;gap:12px;min-width:0}
+#swWait114 .swWaitingCharacters114{min-width:0}
+@media(min-width:1024px){
+ #hall:has(#swWait114 .swWaitingMain114){width:min(1440px,95vw);max-width:95vw;max-height:94dvh}
+ #swWait114:has(.swWaitingMain114){padding:16px 18px;gap:14px}
+ #swWait114 .swWaitingMain114{grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);align-items:start;gap:18px}
+ #swWait114 .swWaitingPlayers114{align-content:start}
+ #swWait114 .swWaitingPlayers114 .tools{padding:4px 0 0;gap:8px}
+ #swWait114 .swWaitingPlayers114 .swSeat114{min-height:96px;padding:8px}
+ #swWait114:has(.swWaitingMain114) .swSettings114{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 16px}
+}
+@media(min-width:1280px){#swWait114 .swWaitingPlayers114 .swRoster114{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1600px){#swWait114 .swWaitingPlayers114 .swRoster114{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style>

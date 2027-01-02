@@ -1,5 +1,6 @@
 import avatars377a
 import space_wolves_bridge
+import space_wolves_remake_beta1_bridge
 import sgs_bridge
 import tide_bridge
 import moon_bridge
@@ -222,6 +223,7 @@ class H(SimpleHTTPRequestHandler):
  def do_GET(self):
   self.static_cache125=False;self.static_cache376="public, no-cache";self.public_list376=False
   route=self.path.split('?')[0]
+  if space_wolves_remake_beta1_bridge.proxy(self,route):return
   if space_wolves_bridge.proxy(self,route):return
   if moon_bridge.proxy(self,route):return
   if nightwatch_bridge.proxy(self,route):return
@@ -237,6 +239,7 @@ class H(SimpleHTTPRequestHandler):
  def do_HEAD(self):
   self.static_cache125=False;self.static_cache376="public, no-cache";self.public_list376=False
   route=self.path.split('?')[0]
+  if space_wolves_remake_beta1_bridge.proxy(self,route):return
   if space_wolves_bridge.proxy(self,route):return
   if route=='/healthz':
    self.health_response_rc1(head=True);return
@@ -247,6 +250,7 @@ class H(SimpleHTTPRequestHandler):
  def do_POST(self):
   self.static_cache125=False;self.static_cache376="public, no-cache";self.public_list376=False
   route=self.path.split('?')[0]
+  if space_wolves_remake_beta1_bridge.proxy(self,route):return
   if space_wolves_bridge.proxy(self,route):return
   if route=='/party-world/tide/api' and self.headers.get('Sec-Fetch-Site')=='cross-site':
    self.close_connection=True;self.send_json_rc13(400,b'{"error":"Invalid Tide origin"}');return

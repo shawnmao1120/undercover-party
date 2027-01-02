@@ -1,0 +1,6 @@
+data/
+dist/server/
+dist/art-data.js
+dist/fx-audio-data.js
+dist/assets/
+__pycache__/

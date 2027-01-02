@@ -1,0 +1,14 @@
+{
+  "name": "space-wolves-remake-beta1",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node scripts/build-worker.mjs",
+    "start": "node server/index.mjs",
+    "test": "node tests/characters-beta2.mjs && node tests/characters-http-beta2.mjs && node tests/fill-bots-beta1a.mjs && node tests/character-picker-ui-beta2.cjs && node tests/lobby-fill-beta1a.cjs && node tests/wall-trail-remake.mjs"
+  }
+}

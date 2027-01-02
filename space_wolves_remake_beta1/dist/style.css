@@ -1,0 +1,798 @@
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;color:#edf9ff;background:#071224}button{font:inherit;color:inherit;cursor:pointer;border:1px solid #85c9ec35;background:#182a43;border-radius:12px;touch-action:manipulation}button:hover:not(:disabled){background:#234560;border-color:#8ce8f5}button:disabled{opacity:.45;cursor:default}button:focus-visible{outline:2px solid #75e8d9;outline-offset:3px}#game{height:100%;height:100dvh;position:relative;isolation:isolate;overflow:hidden}#world{width:100%;height:100%;position:absolute;inset:0;display:block;touch-action:none}.glass{background:linear-gradient(145deg,#162a42eb,#091a2be8);border:1px solid #769dbf48;box-shadow:0 12px 35px #020a1880,inset 0 1px 0 #c8edff18;backdrop-filter:blur(12px);border-radius:18px}.top{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:20px 26px;background:linear-gradient(#06101be0,transparent);pointer-events:none}.brand,.topright{display:flex;align-items:center;gap:13px;pointer-events:auto}.logo{display:grid;place-items:center;width:46px;height:46px;border-radius:16px;background:linear-gradient(145deg,#79f6ea,#2e9cb4);color:#0c3044;font-size:29px;box-shadow:0 0 23px #39e6db45}.eyebrow{font-size:10px;font-weight:900;letter-spacing:2px;color:#8ce9d8}h1{font-size:23px;margin:1px 0 0;letter-spacing:2px}.version{color:#afcce0;background:#122a4170;padding:5px 8px;border:1px solid #8ac9e43b;border-radius:6px;font-weight:700;font-size:10px;letter-spacing:1px}.topright button{width:44px;height:44px;font-size:23px}.mission{position:absolute;left:26px;top:95px;width:232px;padding:16px}.tiny{font-size:12px;color:#8daac4;letter-spacing:.3px}.mission h2{margin:8px 0 13px;font-size:18px}.light{display:inline-block;background:#7df7c7;width:9px;height:9px;border-radius:100%;box-shadow:0 0 12px #63e7b9;vertical-align:middle}.progress{height:7px;border-radius:6px;background:#080e1e;overflow:hidden;margin-bottom:6px}.progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,#29b6d9,#79f4b3);transition:width .35s}.task{display:flex;align-items:center;gap:10px;margin-top:14px;border-top:1px solid #8aa6be22;padding-top:12px;font-size:14px}.task .check{display:grid;place-items:center;width:27px;height:27px;border:1px solid #466983;background:#142d44;border-radius:8px;color:#80dcd9;font-size:16px}.task.done{color:#7df7c7}.task small{display:block;color:#8daac4;font-size:11px;margin-top:2px}.radar{position:absolute;right:26px;top:95px;width:224px;padding:12px}.radarTitle,.radarFoot{display:flex;align-items:center;gap:8px;font-size:14px}.radarTitle{justify-content:space-between;font-weight:700}.radarTitle button{padding:2px 7px;background:transparent}.radar canvas{display:block;width:100%;height:auto;margin:8px 0;background:#081522;border-radius:8px}.radarFoot .tiny{margin-left:auto;font-size:10px}.roomName{position:absolute;left:50%;transform:translateX(-50%);bottom:126px;font-size:17px;font-weight:700;letter-spacing:2px;color:#b1dcf3;text-shadow:0 2px 8px #08131d;background:#092036b8;padding:7px 20px;border:1px solid #91cee32b;border-radius:20px;white-space:nowrap;pointer-events:none}.bottom{position:absolute;bottom:22px;left:26px;right:26px;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}.identity{padding:8px 12px 8px 4px;display:flex;align-items:center;gap:8px;pointer-events:auto}.identity canvas{width:65px;height:65px;display:block}.identity strong{display:block;font-size:16px;margin:1px 0 3px}.role{font-size:12px;color:#7df7c7}.identity button{margin-left:8px;align-self:center;width:34px;height:34px}.controls{display:flex;flex-direction:column;align-items:flex-end;gap:9px;pointer-events:auto}.hint{font-size:12px;color:#b8d0e3;text-shadow:0 2px 5px #000;background:#091829bb;border:1px solid #6f9bb333;padding:5px 10px;border-radius:8px}.actions{display:flex;gap:12px}.action{position:relative;width:88px;height:83px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#24657a,#133b56);border:1px solid #77e3ed88;box-shadow:0 5px 0 #071b2f,0 10px 22px #0006;border-radius:17px}.action span{font-size:28px;line-height:1}.action b{font-size:15px;margin-top:6px}.action small{position:absolute;right:7px;top:7px;font-size:10px;background:#07162588;border-radius:4px;padding:2px 5px}.action.secondary{background:linear-gradient(145deg,#274158,#12283c);border-color:#8cbbdc60}.action.ready{background:linear-gradient(145deg,#158f89,#13606c);box-shadow:0 0 28px #4cf9d76a,0 5px 0 #0b3d48}.zoom{position:absolute;bottom:126px;right:26px;display:flex;gap:5px}.zoom button{width:34px;height:34px;font-size:21px;background:#10263ad9}.modal[hidden]{display:none}.modal{position:absolute;inset:0;background:#030a17b8;display:grid;place-items:center;z-index:10;padding:18px}.dialog{width:min(520px,100%);padding:22px;max-height:90dvh;overflow:auto}.dialogTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:19px}.dialog h2{font-size:22px;margin:0}.dialogTop button{font-size:24px;width:36px;height:36px}.dialog p{line-height:1.6;color:#acc7dc}.dialog button.choice{padding:12px 15px;margin:5px 6px 5px 0}.dialog input{width:100%}.swatch{display:inline-block;width:40px;height:40px;border-radius:50%;margin:6px;border:2px solid #d7f9ff70}.swatch.selected{outline:3px solid white;outline-offset:2px}.bigmap{width:100%;background:#07192a;border-radius:10px}.taskBtn{padding:12px 14px;font-size:20px;background:#183950}.taskBtn.lit{background:#57ccb5;color:#122632;border-color:#8ffce3}.taskGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.toast{position:absolute}#toast{position:absolute;top:19%;left:50%;transform:translateX(-50%) translateY(-8px);max-width:85%;padding:10px 18px;opacity:0;background:#112b43eb;border:1px solid #75dec790;border-radius:14px;font-weight:600;pointer-events:none;transition:.25s;text-align:center;z-index:20}#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}#joy{display:none;position:absolute;left:26px;bottom:120px;width:110px;height:110px;border:2px solid #88cfe15f;border-radius:50%;background:#142a4255;touch-action:none;place-items:center}#stick{height:49px;width:49px;border-radius:50%;background:#8fdcedad;border:2px solid #d5f5ff80;box-shadow:0 0 17px #55c4e24a;pointer-events:none}
+@media(pointer:coarse){#joy{display:grid}.hint{display:none}}@media(max-width:740px){.top{padding:12px 13px}.logo{width:36px;height:36px;font-size:22px;border-radius:11px}.brand{gap:8px}h1{font-size:18px;letter-spacing:1px}.eyebrow{font-size:9px}.version{font-size:9px;padding:4px}.topright{gap:6px}.topright button{width:36px;height:36px;font-size:19px}.mission{top:68px;left:12px;width:171px;padding:11px}.mission h2{font-size:15px;margin:5px 0}.mission .tiny{font-size:10px}.task{font-size:12px;margin-top:7px;padding-top:6px;gap:6px}.task .check{width:20px;height:20px;font-size:12px}.task small{font-size:9px}.radar{top:68px;right:12px;width:133px;padding:7px}.radarTitle,.radarFoot{font-size:11px}.radarFoot .tiny{display:none}.radarTitle button{padding:0 5px}.radar canvas{margin:5px 0}.bottom{left:12px;right:12px;bottom:12px}.identity{padding:4px 7px 4px 2px;gap:4px}.identity canvas{width:46px;height:46px}.identity strong{font-size:12px}.identity .tiny,.role{font-size:10px}.identity button{width:28px;height:28px;margin-left:4px}.actions{gap:8px}.action{width:64px;height:64px;border-radius:13px}.action span{font-size:22px}.action b{font-size:13px}.action small{display:none}.roomName{bottom:89px;font-size:13px;padding:5px 12px;letter-spacing:1px}.zoom{right:12px;bottom:89px}.zoom button{width:29px;height:29px;font-size:17px}#joy{left:16px;bottom:93px;width:96px;height:96px}.hint{display:none}}@media(max-height:500px){.mission .task small{display:none}.mission{top:64px}.radar{top:64px}.roomName{bottom:82px}.identity canvas{width:42px;height:42px}.action{width:62px;height:62px}.zoom{bottom:84px}#joy{bottom:83px}}
+button.task{width:100%;text-align:left;border-radius:8px;border-left:0;border-right:0;border-bottom:0;background:transparent;justify-content:flex-start;padding-left:0;padding-right:0;padding-bottom:2px}button.task:hover:not(:disabled){background:#2e63824a;color:#aaffeb;border-top-color:#83cbdc65}.task.done:disabled{opacity:1}
+@media(min-width:741px) and (min-height:501px){.zoom{bottom:167px}}
+.visionToggle{margin-top:9px;width:100%;padding:6px;background:#163349;border:1px solid #6fd2e65e;font-size:12px;color:#c7f6f5}.visionToggle[aria-pressed=false]{color:#d5b7ff;border-color:#ad90e878}.dialog.wide{width:min(790px,100%);padding:16px}.dialog.wide .dialogTop{margin-bottom:8px}.dialog.wide .dialogTop h2{font-size:19px}.dialog.wide .bigmap{max-height:66dvh;object-fit:contain;display:block}.mapLegend{margin:10px 0 0;font-size:13px}.radar canvas{aspect-ratio:1.6;object-fit:contain}@media(max-width:740px){.visionToggle{font-size:10px;padding:4px;margin-top:4px}.dialog.wide{padding:11px}.dialog.wide .dialogTop h2{font-size:15px}.dialog.wide .mapLegend{font-size:11px}}
+/* Multiplayer lobby overlay */
+.netButton{width:62px!important;font-size:14px!important;font-weight:800;background:linear-gradient(145deg,#238782,#115276)!important;border-color:#7fe8df7d!important}
+.netPanel[hidden]{display:none}.netPanel{position:absolute;inset:0;z-index:30;background:#030b18c9;display:grid;place-items:center;padding:16px;backdrop-filter:blur(7px)}
+.netDialog{width:min(640px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:24px;background:linear-gradient(145deg,#142e46f5,#091827f7)}
+.netHead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.netHead h2{font-size:25px;margin:5px 0 0;letter-spacing:1px}.netHead button{width:40px;height:40px;font-size:24px;flex-shrink:0}
+.netField{display:block;margin:14px 0;color:#cbdeeb;font-size:14px;font-weight:600}.netField input,.netField select{display:block;width:100%;font:inherit;margin-top:7px;color:#f3f9ff;background:#0b1a2d;border:1px solid #769fbd69;padding:12px 13px;border-radius:10px;outline:none}.netField input:focus,.netField select:focus{border-color:#7ce7da;box-shadow:0 0 0 3px #79e9dc20}
+.netCols{display:grid;grid-template-columns:1fr 1fr;gap:12px}.netCard{border:1px solid #638dac55;background:#0c1f3370;border-radius:14px;padding:15px}.netCard h3{font-size:17px;margin:0 0 7px}.netCard p{color:#9db9cf;font-size:13px;line-height:1.5;margin:0}.netPrimary,.netSecondary,.netDanger{display:block;width:100%;padding:12px 14px;min-height:43px;text-align:center;font-weight:700;border-radius:10px}.netPrimary{background:linear-gradient(135deg,#258c84,#225b85);border-color:#78e8da90}.netSecondary{background:#152c43}.netDanger{color:#ffc0c0;border-color:#c46b7255;background:#3b2534}.netNote{font-size:13px;color:#acc5d8;line-height:1.5;margin:14px 0 8px}.netInfo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;background:#0b1c30;border:1px solid #638dac55;border-radius:12px;margin-bottom:13px}.roomCode{font-weight:900;letter-spacing:4px;font-size:24px;color:#a4f5e6;user-select:all}.netCopy{padding:8px 12px;font-weight:700;font-size:13px}.netRoster{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:285px;overflow:auto;margin:12px 0 16px;padding-right:3px}.netCrew{display:flex;align-items:center;min-width:0;gap:8px;border:1px solid #739bb344;background:#12273a;border-radius:10px;padding:10px}.crewIcon{width:32px;height:32px;min-width:32px;border:2px solid #e5f7ffb2;border-radius:50%;display:grid;place-items:center;color:#172a3e;font-size:16px;box-shadow:inset 0 -5px 7px #0003}.crewName{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.crewText{min-width:0;flex:1}.crewState{font-size:11px;color:#9cb8cf;margin-top:3px}.crewState.ready{color:#8bf0b9}.netButtons{display:flex;gap:8px}.netButtons>*{flex:1}.netLink{color:#86e5d9;border:0;background:none;font-size:13px;padding:5px 0}.netLink:hover{background:none!important;text-decoration:underline}#netMessage{min-height:22px;color:#f0bd83;font-size:13px;margin-top:12px;line-height:1.45}.netOnline{color:#8ff2c1}.netOffline{color:#efb98d}
+@media(max-width:740px){.netButton{width:40px!important;font-size:12px!important}.netDialog{padding:15px;max-height:calc(100dvh - 24px)}.netPanel{padding:12px}.netHead h2{font-size:21px}.netCols{gap:8px}.netCard{padding:11px}.netCard h3{font-size:15px}.netRoster{max-height:190px;gap:6px}.netCrew{padding:7px;gap:6px}.crewIcon{width:28px;height:28px;min-width:28px;font-size:13px}.crewName{font-size:12px}.crewState{font-size:10px}.netInfo{padding:9px 10px}.roomCode{font-size:21px}.netHead{margin-bottom:8px}.netField{margin:9px 0}.netField input,.netField select{padding:10px 8px}.netPrimary,.netSecondary,.netDanger{padding:10px 8px;font-size:13px}}
+@media(max-width:380px){.version{display:none}.topright{gap:4px}.netCols{grid-template-columns:1fr}.netRoster{max-height:170px}}
+/* Secret identity and emergency briefing */
+.action[hidden],.roleOverlay[hidden],.meetingOverlay[hidden]{display:none!important}
+.killAction{background:linear-gradient(145deg,#a3435a,#562b45);border-color:#f29ca9a0;box-shadow:0 5px 0 #32182b,0 10px 22px #0006}
+.killAction:not(:disabled){box-shadow:0 0 20px #ed52715b,0 5px 0 #32182b}.killAction b{font-size:14px}
+.wolfRole .identity .role{color:#ff9daf}.ghostRole .identity .role{color:#c1b8f8}.wolfRole .mission h2,.wolfRole .mission .tiny{color:#ffb5c8}
+.wolfRole .mission .light{background:#ff8d9c;box-shadow:0 0 12px #ff7294}.wolfRole .mission .progress{display:none}.wolfRole .mission #taskCount{font-size:14px;font-weight:700;color:#ffb4c7}.wolfInfo{font-size:13px;color:#e4c5d7;margin:9px 0 0;line-height:1.5}.wolfAllies{font-size:12px;color:#e8cee2;padding-top:10px;border-top:1px solid #c48da444}
+.roleOverlay,.meetingOverlay{position:absolute;inset:0;z-index:35;display:grid;place-items:center;padding:18px;backdrop-filter:blur(6px);background:#020811d9}
+.roleCard,.meetingCard{width:min(440px,100%);padding:25px;text-align:center;max-height:calc(100dvh - 36px);overflow:auto}
+.roleCard{border-color:#74d8c382;background:radial-gradient(ellipse at 50% -8%,#246e7770,transparent 67%),linear-gradient(#172b42,#091a2b)}
+.roleCard.wolf{border-color:#f38eaa90;background:radial-gradient(ellipse at 50% -8%,#a4496555,transparent 67%),linear-gradient(#332237,#131426)}
+.roleEmblem,.meetingIcon{margin:0 auto 16px;width:86px;height:86px;display:grid;place-items:center;font-size:49px;border:2px solid #88e4d2;border-radius:26px;background:linear-gradient(145deg,#86f6de,#348b9f);color:#143a41;box-shadow:0 0 30px #65e0d24a}
+.roleCard.wolf .roleEmblem,.meetingIcon{border-color:#ffb4bd;background:linear-gradient(145deg,#fc879d,#a13e62);color:#4b142e;box-shadow:0 0 30px #e85b7960}
+.roleCard h2,.meetingCard h2{margin:8px 0 12px;font-size:30px;letter-spacing:3px}.roleCard.wolf h2{color:#ffb4c5}.roleCard p,.meetingCard p{color:#bfd3e0;font-size:14px;line-height:1.6;margin:10px 0 18px}.roleCard.wolf p{color:#ead2df}.allyList{color:#f3c4d5;font-size:14px;margin:0 0 16px;line-height:1.5}.roleCard.wolf .netPrimary{background:linear-gradient(145deg,#aa4d64,#6d3452);border-color:#f795b3}
+.meetingCard{border-color:#ffae918f;background:radial-gradient(ellipse at 50% -15%,#ac58446b,transparent 60%),linear-gradient(#292332,#111b2a)}.meetingCard h2{color:#ffceb9}.meetingVictim{font-size:20px;font-weight:800;color:#ffe8d5;line-height:1.4}.meetingCard #meetingDetails{color:#e1c8ca;margin:12px 0 17px;font-size:15px;line-height:1.5}.meetingCounter{color:#ffceac;font-size:36px;font-weight:800;line-height:1}.meetingCounter small{font-size:14px}.meetingProgress{background:#091524;height:8px;margin:12px auto;border-radius:8px;overflow:hidden}.meetingProgress i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#f2ab7e,#ee749b);transition:width .2s}
+@media(max-width:740px){.wolfRole #overview{display:none}.wolfInfo,.wolfAllies{font-size:11px;line-height:1.4}.roleCard,.meetingCard{padding:20px}.roleEmblem,.meetingIcon{width:66px;height:66px;font-size:33px}.roleCard h2,.meetingCard h2{font-size:24px}.meetingVictim{font-size:18px}.meetingCard #meetingDetails{font-size:13px}.meetingCounter{font-size:30px}}
+/* Emergency systems: compact, readable state inside the mission panel. */
+.emergencyPanel[hidden],.sabotageButton[hidden]{display:none!important}
+.emergencyPanel{margin:10px 0 11px;padding:10px;border-radius:10px;background:linear-gradient(140deg,#572f42e8,#291d32e8);border:1px solid #f693958f;box-shadow:0 0 18px #ff6e8030}
+.emergencyHead{display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:13px;color:#ffd4c3}.emergencyHead span{font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap}
+.emergencyTrack{height:5px;background:#170f23;border-radius:6px;overflow:hidden;margin:7px 0}.emergencyTrack i{display:block;height:100%;background:#ff9c85;transition:width .2s}
+#emergencyStatus{font-size:11px;color:#f1c9ca;line-height:1.5}.emergencyNode{width:100%;display:block;text-align:left;margin-top:5px;padding:5px 7px;border-radius:7px;color:#ffe3d3;background:#513344;font-size:12px;line-height:1.35}.emergencyNode small{display:block;color:#f0c3b9;font-size:10px}.emergencyNode:disabled{opacity:.7}
+.emergencyPanel.resolved{background:#143a3e;border-color:#79e8bc}.emergencyPanel.resolved .emergencyHead,.emergencyPanel.resolved #emergencyStatus{color:#a4f7cf}.emergencyPanel.resolved .emergencyTrack i{background:#86e6bf}
+.sabotageButton{display:block;width:100%;margin-top:12px;padding:10px 6px;background:linear-gradient(145deg,#9c4b65,#593142);border-color:#ea8ca5;color:#fff0f5;font-size:13px;font-weight:800}
+.sabotageChoices{display:grid;gap:10px}.sabotageChoice{display:flex;align-items:center;gap:12px;text-align:left;padding:12px;border-color:#d47b9866;background:linear-gradient(135deg,#4d3047,#243045)}.sabotageChoice>span{display:grid;place-items:center;width:42px;height:42px;border-radius:11px;border:1px solid #e097a6;background:#a6506b;color:#ffe9da;font-size:26px;flex-shrink:0}.sabotageChoice strong,.sabotageChoice small{display:block}.sabotageChoice strong{color:#ffe3df;font-size:15px}.sabotageChoice small{margin-top:4px;color:#dcbfc9;font-size:12px;line-height:1.5}
+@media(max-width:740px){.emergencyActive:not(.wolfRole) #taskList{display:none}.emergencyPanel{margin:7px 0;padding:7px}.emergencyHead{font-size:11px}.emergencyNode{font-size:11px}.emergencyNode small{font-size:9px}.sabotageButton{margin-top:7px;padding:7px 4px;font-size:11px}#emergencyStatus{font-size:10px}}
+/* Alpha 0.6: flight-briefing console, anonymous ballots and mission debrief. */
+.teamProgress[hidden],.emergencyCall[hidden],.resultOverlay[hidden],.meetingOutcome[hidden],.resultActions button[hidden]{display:none!important}
+.teamProgress{margin-top:12px;font-size:12px;color:#a7d4e9}.teamProgress>div:first-child{display:flex;justify-content:space-between;gap:5px}.teamCount{font-variant-numeric:tabular-nums}.teamTrack{height:5px;background:#071424;border-radius:8px;overflow:hidden;margin-top:5px}.teamTrack i{display:block;width:0;height:100%;background:linear-gradient(90deg,#78abe5,#83e8d6);transition:width .2s}.emergencyCall{display:block;width:100%;padding:8px;margin-top:8px;color:#dbe5ff;background:#2a3655;border-color:#a4b6ef66;font-weight:700;font-size:12px}
+.meetingOverlay{padding:16px;z-index:40;background:radial-gradient(ellipse at 50% 0,#3e4b689c,#06101be8 70%)}.meetingCard{width:min(1000px,100%);max-height:calc(100dvh - 32px);padding:22px;text-align:left;background:linear-gradient(145deg,#1b3148,#0b1728);border-color:#9ab4d96b;overflow:auto}.meetingHeader{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid #7b9abe44;padding-bottom:14px;margin-bottom:16px}.meetingHeader h2{font-size:28px;letter-spacing:1px;margin:6px 0;color:#e1edff}.meetingHeader .meetingVictim{font-size:17px;color:#ffd7c4}.meetingHeader #meetingDetails{margin:6px 0 0;font-size:13px;color:#bacfe1}.meetingClock{min-width:100px;max-width:150px;text-align:center;flex:0 0 25%}.meetingClock .meetingCounter{color:#ffe1b6}.meetingClock .meetingProgress{margin:8px 0 0}.meetingGrid{display:grid;grid-template-columns:1.18fr .82fr;gap:16px}.ballotPane,.chatPane{min-width:0;display:flex;flex-direction:column;border:1px solid #769abc44;border-radius:13px;padding:12px;background:#0a182995}.meetingSubhead{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:10px;color:#d4e6ff;font-size:14px}.meetingSubhead span{font-size:12px;color:#a5b9ce;white-space:nowrap}.meetingRoster{display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:auto;max-height:346px;min-height:124px;padding:2px}
+.ballotPlayer,.resultPlayer{display:flex;align-items:center;gap:8px;min-width:0;text-align:left;padding:8px;background:#192f48;border-color:#6b94bc44;border-radius:9px}.ballotPlayer:disabled{opacity:.75;cursor:default}.ballotPlayer.dead{opacity:.52;filter:saturate(.5)}.ballotPlayer.selected,#voteSkip.selected{background:#224d53;border-color:#83e9cf;box-shadow:inset 0 0 0 1px #83e9cf}.ballotAvatar{display:grid;place-items:center;width:32px;height:32px;flex:0 0 32px;border-radius:50%;border:2px solid #f1f8ff8c;color:#19324b;font-size:18px;box-shadow:inset 0 -7px 9px #0003}.ballotName{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;font-size:13px}.ballotName small{display:block;margin-top:3px;color:#b3c4d9;font-weight:400;font-size:11px}.voteTotal{color:#ffd9aa;white-space:nowrap;font-size:12px}.ballotButtons{display:flex;gap:8px;margin-top:10px}.ballotButtons>button{flex:1}.meetingCard .ballotNote,.ballotNote{color:#a6bbd2;font-size:12px;line-height:1.45;margin:8px 0 0}.meetingOutcome{margin-top:10px;padding:10px;background:#38405b;border:1px solid #d5b4df77;border-radius:8px;color:#ffe3c7;font-size:15px;font-weight:700}.meetingChat{height:310px;max-height:40dvh;overflow-y:auto;padding:4px;flex:1;scrollbar-width:thin}.chatEmpty{color:#a5b8cb!important;font-size:13px}.chatMessage{padding:7px 9px;margin-bottom:6px;background:#1b2e47;border-radius:8px;overflow-wrap:anywhere}.chatMessage strong{display:block;color:#92cdee;font-size:12px;margin-bottom:3px}.chatMessage span{font-size:14px;color:#e6effb;white-space:pre-wrap}.chatMessage.own{background:#204644}.chatMessage.own strong{color:#9fe7ce}.chatForm{display:flex;gap:6px;margin:8px 0 0}.chatForm input{flex:1;min-width:0;background:#0a1b2a;color:#ecf8ff;border:1px solid #6a9bbc77;border-radius:9px;padding:10px;font-size:16px}.chatForm button{padding:8px 12px;font-size:14px;white-space:nowrap;background:#247a77;border-color:#7ee8cf88}
+.resultOverlay{position:absolute;inset:0;z-index:45;display:grid;place-items:center;padding:18px;background:radial-gradient(ellipse at 50% 0,#28596a9c,#04101cf5 72%);backdrop-filter:blur(7px)}.resultCard{width:min(720px,100%);text-align:center;max-height:calc(100dvh - 36px);overflow:auto;padding:24px;border-color:#91e5cf99;background:radial-gradient(ellipse at 50% -10%,#28666c90,transparent 52%),linear-gradient(#173245,#091827)}.resultCard.wolfVictory{background:radial-gradient(ellipse at 50% -10%,#a2496080,transparent 50%),linear-gradient(#39283b,#171827);border-color:#ec8ea099}.resultEmblem{margin:0 auto 9px;width:72px;height:72px;display:grid;place-items:center;font-size:43px;border-radius:20px;background:linear-gradient(145deg,#aaf3e0,#388c9b);color:#134651;box-shadow:0 0 28px #74dcce66}.wolfVictory .resultEmblem{background:linear-gradient(145deg,#ffaebc,#a04562);color:#501c34;box-shadow:0 0 28px #df709766}.resultCard h2{font-size:36px;margin:8px 0 4px;color:#b9f8e7;letter-spacing:2px}.wolfVictory h2{color:#ffc3d0}.resultCard p{margin:5px 0 10px;color:#c9dbe9}.resultReason{font-size:15px;padding:10px 12px;margin:10px 0 13px;background:#10263b;border:1px solid #76accb55;border-radius:11px;color:#e5f3ff}.resultRoster{display:grid;grid-template-columns:1fr 1fr;gap:7px;max-height:330px;overflow:auto;text-align:left}.resultPlayer .faction{font-size:11px;padding:4px 6px;border-radius:6px;background:#26605a;color:#baf4db;white-space:nowrap}.resultPlayer .faction.wolf{background:#703a51;color:#ffd2df}.resultActions{display:flex;gap:8px;margin:16px 0 4px}.resultActions>button{flex:1}
+@media(max-width:740px){.meetingOverlay,.resultOverlay{padding:8px;align-items:center}.meetingCard,.resultCard{padding:12px;max-height:calc(100dvh - 16px)}.meetingHeader{gap:8px;margin-bottom:8px;padding-bottom:8px}.meetingHeader h2{font-size:21px;margin:4px 0}.meetingHeader .meetingVictim{font-size:14px}.meetingHeader #meetingDetails{font-size:11px;margin-top:4px}.meetingClock{min-width:72px}.meetingCounter{font-size:26px}.meetingGrid{grid-template-columns:1fr;gap:8px}.ballotPane,.chatPane{padding:8px}.meetingRoster{max-height:30dvh;min-height:70px;gap:5px}.ballotPlayer,.resultPlayer{padding:5px;gap:5px}.ballotAvatar{width:25px;height:25px;flex-basis:25px;font-size:15px}.ballotName{font-size:12px}.ballotName small{font-size:10px}.meetingSubhead{margin-bottom:5px}.meetingChat{height:19dvh;max-height:19dvh;min-height:60px}.chatMessage{padding:4px 6px;margin-bottom:4px}.chatForm input{padding:8px}.ballotButtons{margin-top:6px}.resultCard h2{font-size:28px}.resultEmblem{width:54px;height:54px;font-size:32px}.resultRoster{max-height:38dvh;gap:5px}.teamProgress{margin-top:7px;font-size:10px}.emergencyCall{font-size:11px;padding:6px;margin-top:6px}}
+#toast{z-index:60}
+/* Alpha 0.7 private task list, monitoring terminal and original signal effects. */
+.wolfActions[hidden],.monitorButton[hidden]{display:none!important}.wolfRole .mission .progress{display:block}.wolfRole .mission #taskCount{font-size:12px;font-weight:700;color:#ffc7d4}.wolfActions{font-size:12px;color:#ffe0eb;margin-top:9px;border-top:1px solid #e6a8be44;padding-top:7px;line-height:1.45}.wolfActions #wolfCooldown{font-weight:800;color:#ff9db8}.wolfActions #wolfAllies{font-size:11px;color:#d7c2da;overflow-wrap:anywhere}.wolfRole .mission #taskList .task:not(.done){color:#ffd9e6}.wolfRole .mission #taskList .check{border-color:#af708a}
+.monitorButton{display:block;width:100%;margin:6px 0;padding:7px 4px;font-size:12px;font-weight:700;color:#bcefff;background:#183c50;border-color:#75ced965}.monitorHint{font-size:14px}.monitorFeed{display:grid;grid-template-columns:1fr 1fr;gap:10px}.monitorZone{min-width:0;border-radius:12px;background:#102838;border:1px solid #77b5cc55;padding:9px}.monitorHeader{display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:13px;color:#e0f5ff}.monitorHeader span{font-size:11px;color:#a5d7e4;white-space:nowrap}.monitorRadar{position:relative;aspect-ratio:1.65;margin:8px 0;background:radial-gradient(circle at center,#28728539 0 1px,transparent 2px),repeating-radial-gradient(circle at center,#6bd3d53a 0 1px,transparent 1px 17px),linear-gradient(90deg,transparent 49.5%,#79cce12b 50%,transparent 50.5%),linear-gradient(transparent 49.5%,#79cce12b 50%,transparent 50.5%),#0a202c;border:1px solid #477a8d;border-radius:8px;overflow:hidden}.monitorCross{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#7fd8e760;font-size:17px}.monitorDot{position:absolute;width:11px;height:11px;border:1.5px solid #e0fbff;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 8px #9fefff9a;transition:left .15s,top .15s}.monitorNames{display:flex;gap:5px;flex-wrap:wrap;min-height:18px;color:#a7bece;font-size:11px;line-height:1.4}.monitorNames span{display:inline-flex;align-items:center;gap:4px;color:#e0edf1;max-width:100%;overflow-wrap:anywhere}.monitorNames span i{width:8px;height:8px;border-radius:50%;flex-shrink:0}.monitorStatus{margin-top:12px;color:#a3d9e3;font-size:12px;text-align:center}.monitorOffline{grid-column:1/-1;padding:22px;text-align:center;color:#f9c8ae;border:1px solid #e3aac166;border-radius:12px;background:#4b3040}.taskGauge{padding:10px 0}.taskGauge #powerValue{font-size:38px;text-align:center;color:#8effdf;font-weight:800}.taskGauge input{accent-color:#7ae7d8;margin:14px 0}.matchGrid{grid-template-columns:repeat(4,1fr)}.matchGrid .taskBtn{min-height:60px}
+.resultEmblem{animation:resultFloat 2.8s ease-in-out infinite}@keyframes resultFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px);box-shadow:0 0 38px #80dcd47c}}
+@media(prefers-reduced-motion:reduce){.resultEmblem{animation:none}.monitorDot{transition:none}}
+@media(max-width:740px){.wolfRole .mission #taskCount{font-size:10px}.wolfActions{font-size:10px;margin-top:5px;padding-top:4px}.wolfActions #wolfAllies{font-size:9px}.monitorButton{font-size:10px;padding:5px 3px}.monitorFeed{gap:6px}.monitorZone{padding:6px}.monitorHeader{font-size:12px}.monitorHeader span{font-size:10px}.emergencyActive #taskList{display:none}.mission .task{margin-top:5px;padding-top:5px}}
+/* AI practice uses the same 2.5D canvas, with a separate local match entry point. */
+.topright .practiceButton{width:76px;font-size:13px;font-weight:800;background:linear-gradient(135deg,#1c626a,#214466);border-color:#79e7d18f;color:#dcfff6}.topright .practiceButton:disabled{opacity:.40}.topright button[hidden]{display:none!important}
+.practiceSetup{display:flex;flex-direction:column;gap:12px}.practiceSetup p{margin:0 0 2px}.practiceSetup label{display:grid;gap:6px;font-size:14px;color:#d4e6f4;font-weight:700}.practiceSetup select{width:100%;min-height:42px;border:1px solid #78b3ce80;border-radius:10px;padding:8px 12px;font:inherit;color:#e9f7ff;background:#102941}.practiceDetails{border:1px solid #739abc44;border-radius:10px;background:#132737;padding:10px 12px;font-size:13px;color:#aecce1;line-height:1.5}
+.practiceMode .networkStatus{color:#a0e7cd}.practiceMode .topright .practiceButton{background:#4d3047;color:#ffd3e1;border-color:#e491ac85}
+@media(max-width:740px){.topright .practiceButton{width:52px;font-size:10px}.topright{gap:5px}}
+@media(max-width:480px){.version{display:none}.topright button{width:32px;height:34px}.topright .practiceButton{width:48px}.topright .netButton{width:34px!important}.brand{gap:6px}h1{font-size:16px}}
+
+.aiMeetingExit[hidden]{display:none!important}.aiMeetingExit{display:block;margin:8px auto 0;padding:5px 9px;font-size:12px;background:#382b41;border-color:#cd8ba266;color:#ffd0dc;white-space:nowrap}
+
+/* Alpha 0.9 multiplayer room controls */
+.roomSettings{border:1px solid #638dac66;background:#0b1c30;border-radius:12px;padding:12px;margin:12px 0}
+.roomSettingsHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.roomSettingsHead strong{font-size:16px;color:#d9f9ff}
+.botAdd{width:auto;min-height:36px;padding:7px 12px;color:#a4f5e6;border-color:#63bdb77a}
+.roomSettingsGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.roomSettingsGrid label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:#acc5d8;min-width:0}
+.roomSettingsGrid select{font:inherit;font-size:14px;min-height:38px;padding:7px 24px 7px 9px;width:100%;border:1px solid #6398b088;border-radius:8px;color:#e7f7ff;background:#102c42;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#a4e8e5 50%),linear-gradient(135deg,#a4e8e5 50%,transparent 50%);background-position:calc(100% - 12px) 17px,calc(100% - 7px) 17px;background-size:5px 5px;background-repeat:no-repeat}
+.roomSettingsGrid select:disabled{opacity:.55}.roomSettingsGrid span{font-size:13px;color:#d1e4f4}
+.botRemove{flex:none;font-size:21px;line-height:1;min-width:30px;height:32px;color:#ffc3c7;border:1px solid #ab667777;border-radius:8px;background:#46293c}
+.settingsWarning{font-size:13px;color:#ffc18d;margin:8px 0 0}
+@media(max-width:580px){.roomSettingsGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.roomSettings{padding:9px}.botAdd{font-size:13px;min-height:35px}.netRoster{max-height:165px}}
+
+/* Beta 1.0: tactile flight-console finish, wardrobe, responsive game HUD. */
+.glass{background:linear-gradient(155deg,#1b3449f5,#0a1c2de8 70%);border-color:#79c5d766;box-shadow:0 12px 30px #020a1890,inset 0 1px 0 #dcfaff2b}
+.top{background:linear-gradient(180deg,#071623f2 0%,#0a1a2790 70%,transparent)}
+.logo{background:linear-gradient(145deg,#c7ffe7,#5cc8c7 58%,#32859d);box-shadow:0 0 22px #79eadb60,inset 0 1px 0 #ffffff8f}
+.version{color:#e2fff7;background:#0f4148;border-color:#73cfbb80}
+.missionHead{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.missionHead h2{min-width:0}
+#hudToggle{display:none;padding:5px 7px;min-height:32px;font-size:12px;line-height:1.2;background:#163f52;color:#baf2e7;border-color:#78d6cb60;white-space:nowrap}
+.action{background:linear-gradient(150deg,#327e8e,#114b62);border-color:#82e1e6ba}
+.action.ready{background:linear-gradient(145deg,#22af9e,#16747e);box-shadow:0 0 20px #46f5d770,0 5px 0 #0b3d48}
+.outfitFeatured{display:flex;gap:14px;align-items:center;background:radial-gradient(ellipse at 20% 50%,#33607980,#10283f);border:1px solid #77baca76;border-radius:14px;margin:10px 0;padding:9px 13px}
+.outfitFeatured canvas{width:98px;height:auto;flex:none}.outfitFeatured strong{font-size:19px;color:#d6fcf8;display:block}.outfitFeatured small{display:block;margin-top:5px;color:#abc5d4;font-size:13px}
+.outfitGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.outfitChoice{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:5px 3px 8px;border:1px solid #5c8ba65c;border-radius:10px;background:#122b40}
+.outfitChoice canvas{width:100%;max-width:88px;height:auto;pointer-events:none}
+.outfitChoice span{font-size:12px;font-weight:700;white-space:nowrap}
+.outfitChoice.chosen{background:#205768;border-color:#9af5d6;box-shadow:0 0 14px #70e6c52d}
+.outfitColorTitle{font-size:14px;font-weight:700;color:#c6e4f1;margin:8px 0 4px}#swatches{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}.swatch{height:36px;width:36px;margin:3px}
+.lobbyLook{border:1px solid #638dac66;background:#112c3d;border-radius:12px;padding:8px 12px;display:flex;align-items:center;gap:12px;margin:10px 0}
+.lobbyLook canvas{width:58px;height:62px;flex:none}.lobbyLook label{display:grid;gap:6px;color:#b5dfed;font-size:14px;flex:1}
+.lobbyLook select,.settingsGroup select{width:100%;padding:9px 28px 9px 11px;border:1px solid #679fc1;border-radius:9px;background:#102b41;color:#effbff;font:inherit;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#a4e8e5 50%),linear-gradient(135deg,#a4e8e5 50%,transparent 50%);background-position:calc(100% - 12px) center,calc(100% - 7px) center;background-size:5px 5px;background-repeat:no-repeat}
+.settingsGroup{display:grid;gap:10px;border:1px solid #618ca75e;padding:12px;margin:12px 0;border-radius:12px;background:#0b1f32}
+.settingsGroup label{font-size:14px;color:#d7eaf4;display:grid;gap:7px}
+.settingsGroup label strong{color:#91f3df;font-variant-numeric:tabular-nums}
+.settingsGroup .soundSetting{display:flex;justify-content:space-between;align-items:center;gap:12px}.soundSetting button{width:88px;min-height:40px;padding:7px;font-size:14px}
+.settingsGroup input[type="range"]{accent-color:#83e7cf;min-height:26px;touch-action:pan-x}
+.settingsGroup button.choice{margin:0}
+#impactFlash{position:absolute;inset:0;pointer-events:none;z-index:4;opacity:0}
+#impactFlash.kill{animation:impactKill .7s ease-out}#impactFlash.lost{animation:impactLost .8s ease-out}#impactFlash.alarm{animation:impactAlarm .85s ease-out}
+@keyframes impactKill{0%{opacity:.85;background:radial-gradient(ellipse at 50% 46%,#ffdfa55c,transparent 32%,#cf4d5366)}100%{opacity:0}}
+@keyframes impactLost{0%{opacity:.85;background:radial-gradient(ellipse at 50% 50%,#a9dcff44,transparent 30%,#7d67b887)}100%{opacity:0}}
+@keyframes impactAlarm{0%,48%{opacity:.83;box-shadow:inset 0 0 65px #f363477e}24%,100%{opacity:0;box-shadow:none}}
+#game.emergencyActive:after{content:"";position:absolute;inset:0;border:3px solid #f9897950;box-shadow:inset 0 0 32px #e965502a;pointer-events:none;z-index:2;animation:alarmBorder 2.8s infinite}
+@keyframes alarmBorder{0%,100%{opacity:.45}50%{opacity:1}}
+.roleCard{animation:roleArrival .35s ease-out both}
+.meetingCard{animation:roleArrival .27s ease-out both}
+@keyframes roleArrival{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.resultCard{position:relative;isolation:isolate;overflow:auto;animation:resultArrival .55s cubic-bezier(.18,.78,.28,1) both;box-shadow:0 0 70px #65daca36}
+.resultCard.wolfVictory{box-shadow:0 0 70px #df54743b}
+.resultCard:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 6%,#79edcf33,transparent 63%)}
+.resultCard.wolfVictory:before{background:radial-gradient(ellipse at 50% 6%,#f786a63a,transparent 63%)}
+@keyframes resultArrival{from{opacity:0;transform:translateY(20px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:740px),(max-height:500px){
+ .top{padding-top:max(10px,env(safe-area-inset-top));padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right))}
+ .mission{top:max(65px,calc(env(safe-area-inset-top) + 54px));max-height:calc(100dvh - 225px);overflow:auto;overscroll-behavior:contain}
+ .radar{top:max(65px,calc(env(safe-area-inset-top) + 54px));right:max(10px,env(safe-area-inset-right))}
+ #hudToggle{display:block}
+ .compactHUD #taskList{display:none}
+ .compactHUD .mission{max-height:calc(100dvh - 215px)}
+ .missionHead h2{font-size:14px;margin:6px 0}
+ .missionHead .light{width:7px;height:7px}
+ .missionHead #hudToggle{font-size:10px;min-height:34px;padding:5px}
+ .bottom{bottom:max(12px,env(safe-area-inset-bottom));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right))}
+ #joy{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 75px);width:108px;height:108px;left:max(14px,env(safe-area-inset-left))}
+ #stick{height:47px;width:47px}
+ .roomName{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 77px)}
+ .zoom{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 77px)}
+ .zoom button{min-width:36px;min-height:36px}.action{min-width:58px;min-height:58px}
+ .emergencyCall,.sabotageButton,.monitorButton{min-height:35px}
+ .identity strong{max-width:min(114px,24vw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .identity{max-width:45vw}.identity button{min-width:29px}
+ .topright button{min-width:36px;height:40px}.topright .practiceButton{min-width:54px}.topright .netButton{min-width:43px}
+ .outfitChoice span{font-size:11px}.outfitGrid{gap:6px}.outfitFeatured canvas{width:78px}
+ .outfitFeatured strong{font-size:17px}.outfitFeatured small{font-size:12px}
+ .outfitChoice{min-height:88px}.outfitChoice canvas{max-width:78px}
+ .dialogTop button{min-width:44px;min-height:44px}
+}
+@media(max-width:420px){.identity .tiny{display:none}.identity canvas{width:38px;height:38px}.identity button{margin-left:1px}.actions{gap:6px}.action{width:59px;height:60px}.mission{width:166px}.radar{width:124px}.topright{gap:4px}.outfitGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.brand .logo{width:33px;height:33px}.brand{gap:5px}.top h1{font-size:15px}}
+@media(max-height:500px) and (orientation:landscape){.mission{width:190px;max-height:calc(100dvh - 160px)}.compactHUD .mission{max-height:calc(100dvh - 143px)}.radar{width:135px}.roomName{bottom:72px}.zoom{bottom:77px}#joy{bottom:78px;width:86px;height:86px}.action{width:62px;height:55px}.identity canvas{width:42px;height:42px}}
+@media(prefers-reduced-motion:reduce){#game.emergencyActive:after,.roleCard,.meetingCard,.resultCard,.resultEmblem,#impactFlash{animation:none!important}}
+
+/* Beta 1.1 private specialty and shared flight events */
+.extraPanel{margin:6px 0;padding:8px 10px;border:1px solid #577a8a80;border-radius:12px;background:#123145d9;display:grid;gap:3px;font-size:12px;line-height:1.4}
+.extraPanel[hidden],.shieldStatus[hidden]{display:none}
+.extraPanel strong{color:#a9f5df;font-size:13px}.spaceEvent{border-color:#c995ed80;background:#30254bd9}.spaceEvent strong{color:#e5beff}
+.extraPanel button{margin-top:3px;padding:6px 8px;min-height:30px}.shieldStatus{font-size:12px;color:#8ff1db;padding:4px 6px}
+.rulesGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.rulesGrid label{font-size:12px;display:grid;gap:4px}.rulesGrid select{width:100%}
+
+/* Beta 1.2 optional mobile/keyboard burst control */
+.boostButton{display:flex;align-items:center;gap:8px;padding:8px 13px;min-height:42px;border-radius:14px;background:linear-gradient(135deg,#334f83,#183747);border-color:#a8e1ff8c;color:#d6f8ff;box-shadow:0 4px 14px #0006}
+.boostButton[hidden]{display:none}.boostButton span{font-size:22px;line-height:1;color:#8bf1dc}.boostButton small{font-size:11px;opacity:.72}.boostButton.boostActive{background:#136b76;box-shadow:0 0 22px #62ddda88}
+@media(pointer:coarse){.boostButton small{display:none}.boostButton{min-width:96px;justify-content:center}}
+
+.resultMetrics{color:#b5dbea;font-size:13px;border:1px solid #78a6cd44;border-radius:10px;padding:9px 12px;background:#10253a;text-align:center;margin:8px 0}
+
+/* Beta 1.3: compact communication and expandable role choices */
+.quickSignalButton{width:100%;margin:4px 0;padding:7px 8px;min-height:36px;background:#15394f;color:#d9f7ff;border-color:#86cbe475;font-size:13px;text-align:left}
+.quickSignalButton small{float:right;opacity:.65;font-size:11px}.quickSignalButton[hidden],.quickSignalFeed[hidden]{display:none}
+.quickSignalFeed{display:grid;gap:3px;margin:4px 0 6px;font-size:11px;line-height:1.35}
+.signalLine{padding:5px 7px;background:#102d3e;border-left:2px solid #64d8d1;border-radius:6px;overflow-wrap:anywhere}.signalLine strong{color:#c1f5ec}.wolfSignal{background:#3d213f;border-color:#f096ce}.wolfSignal strong{color:#ffd2f0}
+.signalGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 12px}.signalGrid button{min-height:42px}.secretSignals{border:1px solid #d786be66;background:#351e39;padding:12px;border-radius:12px;display:grid;gap:8px}.secretSignals label{display:grid;gap:6px;font-size:13px}.secretSignals select{width:100%;min-height:42px;border-radius:8px;background:#182a43;color:#f4e9ff;border:1px solid #d786be66;padding:8px}
+@media(max-width:740px){.quickSignalButton{min-height:40px;font-size:12px}.quickSignalButton small{display:none}.signalLine{font-size:10px;padding:5px}}
+
+/* Beta 1.4 private afterlife exploration and results */
+.ghostPanel{padding:9px;margin:8px 0;border:1px solid #84d6ed66;border-radius:12px;background:#162a42;color:#c9f6ff}.ghostPanel strong,.ghostPanel small{display:block}.ghostPanel small{font-size:11px;color:#a3c8da}.ghostPanel .task{margin-top:4px}.ghostPanel .check{color:#b7ecff}
+.resultPersonal{border:1px solid #84d6ed66;border-radius:10px;padding:9px 12px;background:#18354a;color:#d5f7ff;font-size:13px;line-height:1.6;margin:8px 0}
+.historyStats{display:grid;gap:8px;padding:10px;border-radius:12px;background:#19324b;color:#ccecfb}.historyRow{display:flex;justify-content:space-between;padding:8px 5px;border-bottom:1px solid #5494ab33}.historyWin{color:#9debd0}.historyLoss{color:#ffb2ad}
+#impactFlash.alarm-blackout{background:radial-gradient(ellipse at center,transparent 30%,#111c40 72%,#020714);animation:impactAlarm .85s ease-out}
+#impactFlash.alarm-oxygen{background:radial-gradient(ellipse at center,transparent 35%,#36c9e4 90%);animation:impactAlarm .85s ease-out}
+#impactFlash.alarm-reactor{background:radial-gradient(ellipse at center,transparent 35%,#f8a540 90%);animation:impactAlarm .85s ease-out}
+
+@media(max-width:740px){.compactHUD #ghostPanel{display:none}}
+
+/* Beta 1.5: compact pacing recommendations and touch-sized lobby actions. */
+.tempoSuggestion{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:10px;border:1px solid #79c8d85b;border-radius:12px;background:#132d41}
+.tempoSuggestion strong,.tempoSuggestion small{display:block}.tempoSuggestion strong{font-size:14px;color:#c2f4f5}.tempoSuggestion small{font-size:12px;color:#a8cbde;line-height:1.5;margin-top:4px}.tempoSuggestion button{white-space:nowrap;flex-shrink:0;min-height:44px}
+@media(max-width:740px){.tempoSuggestion{align-items:stretch;flex-direction:column}.roomSettingsGrid select,.rulesGrid select,.practiceSetup select{min-height:44px;font-size:16px}.mission .task{min-height:36px}.ghostPanel .task{min-height:40px}}
+
+/* RC1: keep recovery reachable without covering the playfield. */
+.reconnectButton{width:100%;margin:4px 0;min-height:38px;font-weight:700;color:#ffd8ab;border-color:#bea27688;background:#382d39}.reconnectButton[hidden]{display:none}
+@media(max-width:740px){.reconnectButton{min-height:44px;font-size:13px}.netButtons button{min-height:44px}}
+
+.releaseGuide{display:grid;gap:10px}.releaseGuide section{border-bottom:1px solid #85c9ec35;padding:0 0 9px}.releaseGuide h3{font-size:15px;color:#a6ffe4;margin:0 0 4px}.releaseGuide p{font-size:13px;line-height:1.65;margin:0;color:#cde0ec}.releaseGuide+#guideBack{margin-top:12px}
+
+.netInviteActions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}.netInviteActions .netCopy{min-height:40px;font-size:13px}.netFooterLinks{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin-top:10px}#netMessage{white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}.playtestText,#resultReportBox{display:block;width:100%;min-height:150px;padding:10px 12px;background:#10283e;border:1px solid #659ac1;border-radius:10px;color:#eaf7ff;font:inherit;font-size:13px;line-height:1.5;resize:vertical}.playtestText{margin:10px 0}.resultReport{margin-top:10px}.resultReport .netSecondary{width:auto;min-width:160px;margin:auto}#resultReportBox[hidden]{display:none}#resultReportBox{margin-top:8px}#resultReportStatus:empty{display:none}@media(max-width:480px){.netInviteActions{flex-direction:column}.netInviteActions .netCopy{min-height:36px}.resultReport .netSecondary{width:100%}}
+
+/* V1.0.3: smooth single-pass event effects and opt-in reduced animation. */
+#impactFlash.meeting{background:radial-gradient(ellipse at center,transparent 36%,#ffc995 94%);animation:softEvent .8s ease-out}
+#impactFlash.win{background:radial-gradient(ellipse at center,transparent 40%,#80f4ce 94%);animation:softEvent 1.1s ease-out}
+#impactFlash.lose{background:radial-gradient(ellipse at center,transparent 40%,#9f81cb 94%);animation:softEvent .9s ease-out}
+@keyframes softEvent{0%{opacity:0}28%{opacity:.36}100%{opacity:0}}
+.meetingCard{background:radial-gradient(ellipse at 50% 0%,#dd9d772b,transparent 42%),linear-gradient(145deg,#1b3148,#0b1728);box-shadow:0 10px 48px #040b19b0,inset 0 2px 0 #ffd6ac32}
+#meetingVictim{color:#ffe3cd;text-shadow:0 0 20px #f6b88e44}
+.resultEmblem{animation:emblemArrival .75s cubic-bezier(.18,.78,.28,1) both}
+@keyframes emblemArrival{from{opacity:.55;transform:scale(.86)}to{opacity:1;transform:scale(1)}}
+.reduceMotion #impactFlash,.reduceMotion .roleCard,.reduceMotion .meetingCard,.reduceMotion .resultCard,.reduceMotion .resultEmblem,.reduceMotion#game.emergencyActive:after{animation:none!important}
+.reduceMotion .progress i,.reduceMotion #toast{transition:none!important}
+@media(prefers-reduced-motion:reduce){.progress i,#toast{transition:none!important}}
+@media(max-width:740px){
+ .top{gap:8px}.topright{flex-shrink:0}.brand{min-width:0}.brand h1{white-space:nowrap}
+ .topright button{height:44px;min-height:44px}
+ .radarTitle button{min-height:32px;min-width:36px}
+ .zoom button{min-width:42px;min-height:42px}
+ .dialog,.netDialog,.meetingCard,.resultCard{overscroll-behavior:contain;scrollbar-width:thin}
+ .netHead button{min-height:44px;min-width:44px}
+ .dialog input[type=range]{min-height:34px}
+ .roomName{max-width:calc(100vw - 180px);overflow:hidden;text-overflow:ellipsis;text-align:center;padding-inline:9px}
+}
+@media(max-width:480px){
+ .top .version{display:none}.topright{gap:4px}.topright button{min-width:38px}.topright .practiceButton{width:56px!important}.topright .netButton{width:44px!important}
+ .identity{max-width:calc(100% - 208px);min-width:0}.identity canvas{flex-shrink:0}.identity>div{min-width:0}.identity button{flex-shrink:0;width:34px;height:40px}.identity strong{max-width:100%}
+ .bottom{gap:5px}.actions{gap:5px}.action{width:58px;height:60px;min-width:58px}.controls{min-width:0}
+ .roomName{max-width:calc(100vw - 174px)}
+}
+@media(max-width:350px){
+ .brand .logo{display:none}.brand h1{font-size:14px}.topright .practiceButton{width:52px!important}.topright button{min-width:34px}
+ .identity canvas{width:32px;height:32px}.identity{max-width:calc(100% - 176px)}.identity button{width:30px}
+ .action{width:53px;min-width:53px}.radar{width:113px}.mission{width:145px}
+}
+
+/* V1.0.7: larger touch targets in menus without expanding the playfield HUD. */
+@media(pointer:coarse){.dialog .choice,.dialog .netPrimary,.dialog .netSecondary,.dialog input[type="range"]{min-height:44px}.mission .task{min-height:36px}}
+
+/* V1.0.10: compact optional anonymous playtest feedback */
+.resultFeedback{border:1px solid #37586e;border-radius:12px;padding:10px 12px;margin:0 0 10px;text-align:left;min-width:0;color:#d9f9ff}.resultFeedback legend{padding:0 6px;font-weight:700;font-size:14px}.resultFeedbackGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.resultFeedbackGrid label{display:grid;gap:4px;font-size:12px;min-width:0}.resultFeedbackGrid select{background:#10283e;color:#eaf7ff;border:1px solid #659ac1;border-radius:8px;padding:5px 8px;min-height:40px;width:100%;font:inherit;font-size:16px}.resultFeedback small{display:block;margin-top:8px;color:#a8cbde;font-size:12px;line-height:1.4}@media(max-width:740px){.resultFeedbackGrid select{min-height:44px}}
+
+/* V1.0.11: compact actionable connection feedback. */
+.networkDetail{color:#f3cf9f;font-size:11px;line-height:1.4;overflow-wrap:anywhere;margin:3px 0}.networkDetail[hidden]{display:none}
+
+/* V1.0.12: room preflight and in-context recovery controls. */
+.startHint{font-size:13px;line-height:1.45;padding:8px 10px;margin:8px 0;border-radius:9px;color:#ffd8aa;background:#49342166;border:1px solid #98755088;overflow-wrap:anywhere}.startHint.startReady{color:#a4efc9;background:#173c3266;border-color:#54a78288}
+.chatLatest{align-self:center;min-height:34px;margin:3px 0;font-size:12px;color:#beeaff}.chatLatest[hidden]{display:none}
+@media (pointer:coarse){.chatLatest{min-height:44px}}
+
+/* V1.0.13 RC1: safe insets, older viewport fallback and usable touch input sizes. */
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #a4efda;outline-offset:2px}
+@media(max-width:740px),(max-height:500px){
+ .netPanel,.meetingOverlay,.resultOverlay,.roleOverlay,.modal{padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+ .netDialog,.meetingCard,.resultCard,.roleCard,.dialog{max-height:calc(100vh - 16px);max-height:calc(100dvh - max(8px,env(safe-area-inset-top)) - max(8px,env(safe-area-inset-bottom)));overscroll-behavior:contain}
+ .netField input,.netField select,.roomSettingsGrid select,.rulesGrid select,.practiceSetup select,.chatForm input{font-size:16px}
+}
+
+
+/* V1.0.15 mobile HUD: collapse the whole mission panel, not just normal tasks.
+   Critical emergency countdown and reconnect feedback stay visible. */
+#game{-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior:none}
+#world,#joy,.actions,.action,.zoom,.zoom button,#boostButton{touch-action:none}
+#killLabel{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:740px),(max-height:500px){
+ #missionPanel{
+  display:flex;flex-direction:column;align-items:stretch;
+  padding:8px;
+  max-height:calc(100vh - max(65px,calc(env(safe-area-inset-top) + 54px)) - max(12px,env(safe-area-inset-bottom)) - 192px);
+  max-height:calc(100dvh - max(65px,calc(env(safe-area-inset-top) + 54px)) - max(12px,env(safe-area-inset-bottom)) - 192px);
+  overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
+  -webkit-overflow-scrolling:touch;
+ }
+ #missionPanel>*{flex-shrink:0}
+ #missionPanel .missionHead{
+  order:-1;position:sticky;top:0;z-index:1;background:#142d41;
+  border-radius:8px;min-height:44px;padding:0 2px;
+ }
+ #missionPanel .missionHead h2{margin:0;line-height:1.2;flex:1;font-size:13px}
+ #missionPanel #hudToggle{flex-shrink:0;min-height:44px;min-width:54px;font-size:10px;padding:4px}
+ .compactHUD #missionPanel{gap:3px}
+ .compactHUD #missionPanel>:not(.missionHead):not(#taskCount):not(#emergencyPanel):not(#networkDetail):not(#networkRetry){display:none!important}
+ .compactHUD #missionPanel #taskCount{margin:0;padding:1px 2px;font-size:11px;line-height:1.25}
+ .compactHUD #missionPanel #emergencyStatus,.compactHUD #missionPanel #emergencyNodes{display:none!important}
+ .compactHUD #missionPanel #emergencyPanel{margin:0;padding:5px 6px;box-shadow:none}
+ .compactHUD #missionPanel .emergencyHead{font-size:11px;gap:3px;line-height:1.2}
+ .compactHUD #missionPanel .emergencyHead strong{min-width:0;overflow-wrap:anywhere}
+ .compactHUD #missionPanel .emergencyTrack{height:4px;margin:4px 0 0}
+}
+@media(max-width:350px){
+ #missionPanel .missionHead h2{font-size:12px}
+ #missionPanel .missionHead .light{display:none}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #missionPanel{
+  max-height:calc(100vh - max(65px,calc(env(safe-area-inset-top) + 54px)) - 172px);
+  max-height:calc(100dvh - max(65px,calc(env(safe-area-inset-top) + 54px)) - 172px);
+ }
+}
+
+/* V1.0.16: block native page pinch/double-tap zoom in discussion, ballots
+   and results, including nested scrolling lists. Do not block one-finger pan. */
+#meetingOverlay,#meetingOverlay *,#resultOverlay,#resultOverlay *{
+ touch-action:pan-x pan-y;
+}
+#meetingOverlay,#resultOverlay{overscroll-behavior:contain}
+@media(max-width:740px),(max-height:500px),(pointer:coarse){
+ /* iOS may auto-zoom focus when an input appears smaller than 16px. */
+ #meetingOverlay input,#meetingOverlay textarea,#meetingOverlay select,
+ #resultOverlay input,#resultOverlay textarea,#resultOverlay select{
+  font-size:17px;
+ }
+}
+
+/* V1.0.17 — touch-phone landscape cockpit. Activated only for a short, wide
+   touch viewport; portrait and mouse/keyboard desktop layouts stay unchanged. */
+#game.landscapeHUD{
+ --land-left:max(8px,env(safe-area-inset-left));
+ --land-right:max(8px,env(safe-area-inset-right));
+ --land-top:max(4px,env(safe-area-inset-top));
+ --land-bottom:max(8px,env(safe-area-inset-bottom));
+ --land-hud-top:calc(var(--land-top) + 48px);
+ --land-joy:clamp(76px,29vh,102px);
+ --land-joy:clamp(76px,29dvh,102px);
+ --land-action:clamp(52px,18vh,64px);
+ --land-action:clamp(52px,18dvh,64px);
+ --land-radar:clamp(116px,17vw,144px);
+}
+#game.landscapeHUD .top{
+ padding:var(--land-top) var(--land-right) 3px var(--land-left);
+ gap:8px;z-index:6;
+}
+#game.landscapeHUD .brand{min-width:0;gap:7px}
+#game.landscapeHUD .logo{width:34px;height:34px;font-size:22px;border-radius:10px;flex-shrink:0}
+#game.landscapeHUD .eyebrow{font-size:9px;letter-spacing:1.5px}
+#game.landscapeHUD .brand h1{font-size:17px;letter-spacing:1px;white-space:nowrap}
+#game.landscapeHUD .top .version{display:none}
+#game.landscapeHUD .topright{gap:5px;flex-shrink:0}
+#game.landscapeHUD .topright button{height:44px;min-height:44px;min-width:44px;width:44px}
+#game.landscapeHUD .topright .practiceButton{width:64px!important;font-size:12px}
+#game.landscapeHUD .topright .netButton{width:52px!important;font-size:13px}
+#game.landscapeHUD #missionPanel{
+ left:var(--land-left);top:var(--land-hud-top);
+ width:clamp(142px,22vw,180px);padding:7px;
+ max-height:calc(100% - var(--land-hud-top) - var(--land-bottom) - var(--land-joy) - 8px);
+}
+#game.landscapeHUD .mission .tiny{font-size:10px}
+#game.landscapeHUD .mission .task{font-size:12px;min-height:36px}
+#game.landscapeHUD .mission h2{font-size:13px}
+#game.landscapeHUD .radar{
+ top:var(--land-hud-top);right:var(--land-right);width:var(--land-radar);padding:6px;
+ max-height:calc(100% - var(--land-hud-top) - var(--land-bottom) - var(--land-action) - 8px);
+ overflow:auto;overscroll-behavior:contain;touch-action:pan-y;
+}
+#game.landscapeHUD .radarTitle,#game.landscapeHUD .radarFoot{font-size:11px;gap:4px}
+#game.landscapeHUD .radarTitle{position:sticky;top:0;z-index:1;background:#142d41;border-radius:7px}
+#game.landscapeHUD .radarTitle button{min-height:36px;min-width:38px;padding:2px 5px}
+#game.landscapeHUD .radar canvas{margin:4px 0;aspect-ratio:1.6;object-fit:contain}
+#game.landscapeHUD .radarFoot .tiny{display:none}
+#game.landscapeHUD .visionToggle,#game.landscapeHUD .monitorButton{font-size:10px;min-height:34px;margin:3px 0 0;padding:3px}
+#game.landscapeHUD #joy{
+ display:grid;left:var(--land-left);bottom:var(--land-bottom);
+ width:var(--land-joy);height:var(--land-joy);
+}
+#game.landscapeHUD #stick{width:42%;height:42%}
+#game.landscapeHUD .bottom{
+ left:calc(var(--land-left) + var(--land-joy) + 8px);
+ right:var(--land-right);bottom:var(--land-bottom);gap:8px;align-items:flex-end;
+}
+#game.landscapeHUD .identity{min-width:0;max-width:180px;padding:4px;gap:5px;border-radius:12px;flex:0 1 auto}
+#game.landscapeHUD .identity canvas{width:36px;height:36px;flex-shrink:0}
+#game.landscapeHUD .identity>div{min-width:0}
+#game.landscapeHUD .identity strong{font-size:12px;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#game.landscapeHUD .identity .tiny{display:none}
+#game.landscapeHUD .identity .role{font-size:10px}
+#game.landscapeHUD .identity button{margin-left:0;width:40px;height:44px;flex-shrink:0}
+#game.landscapeHUD .hint{display:none}
+#game.landscapeHUD .controls{flex-direction:row;align-items:flex-end;gap:6px;flex-shrink:0}
+#game.landscapeHUD .actions{gap:6px}
+#game.landscapeHUD .action{
+ width:var(--land-action);height:var(--land-action);min-width:var(--land-action);min-height:var(--land-action);border-radius:12px;
+}
+#game.landscapeHUD .action span{font-size:23px}
+#game.landscapeHUD .action b{font-size:12px;margin-top:3px}
+#game.landscapeHUD .action small,#game.landscapeHUD #overview{display:none}
+#game.landscapeHUD .boostButton{min-height:44px;min-width:58px;padding:5px;gap:3px;font-size:11px;border-radius:10px}
+#game.landscapeHUD .boostButton span{font-size:17px}
+#game.landscapeHUD .boostButton small{display:none}
+#game.landscapeHUD .zoom{
+ right:calc(var(--land-right) + var(--land-radar) + 8px);
+ top:var(--land-hud-top);bottom:auto;gap:4px;
+}
+#game.landscapeHUD .zoom button{width:40px;height:44px;min-width:40px;min-height:44px;font-size:20px}
+#game.landscapeHUD #toast{top:var(--land-hud-top);max-width:min(50vw,340px);font-size:12px;padding:6px 10px}
+#game.landscapeHUD .roomName{
+ bottom:calc(var(--land-bottom) + var(--land-action) + 8px);
+ max-width:42vw;overflow:hidden;text-overflow:ellipsis;
+ text-align:center;font-size:12px;padding:4px 8px;letter-spacing:.5px;
+}
+/* In short landscape view, discussion and ballots share horizontal space.
+   Existing scroll regions remain enabled, including with the soft keyboard. */
+#game.landscapeHUD .meetingCard{width:min(960px,100%);padding:9px;scrollbar-width:thin}
+#game.landscapeHUD .meetingHeader{gap:8px;margin-bottom:6px;padding-bottom:6px}
+#game.landscapeHUD .meetingHeader h2{font-size:20px;margin:2px 0}
+#game.landscapeHUD .meetingHeader .meetingVictim{font-size:13px}
+#game.landscapeHUD .meetingHeader #meetingDetails{font-size:11px;margin:3px 0 0;line-height:1.3}
+#game.landscapeHUD .meetingClock{min-width:70px;max-width:100px;flex:0 0 20%}
+#game.landscapeHUD .meetingCounter{font-size:24px}
+#game.landscapeHUD .meetingClock .meetingProgress{margin:4px 0 0}
+#game.landscapeHUD .meetingGrid{grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);gap:8px}
+#game.landscapeHUD .ballotPane,#game.landscapeHUD .chatPane{padding:6px;min-width:0}
+#game.landscapeHUD .meetingSubhead{font-size:12px;margin:0 0 4px}
+#game.landscapeHUD .meetingSubhead span{font-size:10px}
+#game.landscapeHUD .meetingRoster{max-height:clamp(72px,28vh,132px);max-height:clamp(72px,28dvh,132px);min-height:70px;gap:4px}
+#game.landscapeHUD .ballotPlayer{padding:4px;min-height:44px;gap:4px}
+#game.landscapeHUD .ballotAvatar{width:24px;height:24px;flex:0 0 24px;font-size:14px}
+#game.landscapeHUD .meetingChat{height:clamp(68px,31vh,140px);height:clamp(68px,31dvh,140px);max-height:none;min-height:68px}
+#game.landscapeHUD .ballotButtons{margin-top:5px;gap:4px}
+#game.landscapeHUD .ballotButtons button,#game.landscapeHUD #chatSend{min-height:44px;font-size:12px}
+#game.landscapeHUD .chatForm input{font-size:17px;min-height:44px;padding:5px}
+#game.landscapeHUD .chatForm{gap:4px}
+#game.landscapeHUD .meetingCard .ballotNote{margin:4px 0 0;font-size:11px;line-height:1.25}
+#game.landscapeHUD .resultCard,#game.landscapeHUD .roleCard,#game.landscapeHUD .dialog,#game.landscapeHUD .netDialog{padding:10px;scrollbar-width:thin}
+#game.landscapeHUD .resultEmblem,#game.landscapeHUD .roleEmblem{width:52px;height:52px;font-size:26px;margin:4px auto}
+#game.landscapeHUD .resultCard h2,#game.landscapeHUD .roleCard h2{font-size:23px;line-height:1.2;margin:4px 0}
+@media(max-width:650px){
+ #game.landscapeHUD .identity canvas{display:none}
+ #game.landscapeHUD .identity strong{max-width:84px}
+ #game.landscapeHUD .topright{gap:3px}
+ #game.landscapeHUD .logo{width:30px;height:30px;font-size:20px}
+ #game.landscapeHUD .brand h1{font-size:15px}
+ #game.landscapeHUD .meetingRoster{grid-template-columns:minmax(0,1fr)}
+}
+
+/* V1.0.18 — unified flight-console interface.
+   These styling tokens apply only inside Space Wolves and retain all existing
+   portrait/landscape sizing, safe-area offsets, touch guards and game rules. */
+#game{
+ --console-surface:#101e30;
+ --console-raised:#182c40;
+ --console-border:#37566b;
+ --console-faint:#829eb0;
+ --console-text:#eaf7ff;
+ --console-cyan:#79e8d7;
+ --console-green:#99f1bf;
+ --console-wolf:#ff9bb4;
+ --console-alarm:#ffc28b;
+ --console-focus:#a5fff0;
+ --console-edge:#0b1724;
+}
+#game .glass{
+ background:linear-gradient(155deg,#1b3245f5 0%,#102033f5 58%,#0c1a2af5);
+ border:1px solid var(--console-border);
+ box-shadow:0 7px 22px #02091270,inset 0 1px 0 #d4f4ff17;
+}
+#game button:focus-visible,#game input:focus-visible,#game select:focus-visible,#game textarea:focus-visible{
+ outline:2px solid var(--console-focus);outline-offset:2px;
+}
+#game .tiny{color:#adc5d3}
+#game .top{
+ background:linear-gradient(180deg,#091525f5 0%,#101e2bcd 57%,#101d2b00 100%);
+}
+#game .brand .logo{
+ background:linear-gradient(145deg,#b8fff2,#55c9c3 60%,#248297);
+ color:#092c3a;border:1px solid #b6fff3b0;
+ box-shadow:0 3px 14px #4ad9cd35,inset 0 1px 0 #f1fff885;
+}
+#game .brand h1{color:#f0f9ff;text-shadow:0 2px 10px #0207119f}
+#game .eyebrow{color:#8deadd}
+#game .version{background:#112f3d;border-color:#508c8d;color:#c5f5ec}
+#game .topright button{
+ background:linear-gradient(#203a4f,#142639);
+ border-color:#42637a;box-shadow:inset 0 1px 0 #efffff11;
+}
+#game .topright #netButton{background:linear-gradient(#23666b,#16424c);border-color:#55b5ad;color:#e7fff9}
+#game .topright button:not(:disabled):hover{border-color:#8deadd;background:#285261}
+#game #missionPanel,#game #radarPanel{border-radius:15px}
+#game .missionHead{
+ border-radius:8px;
+}
+#game #missionTitle{color:#d9f7f3;font-weight:750}
+#game.wolfRole #missionTitle{color:#ffb4c8}
+#game.ghostRole #missionTitle{color:#d5cfff}
+#game .missionHead .light{box-shadow:0 0 8px #82f6cf99}
+#game #hudToggle,#game #radarCollapse{
+ background:#1b3e4c;border-color:#497986;color:#d3f8f2;
+ font-weight:700;
+}
+#game #networkStatus.netOnline{color:#a7f1ce}
+#game #networkStatus.netOffline{color:#ffd0ad}
+#game #taskCount,#game #teamCount,#game #emergencyTime,#game #meetingTime{font-variant-numeric:tabular-nums}
+#game #taskCount{color:#c2e1ed}
+#game.wolfRole #taskCount{color:#ffc5d6}
+#game .progress,#game .teamTrack,#game .emergencyTrack{background:#08121f}
+#game .progress i,#game .teamTrack i{background:linear-gradient(90deg,#43b9cf,#9cf2d3);border-radius:6px}
+#game .mission .task{
+ border-color:#29495b;
+}
+#game .task .check{border-color:#426a78;background:#173949;color:#9ceee1}
+#game .task.done .check{background:#235744;border-color:#89ddad;color:#b6ffd1}
+#game .emergencyPanel{
+ background:linear-gradient(155deg,#4e2c37,#2a2330);
+ border-color:#eb9c7399;box-shadow:0 3px 12px #ee8b4820;
+}
+#game .emergencyHead{color:#ffd4ad}
+#game .emergencyTrack i{background:linear-gradient(90deg,#ea806f,#ffd198)}
+#game .emergencyNode{background:#46303a;border-color:#b77e7566;color:#ffe1cc}
+#game .emergencyPanel.resolved{background:linear-gradient(145deg,#174b43,#1d3239);border-color:#64d3a7}
+#game .emergencyPanel.resolved .emergencyHead{color:#b4ffda}
+#game .emergencyPanel.resolved .emergencyTrack i{background:#8ce8b5}
+#game .emergencyPanel.failed{background:#492638;border-color:#ff7f9b}
+#game .wolfActions{border-color:#a95c7866}
+#game .quickSignalButton,#game .monitorButton,#game .visionToggle,#game .emergencyCall{
+ background:linear-gradient(145deg,#1b4051,#122a3d);
+ border-color:#497889;color:#d3f5f5;
+}
+#game .sabotageButton{
+ background:linear-gradient(145deg,#773b50,#44273d);border-color:#cb8494;color:#ffe4ec;
+}
+/* Minimap remains one-touch accessible in both states. The detailed panel
+   can be hidden without changing map visibility, player vision, or monitor state. */
+#game #radarPanel .radarTitle{gap:5px;align-items:center}
+#game #radarPanel .radarTitle>span{font-size:13px;font-weight:750;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#game #radarPanel .radarControls{display:flex;align-items:center;gap:4px;flex-shrink:0}
+#game #radarPanel .radarControls button{
+ display:grid;place-items:center;width:34px;height:34px;min-width:34px;min-height:34px;padding:0;
+ background:#18384b;border-color:#487187;color:#d7f9f9;font-size:17px;line-height:1;border-radius:9px;
+}
+#game #radarPanel .radarFoot{margin:4px 0 0;min-width:0;font-weight:600}
+#game #radarPanel #location{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#game #radarPanel .radarFoot .light{flex-shrink:0}
+#game #radarPanel #mini{background:#071522;border:1px solid #2d5369;border-radius:9px}
+#game #radarDetails[hidden]{display:none!important}
+#game #radarPanel.radarCollapsed{padding-bottom:8px}
+#game .identity{border-radius:14px}
+#game .identity strong{color:#f2faff;letter-spacing:.15px}
+#game #portrait{border:1px solid #47697b;border-radius:50%;background:#11283c}
+#game #roleTag{
+ display:inline-block;max-width:100%;padding:2px 5px;border-radius:6px;
+ color:#b1f1e0;background:#1a4244;border:1px solid #5dada266;font-weight:700;line-height:1.25;
+}
+#game.wolfRole #roleTag{color:#ffd0df;background:#522c43;border-color:#ba6e8b80}
+#game.ghostRole #roleTag{color:#e2dcff;background:#39334e;border-color:#a498db66}
+#game #wardrobe{background:#1d3549;border-color:#49687e}
+#game .action{
+ background:linear-gradient(155deg,#2d6275,#173e50);
+ border-color:#6590a5;color:#effaff;
+ box-shadow:0 4px 0 #0b2232,0 6px 15px #01091475;
+}
+#game .action.secondary{background:linear-gradient(155deg,#304d66,#1a3044);border-color:#5d829a}
+#game .action.ready{background:linear-gradient(155deg,#238d7c,#175a5c);border-color:#99f7d6;box-shadow:0 4px 0 #0b3436,0 0 18px #8af6c63a}
+#game .action.killAction{
+ background:linear-gradient(155deg,#a74c62,#5a2b45);border-color:#ed9aa9;box-shadow:0 4px 0 #32182a,0 6px 15px #04091585;
+ color:#fff2f5;
+}
+#game .action.killAction:not(:disabled){box-shadow:0 4px 0 #32182a,0 0 16px #fd8da936}
+#game .action:disabled{opacity:.66;filter:saturate(.55);box-shadow:0 2px 0 #091827}
+#game .action:not(:disabled):active{box-shadow:0 1px 0 #0a2530;transform:translateY(2px)}
+#game .zoom button{
+ background:#17354a;border-color:#4c768a;color:#e6f8ff;font-weight:750;
+}
+#game #joy{background:#10283e90;border-color:#8dc1d18a;box-shadow:inset 0 0 14px #06131d60}
+#game #stick{background:#91c9d8cd;border-color:#ddf8fbe0;box-shadow:0 3px 12px #04162180}
+#game .roomName{background:#0c2436e8;border-color:#41687d;font-weight:650}
+#game #toast{background:#152f42f5;border-color:#639bac;color:#edfbff;border-radius:12px}
+/* Consistent overlay and form design, without adding animation or changing
+   existing scroll containers and mobile keyboard/zoom behavior. */
+#game .modal,#game .netPanel,#game .roleOverlay,#game .meetingOverlay,#game .resultOverlay{
+ background:radial-gradient(ellipse at 50% 0%,#31556c70,transparent 56%),#040d18e8;
+}
+#game .dialog,#game .netDialog,#game .meetingCard,#game .resultCard,#game .roleCard{
+ border-color:#53778a;
+ box-shadow:0 18px 60px #01060eb5,inset 0 1px 0 #ddf7ff16;
+ border-radius:18px;
+}
+#game .dialogTop,#game .netHead{border-bottom:1px solid #34546a;padding-bottom:8px}
+#game .dialogTop h2,#game .netHead h2{color:#e8f8ff;letter-spacing:.3px}
+#game .dialogTop button,#game .netHead button{
+ background:#213d51;border-color:#51778c;color:#e4f7fb;border-radius:10px;
+}
+#game .netCard,#game .netInfo,#game .roomSettings,#game .settingsGroup{
+ background:#102539;border-color:#35586d;border-radius:12px;
+}
+#game .netCrew,#game .resultPlayer,#game .ballotPlayer{
+ background:#142b40;border-color:#3b5a70;border-radius:10px;
+}
+#game .roomCode{color:#b9f9e9;font-variant-numeric:tabular-nums;letter-spacing:2px}
+#game .netPrimary,#game #chatSend{
+ background:linear-gradient(145deg,#267e79,#205169);border-color:#65c6be;color:#f0fff9;
+}
+#game .netSecondary,#game .dialog button.choice{background:#1a3449;border-color:#486e83;color:#e6f6ff}
+#game .netDanger{background:#4c2839;border-color:#b87483;color:#ffe1e3}
+#game .netPrimary:not(:disabled):hover,#game #chatSend:not(:disabled):hover{background:#2c837c;border-color:#a6f9d9}
+#game .netSecondary:not(:disabled):hover,#game .dialog button.choice:not(:disabled):hover{background:#254f62;border-color:#80c6ce}
+#game .netField input,#game .netField select,#game .settingsGroup select,#game .roomSettingsGrid select,#game .chatForm input{
+ background-color:#0d2032;border-color:#42647a;color:#edf8ff;
+}
+#game .taskBtn{background:#1a3c50;border-color:#4c788c;font-weight:750}
+#game .taskBtn.lit{background:#60cdb0;border-color:#adffe2;color:#102d32}
+#game .meetingCard{
+ background:radial-gradient(ellipse at 80% 0%,#537b8330,transparent 55%),linear-gradient(145deg,#183044,#0b1929);
+}
+#game .meetingHeader{border-color:#426176}
+#game .meetingHeader>div:first-child{min-width:0;overflow-wrap:anywhere}
+#game .meetingHeader h2{color:#eaf9ff;letter-spacing:.3px}
+#game .meetingClock{
+ background:#302e37;border:1px solid #ad8a6870;border-radius:11px;padding:5px;
+}
+#game .meetingClock .meetingCounter{color:#ffdfa7;font-variant-numeric:tabular-nums}
+#game .meetingClock .meetingProgress{background:#151d29}
+#game .ballotPane,#game .chatPane{background:#0e2234;border-color:#3b5c72;border-radius:13px}
+#game .meetingSubhead{color:#d9edf7;font-weight:700}
+#game .meetingSubhead span{color:#aec5d4;font-weight:500}
+#game .ballotPlayer:not(:disabled):hover{border-color:#84d9cd;background:#204453}
+#game .ballotPlayer.selected,#game #voteSkip.selected{
+ background:#235349;border:1px solid #a0f2ca;
+ box-shadow:inset 3px 0 0 #a0f2ca;
+}
+#game .ballotPlayer.dead{opacity:.5}
+#game .ballotName small{color:#b1c6d6}
+#game .chatMessage{background:#1a344a;border:1px solid #35566b}
+#game .chatMessage.own{background:#1e4644;border-color:#477d70}
+#game .chatMessage strong{color:#a8ddf1}
+#game .chatMessage.own strong{color:#aef5d4}
+#game .meetingOutcome{background:#253e4a;border-color:#7ca99f;color:#e7ffef}
+#game .resultCard{
+ background:radial-gradient(ellipse at 50% 0%,#26594caa,transparent 54%),linear-gradient(#172e40,#0d1c2c);
+ border-color:#70b2a4;
+}
+#game .resultCard.wolfVictory{
+ background:radial-gradient(ellipse at 50% 0%,#783b58b0,transparent 54%),linear-gradient(#37283a,#111d2d);
+ border-color:#bd7e98;
+}
+#game .resultCard.wolfVictory h2{color:#ffc0d4}
+#game .resultReason,#game .resultMetrics,#game .resultPersonal,#game .resultFeedback{
+ background:#142b3d;border-color:#3c6374;border-radius:11px;
+}
+#game .roleCard.wolf{background:linear-gradient(145deg,#4a293f,#171f32);border-color:#cd8299}
+#game .roleCard:not(.wolf){background:linear-gradient(145deg,#1a4047,#122234);border-color:#77bcaf}
+/* Keep controls finger-sized on phones; omit redundant radar heading only
+   when its panel is too narrow. Full map and fold buttons remain distinct. */
+@media(max-width:740px),(max-height:500px),(pointer:coarse){
+ #game #missionPanel,#game #radarPanel,#game .identity{backdrop-filter:none;-webkit-backdrop-filter:none}
+ #game #radarPanel .radarTitle>span{display:none}
+ #game #radarPanel .radarControls{width:100%;justify-content:space-between}
+ #game #radarPanel .radarControls button{width:44px;height:44px;min-width:44px;min-height:44px}
+ #game #radarPanel .radarFoot{gap:4px;font-size:11px}
+ #game #radarPanel .radarFoot .tiny{display:none}
+ #game #roleTag{font-size:10px;padding:1px 4px}
+ #game .meetingClock{padding:4px}
+}
+#game.landscapeHUD #radarPanel .radarTitle{
+ background:#142c40;
+}
+#game.landscapeHUD .meetingClock{padding:3px}
+
+/* V1.1.0 REMAKE: tactile graphite/copper flight deck. Geometry and touch safety unchanged. */
+:root{--remake-navy:#101d2d;--remake-panel:#162638;--remake-accent:#7ce3d9;--remake-copper:#d7af7e}
+html,body{background:#0b1220;color:#ecf7fa}
+.glass{background:linear-gradient(150deg,#24384def,#121e2fec);border-color:#86b6c463;box-shadow:0 14px 30px #0006,inset 0 1px #d9f5ff22;border-radius:14px}
+.logo{background:linear-gradient(140deg,#aae4e1,#408ea3);border:1px solid #c5f9f7;box-shadow:0 2px 0 #345468,0 4px 18px #4dd3db45;color:#122e42;border-radius:12px}
+.eyebrow{color:#acded6;letter-spacing:1.6px}.version{color:#eed9b8;border-color:#c8a67c64;background:#382f2c80}.remakeTag{color:#eccc9f}
+.topright button,.radar button,.mission button,.zoom button,.identity button{border-color:#8bb7c55e;background:linear-gradient(145deg,#29475b,#1a2d40);box-shadow:inset 0 1px #e5faff15}
+.netPrimary,.action.ready,.action:not(:disabled){background:linear-gradient(145deg,#277e86,#1b505f);border-color:#80d9d0a6;color:#f1ffff}
+.netSecondary,.action.secondary{background:linear-gradient(140deg,#2b4255,#192a3c);border-color:#8daeb76b}
+.netDialog,.dialog,.meetingCard,.resultCard{background:linear-gradient(145deg,#253a4dfb,#101f30fa);border-color:#93b4bc8a;box-shadow:0 18px 64px #000a,inset 0 1px #eaf9ff2d}
+.netCrew{border-color:#80a7b247;background:#152b3b9c}
+.remakeRosterAvatar.crewIcon{height:45px;width:42px;object-fit:contain;border-radius:8px;border:1px solid #95c6cb6b;background:#172b40;flex:none}
+.netCrew .crewState.ready{color:#97f4d7}.task .check{background:#24394d;border-color:#9db9c461}.mission h2,.radarTitle{color:#e4f4f7}
+.roomName{color:#e3ebef;border-color:#b0c5c380;background:#102334d9}.identity .tiny,.tiny{color:#a6bdc6}
+#modal.customWardrobe{z-index:45}#modal.customWardrobe .dialog{width:min(670px,100%)}
+.customBuilder{display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,1.35fr);gap:16px;margin:14px 0}
+.customPreview{display:flex;flex-direction:column;align-items:center;gap:8px;align-self:start;padding:8px;border-radius:12px;background:#0c1d2a;border:1px solid #5b8799}
+.customPreview canvas{width:100%;max-width:244px;height:auto;border-radius:8px}.customPreview p,.customNote{font-size:12px;color:#b2c8d2;margin:2px 0;text-align:center}
+.customPreview button{width:100%;padding:10px}.customFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-content:start}.customFields label{display:grid;gap:5px;font-size:13px;color:#c5dce2}
+.customFields select{width:100%;min-width:0;font-size:16px;min-height:40px;background:#122637;color:#f1f8fa;border:1px solid #80afba74;border-radius:7px;padding:6px}
+.customFields .customNote{grid-column:1/-1}.customWardrobe #customSave{width:100%;min-height:44px}.customWardrobe #customStatus{min-height:1em;color:#afdfd8;font-size:13px}
+.remakeLaunch[hidden]{display:none!important}.remakeLaunch{position:absolute;inset:0;z-index:55;background:radial-gradient(ellipse at 25% 40%,#21304b,#070e18 80%);display:grid;place-items:center;overflow:auto;padding:clamp(12px,3vw,36px);touch-action:pan-y}
+.launchShell{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,1fr);width:min(1180px,100%);border:1px solid #7c9fa8;border-radius:20px;overflow:hidden;box-shadow:0 24px 90px #000b;background:#172a3c}
+.launchArt{position:relative;min-height:420px;background:#0c1727;display:grid;place-items:center}.launchArt img{width:100%;height:100%;max-height:70vh;object-fit:cover;object-position:center}
+.launchArtCaption{position:absolute;left:12px;bottom:12px;background:#101b29cf;padding:6px 10px;font-size:12px;color:#d2e5e7;border-radius:6px}
+.launchMenu{padding:clamp(18px,3vw,38px);display:flex;flex-direction:column;gap:11px;justify-content:center}
+.launchBrand{font-size:12px;font-weight:800;letter-spacing:4px;color:#9addd5;margin:0}.launchMenu h2{margin:0;font-size:clamp(27px,4vw,46px);letter-spacing:2px}
+.launchVersion{color:#e4c394;font-size:13px;font-weight:800}.launchDescription{margin:2px 0 8px;color:#c7d9df;font-size:14px}
+.launchOptions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.launchOptions button{font-size:16px;min-height:48px;padding:10px}
+.launchCrew{width:100%;aspect-ratio:3/1.4;object-fit:cover;object-position:50% 17%;border-radius:10px;border:1px solid #5c7c8b;margin-top:5px}
+.launchMenu small{font-size:11px;color:#98b5c0}
+@media(max-width:700px) and (orientation:portrait){.launchShell{grid-template-columns:1fr;max-width:440px}.launchArt{min-height:0}.launchArt img{height:auto;max-height:33vh;object-fit:contain}.launchMenu{padding:17px;gap:8px}.launchCrew{max-height:105px}.remakeTag{display:none}.customBuilder{grid-template-columns:1fr;gap:8px}.customPreview{display:grid;grid-template-columns:112px 1fr;gap:6px}.customPreview canvas{grid-row:span 2;width:112px}.customPreview p{text-align:left}.customFields{gap:7px}}
+@media(max-height:500px){.remakeLaunch{padding:8px}.launchShell{grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-height:calc(100dvh - 16px)}.launchArt{min-height:0}.launchArt img{max-height:100%;object-fit:contain}.launchMenu{padding:12px;gap:6px;overflow:auto}.launchMenu h2{font-size:24px}.launchCrew{display:none}.launchDescription{margin:0}.launchOptions button{min-height:40px;padding:6px}.customPreview canvas{max-width:145px}}
+
+/* Actual gameplay thumbnails, entire crew lineup remains visible. */
+.launchCrew{aspect-ratio:1000/260;object-fit:contain;background:#091827;object-position:center}
+.launchArt img{object-fit:contain;background:#091827}
+
+/* Equipment condition badges and a compact, collapsible damage index. */
+.roomName.equipment-warning{color:#ffd19a!important;border-color:#ffac6088!important}
+.roomName.equipment-critical{color:#ffd4b5!important;border-color:#ff735dcc!important;background:#4b2337d9}
+.stationDiagnostic{padding:8px 10px;background:#142639;border:1px solid #426a7f;border-radius:8px;font-size:13px;color:#d5e7ee;margin:6px 0}
+.stationDiagnostic summary{cursor:pointer;font-weight:700;color:#f4cc99;min-height:24px;line-height:24px}
+.stationDiagnostic p{line-height:1.6;margin:6px 0;color:#bfdae3}
+.damageChoices{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}
+.damageChoices button{text-align:left;min-height:58px;display:flex;flex-direction:column;gap:4px;white-space:normal}
+.damageChoices small{font-size:11px;color:#a5c5d4;line-height:1.4}
+.damageLaunch{grid-column:1/-1}
+.resultOverlay.criticalReactor{background:radial-gradient(ellipse at 50% 45%,#a73c25b8,#1f1027ed 70%);box-shadow:inset 0 0 120px #cf3d3144}
+.resultOverlay.criticalOxygen{background:radial-gradient(ellipse at 50% 45%,#2b8077b8,#091d2ced 72%);box-shadow:inset 0 0 120px #58e0ca39}
+.resultOverlay.criticalReactor #resultReason{color:#ffbaa1}.resultOverlay.criticalOxygen #resultReason{color:#a3f8e3}
+@media(max-width:420px){.damageChoices{grid-template-columns:1fr}.damageChoices button{min-height:46px}.stationDiagnostic{font-size:12px}}
+
+/* Alpha 4: existing emergency panel only, keeping compact mobile HUD touch targets unchanged. */
+#game .emergencyPanel.cinema-warning:not(.resolved):not(.failed){border-color:#ffa76d;background:linear-gradient(145deg,#482c30,#202c3f)}
+#game .emergencyPanel.cinema-warning .emergencyTrack i{background:linear-gradient(90deg,#ffca7a,#ff805f)}
+#game .emergencyPanel.cinema-urgent:not(.resolved):not(.failed){border-color:#ff8d73;background:linear-gradient(145deg,#653039,#2a263a);box-shadow:inset 0 0 12px #fe6d2533}
+#game .emergencyPanel.cinema-urgent .emergencyTrack i{background:#ff806c}
+#game .emergencyPanel.cinema-urgent .emergencyHead{color:#ffe9d3}
+#game .emergencyPanel.cinema-paused .emergencyTrack i{background:#b3bdc4}
+
+/* Immersive task theatre, sized independently of the controls on narrow devices. */
+.taskTheater{border:1px solid #426b80;border-radius:14px;background:#0b2032;overflow:hidden;margin:0 0 10px;line-height:0}
+.taskTheater canvas{width:100%;height:auto;display:block;max-height:148px;object-fit:contain;pointer-events:none}
+.tourGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.tourGrid button{text-align:left;min-height:54px;white-space:normal;padding:8px;display:flex;flex-direction:column;gap:4px}
+.tourGrid small{font-size:11px;color:#a5c5d4;line-height:1.4}
+@media(max-width:540px){.taskTheater canvas{max-height:110px}.tourGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-height:500px) and (orientation:landscape){.taskTheater canvas{max-height:80px}.tourGrid button{min-height:44px}}
+
+/* Alpha 8 — scene artwork and real custom-avatar portraits, while maintaining input/scroll locks. */
+#game .presentationHero{display:block;pointer-events:none;width:100%;height:clamp(78px,14vh,154px);object-fit:cover;border-radius:13px;border:1px solid #72baba65;background:#11283c;margin:0 0 12px}
+#game .roleHero,#game .resultHero{height:clamp(90px,17vh,185px);margin-bottom:11px}
+#game #roleEmblem,#game #resultEmblem{display:none}
+#game .meetingCard,#game .roleCard,#game .resultCard{background:linear-gradient(150deg,#1c3447fa,#0b1a2afa);border-color:#76b4c37b}
+#game .roleCard.wolf,#game .resultCard.wolfVictory{background:linear-gradient(150deg,#44283afc,#16192cfc);border-color:#e29a9a8f}
+#game .meetingCard .meetingGrid{gap:10px}
+#game .meetingCard .meetingHeader{margin-bottom:10px}
+#game .portraitAvatar{flex:0 0 40px;width:40px;height:40px;border-radius:12px;overflow:hidden;border:1px solid #94d9e3a0;display:grid;place-items:center;box-shadow:0 2px 8px #0003}
+#game .portraitAvatar img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none;-webkit-user-drag:none}
+#game .ballotPlayer.selected{border-color:#9afbe1;box-shadow:inset 0 0 0 1px #9afbe18d;background:#20534fcf}
+#game .ballotPlayer.dead .portraitAvatar{filter:grayscale(.7);opacity:.65}
+#game .resultCard.personalDefeat #resultSubtitle{color:#ffc6bd}
+#game .resultCard:not(.personalDefeat) #resultSubtitle{color:#a2f3df}
+#game .presentationDemo canvas{display:block;width:100%;height:auto;aspect-ratio:960/260;object-fit:contain;border:1px solid #81c8d69e;background:#0b1e30;border-radius:12px}
+#game .presentationDemo h3{font-size:18px;margin:12px 0 8px;color:#dffdf9}
+#game .presentationChoices{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:7px}
+#game .presentationChoices button{min-height:44px;font-size:13px;padding:7px}
+#game .presentationChoices button.selected{border-color:#b1ffed;background:#215650;color:#edfff7;box-shadow:inset 0 0 0 1px #b1ffed75}
+@media(max-width:740px){
+ #game .presentationHero{height:78px;margin-bottom:8px}
+ #game .roleHero,#game .resultHero{height:100px}
+ #game .portraitAvatar{width:35px;height:35px;flex-basis:35px;border-radius:10px}
+}
+#game.landscapeHUD .presentationHero{height:56px;margin-bottom:6px}
+#game.landscapeHUD .roleHero,#game.landscapeHUD .resultHero{height:70px}
+#game.landscapeHUD .portraitAvatar{width:28px;height:28px;flex-basis:28px;border-radius:8px}
+#game.landscapeHUD .meetingCard .meetingHeader{margin-bottom:5px}
+@media(max-height:500px){#game .presentationChoices{grid-template-columns:repeat(4,minmax(0,1fr))}#game .presentationDemo canvas{max-height:120px}#game .presentationChoices button{min-height:36px}}
+
+/* The route action shares the existing compact room label; never obscures steering. */
+.roomName{display:flex;align-items:center;gap:8px;max-width:95%;box-sizing:border-box}
+#cancelRoute{pointer-events:auto;touch-action:manipulation;min-height:34px;border:1px solid #80e3c77a;background:#174b4b;color:#d5fff2;border-radius:12px;padding:4px 10px;font:700 12px system-ui;white-space:nowrap;letter-spacing:0}
+#cancelRoute[hidden]{display:none!important}
+#cancelRoute:focus-visible{outline:2px solid #c4ffed;outline-offset:2px}
+@media(max-width:740px),(max-height:500px){.roomName{gap:5px}#cancelRoute{min-height:32px;padding:3px 7px;font-size:11px}}
+
+/* Alpha 9 · responsive station console. The real controls are keyboard and touch operable. */
+#modal.stationTask .dialog{width:min(565px,100%);padding:15px;max-height:calc(100dvh - 20px)}
+#modal.stationTask .dialogTop{margin-bottom:9px}
+#modal.stationTask .dialogTop h2{font-size:19px}
+.stationPanel{min-width:0;display:flex;flex-direction:column;gap:7px}
+.stationHead{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.stationHead>div{display:flex;flex-direction:column;gap:1px}
+.stationHead small{font-size:11px;color:#a2c9d8}
+.stationHead strong{font-size:17px;color:#e5f9ff}
+#stationClock{font-size:14px;font-weight:800;color:#ffd9a0;background:#442e2d;border:1px solid #dc9f6a66;padding:7px 12px;border-radius:10px;white-space:nowrap}
+#stationClock.urgent{color:#ffb09d;border-color:#ff8d74}
+#stationClock[hidden],#taskCommitRetry[hidden]{display:none!important}
+#taskConsole{width:100%;height:auto;max-height:150px;object-fit:contain;display:block;border:1px solid #476b7e;border-radius:10px;background:#091b29;pointer-events:none}
+#modal.stationTask .stationInstruction,#modal.stationTask .stationFeedback,#modal.stationTask .stationStatus{margin:0;line-height:1.38;font-size:13px;color:#c4deea}
+.stationTarget{font-size:11px;color:#bdd8e3;line-height:1.45;border:1px solid #406678;border-radius:8px;padding:6px 8px;background:#0d2839}
+.stationTarget b{color:#e3fbff;font-size:12px;margin-left:3px}
+#modal.stationTask .stationKeys{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#modal.stationTask .stationMatch{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#modal.stationTask .stationKey{padding:6px 4px;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;white-space:normal;min-width:0;font-size:13px;touch-action:manipulation}
+#modal.stationTask .stationKey strong{font-size:15px;line-height:1.1}
+#modal.stationTask .stationKey small{font-size:11px;font-weight:600;line-height:1.15;max-width:100%}
+#modal.stationTask .stationKey.lit:disabled{opacity:1;cursor:default}
+.stationGaugeRead{display:flex;align-items:center;justify-content:space-between;gap:5px;color:#e0f4f9;font-size:12px}
+.stationGaugeRead strong{font-size:24px;color:#99f7d7;font-variant-numeric:tabular-nums}
+.stationGaugeRead small{color:#b0e6d5;font-size:11px}
+.stationGaugeInput{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:5px}
+.stationGaugeInput button{min-height:44px;font-size:20px}
+.stationGaugeInput input{margin:0;accent-color:#8de9cd;touch-action:pan-y}
+#modal.stationTask .stationConfirm,#modal.stationTask #taskCommitRetry{min-height:44px;width:100%;padding:8px}
+#modal.stationTask .stationStatus{color:#a3e6d3}
+#modal.stationTask .stationStatus:empty{display:none}
+#modal.stationTask .stationStatus.stationWarn{color:#ffc6a3}
+@media(max-width:540px){#modal.stationTask .dialog{padding:10px}#modal.stationTask .taskTheater{margin-bottom:6px}#modal.stationTask .taskTheater canvas{max-height:95px}#taskConsole{max-height:118px}.stationPanel{gap:6px}}
+@media(max-height:500px) and (orientation:landscape){
+ #modal.stationTask .dialog{width:min(755px,100%);padding:9px;max-height:calc(100dvh - 12px)}
+ #modal.stationTask #modalBody{display:grid;grid-template-columns:minmax(160px, .65fr) minmax(0,1.35fr);align-items:start;gap:10px}
+ #modal.stationTask #modalBody .taskTheater canvas{max-height:130px}
+ #modal.stationTask #taskConsole{max-height:75px}
+ #modal.stationTask .stationPanel{gap:4px}
+ #modal.stationTask .stationHead strong{font-size:14px}
+ #modal.stationTask .stationInstruction{font-size:11px}
+}
+
+/* Compact host-only AI controls */
+.botActionGroup{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:7px;min-width:0}.roomSettingsHead{flex-wrap:wrap}.botActionGroup .botAdd{white-space:nowrap;flex:0 1 auto}
+@media(max-width:580px){.botActionGroup{width:100%;justify-content:stretch}.botActionGroup .botAdd{flex:1 1 auto;white-space:normal}}

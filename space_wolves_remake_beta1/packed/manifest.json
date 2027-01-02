@@ -1,0 +1,58 @@
+{
+  "size": 2671726,
+  "sha256": "308a612cb237d5f15d65e61fbe057ed7087e5a452245e55bd2a001ad6193e3b5",
+  "parts": [
+    "000.b64",
+    "001.b64",
+    "002.b64",
+    "003.b64",
+    "004.b64",
+    "005.b64",
+    "006.b64",
+    "007.b64",
+    "008.b64",
+    "009.b64",
+    "010.b64",
+    "011.b64",
+    "012.b64",
+    "013.b64",
+    "014.b64",
+    "015.b64",
+    "016.b64",
+    "017.b64",
+    "018.b64",
+    "019.b64",
+    "020.b64",
+    "021.b64",
+    "022.b64",
+    "023.b64",
+    "024.b64",
+    "025.b64"
+  ],
+  "files": {
+    "dist/art-data.js": {
+      "size": 2270120,
+      "sha256": "8aae0e7e3a1cf87bf80632f381c8fedf28a22eeaa31e6ee1d28d3c51d4bf9a43"
+    },
+    "dist/fx-audio-data.js": {
+      "size": 473693,
+      "sha256": "337ad7decd92232183c8f3d725dabd4f3795abe42ab3099e64423bc589b815f5"
+    },
+    "dist/assets/gameplay-hall.webp": {
+      "size": 148512,
+      "sha256": "d829bb4de513aaa7cde8dc47712d3fa41c73ac01821d84ab52c034e6ce0a6e19"
+    },
+    "dist/assets/gameplay-crew.webp": {
+      "size": 53010,
+      "sha256": "58675935d342937936f3e0181f2e1684b4e8d20e3df8914f51ff6789f9bf7876"
+    },
+    "dist/assets/ship-concept.webp": {
+      "size": 285988,
+      "sha256": "91d50710a1248f03d893cf33b83b040757ba3a1efdebfd967e8ead80b4a1ef3f"
+    },
+    "dist/assets/crew-concept.webp": {
+      "size": 114338,
+      "sha256": "f2900e26ea32a7bba463961820b89bc60bc0db2ff4ac3ab26cfce7aedd04c06b"
+    }
+  }
+}

@@ -1,0 +1,1 @@
+ALTER TABLE sw_players ADD COLUMN appearance_style TEXT NOT NULL DEFAULT '00000000';

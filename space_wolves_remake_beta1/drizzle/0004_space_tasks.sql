@@ -1,0 +1,1 @@
+ALTER TABLE sw_players ADD COLUMN task_assignment INTEGER NOT NULL DEFAULT 7;
