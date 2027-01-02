@@ -45,9 +45,9 @@ function drain13(r,resume){
 }
 function active13(r,p,a){
  const name=a.skill,ids=a.cardIds,others=r.players.filter(q=>q.alive&&q!==p);
- if(!ex13.available(r,p).includes(name)||!Array.isArray(ids)||ids.length!==(name==='亂策'?2:1)||new Set(ids).size!==ids.length||ids.some(id=>!p.hand.some(c=>c.id===id)))fail('無效擴充技能或手牌');
+ if(!ex13.available(r,p).includes(name)||!Array.isArray(ids)||(name==='亂策'?(ids.length<1||ids.length>2):ids.length!==1)||new Set(ids).size!==ids.length||ids.some(id=>!p.hand.some(c=>c.id===id)))fail('無效擴充技能或手牌');
  if(name==='亂策'){
-  if(!Array.isArray(a.targets)||a.targets.length!==2||new Set(a.targets).size!==2||a.targets.some(id=>!others.some(q=>q.id===id))||a.target!==undefined)fail('亂策須指定兩名其他存活武將');
+  if(!Array.isArray(a.targets)||a.targets.length!==ids.length||new Set(a.targets).size!==ids.length||a.targets.some(id=>!others.some(q=>q.id===id))||a.target!==undefined)fail('亂策須指定一至兩名其他存活武將，手牌與目標數須相同');
   ids.forEach(id=>take(r,p,id));use13(r,p,name,'turn',a.targets);const queue=[...a.targets];
   function proceed(){if(r.winner||!p.alive){r.pending=null;return}let t;while(queue.length&&!t){let id=queue.shift();t=r.players.find(q=>q.alive&&q.id===id)}if(!t){r.pending=null;r.phase='play';return}if(t.hand.length){r.pending={source:p.id,target:t.id};return offer13(r,t,'亂策棄牌',t.hand.map(c=>({cardId:c.id})),o=>{if(o)take(r,t,o.cardId);proceed()},true)}r.pending={source:p.id,target:t.id,card:{name:'亂策'},expDone:proceed};return hurt(r)}
   return proceed();
@@ -82,7 +82,7 @@ function hurtBefore13(r,x,source,t,amount,done){
  return done(amount)
 }
 function rescue13(r,t,x,resume){
- if(t.hero==='龐統'&&!ex13.used(r,t,'浴火','game')&&!x.phoenix13){x.phoenix13=true;return offer13(r,t,'浴火',[{accept:true}],o=>{if(!o)return resume();for(const c of [...t.hand])take(r,t,c.id);use13(r,t,'浴火','game');t.hp=1;log(r,t.name+' 浴火重生，恢復至 1 點體力');return afterDamage(r)})}
+ if(t.hero==='龐統'&&!ex13.used(r,t,'浴火','game')&&!x.phoenix13){x.phoenix13=true;return offer13(r,t,'浴火',[{accept:true}],o=>{if(!o)return resume();for(const c of [...t.hand])take(r,t,c.id);use13(r,t,'浴火','game');t.hp=1;draw(r,t,3);log(r,t.name+' 浴火重生，恢復至 1 點體力並摸三張牌');return afterDamage(r)})}
  return resume()
 }
 

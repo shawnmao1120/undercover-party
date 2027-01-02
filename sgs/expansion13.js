@@ -7,7 +7,7 @@ function used(r,p,s,scope='turn'){let v=state(r).used[k(p,s)];return scope==='ga
 function mark(r,p,s,scope='turn'){state(r).used[k(p,s)]=scope==='game'?1:scope==='round'?(r.expansion12?.round||1):(r.expansion12?.turn||0)}
 function clearRoads(r,p){state(r).roads=state(r).roads.filter(x=>x.owner!==p.id)}
 function roads(r){return state(r).roads.filter(x=>r.players.some(p=>p.id===x.owner&&p.alive)&&r.players.some(p=>p.id===x.target&&p.alive))}
-function distance(r,a,b){return roads(r).filter(x=>x.owner===a.id&&x.target===b.id||x.owner===b.id&&x.target===a.id).length}
+function distance(r,a,b){return roads(r).filter(x=>x.owner===b.id&&x.target===a.id).length}
 function range(r,p,base){return base+(p.hero==='馬岱'&&r.turn===p.id&&!(r.expansion12?.attackCount?.[p.id])?1:0)}
 function limit(p,base){return base+(p.hero==='徐盛'&&p.equip?.armor?1:0)}
 function queue(r,p,s){if(p?.alive&&!state(r).queue.some(q=>q.id===p.id&&q.skill===s))state(r).queue.push({id:p.id,skill:s})}

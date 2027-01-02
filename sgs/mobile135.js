@@ -15,8 +15,8 @@
  // Alpha 5a: read-only inspection for every player's public expansion status.
  const windInfo=Object.freeze({
   supply:['截糧','徐晃・截糧','下次正常摸牌階段少摸1張牌（最低0），結算後移除。'],
-  order:['騎令待發','馬騰・鐵騎令','已獲得騎令；在該武將下個回合開始時生效，攻擊範圍 +1，並持續該回合。'],
-  orderActive:['騎令生效','馬騰・鐵騎令','該武將本回合攻擊範圍 +1，回合結束後失效。'],
+  order:['騎令待發','馬騰・鐵騎令','已獲得騎令；下個回合攻擊範圍 +1，首次以殺造成傷害時，存活的馬騰摸一張牌。'],
+  orderActive:['騎令生效','馬騰・鐵騎令','本回合攻擊範圍 +1；首次以殺造成傷害時，存活的馬騰摸一張牌。回合結束後失效。'],
   'strategy:range':['兵略・攻','姜維・兵略','該武將本回合攻擊範圍 +1，回合結束後失效。'],
   'strategy:limit':['兵略・守','姜維・兵略','該武將本回合手牌上限 +1，回合結束後失效。'],
   'form:weapon':['武形','左慈・幻形','攻擊範圍 +1，持續至切換其他形態。'],
@@ -2588,8 +2588,9 @@ body.sgs135.pw17.battle #players.sgs1381Ring.sgs1381Short #tableCenter #resoluti
  }
  // Keep the official effect pipeline untouched and render only from its authoritative snapshots.
  const previous=typeof battleEffects==='function'?battleEffects:null;
- if(previous)battleEffects=function(v){const result=previous.apply(this,arguments);paint(v);const bar=document.getElementById?.('pw17Name');if(bar&&v?.started&&!bar.textContent.includes('P1a')){bar.textContent=bar.textContent.replace('V2.0.2 Final','V2.0.2 Final · P1a');bar.title=bar.textContent}return result};
- if(typeof document.title==='string')document.title=document.title.replace('V2.0.2 Final','V2.0.2 Final · P1a');
+ if(previous)battleEffects=function(v){const result=previous.apply(this,arguments);paint(v);const bar=document.getElementById?.('pw17Name');if(bar&&v?.started&&!bar.textContent.includes('V2.0.3 Final')){bar.textContent=bar.textContent.replace('V2.0.2 Final','V2.0.3 Final');bar.title=bar.textContent}return result};
+ if(typeof document.title==='string')document.title=document.title.replace('V2.0.2 Final','V2.0.3 Final');
+ for(const el of (document.querySelectorAll?.('small')||[]))if(el.textContent.trim()==='V2.0.2 Final｜多人連線')el.textContent='V2.0.3 Final｜多人連線';
  setInterval(timer,250);
  new MutationObserver(()=>{if(!document.body.classList.contains('battle'))hide()}).observe(document.body,{attributes:true,attributeFilter:['class']});
 })();
@@ -2655,4 +2656,160 @@ body.sgs135.pw17.battle #players.sgs1381Ring.sgs1381Short #tableCenter #resoluti
   }
   return original.call(this,action,a);
  };
+})();
+
+// P2 Alpha 2: balance-only UI adapter. Preserve the complete P1a presentation,
+// original game dialogs, public harvest, artwork and sound/animation paths.
+(()=>{
+ 'use strict';
+ const rules={
+  曹仁:'鎮關：每輪限一次，成為殺的目標時，可以棄置一張手牌，取消該次攻擊。；整軍：回合結束時，若沒有手牌，摸一張牌。',
+  張角:'天兆：出牌階段限一次，棄置一張黑色手牌，指定一名其他武將判定。黑色且其有手牌，令其棄置一張手牌；紅色則你摸兩張牌。；雷引：每輪限一次，其他武將最終判定為黑桃時，可以指定一名其他武將造成1點雷電傷害。',
+  龐統:'鳳策：每個自己的回合限一次，使用紅色非延時錦囊並完成結算後，可以摸一張牌。；浴火：每局限一次，進入瀕死時，可以棄置全部手牌，恢復至1點體力並摸三張牌。',
+  賈詡:'亂策：出牌階段限一次，棄置一至兩張手牌，指定等量的其他武將。各目標棄置一張手牌；沒有手牌者改為受到1點傷害。；避禍：每輪限一次，成為其他武將非延時單體錦囊的目標時，可以棄置一張手牌，使該錦囊對你無效。',
+  太史慈:'雙戟：每回合限一次，你的殺被閃抵消後，可以棄置一張手牌，對另一名合法目標額外使用一張殺。；破兵：你的殺即將命中且目標有裝備時，可以改為棄置其一件裝備，不造成傷害；每回合首次成功破兵時，你摸一張牌。',
+  袁紹:'號軍：出牌階段限一次，棄置一至兩張手牌，指定等量的其他武將。各目標交給你一張手牌，或受到1點傷害。；雄據：棄牌階段若你的手牌數為全場最多（含並列），手牌上限＋1。',
+  馬騰:'鐵騎令：出牌階段限一次，棄置一張手牌，使指定的其他武將下個回合攻擊範圍＋1；該武將於該回合首次以殺造成傷害時，若你存活，你摸一張牌。不可疊加。；西涼奔襲：若你裝備坐騎，每回合首次使用殺造成傷害後，摸一張牌。',
+  馬岱:'突騎：每個自己的回合，第一張殺的攻擊範圍＋1。；封路：出牌階段限一次，棄置一張黑色手牌，指定一名其他武將。該武將計算與你的距離＋1，你對其距離不變，直到你的下個回合開始。'
+ };
+ if(typeof descriptions!=='undefined')Object.assign(descriptions,rules);
+ if(typeof pw15Help!=='undefined')pw15Help.鐵騎令='棄一張手牌，令指定的其他武將下個回合攻擊範圍＋1；其首次以殺造成傷害時，存活的馬騰摸一張牌。';
+ if(typeof pw15PublicLabels!=='undefined'){
+  pw15PublicLabels.order[1]='下個回合攻擊範圍＋1；首次殺命中造成傷害，存活的馬騰摸一張牌';
+  pw15PublicLabels.orderActive[1]='本回合攻擊範圍＋1；首次殺造成傷害，存活的馬騰摸一張牌';
+ }
+ if(typeof seatDistance==='function')seatDistance=function(v,a,b){
+  if(a.id===b.id)return 0;
+  const live=v.players.filter(q=>q.alive),d=Math.abs(live.indexOf(a)-live.indexOf(b));
+  return Math.max(1,Math.min(d,live.length-d)+(b.equip?.plus?1:0)-(a.equip?.minus?1:0)-(a.hero==='馬超'?1:0)+(v.exp13?.roads||[]).filter(x=>x.owner===b.id&&x.target===a.id).length);
+ };
+ if(typeof skillButtons!=='function')return;
+ const prior=skillButtons;
+ function openVariable(v,n,cards,others){
+  if(!pw13Guard(v))return;
+  pw13ClearIntent();pw13Intent=v;
+  const max=Math.min(2,cards.length,others.length);
+  if(max<1)return;
+  pickCards28(n+'・選擇手牌（每名目標一張）',cards,1,max,ids=>{
+   if(!pw13Guard(v))return;
+   chooseSeats(v,others,n+'・選擇'+(ids.length===2?'第一名':'')+'目標',([target])=>{
+    if(!pw13Guard(v))return;
+    if(ids.length===1){pw13ClearIntent();return call('skill',{skill:n,cardIds:ids,targets:[target]})}
+    chooseSeats(v,others.filter(q=>q.id!==target),n+'・選擇第二名目標',([second])=>{
+     if(!pw13Guard(v))return;
+     pw13ClearIntent();call('skill',{skill:n,cardIds:ids,targets:[target,second]})
+    });pw13Tag('targetDialog');
+   });pw13Tag('targetDialog');
+  });pw13Tag('cardsDialog28');
+ }
+ skillButtons=function(v,a){
+  const result=prior.apply(this,arguments);
+  if(v.phase==='exp12'&&v.pending?.actor===v.me&&v.pending.skillName==='浴火'){
+   for(const el of a.querySelectorAll('strong'))if(el.textContent.startsWith('浴火・'))el.textContent='浴火・棄置全部手牌，恢復至1點體力並摸三張牌（每局一次）';
+  }
+  if(v.phase!=='play'||v.turn!==v.me||v.pending)return result;
+  const me=v.players.find(q=>q.id===v.me),n=me?.hero==='賈詡'?'亂策':me?.hero==='袁紹'?'號軍':null;
+  if(!n)return result;
+  for(const button of a.querySelectorAll('button'))if(button.dataset.exp13Active===n||button.textContent.trim()==='發動 '+n)button.remove();
+  const ready=n==='亂策'?v.exp13?.active?.includes(n):v.exp12&&!v.exp12.used?.includes(n);
+  const others=v.players.filter(q=>q.alive&&q.id!==v.me),cards=v.hand||[];
+  if(ready&&others.length&&cards.length){
+   const b=skillBtn(a,'發動 '+n,()=>openVariable(v,n,cards,others));
+   if(n==='亂策')b.dataset.exp13Active=n;
+   b.dataset.p2Variable=n;
+  }
+  return result;
+ };
+})();
+
+// RC 2: bind the existing auto-play command to the visible match and this
+// seat's control generation. Other players' actions do not invalidate it.
+(()=>{
+ if(typeof call!=='function')return;
+ const original=call;
+ call=function(action,a={}){
+  if(action==='autoPlay'){
+   const v=typeof roomFlowState123!=='undefined'&&roomFlowState123?roomFlowState123:typeof pw17State!=='undefined'?pw17State:null;
+   if(v?.matchId&&Number.isInteger(v.autoControlRevision))return original.call(this,action,{...a,matchId:v.matchId,autoControlRevision:v.autoControlRevision});
+  }
+  return original.apply(this,arguments);
+ };
+})();
+
+// P2 RC 2: read-only aggregate balance report; no effect, audio, or room changes.
+(()=>{
+ if(typeof document==='undefined'||typeof fetch!=='function')return;
+ const label=[...document.querySelectorAll('small')].find(el=>el.textContent.trim()==='V2.0.3 Final｜多人連線');
+ if(!label||document.getElementById('p2StatsButton'))return;
+ const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
+ const open=el('button','武將統計');open.id='p2StatsButton';open.type='button';open.setAttribute('aria-haspopup','dialog');label.after(open);
+ const d=el('dialog');d.id='p2StatsDialog';d.setAttribute('aria-labelledby','p2StatsTitle');
+ const head=el('div',undefined,'p2StatsHead'),title=el('h2','武將平衡統計');title.id='p2StatsTitle';
+ const close=el('button','關閉');close.type='button';close.onclick=()=>d.close();head.append(title,close);
+ const controls=el('div',undefined,'p2StatsControls'),mode=el('select'),role=el('select'),capacity=el('select');
+ mode.setAttribute('aria-label','統計分類');role.setAttribute('aria-label','身分');capacity.setAttribute('aria-label','對局人數');
+ for(const n of [0,4,5,6,7,8]){const o=el('option',n?n+' 人局':'全部人數');o.value=String(n);capacity.append(o)}
+ for(const [v,t] of [['pureHuman','純真人全員自主'],['human','真人自主（含與電腦同局）'],['assisted','真人曾代打／超時／離房'],['bot','開局即為電腦'],['manual','手動選將（不限後續操作）'],['automatic','自動選將（含超時）']]){const o=el('option',t);o.value=v;mode.append(o)}
+ for(const t of ['全部身分','主公','忠臣','反賊','內奸']){const o=el('option',t);o.value=t;role.append(o)}
+ const sort=el('select');sort.setAttribute('aria-label','統計排序');
+ for(const [v,t] of [['picked','選中次數'],['pickRate','選用率（候選≥30）'],['winRate','勝率（選中≥30）'],['delta','身分校正（樣本充分）']]){const o=el('option',t);o.value=v;sort.append(o)}
+ const refresh=el('button','重新整理');refresh.type='button';controls.append(mode,capacity,role,sort,refresh);
+ const status=el('p','載入中…');status.setAttribute('role','status');
+ const composition=el('p',''),lengths=el('p','');
+ const noteText='僅統計本伺服器已結束的對局，不記錄玩家名稱，伺服器重啟時歸零。純真人全員自主僅含所有座位皆為真人且無代打、超時、自動選將或開始後離房的已結算對局。其他真人自主樣本可能與電腦同局。選用率＝選中／候選，勝率＝勝場／選中；身分校正＝勝率減去同分類、相同身分組合的基準勝率（百分點）。至少30次選中且各相關身分基準至少30次才顯示校正值；不代表正式強度排名。* 為選中不足30次；比率排序將樣本不足項目置後。';
+ const note=el('p',noteText);
+ const wrap=el('div',undefined,'p2StatsTable'),table=el('table');wrap.append(table);
+ d.append(head,controls,status,composition,lengths,note,wrap);document.body.append(d);
+ let data=null,generation=0,controller=null;
+ const pct=(n,k)=>k?(100*n/k).toFixed(1)+'%':'—';
+ function paint(){
+  if(!data)return;
+  const m=mode.value,keys=role.value==='全部身分'?Object.keys(data.baselines[m]):[role.value];
+  const samples=keys.reduce((n,k)=>n+data.baselines[m][k].picked,0);
+  const since=Number.isFinite(data.since)?new Date(data.since):null;
+  note.textContent=noteText+(since&&!Number.isNaN(since.getTime())?' 統計起算（本機時間）：'+since.toLocaleString('zh-TW',{hour12:false})+'。':'');
+  const c=data.composition;composition.textContent='對局組成：純真人全員自主 '+c.pureHuman+'｜全真人開局（曾代打或資料不足） '+c.assistedHuman+'｜含開局電腦 '+c.mixed;
+  const t=data.duration;lengths.textContent=t?'所選人數的結算時長（含選將）：15分內 '+t.under15+'｜15至30分 '+t.from15to30+'｜30至60分 '+t.from30to60+'｜60分以上 '+t.over60:'';
+  status.textContent='已完成 '+data.completedMatches+' 場｜'+mode.options[mode.selectedIndex].textContent+' '+samples+' 個座位樣本'+(samples===0?'｜尚無樣本':'');
+  const rows=data.heroes.map(h=>{
+   const all=h[m],row=keys.reduce((t,k)=>({name:t.name,offered:t.offered+all[k].offered,picked:t.picked+all[k].picked,wins:t.wins+all[k].wins}),{name:h.name,offered:0,picked:0,wins:0});
+   let expected=0,valid=row.picked>=30;
+   for(const k of keys){const n=all[k].picked,b=data.baselines[m][k];if(n){if(b.picked<30)valid=false;else expected+=n*b.wins/b.picked}}
+   const delta=valid?100*(row.wins-expected)/row.picked:null;
+   return {...row,delta,pickRate:row.offered>=30?row.picked/row.offered:null,winRate:row.picked>=30?row.wins/row.picked:null};
+  }).sort((a,b)=>{
+   const x=a[sort.value],y=b[sort.value];
+   if(x===null&&y!==null)return 1;if(x!==null&&y===null)return -1;
+   return (y??0)-(x??0)||b.picked-a.picked||b.offered-a.offered||a.name.localeCompare(b.name,'zh-Hant');
+  });
+  const thead=el('thead'),tr=el('tr');for(const n of ['武將','候選','選中','選用率','勝率','身分校正'])tr.append(el('th',n));thead.append(tr);
+  const tbody=el('tbody');for(const h of rows){const row=el('tr');for(const val of [h.name,h.offered,h.picked,pct(h.picked,h.offered),pct(h.wins,h.picked)+(h.picked>0&&h.picked<30?'*':''),h.delta===null?'—':(h.delta>=0?'+':'')+h.delta.toFixed(1)])row.append(el('td',String(val)));tbody.append(row)}
+  table.replaceChildren(thead,tbody);
+ }
+ async function load(){
+  const request=++generation,n=Number(capacity.value);controller?.abort();const own=new AbortController();controller=own;const timer=setTimeout(()=>own.abort(),10000);data=null;status.textContent='載入中…';composition.textContent='';lengths.textContent='';note.textContent=noteText;table.replaceChildren();refresh.disabled=true;
+  try{const response=await fetch('/sgs/api',{method:'POST',headers:{'Content-Type':'application/json'},signal:own.signal,body:JSON.stringify({action:'balanceStats',capacity:n})});
+   const result=await response.json();if(request!==generation)return;if(!response.ok||!Array.isArray(result.heroes)||!result.baselines||!result.gameplay||!result.duration||!result.composition||!result.baselines.pureHuman||result.capacity!==n||result.version!=='V2.0.3 Final')throw Error('unavailable');
+   data=result;paint();
+  }catch(e){if(request===generation)status.textContent='暫時無法取得統計，請稍後重新整理。'}finally{clearTimeout(timer);if(request===generation){refresh.disabled=false;controller=null}}
+ }
+ open.onclick=()=>{if(!d.open)d.showModal();load()};refresh.onclick=load;capacity.onchange=load;mode.onchange=paint;role.onchange=paint;sort.onchange=paint;d.addEventListener('close',()=>{generation++;controller?.abort();controller=null;refresh.disabled=false});
+})();
+
+// P2 Beta 1: clear only the prior match's phase/status when the battle view
+// disappears. Keep ordinary lobby status/errors and all active-match effects.
+(()=>{
+ if(typeof document==='undefined'||typeof MutationObserver!=='function'||!document.body)return;
+ const status=document.getElementById('status');
+ if(!status)return;
+ const cleanup=()=>{
+  if(document.body.classList.contains('battle'))return;
+  if(status.querySelector('.sgs11Track[aria-label="回合階段"]')){
+   status.replaceChildren();status.removeAttribute('data-sgs15-attention');
+  }
+ };
+ const observer=new MutationObserver(cleanup);
+ observer.observe(document.body,{attributes:true,attributeFilter:['class']});
+ observer.observe(status,{childList:true,subtree:true});
+ cleanup();
 })();

@@ -17,7 +17,7 @@ function create(ops){
  function cards(p,ids,n){if(!Array.isArray(ids)||ids.length!==n||new Set(ids).size!==n)fail('手牌數量無效');const c=ids.map(id=>p.hand.find(k=>k.id===id));if(c.some(k=>!k))fail('手牌不存在');return c}
  function target(r,p,id){let q=find(r,id);if(!q||q===p)fail('無效目標');return q}
  function beginTurn(r,p,roundStart=false){if(!p?.alive||r.turn!==p.id)fail('無效回合');let s=state(r);if(s.started&&roundStart){s.round++;s.roundFlags={}}s.started=true;s.turn++;s.turnFlags={};s.attackCount={};s.handLimit={};s.attackTokens={};if(p.hero==='魯肅'&&live(r).every(q=>p.hand.length<=q.hand.length)){mark(r,p,'籌略');ops.draw(r,p,1)}}
- function endTurn(r,p){if(r.turn!==p.id||!p.alive)return;if(p.hero==='曹仁'&&p.hand.length<2&&!used(r,p,'整軍')){mark(r,p,'整軍');ops.draw(r,p,1)}}
+ function endTurn(r,p){if(r.turn!==p.id||!p.alive)return;if(p.hero==='曹仁'&&p.hand.length===0&&!used(r,p,'整軍')){mark(r,p,'整軍');ops.draw(r,p,1)}}
  function range(r,p,base){return p.hero==='黃忠'&&!p.equip?.weapon?Math.max(2,base):base}
  function bypassDistance(r,p){return p.hero==='夏侯淵'&&(state(r).attackCount[p.id]||0)===0&&r.turn===p.id}
  function attackLimit(r,p,base=1){return p.hero==='魏延'&&p.hp<=2?base+1:base}
@@ -29,16 +29,16 @@ function create(ops){
  function onDamageTaken(r,p,slot){checkHero(p,'魏延');if(used(r,p,'浴戰')||!lanes.includes(slot)||!p.equip[slot])fail('浴戰不可發動');ops.discardEquip(r,p,slot);mark(r,p,'浴戰');ops.draw(r,p,2)}
  function extraAfterDodge(r,p,original,t,id,dest){checkHero(p,'太史慈');let x=attackContext(r,p,original,t),q=target(r,p,dest);if(!x.dodged||x.done||used(r,p,'雙戟')||q===original||!ops.legalAttack(r,p,q,{ignoreCount:true}))fail('雙戟不可發動');cards(p,[id],1);ops.discardHand(r,p,id);mark(r,p,'雙戟',false,[q.id]);x.done=true;return {extraAttack:q.id}}
  function flagDodged(r,p,q,t){let x=attackContext(r,p,q,t);if(x.done||x.cancel)fail('攻擊已結算');x.dodged=true}
- function replaceDamage(r,p,q,t,slot){checkHero(p,'太史慈');let x=attackContext(r,p,q,t);if(x.done||x.cancel||x.dodged||!lanes.includes(slot)||!q.equip[slot])fail('破兵不可發動');ops.discardEquip(r,q,slot);ops.emit(r,p,'破兵',[q.id]);x.done=true;return {damage:0}}
+ function replaceDamage(r,p,q,t,slot){checkHero(p,'太史慈');let x=attackContext(r,p,q,t);if(x.done||x.cancel||x.dodged||!lanes.includes(slot)||!q.equip[slot])fail('破兵不可發動');ops.discardEquip(r,q,slot);if(!used(r,p,'破兵')){mark(r,p,'破兵',false,[q.id]);ops.draw(r,p,1)}else ops.emit(r,p,'破兵',[q.id]);x.done=true;return {damage:0}}
  function aid(r,p,id,dest){checkHero(p,'魯肅');requirePlay(r,p);if(used(r,p,'互援'))fail('互援已使用');let q=target(r,p,dest);cards(p,[id],1);ops.transfer(r,p,q,id);mark(r,p,'互援',false,[q.id]);ops.draw(r,p,1);ops.draw(r,q,1)}
  function omen(r,p,id,dest,done=()=>{}){checkHero(p,'張角');requirePlay(r,p);if(used(r,p,'天兆'))fail('天兆已使用');let q=target(r,p,dest);if(!isBlack(cards(p,[id],1)[0]))fail('需要黑色手牌');ops.discardHand(r,p,id);mark(r,p,'天兆',false,[q.id]);ops.judge(r,q,'天兆',j=>{if(q.alive&&isBlack(j)&&q.hand.length){
   if(typeof ops.chooseOmenDiscard==='function')return ops.chooseOmenDiscard(r,p,q,id=>{ops.discardHand(r,q,id);done(j)});
   const k=ops.chooseDiscard?.(q)||q.hand[0];ops.discardHand(r,q,k.id)
- }done(j)})}
+ }else if(p.alive&&['♥','♦'].includes(j?.suit))ops.draw(r,p,2);done(j)})}
  function judgmentDone(r,p,card){return card?.suit==='♠'?live(r).filter(q=>q!==p&&q.hero==='張角'&&!used(r,q,'雷引',true)).map(q=>q.id):[]}
  function thunderEligible(r,p,round){return !!(p?.alive&&p.hero==='張角'&&state(r).round===round&&!used(r,p,'雷引',true))}
  function thunderStrike(r,p,id,round,done=()=>{}){if(!thunderEligible(r,p,round))fail('雷引不可發動');let q=target(r,p,id);mark(r,p,'雷引',true,[q.id]);return ops.damage(r,p,q,1,done,'雷引')}
- function command(r,p,ids,targets){checkHero(p,'袁紹');requirePlay(r,p);if(used(r,p,'號軍')||!Array.isArray(targets)||targets.length<1||targets.length>2||new Set(targets).size!==targets.length)fail('號軍無效');cards(p,ids,2);const qs=targets.map(id=>target(r,p,id));for(const id of ids)ops.discardHand(r,p,id);mark(r,p,'號軍',false,qs.map(q=>q.id));return {source:p.id,targets:qs.map(q=>q.id),index:0,closed:false}}
+ function command(r,p,ids,targets){checkHero(p,'袁紹');requirePlay(r,p);if(used(r,p,'號軍')||!Array.isArray(targets)||targets.length<1||targets.length>2||new Set(targets).size!==targets.length)fail('號軍無效');cards(p,ids,targets.length);const qs=targets.map(id=>target(r,p,id));for(const id of ids)ops.discardHand(r,p,id);mark(r,p,'號軍',false,qs.map(q=>q.id));return {source:p.id,targets:qs.map(q=>q.id),index:0,closed:false}}
  function commandReply(r,queue,p,id,done=()=>{}){if(queue.closed||queue.targets[queue.index]!==p.id||queue.resolving||!p.alive||!find(r,queue.source))fail('號軍回應無效');const src=find(r,queue.source);if(id!=null)cards(p,[id],1);queue.resolving=true;let finish=()=>{if(!queue.resolving)return;queue.resolving=false;queue.index++;while(queue.index<queue.targets.length&&!find(r,queue.targets[queue.index]))queue.index++;queue.closed=queue.index>=queue.targets.length||!find(r,queue.source);done(queue)};if(id!=null){ops.transfer(r,p,src,id);finish()}else ops.damage(r,src,p,1,finish)}
  function handLimit(r,p,base=p.hp){if(p.hero!=='袁紹'||r.turn!==p.id)return base;let s=state(r);if(!(p.id in s.handLimit)){s.handLimit[p.id]=live(r).every(q=>p.hand.length>=q.hand.length);if(s.handLimit[p.id])mark(r,p,'雄據')}return base+(s.handLimit[p.id]?1:0)}
  // Policy sees only own hand and publicly visible opponents' HP, hand counts, equipment,
@@ -66,18 +66,19 @@ function create(ops){
     if(spend(c,hard?4:6)||(!easy&&c&&q.hp===1&&c.name==='桃'&&p.hp>=3&&cheap.filter(x=>x.name==='桃').length>1))return {skill:'互援',cardIds:[c.id],target:q.id};
    }
    if(p.hero==='張角'&&!used(r,p,'天兆')){
-    const c=cheap.find(c=>isBlack(c)&&spend(c,lowCost));
-    const q=rank(foes.filter(q=>q.hand.length),t=>pressure(t)+(t.hand.length===1?5:0)-Math.max(0,t.hand.length-2))[0];
+    const c=cheap.find(c=>isBlack(c)&&spend(c,p.hp<=2?3:lowCost));
+    // Red omen now refunds two; still prefer a meaningful black discard.
+    const q=rank(foes.filter(q=>q.hand.length),t=>pressure(t)+(t.hand.length===1?5:0)-Math.max(0,t.hand.length-2))[0]||(!easy&&c&&value(c)<=2?rank(foes,pressure)[0]:null);
     if(c&&q)return {skill:'天兆',cardIds:[c.id],target:q.id};
    }
-   if(p.hero==='袁紹'&&!used(r,p,'號軍')&&cheap.length>=2){
-    const targets=rank(foes,q=>pressure(q)+(q.hand.length===0?7:q.hand.length===1?3:0));
-    const cost=cheap.slice(0,2),budget=cost.reduce((n,c)=>n+value(c),0);
-    // One target is rarely worth two cards unless a guaranteed lethal hit is available.
-    const lethal=targets.find(q=>q.hand.length===0&&q.hp===1);
-    const limit=hard?(p.hp<=2?6:8):10;
-    if(targets.length&&(easy||cost.every(c=>value(c)<=6)&&budget<=limit&&(targets.length>=2||lethal||budget<=4)))
-     return {skill:'號軍',cardIds:cost.map(c=>c.id),targets:targets.slice(0,2).map(q=>q.id)};
+   if(p.hero==='袁紹'&&!used(r,p,'號軍')&&cheap.length){
+    const candidates=rank(foes,q=>pressure(q)+(q.hand.length===0?7:q.hand.length===1?3:0));
+    const targets=[],cost=[];
+    for(const q of candidates){const c=cheap[cost.length];if(!c||targets.length===2)break;
+     const lethal=q.hand.length===0&&q.hp===1,cap=lethal?8:q.hand.length===0?6:p.hp<=2?3:hard?4:5;
+     if(easy||value(c)<=cap){targets.push(q.id);cost.push(c.id)}
+    }
+    if(targets.length)return {skill:'號軍',cardIds:cost,targets};
    }
   }
   if(event==='incoming'&&p.hero==='曹仁'&&!used(r,p,'鎮關',true)&&cheap.length){
@@ -101,12 +102,12 @@ function create(ops){
     const slots=lanes.filter(k=>q.equip[k]).sort((a,b)=>eqValue(q,b)-eqValue(q,a));
     const slot=slots[0];
     // Never give up a finishing blow; preserve damage against an already weak opponent.
-    if(slot&&(easy?slot==='armor':q.hp>=3&&eqValue(q,slot)>=(hard?8:7)&&q.hero!=='孫尚香'))return {skill:'破兵',slot};
+    if(slot&&(easy?slot==='armor':q.hp>=2&&eqValue(q,slot)>=(q.hp===2?9:hard?8:7)&&q.hero!=='孫尚香'&&q.hero!=='凌統'))return {skill:'破兵',slot};
    }
   }
   if(event==='commandReply'){
    const c=cheap[0],source=options.sourcePlayer;
-   if(c&&(easy||p.hp<=2||ally(source)||value(c)<=6||p.hand.length>=4))return {cardId:c.id};
+   if(c&&(easy||p.hp<=1||ally(source)||value(c)<=6||p.hand.length>=4||p.hp===2&&c.name!=='桃'))return {cardId:c.id};
    return {cardId:null};
   }
   return null;

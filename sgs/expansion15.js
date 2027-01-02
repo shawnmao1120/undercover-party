@@ -16,7 +16,7 @@ function create(o){
  function ready(r,p,n,scope='turn'){return p?.alive&&!used(r,p,n,scope)}
  function begin(r,p,done){
   const s=state(r);s.dealt[p.id]=false;delete s.forms[p.id+':兵略'];
-  s.issued[p.id]=!!s.orders[p.id];delete s.orders[p.id];
+  s.issued[p.id]=s.orders[p.id]?{source:s.orders[p.id],rewarded:false}:null;delete s.orders[p.id];
   if(p.hero==='姜維'){
    const choose=()=>o.offer(r,p,'兵略',[{mode:'range'},{mode:'limit'}],a=>{if(a){s.forms[p.id+':兵略']=a.mode;mark(r,p,'兵略','turn',[],a.mode)}done()});
    if(p.hp<=2&&ready(r,p,'承志','game'))return o.offer(r,p,'承志',[{accept:true}],a=>{if(a){mark(r,p,'承志','game');o.heal(r,p,p,1);o.draw(r,p,2)}choose()});
@@ -41,7 +41,7 @@ function create(o){
   const opt=opts.find(x=>x.target===a.target&&(n==='移陣'?x.slot===a.slot:x.cardId===id));if(!opt)o.fail('無效風雲目標或代價');
   const q=target(r,opt.target);
   if(n==='移陣'){o.moveEquip(r,p,q,opt.slot);o.draw(r,p,2)}
-  else {o.discard(r,p,opt.cardId);if(n==='截糧')state(r).supply[q.id]=true;else state(r).orders[q.id]=true}
+  else {o.discard(r,p,opt.cardId);if(n==='截糧')state(r).supply[q.id]=true;else state(r).orders[q.id]=p.id}
   mark(r,p,n,'turn',[q.id])
  }
  function heal(r,p,t,amount){if(amount>0&&p?.alive&&p!==t&&t.hero==='法正'&&ready(r,t,'償恩','round')){mark(r,t,'償恩','round',[p.id]);o.draw(r,t,1);o.draw(r,p,1)}}
@@ -64,6 +64,11 @@ function create(o){
   return done(n)
  }
  function damage(r,x,p,t,n){if(n<=0||x.hpLoss13||x.skillCost)return; if(p?.alive){state(r).dealt[p.id]=true;if(!x.transfer15&&x.card?.name==='殺'){
+  const order=state(r).issued[p.id];
+  if(r.turn===p.id&&order&&!order.rewarded){
+   order.rewarded=true;const issuer=target(r,order.source);
+   if(issuer?.hero==='馬騰'){o.emit(r,issuer,'鐵騎令',[p.id]);o.draw(r,issuer,1)}
+  }
   if(p.hero==='孫策'&&red(x.card)&&ready(r,p,'霸勇')){mark(r,p,'霸勇');o.draw(r,p,1)}
   if(p.hero==='馬騰'&&(p.equip.plus||p.equip.minus)&&ready(r,p,'西涼奔襲')){mark(r,p,'西涼奔襲');o.draw(r,p,1)}
  }}

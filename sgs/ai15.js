@@ -106,8 +106,14 @@ function makePolicy(r,p,ctx){
    }
    if(n==='鐵騎令'){
     if(!ally(q))return -Infinity;
-    const reach=extraReach(q,foes).length;if(!reach)return -Infinity;
-    const c=card(o.cardId);return 3+Math.min(3,reach*1.3)+(handCount(q)>=2?1:0)-cost(c)*.95;
+    const reach=extraReach(q,foes).length;
+    const already=foes.filter(t=>!blocked(t)&&core.dist12(r,q,t)<=core.range13(r,q));
+    const c=card(o.cardId);
+    // P2: an existing attack opportunity can also earn Ma Teng a card.
+    // A cheap card and a credible public attack opportunity only; never read allied hand faces.
+    if(!reach&&(easy||!already.length||handCount(q)<2||cost(c)>3||risk&&hand.length<=2))return -Infinity;
+    const weak=already.some(t=>t.hp<=2);
+    return 3+Math.min(3,reach*1.3)+(handCount(q)>=2?1:0)+(!easy&&already.length?1.5+Number(weak):0)-cost(c)*.95;
    }
    return -Infinity;
   });

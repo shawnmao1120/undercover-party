@@ -75,7 +75,7 @@ function makePolicy(r,p,ctx){
    case '籌謀':case '鳳策':case '疾刃':selected=accept();break;
    case '浴火':
     // Own peaches can reliably rescue the exact deficit. Otherwise prefer guaranteed resurrection.
-    if(easy||peaches<Math.max(1,1-p.hp))selected=accept();
+    if(easy||peaches<Math.max(1,1-p.hp)||hand.length<=Math.max(1,1-p.hp)+1)selected=accept();
     break;
    case '威陣':
     if(hostile(target)&&first){
@@ -121,17 +121,25 @@ function makePolicy(r,p,ctx){
    if(q&&c&&(easy||hand.length>1||q.hp<=1)&&(q.hand.length<q.hp+3||easy))return {action:'skill',skill:'獻策',target:q.id,cardIds:[c.id]};
   }
   if(available.includes('封路')){
-   const c=cheapest.find(c=>black(c)&&cost(c)<=cap),canAttack=core.canSlash12(r,p)&&slashes>0;
-   const candidates=foes.filter(q=>core.legal(r,q,p.id)&&core.dist12(r,q,p)===(q.equip.weapon?.range||1)&&q.hero!=='夏侯淵'&&q.hero!=='馬岱');
-   // Don't block the only available attack before making it. Prefer real reach denial.
-   const targets=candidates.filter(q=>!canAttack||!core.legal(r,p,q.id)||core.dist12(r,p,q)<(p.equip.weapon?.range||1)+1||foes.some(t=>t!==q&&core.legal(r,p,t.id)));
-   const q=choose(targets,q=>enemyScore(q)+q.hand.length*.35+(q.equip.weapon?2:0));
-   if(c&&q&&(critical||hard&&q.hand.length>=3&&hand.length>=3&&clearEnemy(q)||easy&&p.hp<=3)&&(!critical||hand.length>=2||!dodges))return {action:'skill',skill:'封路',cardIds:[c.id],target:q.id};
+   const c=cheapest.find(c=>black(c)&&cost(c)<=cap);
+   // 封路 is directional in P2: it cannot obstruct Ma Dai's own Slash.
+   const candidates=foes.filter(q=>q.hero!=='夏侯淵'&&core.dist12(r,q,p)===(q.equip.weapon?.range||1)+(q.hero==='馬岱'?1:0));
+   const q=choose(candidates,q=>enemyScore(q)+q.hand.length*.35+(q.equip.weapon?2:0));
+   if(c&&q&&(critical||!easy&&q.hand.length>=2&&hand.length>=3&&clearEnemy(q)||easy&&p.hp<=3)&&(!critical||hand.length>=2||!dodges))return {action:'skill',skill:'封路',cardIds:[c.id],target:q.id};
   }
-  if(available.includes('亂策')&&foes.length>=2){
-   const ranked=[...foes].sort((a,b)=>scoreChaos(b)-scoreChaos(a)),ts=ranked.slice(0,2),cs=cheapest.slice(0,2);
-   const exposed=ts.filter(q=>!q.hand.length),sum=cs.reduce((n,c)=>n+cost(c),0);
-   if(cs.length===2&&(easy?sum<=12:sum<=(exposed.some(q=>q.hp===1)?11:exposed.length?9:6))&&(!critical||hand.length>=3||exposed.some(q=>q.hp===1))&&(!hard||exposed.length||hand.length>=4&&ts.some(clearEnemy)))return {action:'skill',skill:'亂策',cardIds:cs.map(c=>c.id),targets:ts.map(q=>q.id)};
+  if(available.includes('亂策')&&foes.length&&hand.length){
+   const ranked=[...foes].sort((a,b)=>scoreChaos(b)-scoreChaos(a)),ts=[],cs=[];
+   // A spare Slash without a legal target is a real opportunity cost, not an
+   // automatic reason to keep the card. Retain peaches, last dodge and usable Slash.
+   const attackAvailable=core.canSlash12(r,p)&&foes.some(q=>core.legal(r,p,q.id));
+   const rankCost=c=>cost(c)-(c.name==='殺'&&!attackAvailable?2:0);
+   const availableCards=[...cheapest].sort((a,b)=>rankCost(a)-rankCost(b));
+   for(const q of ranked){const c=availableCards[cs.length];if(!c||ts.length===2)break;
+    const lethal=!q.hand.length&&q.hp===1,empty=!q.hand.length;
+    const limit=lethal?8:empty?5.5:critical?2.5:q.hand.length===1&&clearEnemy(q)?4.5:3.5;
+    if((easy?cost(c)<=6:rankCost(c)<=limit)&&(!critical||hand.length-cs.length>=2||lethal)&&(!hard||empty||hand.length-cs.length>=3&&clearEnemy(q))){ts.push(q.id);cs.push(c.id)}
+   }
+   if(ts.length)return {action:'skill',skill:'亂策',cardIds:cs,targets:ts};
   }
   return null;
  }

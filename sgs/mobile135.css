@@ -545,3 +545,44 @@ canvas.pw20A6Canvas{position:fixed!important;inset:0!important;width:100vw!impor
 
 /* Alpha 7: preserve scheduler canvas classes and board clipping; no input layer. */
 canvas.pw20A7Canvas{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:92!important;pointer-events:none!important;display:block;clip-path:none!important;margin:0;padding:0;border:0;background:transparent!important}
+
+/* P2 Alpha 2: keep existing desktop toolbar in its header row, without
+   changing any artwork, animations, sound controls or mobile menus. */
+@media (max-width: 1650px){
+ body.battle:not(.pw17) #toolbar{
+  left:min(360px,32vw)!important; right:12px!important;
+  flex-wrap:nowrap!important;justify-content:flex-start!important;
+  overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:thin;
+  align-items:center!important;gap:5px!important;max-height:58px!important;
+ }
+ body.battle:not(.pw17) #toolbar>button{
+  flex:0 0 auto!important;font-size:13px!important;padding:6px 9px!important;
+  white-space:nowrap!important;
+ }
+ body.battle:not(.pw17) #toolbar>label{flex:0 0 auto!important;gap:4px!important;font-size:11px!important}
+ body.battle:not(.pw17) #toolbar input[type=range]{width:70px!important;min-width:45px!important;max-width:70px!important}
+ body.battle:not(.pw17) #toolbar #battleLeave{order:-1;position:sticky!important;left:0;z-index:2;background-color:#603333}
+ body.pw17.battle:not(.sgs135) #toolbar{min-width:0!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:thin}
+ body.pw17.battle:not(.sgs135) #toolbar>button{flex:0 0 auto!important;white-space:nowrap!important}
+ body.pw17.battle:not(.sgs135) #toolbar>label{flex:0 0 auto!important}
+ body.pw17.battle:not(.sgs135) #toolbar #battleLeave{order:-1;position:sticky!important;left:0;z-index:2}
+}
+#p2StatsButton{font-size:12px;margin-inline-start:9px;vertical-align:middle}
+body.battle #p2StatsButton{display:none!important}
+#p2StatsDialog{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 30px);box-sizing:border-box;background:#102c40;color:#f9e5bf;border:1px solid #ba975a;border-radius:12px;padding:16px;overflow:auto}
+#p2StatsDialog::backdrop{background:#0009}
+#p2StatsDialog .p2StatsHead,#p2StatsDialog .p2StatsControls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#p2StatsDialog .p2StatsHead{justify-content:space-between}
+#p2StatsDialog h2{margin:0;font-size:20px}
+#p2StatsDialog p{line-height:1.5;font-size:12px}
+#p2StatsDialog .p2StatsTable{max-height:50vh;overflow:auto;border:1px solid #557080;border-radius:6px}
+#p2StatsDialog table{width:100%;border-collapse:collapse;font-size:13px;text-align:center}
+#p2StatsDialog th{position:sticky;top:0;background:#1e4055;color:#f9e5bf}
+#p2StatsDialog th,#p2StatsDialog td{padding:8px 5px;border-bottom:1px solid #365263;white-space:nowrap}
+#p2StatsDialog td:first-child,#p2StatsDialog th:first-child{text-align:left}
+
+/* P2 Beta 1: battle-only notices cannot leak into entry/waiting screens. */
+body:not(.battle) #status:has(.sgs11Track[aria-label="回合階段"]),
+body:not(.battle) .pw15PublicBadges,
+body:not(.battle) .pw15PublicBadge,
+body:not(.battle) #sgs137Event{display:none!important}
